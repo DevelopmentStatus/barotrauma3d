@@ -1,0 +1,2670 @@
+{
+ "species": "Husk_chimera",
+ "ragdoll_xml": "Content/Characters/Husk_chimera/Ragdolls/Husk_chimeraDefaultRagdoll.xml",
+ "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+ "texture_size": [
+  1024,
+  512
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.27,
+ "joint_scale": 0.27,
+ "game_m_per_px": 0.0027,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso (0)",
+   "bone": "L0_Torso(0)",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 60.0,
+   "width": 0.0,
+   "height": 110.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    83,
+    174,
+    160,
+    224
+   ],
+   "origin_px": [
+    80.0,
+    112.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso(0).png",
+   "opaque_px": 26666
+  },
+  {
+   "id": 1,
+   "name": "Head (1)",
+   "bone": "L1_Head(1)",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 50.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    0,
+    74,
+    107,
+    99
+   ],
+   "origin_px": [
+    53.5,
+    49.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Neck",
+   "rest_centre_px": [
+    -8.1084031,
+    139.568907
+   ],
+   "pivot_px": [
+    -6.3305180000000005,
+    96.16009
+   ],
+   "segment_png": "references/segments/L1_Head(1).png",
+   "opaque_px": 5789
+  },
+  {
+   "id": 2,
+   "name": "Waist",
+   "bone": "L2_Waist",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 50.0,
+   "width": 0.0,
+   "height": 180.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    762,
+    108,
+    140,
+    286
+   ],
+   "origin_px": [
+    70.0,
+    143.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Waist",
+   "rest_centre_px": [
+    4.436386000000001,
+    -192.479176
+   ],
+   "pivot_px": [
+    7.039538,
+    -89.31283599999999
+   ],
+   "segment_png": "references/segments/L2_Waist.png",
+   "opaque_px": 28041
+  },
+  {
+   "id": 3,
+   "name": "Pelvis",
+   "bone": "L3_Pelvis",
+   "type": "Waist",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 130.0,
+   "height": 100.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    242,
+    310,
+    155,
+    104
+   ],
+   "origin_px": [
+    77.5,
+    52.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Pelvis",
+   "rest_centre_px": [
+    9.1006747,
+    -246.711634
+   ],
+   "pivot_px": [
+    10.1315354,
+    -223.207272
+   ],
+   "segment_png": "references/segments/L3_Pelvis.png",
+   "opaque_px": 10845
+  },
+  {
+   "id": 4,
+   "name": "HumanLeg1",
+   "bone": "L4_HumanLeg1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 190.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    243,
+    107,
+    110,
+    200
+   ],
+   "origin_px": [
+    60.50000000000001,
+    100.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "HumanLeg1",
+   "rest_centre_px": [
+    3.734598000000001,
+    -337.626621
+   ],
+   "pivot_px": [
+    -1.8630362999999992,
+    -277.815346
+   ],
+   "segment_png": "references/segments/L4_HumanLeg1.png",
+   "opaque_px": 14966
+  },
+  {
+   "id": 5,
+   "name": "HumanLeg2",
+   "bone": "L5_HumanLeg2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 215.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    0,
+    176,
+    81,
+    222
+   ],
+   "origin_px": [
+    40.5,
+    111.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "HumanLeg2",
+   "rest_centre_px": [
+    -5.6666419999999995,
+    -497.965081
+   ],
+   "pivot_px": [
+    -4.378634,
+    -422.890311
+   ],
+   "segment_png": "references/segments/L5_HumanLeg2.png",
+   "opaque_px": 11516
+  },
+  {
+   "id": 6,
+   "name": "BackLegA1",
+   "bone": "L6_BackLegA1",
+   "type": "RightThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 300.0,
+   "height": 70.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    556,
+    399,
+    339,
+    113
+   ],
+   "origin_px": [
+    169.5,
+    56.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "BackLegA1",
+   "rest_centre_px": [
+    -117.8133061,
+    -138.518216
+   ],
+   "pivot_px": [
+    3.2865738999999934,
+    -158.710812
+   ],
+   "segment_png": "references/segments/L6_BackLegA1.png",
+   "opaque_px": 24713
+  },
+  {
+   "id": 7,
+   "name": "BackLegA2",
+   "bone": "L7_BackLegA2",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 320.0,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    216,
+    417,
+    340,
+    94
+   ],
+   "origin_px": [
+    170.0,
+    47.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "BackLegA2",
+   "rest_centre_px": [
+    -406.00540609999996,
+    -130.601075
+   ],
+   "pivot_px": [
+    -261.7746661,
+    -126.13688900000001
+   ],
+   "segment_png": "references/segments/L7_BackLegA2.png",
+   "opaque_px": 18048
+  },
+  {
+   "id": 8,
+   "name": "BackLegA3",
+   "bone": "L8_BackLegA3",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 320.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    902,
+    141,
+    121,
+    371
+   ],
+   "origin_px": [
+    39.93,
+    185.5
+   ],
+   "children_tags": [
+    "damagemodifier",
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "BackLegA3",
+   "rest_centre_px": [
+    -607.7068161,
+    -264.499344
+   ],
+   "pivot_px": [
+    -552.2446960999999,
+    -104.683944
+   ],
+   "segment_png": "references/segments/L8_BackLegA3.png",
+   "opaque_px": 13578
+  },
+  {
+   "id": 9,
+   "name": "LegArmor",
+   "bone": "L9_LegArmor",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 100.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.59,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    0,
+    399,
+    206,
+    113
+   ],
+   "origin_px": [
+    103.0,
+    56.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "LegArmor",
+   "rest_centre_px": [
+    -412.53964249999996,
+    -120.809323
+   ],
+   "pivot_px": [
+    -411.28964249999996,
+    -114.56932300000001
+   ],
+   "segment_png": "references/segments/L9_LegArmor.png",
+   "opaque_px": 15582
+  },
+  {
+   "id": 10,
+   "name": "FrontLegA1",
+   "bone": "L10_FrontLegA1",
+   "type": "RightThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 240.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    89,
+    1,
+    289,
+    91
+   ],
+   "origin_px": [
+    144.5,
+    45.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "FrontLegA1",
+   "rest_centre_px": [
+    142.332669,
+    -191.69354199999998
+   ],
+   "pivot_px": [
+    32.162029000000004,
+    -175.55998599999998
+   ],
+   "segment_png": "references/segments/L10_FrontLegA1.png",
+   "opaque_px": 16550
+  },
+  {
+   "id": 11,
+   "name": "FrontLegA2",
+   "bone": "L11_FrontLegA2",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 250.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    378,
+    0,
+    310,
+    86
+   ],
+   "origin_px": [
+    155.0,
+    43.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "FrontLegA2",
+   "rest_centre_px": [
+    376.205669,
+    -189.003583
+   ],
+   "pivot_px": [
+    255.170669,
+    -174.45135199999999
+   ],
+   "segment_png": "references/segments/L11_FrontLegA2.png",
+   "opaque_px": 17275
+  },
+  {
+   "id": 12,
+   "name": "FrontLegA3",
+   "bone": "L12_FrontLegA3",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 300.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    687,
+    0,
+    337,
+    101
+   ],
+   "origin_px": [
+    168.5,
+    40.400000000000006
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "FrontLegA3",
+   "rest_centre_px": [
+    657.202479,
+    -163.7430863
+   ],
+   "pivot_px": [
+    508.89969900000006,
+    -183.7585063
+   ],
+   "segment_png": "references/segments/L12_FrontLegA3.png",
+   "opaque_px": 14727
+  },
+  {
+   "id": 13,
+   "name": "LeftArm1",
+   "bone": "L13_LeftArm1",
+   "type": "LeftArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": true,
+   "scale": 0.75,
+   "radius": 0.0,
+   "width": 300.0,
+   "height": 70.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    556,
+    399,
+    339,
+    113
+   ],
+   "origin_px": [
+    169.5,
+    53.788
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "LeftArm1",
+   "rest_centre_px": [
+    -142.032605,
+    81.895005
+   ],
+   "pivot_px": [
+    -21.266194999999996,
+    62.594669999999994
+   ],
+   "segment_png": "references/segments/L13_LeftArm1.png",
+   "opaque_px": 24713
+  },
+  {
+   "id": 14,
+   "name": "LeftArm2",
+   "bone": "L14_LeftArm2",
+   "type": "LeftForearm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": true,
+   "scale": 0.75,
+   "radius": 0.0,
+   "width": 320.0,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    216,
+    417,
+    340,
+    94
+   ],
+   "origin_px": [
+    171.227502,
+    45.77141248
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 13,
+   "parent_joint": "LeftArm2",
+   "rest_centre_px": [
+    -459.85889499999996,
+    63.2165039
+   ],
+   "pivot_px": [
+    -315.628155,
+    66.379519
+   ],
+   "segment_png": "references/segments/L14_LeftArm2.png",
+   "opaque_px": 18048
+  },
+  {
+   "id": 15,
+   "name": "LeftArm3",
+   "bone": "L15_LeftArm3",
+   "type": "LeftHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 0.75,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 320.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    902,
+    141,
+    121,
+    371
+   ],
+   "origin_px": [
+    79.86,
+    185.5
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 14,
+   "parent_joint": "LeftArm3",
+   "rest_centre_px": [
+    -559.712665,
+    -99.5538013
+   ],
+   "pivot_px": [
+    -613.963755,
+    60.105038699999994
+   ],
+   "segment_png": "references/segments/L15_LeftArm3.png",
+   "opaque_px": 13578
+  },
+  {
+   "id": 16,
+   "name": "FrontLegB1",
+   "bone": "L16_FrontLegB1",
+   "type": "LeftThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 240.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.9,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    89,
+    1,
+    289,
+    91
+   ],
+   "origin_px": [
+    144.5,
+    45.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "FrontLegB1",
+   "rest_centre_px": [
+    145.68514,
+    -59.067381
+   ],
+   "pivot_px": [
+    35.297349999999994,
+    -43.960648
+   ],
+   "segment_png": "references/segments/L16_FrontLegB1.png",
+   "opaque_px": 16550
+  },
+  {
+   "id": 17,
+   "name": "FrontLegB2",
+   "bone": "L17_FrontLegB2",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 250.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.9,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    378,
+    1,
+    309,
+    85
+   ],
+   "origin_px": [
+    154.5,
+    42.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 16,
+   "parent_joint": "FrontLegB2",
+   "rest_centre_px": [
+    379.348995,
+    -55.777788
+   ],
+   "pivot_px": [
+    259.57468,
+    -41.288286
+   ],
+   "segment_png": "references/segments/L17_FrontLegB2.png",
+   "opaque_px": 17275
+  },
+  {
+   "id": 18,
+   "name": "FrontLegB3",
+   "bone": "L18_FrontLegB3",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 300.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.9,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    687,
+    0,
+    337,
+    101
+   ],
+   "origin_px": [
+    168.5,
+    40.400000000000006
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 17,
+   "parent_joint": "FrontLegB3",
+   "rest_centre_px": [
+    661.2518150000001,
+    -29.612481500000005
+   ],
+   "pivot_px": [
+    513.031915,
+    -49.938165500000004
+   ],
+   "segment_png": "references/segments/L18_FrontLegB3.png",
+   "opaque_px": 14727
+  },
+  {
+   "id": 19,
+   "name": "BackLegB1",
+   "bone": "L19_BackLegB1",
+   "type": "LeftThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 300.0,
+   "height": 70.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    556,
+    399,
+    339,
+    113
+   ],
+   "origin_px": [
+    169.5,
+    56.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "BackLegB1",
+   "rest_centre_px": [
+    -116.016712,
+    -104.33183700000001
+   ],
+   "pivot_px": [
+    7.029651999999999,
+    -124.32938000000001
+   ],
+   "segment_png": "references/segments/L19_BackLegB1.png",
+   "opaque_px": 24713
+  },
+  {
+   "id": 20,
+   "name": "BackLegB2",
+   "bone": "L20_BackLegB2",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 320.0,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    216,
+    417,
+    340,
+    94
+   ],
+   "origin_px": [
+    170.0,
+    47.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 19,
+   "parent_joint": "BackLegB2",
+   "rest_centre_px": [
+    -403.85867199999996,
+    -96.5471381
+   ],
+   "pivot_px": [
+    -259.627932,
+    -93.384123
+   ],
+   "segment_png": "references/segments/L20_BackLegB2.png",
+   "opaque_px": 18048
+  },
+  {
+   "id": 21,
+   "name": "BackLegB3",
+   "bone": "L21_BackLegB3",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 320.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    902,
+    141,
+    121,
+    371
+   ],
+   "origin_px": [
+    39.93,
+    185.5
+   ],
+   "children_tags": [
+    "damagemodifier",
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 20,
+   "parent_joint": "BackLegB3",
+   "rest_centre_px": [
+    -607.8801349999999,
+    -229.70074309999998
+   ],
+   "pivot_px": [
+    -552.3025819999999,
+    -70.58544309999999
+   ],
+   "segment_png": "references/segments/L21_BackLegB3.png",
+   "opaque_px": 13578
+  },
+  {
+   "id": 22,
+   "name": "FrontLegC1",
+   "bone": "L22_FrontLegC1",
+   "type": "RightThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": true,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 300.0,
+   "height": 70.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    556,
+    399,
+    339,
+    113
+   ],
+   "origin_px": [
+    169.5,
+    56.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "FrontLegC1",
+   "rest_centre_px": [
+    -110.2994285,
+    -111.523304
+   ],
+   "pivot_px": [
+    11.048971499999993,
+    -131.918602
+   ],
+   "segment_png": "references/segments/L22_FrontLegC1.png",
+   "opaque_px": 24713
+  },
+  {
+   "id": 23,
+   "name": "FrontLegC2",
+   "bone": "L23_FrontLegC2",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": true,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 320.0,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    216,
+    417,
+    340,
+    94
+   ],
+   "origin_px": [
+    170.0,
+    47.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 22,
+   "parent_joint": "FrontLegC2",
+   "rest_centre_px": [
+    -410.2899985,
+    -131.80085309999998
+   ],
+   "pivot_px": [
+    -266.05925850000006,
+    -128.637838
+   ],
+   "segment_png": "references/segments/L23_FrontLegC2.png",
+   "opaque_px": 18048
+  },
+  {
+   "id": 24,
+   "name": "FrontLegC3",
+   "bone": "L24_FrontLegC3",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 320.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    902,
+    141,
+    121,
+    371
+   ],
+   "origin_px": [
+    79.86,
+    185.5
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier",
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 23,
+   "parent_joint": "FrontLegC3",
+   "rest_centre_px": [
+    -496.3121645,
+    -313.5575231
+   ],
+   "pivot_px": [
+    -550.3579485,
+    -153.12153310000002
+   ],
+   "segment_png": "references/segments/L24_FrontLegC3.png",
+   "opaque_px": 13578
+  },
+  {
+   "id": 25,
+   "name": "RightArm",
+   "bone": "L25_RightArm",
+   "type": "RightArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 150.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    355,
+    107,
+    77,
+    200
+   ],
+   "origin_px": [
+    38.5,
+    80.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "RightArm",
+   "rest_centre_px": [
+    -16.332877699999997,
+    3.755193999999996
+   ],
+   "pivot_px": [
+    -19.041555,
+    49.38296
+   ],
+   "segment_png": "references/segments/L25_RightArm.png",
+   "opaque_px": 9427
+  },
+  {
+   "id": 26,
+   "name": "RightHand",
+   "bone": "L26_RightHand",
+   "type": "RightHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 70.0,
+   "height": 269.1,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    488,
+    96,
+    105,
+    299
+   ],
+   "origin_px": [
+    68.426085,
+    149.58990930000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 25,
+   "parent_joint": "RightHand",
+   "rest_centre_px": [
+    -26.924985399999997,
+    -181.086261
+   ],
+   "pivot_px": [
+    -21.848164099999998,
+    -57.22363600000001
+   ],
+   "segment_png": "references/segments/L26_RightHand.png",
+   "opaque_px": 11197
+  },
+  {
+   "id": 27,
+   "name": "Spike1",
+   "bone": "L27_Spike1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Spike1",
+   "rest_centre_px": [
+    -7.3462071237,
+    118.381902
+   ],
+   "pivot_px": [
+    -7.3440866,
+    66.41212999999999
+   ],
+   "segment_png": "references/segments/L27_Spike1.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 28,
+   "name": "Spike2",
+   "bone": "L28_Spike2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Spike2",
+   "rest_centre_px": [
+    -18.0561255237,
+    68.183481
+   ],
+   "pivot_px": [
+    -18.054005,
+    16.213709
+   ],
+   "segment_png": "references/segments/L28_Spike2.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 29,
+   "name": "Spike3",
+   "bone": "L29_Spike3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Spike3",
+   "rest_centre_px": [
+    -44.7992125237,
+    19.661536999999996
+   ],
+   "pivot_px": [
+    -44.797092,
+    -32.308235
+   ],
+   "segment_png": "references/segments/L29_Spike3.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 30,
+   "name": "Spike4",
+   "bone": "L30_Spike4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Spike4",
+   "rest_centre_px": [
+    -42.8656005237,
+    -14.853844000000002
+   ],
+   "pivot_px": [
+    -42.86348,
+    -66.823616
+   ],
+   "segment_png": "references/segments/L30_Spike4.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 31,
+   "name": "Spike5",
+   "bone": "L31_Spike5",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Spike5",
+   "rest_centre_px": [
+    -52.7374835237,
+    -34.99845800000001
+   ],
+   "pivot_px": [
+    -52.735363,
+    -86.96823
+   ],
+   "segment_png": "references/segments/L31_Spike5.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 32,
+   "name": "Spike6",
+   "bone": "L32_Spike6",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Spike6",
+   "rest_centre_px": [
+    -36.1209365237,
+    -52.557464
+   ],
+   "pivot_px": [
+    -36.118816,
+    -104.527236
+   ],
+   "segment_png": "references/segments/L32_Spike6.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 33,
+   "name": "Spike7",
+   "bone": "L33_Spike7",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Spike7",
+   "rest_centre_px": [
+    -37.138587523700004,
+    -71.51307399999999
+   ],
+   "pivot_px": [
+    -37.136467,
+    -123.482846
+   ],
+   "segment_png": "references/segments/L33_Spike7.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 34,
+   "name": "Spike8",
+   "bone": "L34_Spike8",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 20.0,
+   "height": 111.600006,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    439,
+    85,
+    45,
+    124
+   ],
+   "origin_px": [
+    22.5,
+    62.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Spike8",
+   "rest_centre_px": [
+    -24.3476155237,
+    -95.81878699999999
+   ],
+   "pivot_px": [
+    -24.345495,
+    -147.788559
+   ],
+   "segment_png": "references/segments/L34_Spike8.png",
+   "opaque_px": 1105
+  },
+  {
+   "id": 35,
+   "name": "Ovipositor1a",
+   "bone": "L35_Ovipositor1a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.9,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 26.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.611,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    594,
+    121,
+    108,
+    41
+   ],
+   "origin_px": [
+    53.97465996,
+    20.728990330000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor1a",
+   "rest_centre_px": [
+    1.04739,
+    104.0083185
+   ],
+   "pivot_px": [
+    -35.67396,
+    102.37645
+   ],
+   "segment_png": "references/segments/L35_Ovipositor1a.png",
+   "opaque_px": 2193
+  },
+  {
+   "id": 36,
+   "name": "Ovipositor1b",
+   "bone": "L36_Ovipositor1b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.9,
+   "radius": 0.0,
+   "width": 140.0,
+   "height": 30.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.611,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    594,
+    346,
+    165,
+    46
+   ],
+   "origin_px": [
+    82.5,
+    23.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 35,
+   "parent_joint": "Ovipositor1b",
+   "rest_centre_px": [
+    111.40659400000001,
+    107.8141751
+   ],
+   "pivot_px": [
+    41.82164800000001,
+    102.0410521
+   ],
+   "segment_png": "references/segments/L36_Ovipositor1b.png",
+   "opaque_px": 2569
+  },
+  {
+   "id": 37,
+   "name": "Ovipositor2a",
+   "bone": "L37_Ovipositor2a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 110.0,
+   "height": 26.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.612,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    593,
+    169,
+    120,
+    39
+   ],
+   "origin_px": [
+    60.0,
+    19.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor2a",
+   "rest_centre_px": [
+    2.2473079999999968,
+    104.4333136
+   ],
+   "pivot_px": [
+    -41.613342,
+    106.06135
+   ],
+   "segment_png": "references/segments/L37_Ovipositor2a.png",
+   "opaque_px": 2357
+  },
+  {
+   "id": 38,
+   "name": "Ovipositor2b",
+   "bone": "L38_Ovipositor2b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 140.0,
+   "height": 30.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.612,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    594,
+    346,
+    165,
+    46
+   ],
+   "origin_px": [
+    82.5,
+    23.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 37,
+   "parent_joint": "Ovipositor2b",
+   "rest_centre_px": [
+    122.03054900000001,
+    109.6019832
+   ],
+   "pivot_px": [
+    52.142335,
+    103.2818309
+   ],
+   "segment_png": "references/segments/L38_Ovipositor2b.png",
+   "opaque_px": 2569
+  },
+  {
+   "id": 39,
+   "name": "Ovipositor3a",
+   "bone": "L39_Ovipositor3a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 120.0,
+   "height": 26.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    592,
+    210,
+    129,
+    36
+   ],
+   "origin_px": [
+    64.3208448,
+    18.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor3a",
+   "rest_centre_px": [
+    19.758132,
+    122.7197082
+   ],
+   "pivot_px": [
+    -30.48351,
+    124.85903
+   ],
+   "segment_png": "references/segments/L39_Ovipositor3a.png",
+   "opaque_px": 2368
+  },
+  {
+   "id": 40,
+   "name": "Ovipositor3b",
+   "bone": "L40_Ovipositor3b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 140.0,
+   "height": 25.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    593,
+    305,
+    144,
+    36
+   ],
+   "origin_px": [
+    72.06353999999999,
+    18.273304800000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 39,
+   "parent_joint": "Ovipositor3b",
+   "rest_centre_px": [
+    129.405422,
+    128.27774100000002
+   ],
+   "pivot_px": [
+    70.19849199999999,
+    129.4039662
+   ],
+   "segment_png": "references/segments/L40_Ovipositor3b.png",
+   "opaque_px": 2030
+  },
+  {
+   "id": 41,
+   "name": "Ovipositor4a",
+   "bone": "L41_Ovipositor4a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.7,
+   "radius": 0.0,
+   "width": 120.0,
+   "height": 26.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.612,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    593,
+    256,
+    142,
+    43
+   ],
+   "origin_px": [
+    71.0,
+    21.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor4a",
+   "rest_centre_px": [
+    21.555903,
+    126.7557119
+   ],
+   "pivot_px": [
+    -28.97437,
+    125.6762
+   ],
+   "segment_png": "references/segments/L41_Ovipositor4a.png",
+   "opaque_px": 3106
+  },
+  {
+   "id": 42,
+   "name": "Ovipositor4b",
+   "bone": "L42_Ovipositor4b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.7,
+   "radius": 0.0,
+   "width": 140.0,
+   "height": 30.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.612,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    594,
+    346,
+    165,
+    46
+   ],
+   "origin_px": [
+    82.5,
+    23.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 41,
+   "parent_joint": "Ovipositor4b",
+   "rest_centre_px": [
+    145.35528,
+    134.5176238
+   ],
+   "pivot_px": [
+    75.46706599999999,
+    128.1974715
+   ],
+   "segment_png": "references/segments/L42_Ovipositor4b.png",
+   "opaque_px": 2569
+  },
+  {
+   "id": 43,
+   "name": "SecondaryAttack",
+   "bone": "L43_SecondaryAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 10.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_chimera/Husk_chimera.png",
+   "rect": [
+    0,
+    74,
+    107,
+    99
+   ],
+   "origin_px": [
+    53.5,
+    49.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L43_SecondaryAttack.png",
+   "opaque_px": 5789
+  }
+ ],
+ "joints": [
+  {
+   "name": "Neck",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -6.330518,
+    96.16009
+   ],
+   "limb2_anchor_px": [
+    1.7778851,
+    -43.408817
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 70.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Waist",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    7.039538,
+    -89.312836
+   ],
+   "limb2_anchor_px": [
+    2.603152,
+    103.16634
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Pelvis",
+   "limb1": 2,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    5.6951494,
+    -30.728096
+   ],
+   "limb2_anchor_px": [
+    1.0308607,
+    23.504362
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "HumanLeg1",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -10.963711,
+    -31.103712
+   ],
+   "limb2_anchor_px": [
+    -5.5976343,
+    59.811275
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "HumanLeg2",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -8.113232,
+    -85.26369
+   ],
+   "limb2_anchor_px": [
+    1.288008,
+    75.07477
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BackLegA1",
+   "limb1": 2,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -1.1498121,
+    33.768364
+   ],
+   "limb2_anchor_px": [
+    121.09988,
+    -20.192596
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BackLegA2",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    -143.96136,
+    12.381327
+   ],
+   "limb2_anchor_px": [
+    144.23074,
+    4.464186
+   ],
+   "lower_limit_deg": -160.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BackLegA3",
+   "limb1": 7,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -146.23929,
+    25.917131
+   ],
+   "limb2_anchor_px": [
+    55.46212,
+    159.8154
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 60.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "LegArmor",
+   "limb1": 7,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -5.2842364,
+    16.031752
+   ],
+   "limb2_anchor_px": [
+    1.25,
+    6.24
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "FrontLegA1",
+   "limb1": 2,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    27.725643,
+    16.91919
+   ],
+   "limb2_anchor_px": [
+    -110.17064,
+    16.133556
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegA2",
+   "limb1": 10,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    112.838,
+    17.24219
+   ],
+   "limb2_anchor_px": [
+    -121.035,
+    14.552231
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegA3",
+   "limb1": 11,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    132.69403,
+    5.2450767
+   ],
+   "limb2_anchor_px": [
+    -148.30278,
+    -20.01542
+   ],
+   "lower_limit_deg": -160.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "LeftArm1",
+   "limb1": 0,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    -21.266195,
+    62.59467
+   ],
+   "limb2_anchor_px": [
+    120.76641,
+    -19.300335
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 270.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "LeftArm2",
+   "limb1": 13,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    -173.59555,
+    -15.515486
+   ],
+   "limb2_anchor_px": [
+    144.23074,
+    3.1630151
+   ],
+   "lower_limit_deg": 4.999999,
+   "upper_limit_deg": 120.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "LeftArm3",
+   "limb1": 14,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    -154.10486,
+    -3.1114652
+   ],
+   "limb2_anchor_px": [
+    -54.25109,
+    159.65884
+   ],
+   "lower_limit_deg": 100.0,
+   "upper_limit_deg": 270.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegB1",
+   "limb1": 0,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    35.29735,
+    -43.960648
+   ],
+   "limb2_anchor_px": [
+    -110.38779,
+    15.106733
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegB2",
+   "limb1": 16,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    113.88954,
+    17.779095
+   ],
+   "limb2_anchor_px": [
+    -119.774315,
+    14.489502
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegB3",
+   "limb1": 17,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    133.68292,
+    5.8396225
+   ],
+   "limb2_anchor_px": [
+    -148.2199,
+    -20.325684
+   ],
+   "lower_limit_deg": -160.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BackLegB1",
+   "limb1": 2,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    2.593266,
+    68.149796
+   ],
+   "limb2_anchor_px": [
+    123.046364,
+    -19.997543
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BackLegB2",
+   "limb1": 19,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    -143.61122,
+    10.947714
+   ],
+   "limb2_anchor_px": [
+    144.23074,
+    3.1630151
+   ],
+   "lower_limit_deg": -160.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BackLegB3",
+   "limb1": 20,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -148.44391,
+    25.961695
+   ],
+   "limb2_anchor_px": [
+    55.577553,
+    159.1153
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 60.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegC1",
+   "limb1": 2,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    6.6125855,
+    60.560574
+   ],
+   "limb2_anchor_px": [
+    121.3484,
+    -20.395298
+   ],
+   "lower_limit_deg": 135.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegC2",
+   "limb1": 22,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    -155.75983,
+    -17.114534
+   ],
+   "limb2_anchor_px": [
+    144.23074,
+    3.1630151
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "FrontLegC3",
+   "limb1": 23,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    -140.06795,
+    -21.32068
+   ],
+   "limb2_anchor_px": [
+    -54.045784,
+    160.43599
+   ],
+   "lower_limit_deg": 180.0,
+   "upper_limit_deg": 270.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "RightArm",
+   "limb1": 0,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -19.041555,
+    49.38296
+   ],
+   "limb2_anchor_px": [
+    -2.7086773,
+    45.627766
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "RightHand",
+   "limb1": 25,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    -5.5152864,
+    -60.97883
+   ],
+   "limb2_anchor_px": [
+    5.0768213,
+    123.862625
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike1",
+   "limb1": 0,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    -7.3440866,
+    66.41213
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike2",
+   "limb1": 0,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    -18.054005,
+    16.213709
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike3",
+   "limb1": 0,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    -44.797092,
+    -32.308235
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike4",
+   "limb1": 0,
+   "limb2": 30,
+   "limb1_anchor_px": [
+    -42.86348,
+    -66.823616
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike5",
+   "limb1": 0,
+   "limb2": 31,
+   "limb1_anchor_px": [
+    -52.735363,
+    -86.96823
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike6",
+   "limb1": 2,
+   "limb2": 32,
+   "limb1_anchor_px": [
+    -40.555202,
+    87.95194
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike7",
+   "limb1": 2,
+   "limb2": 33,
+   "limb1_anchor_px": [
+    -41.572853,
+    68.99633
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Spike8",
+   "limb1": 2,
+   "limb2": 34,
+   "limb1_anchor_px": [
+    -28.781881,
+    44.690617
+   ],
+   "limb2_anchor_px": [
+    0.0021205237,
+    -51.969772
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 160.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor1a",
+   "limb1": 0,
+   "limb2": 35,
+   "limb1_anchor_px": [
+    -35.67396,
+    102.37645
+   ],
+   "limb2_anchor_px": [
+    -36.72135,
+    -1.6318685
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor1b",
+   "limb1": 35,
+   "limb2": 36,
+   "limb1_anchor_px": [
+    40.774258,
+    -1.9672664
+   ],
+   "limb2_anchor_px": [
+    -69.584946,
+    -5.773123
+   ],
+   "lower_limit_deg": -145.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor2a",
+   "limb1": 0,
+   "limb2": 37,
+   "limb1_anchor_px": [
+    -41.613342,
+    106.06135
+   ],
+   "limb2_anchor_px": [
+    -43.86065,
+    1.6280364
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor2b",
+   "limb1": 37,
+   "limb2": 38,
+   "limb1_anchor_px": [
+    49.895027,
+    -1.1514827
+   ],
+   "limb2_anchor_px": [
+    -69.888214,
+    -6.3201523
+   ],
+   "lower_limit_deg": -145.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor3a",
+   "limb1": 0,
+   "limb2": 39,
+   "limb1_anchor_px": [
+    -30.48351,
+    124.85903
+   ],
+   "limb2_anchor_px": [
+    -50.241642,
+    2.1393218
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor3b",
+   "limb1": 39,
+   "limb2": 40,
+   "limb1_anchor_px": [
+    50.44036,
+    6.684258
+   ],
+   "limb2_anchor_px": [
+    -59.20693,
+    1.1262252
+   ],
+   "lower_limit_deg": -145.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor4a",
+   "limb1": 0,
+   "limb2": 41,
+   "limb1_anchor_px": [
+    -28.97437,
+    125.6762
+   ],
+   "limb2_anchor_px": [
+    -50.530273,
+    -1.0795119
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor4b",
+   "limb1": 41,
+   "limb2": 42,
+   "limb1_anchor_px": [
+    53.911163,
+    1.4417596
+   ],
+   "limb2_anchor_px": [
+    -69.888214,
+    -6.3201523
+   ],
+   "lower_limit_deg": -145.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "SecondaryAttack",
+   "limb1": 0,
+   "limb2": 43,
+   "limb1_anchor_px": [
+    -6.330518,
+    96.16009
+   ],
+   "limb2_anchor_px": [
+    1.7778851,
+    -43.408817
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 70.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -687.8101349999998,
+  "max_y_px": 229.068907,
+  "width": 1558,
+  "height": 879
+ }
+}

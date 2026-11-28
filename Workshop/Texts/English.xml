@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <barotrauma3d.Forward.DisplayName>Move forward</barotrauma3d.Forward.DisplayName>
+  <barotrauma3d.Backward.DisplayName>Move backward</barotrauma3d.Backward.DisplayName>
+  <barotrauma3d.StrafeLeft.DisplayName>Strafe left</barotrauma3d.StrafeLeft.DisplayName>
+  <barotrauma3d.StrafeRight.DisplayName>Strafe right</barotrauma3d.StrafeRight.DisplayName>
+  <barotrauma3d.Ascend.DisplayName>Climb or swim up</barotrauma3d.Ascend.DisplayName>
+  <barotrauma3d.Descend.DisplayName>Climb or swim down</barotrauma3d.Descend.DisplayName>
+  <barotrauma3d.Descend.Tooltip>Also drops through stairs and platforms.</barotrauma3d.Descend.Tooltip>
+  <barotrauma3d.Sprint.DisplayName>Sprint or step off a ladder</barotrauma3d.Sprint.DisplayName>
+  <barotrauma3d.Crouch.DisplayName>Toggle crouch</barotrauma3d.Crouch.DisplayName>
+  <barotrauma3d.Ragdoll.DisplayName>Hold to ragdoll</barotrauma3d.Ragdoll.DisplayName>
+  <barotrauma3d.Toggle3D.DisplayName>Toggle 3D mode</barotrauma3d.Toggle3D.DisplayName>
+  <barotrauma3d.ToggleView.DisplayName>Switch first and third person</barotrauma3d.ToggleView.DisplayName>
+  <barotrauma3d.ToggleMouse.DisplayName>Toggle mouse capture</barotrauma3d.ToggleMouse.DisplayName>
+  <barotrauma3d.ToggleMouseAlternate.DisplayName>Alternate mouse capture</barotrauma3d.ToggleMouseAlternate.DisplayName>
+  <barotrauma3d.ZoomIn.DisplayName>Zoom in</barotrauma3d.ZoomIn.DisplayName>
+  <barotrauma3d.ZoomIn.Tooltip>Adjusts the third-person camera and periscope.</barotrauma3d.ZoomIn.Tooltip>
+  <barotrauma3d.ZoomOut.DisplayName>Zoom out</barotrauma3d.ZoomOut.DisplayName>
+  <barotrauma3d.ZoomOut.Tooltip>Adjusts the third-person camera and periscope.</barotrauma3d.ZoomOut.Tooltip>
+  <barotrauma3d.MouseSensitivity.DisplayName>Mouse sensitivity</barotrauma3d.MouseSensitivity.DisplayName>
+  <barotrauma3d.MouseSensitivity.Tooltip>Sets how far the 3D camera turns per mouse movement. The default is 0.06 degrees per count.</barotrauma3d.MouseSensitivity.Tooltip>
+  <barotrauma3d.FirstPersonFov.DisplayName>First-person field of view</barotrauma3d.FirstPersonFov.DisplayName>
+  <barotrauma3d.FirstPersonFov.Tooltip>Vertical field of view in degrees for the first-person camera. The default is 65.</barotrauma3d.FirstPersonFov.Tooltip>
+  <barotrauma3d.ThirdPersonFov.DisplayName>Third-person field of view</barotrauma3d.ThirdPersonFov.DisplayName>
+  <barotrauma3d.ThirdPersonFov.Tooltip>Vertical field of view in degrees for the third-person camera. The default is 65.</barotrauma3d.ThirdPersonFov.Tooltip>
+  <barotrauma3d.SwimmingFov.DisplayName>Swimming field of view</barotrauma3d.SwimmingFov.DisplayName>
+  <barotrauma3d.SwimmingFov.Tooltip>First-person field of view in degrees while swimming at full speed. It eases back to the first-person value as you slow down. Third person widens by the same amount. Set it equal to the first-person value to turn the effect off. The default is 72.</barotrauma3d.SwimmingFov.Tooltip>
+  <barotrauma3d.PeriscopeTerrainGap.DisplayName>Periscope rock gap</barotrauma3d.PeriscopeTerrainGap.DisplayName>
+  <barotrauma3d.PeriscopeTerrainGap.Tooltip>How far the periscope camera stays from rock in front of the submarine, as a fraction of its distance. When rock is in the way the camera stops short and the view zooms in instead of clipping into the rock. Larger values react earlier. The default is 0.10.</barotrauma3d.PeriscopeTerrainGap.Tooltip>
+  <barotrauma3d.FirstPersonIK.DisplayName>First-person IK</barotrauma3d.FirstPersonIK.DisplayName>
+  <barotrauma3d.FirstPersonIK.Tooltip>Turn off to use Barotrauma's physics-based arm and held-item animations in both first and third person.</barotrauma3d.FirstPersonIK.Tooltip>
+  <barotrauma3d.FirstPersonLookClamp.DisplayName>First-person look clamp</barotrauma3d.FirstPersonLookClamp.DisplayName>
+  <barotrauma3d.FirstPersonLookClamp.Tooltip>Lets you look side to side before your character turns. Turn it off to make your character turn with the camera.</barotrauma3d.FirstPersonLookClamp.Tooltip>
+  <barotrauma3d.Crosshair.DisplayName>Crosshair</barotrauma3d.Crosshair.DisplayName>
+  <barotrauma3d.Crosshair.Tooltip>Shows the aiming crosshair in the middle of the screen. It is also hidden while the togglehud console command has the HUD hidden.</barotrauma3d.Crosshair.Tooltip>
+  <barotrauma3d.AllowMultiplayer.DisplayName>3D in multiplayer</barotrauma3d.AllowMultiplayer.DisplayName>
+  <barotrauma3d.AllowMultiplayer.Tooltip>Allows the 3D view on multiplayer servers, including ones you host. Only you need the mod; the server and other players are unaffected. Turn it off to play multiplayer rounds in 2D.</barotrauma3d.AllowMultiplayer.Tooltip>
+  <barotrauma3d.Real3DLights.DisplayName>Real 3D screen and lamp lights</barotrauma3d.Real3DLights.DisplayName>
+  <barotrauma3d.Real3DLights.Tooltip>On: the nearest lamps and glowing screens are real 3D lights that fade with distance and stop at their room's walls, instead of the game's flat light stretching across each room. Off: the flat light with a soft glow layer, which is faster.</barotrauma3d.Real3DLights.Tooltip>
+  <barotrauma3d.Real3DLightBrightness.DisplayName>3D light brightness</barotrauma3d.Real3DLightBrightness.DisplayName>
+  <barotrauma3d.Real3DLightBrightness.Tooltip>How bright the real 3D screen and lamp lights are. Lower it if displays near consoles are washed out.</barotrauma3d.Real3DLightBrightness.Tooltip>
+  <barotrauma3d.Real3DLightRange.DisplayName>3D light reach</barotrauma3d.Real3DLightRange.DisplayName>
+  <barotrauma3d.Real3DLightRange.Tooltip>Multiplies how far each real 3D screen and lamp light reaches.</barotrauma3d.Real3DLightRange.Tooltip>
+  <barotrauma3d.Real3DLightCount.DisplayName>3D light count</barotrauma3d.Real3DLightCount.DisplayName>
+  <barotrauma3d.Real3DLightCount.Tooltip>Most screens and lamps lit as real 3D lights at once, on-screen and nearest first. Higher values cost more frame time.</barotrauma3d.Real3DLightCount.Tooltip>
+  <barotrauma3d.Real3DLightDistance.DisplayName>3D light view distance</barotrauma3d.Real3DLightDistance.DisplayName>
+  <barotrauma3d.Real3DLightDistance.Tooltip>How far away, in metres, a screen or lamp can be and still light the room in 3D.</barotrauma3d.Real3DLightDistance.Tooltip>
+  <barotrauma3d.GlowLayerBrightness.DisplayName>Glow layer brightness</barotrauma3d.GlowLayerBrightness.DisplayName>
+  <barotrauma3d.GlowLayerBrightness.Tooltip>How strongly screens and lamps tint the walls when real 3D lights are off. 0 turns the glow off.</barotrauma3d.GlowLayerBrightness.Tooltip>
+  <barotrauma3d.GlowLayerSpread.DisplayName>Glow layer spread</barotrauma3d.GlowLayerSpread.DisplayName>
+  <barotrauma3d.GlowLayerSpread.Tooltip>How far, in metres, a screen's or lamp's glow spreads across the walls. Lower is sharper.</barotrauma3d.GlowLayerSpread.Tooltip>
+  <barotrauma3d.CarriedLights3D.DisplayName>Carried lights in 3D</barotrauma3d.CarriedLights3D.DisplayName>
+  <barotrauma3d.CarriedLights3D.Tooltip>Flashlights, diving suit lamps and other carried lights shine as real 3D lights from where they are held.</barotrauma3d.CarriedLights3D.Tooltip>
+  <barotrauma3d.LightShadows.DisplayName>Flashlight and lamp shadows</barotrauma3d.LightShadows.DisplayName>
+  <barotrauma3d.LightShadows.Tooltip>Nearby 3D carried lights and lamps cast shadows from ship geometry. Needs "Real 3D screen and lamp lights" on. Can reduce performance.</barotrauma3d.LightShadows.Tooltip>
+  <barotrauma3d.LightShadowSoftness.DisplayName>Shadow edge softness</barotrauma3d.LightShadowSoftness.DisplayName>
+  <barotrauma3d.LightShadowSoftness.Tooltip>0 gives hard shadow edges. Higher values blur the edges more the farther a shadow falls from the object casting it, while staying sharp where the object touches a surface. Soft edges cost a little more GPU time.</barotrauma3d.LightShadowSoftness.Tooltip>
+  <barotrauma3d.ShadowLightCount.DisplayName>Shadow-casting lights</barotrauma3d.ShadowLightCount.DisplayName>
+  <barotrauma3d.ShadowLightCount.Tooltip>Most flashlights and lamps casting shadows at once, carried lights first, then lamps on screen and nearest. Above 16, shadow detail drops a little so they all fit. Higher values cost more frame time.</barotrauma3d.ShadowLightCount.Tooltip>
+  <barotrauma3d.ShadowDistance.DisplayName>Shadow view distance</barotrauma3d.ShadowDistance.DisplayName>
+  <barotrauma3d.ShadowDistance.Tooltip>How far away, in metres, a flashlight or lamp can be and still cast shadows. Farther lights still light the room in 3D, without shadows.</barotrauma3d.ShadowDistance.Tooltip>
+  <barotrauma3d.CharacterRenderDistance.DisplayName>Character render distance</barotrauma3d.CharacterRenderDistance.DisplayName>
+  <barotrauma3d.CharacterRenderDistance.Tooltip>How far away, in metres, crew and creatures are still drawn. Raise it if people vanish at the far end of a long submarine. Outside the hull the water fog hides creatures well before this. The default is 150.</barotrauma3d.CharacterRenderDistance.Tooltip>
+  <barotrauma3d.ItemRenderDistance.DisplayName>Item render distance</barotrauma3d.ItemRenderDistance.DisplayName>
+  <barotrauma3d.ItemRenderDistance.Tooltip>How far to the side, in metres, items, props and their animations are drawn around the camera (up and down reaches half as far). Higher values cost more frame time on large submarines. The periscope sets its own range. The default is 40.</barotrauma3d.ItemRenderDistance.Tooltip>
+  <barotrauma3d.ParticleRenderDistance.DisplayName>Particle render distance</barotrauma3d.ParticleRenderDistance.DisplayName>
+  <barotrauma3d.ParticleRenderDistance.Tooltip>How far away, in metres, sparks, bubbles, smoke puffs and muzzle flashes are drawn. The default is 90.</barotrauma3d.ParticleRenderDistance.Tooltip>
+  <barotrauma3d.VolumetricBeams.DisplayName>Volumetric light beams</barotrauma3d.VolumetricBeams.DisplayName>
+  <barotrauma3d.VolumetricBeams.Tooltip>Lamps and searchlights light up the water and air they shine through: cone lights show visible beams, and lamps in the water glow in the murk around them, like the 2D view. Beams end where they hit rock, walls or objects. Off: the older flat beam slices.</barotrauma3d.VolumetricBeams.Tooltip>
+  <barotrauma3d.VolumetricShadows.DisplayName>Beam shadows</barotrauma3d.VolumetricShadows.DisplayName>
+  <barotrauma3d.VolumetricShadows.Tooltip>Rock, the hull, props and characters cast shadows into searchlight, periscope and flashlight beams, cutting dark shafts out of them. Works without "Flashlight and lamp shadows". Needs "Volumetric light beams" on. Can reduce performance near a lot of rock.</barotrauma3d.VolumetricShadows.Tooltip>
+  <barotrauma3d.VolumetricBeamStrength.DisplayName>Beam brightness</barotrauma3d.VolumetricBeamStrength.DisplayName>
+  <barotrauma3d.VolumetricBeamStrength.Tooltip>How bright the beams and the glow around lamps in the water are. The default is 1.00. Set to 0 to hide them.</barotrauma3d.VolumetricBeamStrength.Tooltip>
+  <barotrauma3d.VolumetricBeamSteps.DisplayName>Beam quality</barotrauma3d.VolumetricBeamSteps.DisplayName>
+  <barotrauma3d.VolumetricBeamSteps.Tooltip>Samples along each beam: 5 is fastest, 10 is the default, 20 or more gives smoother shadow shafts at a higher GPU cost.</barotrauma3d.VolumetricBeamSteps.Tooltip>
+  <barotrauma3d.VolumetricWaterDensity.DisplayName>Water murk</barotrauma3d.VolumetricWaterDensity.DisplayName>
+  <barotrauma3d.VolumetricWaterDensity.Tooltip>How much the water scatters light: higher values make beams and lamp glows in the water thicker and shorter. The default is 0.60.</barotrauma3d.VolumetricWaterDensity.Tooltip>
+  <barotrauma3d.VolumetricAirDensity.DisplayName>Air haze</barotrauma3d.VolumetricAirDensity.DisplayName>
+  <barotrauma3d.VolumetricAirDensity.Tooltip>How much the air inside the submarine scatters light, so flashlight beams show in dry rooms. The default is 0.06. Set to 0 for clear air.</barotrauma3d.VolumetricAirDensity.Tooltip>
+  <barotrauma3d.VolumetricBeamNoise.DisplayName>Beam drift</barotrauma3d.VolumetricBeamNoise.DisplayName>
+  <barotrauma3d.VolumetricBeamNoise.Tooltip>How uneven the water and air are, as slowly drifting patches of brighter and darker light in the beams. 0 is perfectly even. The default is 0.50.</barotrauma3d.VolumetricBeamNoise.Tooltip>
+  <barotrauma3d.UnderwaterBrightness.DisplayName>Underwater brightness</barotrauma3d.UnderwaterBrightness.DisplayName>
+  <barotrauma3d.UnderwaterBrightness.Tooltip>Brightness while diving, in a flooded room, or looking through a periscope. The default is 40%. Set to 100% for full brightness.</barotrauma3d.UnderwaterBrightness.Tooltip>
+  <barotrauma3d.WaterFogDensity.DisplayName>Water fog density</barotrauma3d.WaterFogDensity.DisplayName>
+  <barotrauma3d.WaterFogDensity.Tooltip>Higher values make objects fade into the water at shorter distances. The default is 1.00.</barotrauma3d.WaterFogDensity.Tooltip>
+  <barotrauma3d.UnlitWaterLight.DisplayName>Unlit water light</barotrauma3d.UnlitWaterLight.DisplayName>
+  <barotrauma3d.UnlitWaterLight.Tooltip>How bright the open water is where no lamp shines: the biome's haze and its drifting particles. Lamps and searchlights still light the water to full brightness. The default is 0.25, dark like the 2D view. Set to 1.00 for each biome's full haze.</barotrauma3d.UnlitWaterLight.Tooltip>
+  <barotrauma3d.UnlitSurfaceLight.DisplayName>Unlit surface light</barotrauma3d.UnlitSurfaceLight.DisplayName>
+  <barotrauma3d.UnlitSurfaceLight.Tooltip>How much light reaches rock and scenery outside the submarine where no lamp shines. The water itself keeps its brightness, so unlit rock reads as dark shapes until a lamp lights it. Lamps, glowing plants and lava are not affected. The default is 0.30. Set to 1.00 for each biome's full brightness.</barotrauma3d.UnlitSurfaceLight.Tooltip>
+  <barotrauma3d.WaterLampScatter.DisplayName>Lamp light in the water</barotrauma3d.WaterLampScatter.DisplayName>
+  <barotrauma3d.WaterLampScatter.Tooltip>How strongly lamps light up the murk and particles in the water, and how visible a searchlight's beam is. The default is 1.00.</barotrauma3d.WaterLampScatter.Tooltip>
+  <barotrauma3d.WaterLayerBrightness.DisplayName>Water particle layers</barotrauma3d.WaterLayerBrightness.DisplayName>
+  <barotrauma3d.WaterLayerBrightness.Tooltip>Brightness of each biome's drifting water particles, such as the light shafts in the Hydrothermal Wastes. Set to 0 to hide them. The default is 1.00.</barotrauma3d.WaterLayerBrightness.Tooltip>
+  <barotrauma3d.UnderwaterDistortion.DisplayName>Underwater distortion</barotrauma3d.UnderwaterDistortion.DisplayName>
+  <barotrauma3d.UnderwaterDistortion.Tooltip>Strength of the underwater screen ripples and blur. The default is 100%. Set to 0% to turn them off.</barotrauma3d.UnderwaterDistortion.Tooltip>
+  <barotrauma3d.category.Movement>Movement</barotrauma3d.category.Movement>
+  <barotrauma3d.category.Camera>Camera</barotrauma3d.category.Camera>
+  <barotrauma3d.category.Graphics>Graphics</barotrauma3d.category.Graphics>
+  <barotrauma3d.category.RenderDistance>Render distance</barotrauma3d.category.RenderDistance>
+  <barotrauma3d.category.Volumetric>Volumetric lighting</barotrauma3d.category.Volumetric>
+  <barotrauma3d.category.Water>Water</barotrauma3d.category.Water>
+</infotexts>

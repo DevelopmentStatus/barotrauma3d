@@ -1,0 +1,1829 @@
+{
+ "species": "Hammerheadmatriarch",
+ "ragdoll_xml": "Content/Characters/Hammerheadmatriarch/Ragdolls/HammerheadmatriarchDefaultRagdoll.xml",
+ "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+ "texture_size": [
+  2048,
+  2048
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso",
+   "bone": "L0_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 500.0,
+   "height": 350.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1163,
+    1,
+    500,
+    558
+   ],
+   "origin_px": [
+    255.63124999999997,
+    294.9734196
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso.png",
+   "opaque_px": 199824
+  },
+  {
+   "id": 1,
+   "name": "Head",
+   "bone": "L1_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 210.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1655,
+    0,
+    381,
+    563
+   ],
+   "origin_px": [
+    176.4670842,
+    314.88618149999996
+   ],
+   "children_tags": [
+    "conditionalsprite",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 1 - 0",
+   "rest_centre_px": [
+    404.3121,
+    -19.843635
+   ],
+   "pivot_px": [
+    230.088,
+    -7.789664999999999
+   ],
+   "segment_png": "references/segments/L1_Head.png",
+   "opaque_px": 146112
+  },
+  {
+   "id": 2,
+   "name": "Tail1",
+   "bone": "L2_Tail1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 450.0,
+   "height": 250.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    740,
+    1,
+    430,
+    557
+   ],
+   "origin_px": [
+    232.85080499999998,
+    281.3654308
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 2",
+   "rest_centre_px": [
+    -432.3661,
+    3.2007590000000006
+   ],
+   "pivot_px": [
+    -249.9327,
+    -6.215336
+   ],
+   "segment_png": "references/segments/L2_Tail1.png",
+   "opaque_px": 84805
+  },
+  {
+   "id": 3,
+   "name": "Fin1",
+   "bone": "L3_Fin1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 204.0,
+   "height": 224.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    8,
+    263,
+    202,
+    260
+   ],
+   "origin_px": [
+    111.1489446,
+    102.957452
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 3",
+   "rest_centre_px": [
+    59.876748,
+    -179.92434
+   ],
+   "pivot_px": [
+    63.31639,
+    -108.9244
+   ],
+   "segment_png": "references/segments/L3_Fin1.png",
+   "opaque_px": 19324
+  },
+  {
+   "id": 4,
+   "name": "Fin2",
+   "bone": "L4_Fin2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 100.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    12,
+    29,
+    203,
+    235
+   ],
+   "origin_px": [
+    109.985806,
+    114.262405
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 4",
+   "rest_centre_px": [
+    -6.024692999999999,
+    -161.26033
+   ],
+   "pivot_px": [
+    -14.32087,
+    -80.00990000000002
+   ],
+   "segment_png": "references/segments/L4_Fin2.png",
+   "opaque_px": 17618
+  },
+  {
+   "id": 5,
+   "name": "RoundFin1",
+   "bone": "L5_RoundFin1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 150.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    2,
+    533,
+    325,
+    210
+   ],
+   "origin_px": [
+    160.828135,
+    110.092521
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 5",
+   "rest_centre_px": [
+    -187.34830000000002,
+    152.95019
+   ],
+   "pivot_px": [
+    -180.5483,
+    91.71018999999998
+   ],
+   "segment_png": "references/segments/L5_RoundFin1.png",
+   "opaque_px": 40127
+  },
+  {
+   "id": 6,
+   "name": "RoundFin2",
+   "bone": "L6_RoundFin2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 150.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.11,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    2,
+    740,
+    325,
+    233
+   ],
+   "origin_px": [
+    153.13181,
+    117.97346870000001
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 6",
+   "rest_centre_px": [
+    -237.417211,
+    -152.69884000000002
+   ],
+   "pivot_px": [
+    -230.4351,
+    -91.60926000000002
+   ],
+   "segment_png": "references/segments/L6_RoundFin2.png",
+   "opaque_px": 46292
+  },
+  {
+   "id": 7,
+   "name": "SkirtA1",
+   "bone": "L7_SkirtA1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 243.95,
+   "height": 389.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.15,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1131,
+    585,
+    287,
+    458
+   ],
+   "origin_px": [
+    101.27119309999999,
+    183.6198486
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 7",
+   "rest_centre_px": [
+    -249.34066,
+    3.4489470000000004
+   ],
+   "pivot_px": [
+    -152.8381,
+    -4.967737
+   ],
+   "segment_png": "references/segments/L7_SkirtA1.png",
+   "opaque_px": 38704
+  },
+  {
+   "id": 8,
+   "name": "SkirtB1",
+   "bone": "L8_SkirtB1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 179.35,
+   "height": 307.7,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1044,
+    1067,
+    211,
+    367
+   ],
+   "origin_px": [
+    88.4192968,
+    195.1439191
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 8",
+   "rest_centre_px": [
+    -161.74792,
+    69.66130000000001
+   ],
+   "pivot_px": [
+    -179.9015,
+    115.6594
+   ],
+   "segment_png": "references/segments/L8_SkirtB1.png",
+   "opaque_px": 30512
+  },
+  {
+   "id": 9,
+   "name": "SkirtC1",
+   "bone": "L9_SkirtC1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 226.1,
+   "height": 515.95,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.175,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    805,
+    1445,
+    266,
+    607
+   ],
+   "origin_px": [
+    113.54882980000001,
+    301.5174166
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 9",
+   "rest_centre_px": [
+    -378.62159999999994,
+    34.091309
+   ],
+   "pivot_px": [
+    -269.4907999999999,
+    24.923950000000005
+   ],
+   "segment_png": "references/segments/L9_SkirtC1.png",
+   "opaque_px": 58979
+  },
+  {
+   "id": 10,
+   "name": "SkirtD1",
+   "bone": "L10_SkirtD1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 346.8,
+   "height": 164.9,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.7,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1613,
+    557,
+    437,
+    192
+   ],
+   "origin_px": [
+    183.0897152,
+    123.907104
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 10",
+   "rest_centre_px": [
+    -570.5318347,
+    -48.319924
+   ],
+   "pivot_px": [
+    -570.2068,
+    -4.679203999999999
+   ],
+   "segment_png": "references/segments/L10_SkirtD1.png",
+   "opaque_px": 23479
+  },
+  {
+   "id": 11,
+   "name": "LeftArm1",
+   "bone": "L11_LeftArm1",
+   "type": "LeftArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 286.0,
+   "height": 100.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1079,
+    1532,
+    286,
+    158
+   ],
+   "origin_px": [
+    143.0,
+    79.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 11",
+   "rest_centre_px": [
+    315.9649,
+    -147.9792
+   ],
+   "pivot_px": [
+    208.9949,
+    -121.2392
+   ],
+   "segment_png": "references/segments/L11_LeftArm1.png",
+   "opaque_px": 13111
+  },
+  {
+   "id": 12,
+   "name": "LeftArm2",
+   "bone": "L12_LeftArm2",
+   "type": "LeftArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 286.0,
+   "height": 100.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1076,
+    1809,
+    286,
+    143
+   ],
+   "origin_px": [
+    143.0,
+    71.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 12",
+   "rest_centre_px": [
+    376.6223,
+    125.3809
+   ],
+   "pivot_px": [
+    267.2223,
+    108.3609
+   ],
+   "segment_png": "references/segments/L12_LeftArm2.png",
+   "opaque_px": 12602
+  },
+  {
+   "id": 13,
+   "name": "RightArm2",
+   "bone": "L13_RightArm2",
+   "type": "RightArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 286.0,
+   "height": 100.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1406,
+    1809,
+    286,
+    143
+   ],
+   "origin_px": [
+    139.6064384,
+    69.5062797
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 13",
+   "rest_centre_px": [
+    294.09134,
+    -48.351420000000005
+   ],
+   "pivot_px": [
+    198.01839999999999,
+    -79.52584
+   ],
+   "segment_png": "references/segments/L13_RightArm2.png",
+   "opaque_px": 12407
+  },
+  {
+   "id": 14,
+   "name": "RightArm1",
+   "bone": "L14_RightArm1",
+   "type": "RightArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 286.0,
+   "height": 100.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1421,
+    1542,
+    286,
+    147
+   ],
+   "origin_px": [
+    143.0,
+    73.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 14",
+   "rest_centre_px": [
+    303.4643,
+    -6.855089999999997
+   ],
+   "pivot_px": [
+    189.2043,
+    37.79153
+   ],
+   "segment_png": "references/segments/L14_RightArm1.png",
+   "opaque_px": 12257
+  },
+  {
+   "id": 15,
+   "name": "LeftClaw1",
+   "bone": "L15_LeftClaw1",
+   "type": "LeftHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 400.0,
+   "height": 70.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1078,
+    1723,
+    426,
+    90
+   ],
+   "origin_px": [
+    213.0,
+    45.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 12,
+   "parent_joint": "Joint 12 - 15",
+   "rest_centre_px": [
+    676.3224,
+    108.14308
+   ],
+   "pivot_px": [
+    492.2923,
+    91.25137
+   ],
+   "segment_png": "references/segments/L15_LeftClaw1.png",
+   "opaque_px": 9537
+  },
+  {
+   "id": 16,
+   "name": "RightClaw1",
+   "bone": "L16_RightClaw1",
+   "type": "RightHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 400.0,
+   "height": 70.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1532,
+    1720,
+    426,
+    92
+   ],
+   "origin_px": [
+    213.0,
+    55.199999999999996
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 14,
+   "parent_joint": "Joint 14 - 16",
+   "rest_centre_px": [
+    588.3341,
+    34.15484300000001
+   ],
+   "pivot_px": [
+    405.52430000000004,
+    27.164910000000006
+   ],
+   "segment_png": "references/segments/L16_RightClaw1.png",
+   "opaque_px": 9837
+  },
+  {
+   "id": 17,
+   "name": "LeftClaw2",
+   "bone": "L17_LeftClaw2",
+   "type": "LeftHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 400.0,
+   "height": 70.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1078,
+    1955,
+    426,
+    90
+   ],
+   "origin_px": [
+    213.0,
+    54.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 17",
+   "rest_centre_px": [
+    620.588,
+    -123.35759999999999
+   ],
+   "pivot_px": [
+    433.59619999999995,
+    -112.88743
+   ],
+   "segment_png": "references/segments/L17_LeftClaw2.png",
+   "opaque_px": 9901
+  },
+  {
+   "id": 18,
+   "name": "RightClaw2",
+   "bone": "L18_RightClaw2",
+   "type": "RightHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 400.0,
+   "height": 70.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1532,
+    1954,
+    426,
+    92
+   ],
+   "origin_px": [
+    213.0,
+    55.199999999999996
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 13,
+   "parent_joint": "Joint 13 - 18",
+   "rest_centre_px": [
+    613.59324,
+    -95.70227
+   ],
+   "pivot_px": [
+    409.76134,
+    -82.37142
+   ],
+   "segment_png": "references/segments/L18_RightClaw2.png",
+   "opaque_px": 9886
+  },
+  {
+   "id": 19,
+   "name": "SkirtD2",
+   "bone": "L19_SkirtD2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 372.3,
+   "height": 184.45,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.7,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1612,
+    747,
+    438,
+    217
+   ],
+   "origin_px": [
+    219.0,
+    108.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 19",
+   "rest_centre_px": [
+    -534.9026047,
+    -212.70020399999999
+   ],
+   "pivot_px": [
+    -555.7798746999999,
+    -104.96610399999999
+   ],
+   "segment_png": "references/segments/L19_SkirtD2.png",
+   "opaque_px": 50285
+  },
+  {
+   "id": 20,
+   "name": "SkirtD3",
+   "bone": "L20_SkirtD3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 371.45,
+   "height": 187.85,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.7,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1611,
+    959,
+    437,
+    221
+   ],
+   "origin_px": [
+    234.5629401,
+    99.1509428
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 19,
+   "parent_joint": "Joint 19 - 20",
+   "rest_centre_px": [
+    -520.6408847,
+    -407.640944
+   ],
+   "pivot_px": [
+    -549.3327147,
+    -313.19120399999997
+   ],
+   "segment_png": "references/segments/L20_SkirtD3.png",
+   "opaque_px": 29236
+  },
+  {
+   "id": 21,
+   "name": "SkirtD4",
+   "bone": "L21_SkirtD4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 373.15,
+   "height": 313.65,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.7,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1611,
+    1175,
+    439,
+    369
+   ],
+   "origin_px": [
+    235.59457410000002,
+    113.45074740000001
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 20,
+   "parent_joint": "Joint 20 - 21",
+   "rest_centre_px": [
+    -519.4202947,
+    -630.763244
+   ],
+   "pivot_px": [
+    -537.4063747,
+    -523.134944
+   ],
+   "segment_png": "references/segments/L21_SkirtD4.png",
+   "opaque_px": 11555
+  },
+  {
+   "id": 22,
+   "name": "NoseAttack",
+   "bone": "L22_NoseAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 93.50001,
+   "height": 266.05,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    1938,
+    158,
+    110,
+    313
+   ],
+   "origin_px": [
+    55.0,
+    156.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L22_NoseAttack.png",
+   "opaque_px": 24282
+  },
+  {
+   "id": 23,
+   "name": "SkirtA2",
+   "bone": "L23_SkirtA2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 276.25,
+   "height": 387.6,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.15,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    813,
+    583,
+    325,
+    456
+   ],
+   "origin_px": [
+    171.3293075,
+    195.53754239999998
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 23",
+   "rest_centre_px": [
+    -496.26327000000003,
+    -4.2153119
+   ],
+   "pivot_px": [
+    -348.03727000000003,
+    3.3189101
+   ],
+   "segment_png": "references/segments/L23_SkirtA2.png",
+   "opaque_px": 74675
+  },
+  {
+   "id": 24,
+   "name": "SkirtA3",
+   "bone": "L24_SkirtA3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 362.1,
+   "height": 390.15,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.15,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    399,
+    582,
+    426,
+    459
+   ],
+   "origin_px": [
+    213.0,
+    229.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 23,
+   "parent_joint": "Joint 23 - 24",
+   "rest_centre_px": [
+    -869.60267,
+    -39.6339269
+   ],
+   "pivot_px": [
+    -664.64777,
+    -8.013816899999998
+   ],
+   "segment_png": "references/segments/L24_SkirtA3.png",
+   "opaque_px": 35836
+  },
+  {
+   "id": 25,
+   "name": "SkirtB2",
+   "bone": "L25_SkirtB2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 192.1,
+   "height": 314.5,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    824,
+    1066,
+    226,
+    370
+   ],
+   "origin_px": [
+    113.0,
+    185.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 25",
+   "rest_centre_px": [
+    -353.73955,
+    79.92677800000001
+   ],
+   "pivot_px": [
+    -248.16865,
+    71.56710300000002
+   ],
+   "segment_png": "references/segments/L25_SkirtB2.png",
+   "opaque_px": 39995
+  },
+  {
+   "id": 26,
+   "name": "SkirtB3",
+   "bone": "L26_SkirtB3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 216.75,
+   "height": 321.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    578,
+    1065,
+    255,
+    375
+   ],
+   "origin_px": [
+    127.5,
+    187.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 25,
+   "parent_joint": "Joint 25 - 26",
+   "rest_centre_px": [
+    -583.29315,
+    78.38898300000001
+   ],
+   "pivot_px": [
+    -470.17395,
+    69.78207800000001
+   ],
+   "segment_png": "references/segments/L26_SkirtB3.png",
+   "opaque_px": 50335
+  },
+  {
+   "id": 27,
+   "name": "SkirtB4",
+   "bone": "L27_SkirtB4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 496.4,
+   "height": 318.75,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    3,
+    1063,
+    584,
+    375
+   ],
+   "origin_px": [
+    416.6971984,
+    193.0392
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 26,
+   "parent_joint": "Joint 26 - 27",
+   "rest_centre_px": [
+    -868.36725,
+    74.80978400000001
+   ],
+   "pivot_px": [
+    -714.22775,
+    68.43306600000001
+   ],
+   "segment_png": "references/segments/L27_SkirtB4.png",
+   "opaque_px": 51106
+  },
+  {
+   "id": 28,
+   "name": "SkirtC3",
+   "bone": "L28_SkirtC3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 413.1,
+   "height": 515.95,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.175,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    4,
+    1445,
+    486,
+    607
+   ],
+   "origin_px": [
+    274.8259044,
+    285.03329970000004
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 29,
+   "parent_joint": "Joint 29 - 28",
+   "rest_centre_px": [
+    -1019.6478,
+    50.476696000000004
+   ],
+   "pivot_px": [
+    -822.7793999999999,
+    51.525379
+   ],
+   "segment_png": "references/segments/L28_SkirtC3.png",
+   "opaque_px": 48315
+  },
+  {
+   "id": 29,
+   "name": "SkirtC2",
+   "bone": "L29_SkirtC2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 287.3,
+   "height": 515.95,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.175,
+   "deformable": true,
+   "texture": "Content/Characters/Hammerheadmatriarch/Hammerheadmatriarch.png",
+   "rect": [
+    477,
+    1445,
+    338,
+    607
+   ],
+   "origin_px": [
+    167.1543848,
+    299.016698
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 29",
+   "rest_centre_px": [
+    -648.6042,
+    38.195639
+   ],
+   "pivot_px": [
+    -492.6112,
+    53.865679
+   ],
+   "segment_png": "references/segments/L29_SkirtC2.png",
+   "opaque_px": 102562
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 1 - 0",
+   "limb1": 1,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    -174.2241,
+    12.05397
+   ],
+   "limb2_anchor_px": [
+    230.088,
+    -7.789665
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 2",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -249.9327,
+    -6.215336
+   ],
+   "limb2_anchor_px": [
+    182.4334,
+    -9.416095
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 4",
+   "limb1": 0,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -14.32087,
+    -80.0099
+   ],
+   "limb2_anchor_px": [
+    -8.296177,
+    81.25043
+   ],
+   "lower_limit_deg": -62.0,
+   "upper_limit_deg": -38.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 14",
+   "limb1": 0,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    189.2043,
+    37.79153
+   ],
+   "limb2_anchor_px": [
+    -114.26,
+    44.64662
+   ],
+   "lower_limit_deg": 112.0,
+   "upper_limit_deg": 141.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 13",
+   "limb1": 0,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    198.0184,
+    -79.52584
+   ],
+   "limb2_anchor_px": [
+    -96.07294,
+    -31.17442
+   ],
+   "lower_limit_deg": 213.0,
+   "upper_limit_deg": 231.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 11",
+   "limb1": 0,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    208.9949,
+    -121.2392
+   ],
+   "limb2_anchor_px": [
+    -106.97,
+    26.74
+   ],
+   "lower_limit_deg": -88.00002,
+   "upper_limit_deg": -50.00002,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 12",
+   "limb1": 0,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    267.2223,
+    108.3609
+   ],
+   "limb2_anchor_px": [
+    -109.4,
+    -17.02
+   ],
+   "lower_limit_deg": 91.0,
+   "upper_limit_deg": 117.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 3",
+   "limb1": 0,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    63.31639,
+    -108.9244
+   ],
+   "limb2_anchor_px": [
+    3.439642,
+    70.99994
+   ],
+   "lower_limit_deg": -55.00002,
+   "upper_limit_deg": -25.00002,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 13 - 18",
+   "limb1": 13,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    115.67,
+    -34.02
+   ],
+   "limb2_anchor_px": [
+    -203.8319,
+    13.33085
+   ],
+   "lower_limit_deg": 109.0,
+   "upper_limit_deg": 137.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 14 - 16",
+   "limb1": 14,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    102.06,
+    34.02
+   ],
+   "limb2_anchor_px": [
+    -182.8098,
+    -6.989933
+   ],
+   "lower_limit_deg": -122.0,
+   "upper_limit_deg": -98.00002,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 11 - 17",
+   "limb1": 11,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    117.6313,
+    35.09177
+   ],
+   "limb2_anchor_px": [
+    -186.9918,
+    10.47017
+   ],
+   "lower_limit_deg": 53.0,
+   "upper_limit_deg": 66.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 12 - 15",
+   "limb1": 12,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    115.67,
+    -34.12953
+   ],
+   "limb2_anchor_px": [
+    -184.0301,
+    -16.89171
+   ],
+   "lower_limit_deg": 250.0,
+   "upper_limit_deg": 267.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 10",
+   "limb1": 2,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -137.8407,
+    -7.879963
+   ],
+   "limb2_anchor_px": [
+    0.3250347,
+    43.64072
+   ],
+   "lower_limit_deg": 270.0,
+   "upper_limit_deg": 270.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 5",
+   "limb1": 0,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -180.5483,
+    91.71019
+   ],
+   "limb2_anchor_px": [
+    6.8,
+    -61.24
+   ],
+   "lower_limit_deg": 342.0,
+   "upper_limit_deg": 342.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 6",
+   "limb1": 0,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -230.4351,
+    -91.60926
+   ],
+   "limb2_anchor_px": [
+    6.982111,
+    61.08958
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 7",
+   "limb1": 0,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    -152.8381,
+    -4.967737
+   ],
+   "limb2_anchor_px": [
+    96.50256,
+    -8.416684
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 10 - 19",
+   "limb1": 10,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    14.75196,
+    -56.64618
+   ],
+   "limb2_anchor_px": [
+    -20.87727,
+    107.7341
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 19 - 20",
+   "limb1": 19,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    -14.43011,
+    -100.491
+   ],
+   "limb2_anchor_px": [
+    -28.69183,
+    94.44974
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 20 - 21",
+   "limb1": 20,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -16.76549,
+    -115.494
+   ],
+   "limb2_anchor_px": [
+    -17.98608,
+    107.6283
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 22",
+   "limb1": 1,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    206.7185,
+    -28.73208
+   ],
+   "limb2_anchor_px": [
+    11.97764,
+    -9.081385
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 7 - 23",
+   "limb1": 7,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    -98.69661,
+    -0.1300369
+   ],
+   "limb2_anchor_px": [
+    148.226,
+    7.534222
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 23 - 24",
+   "limb1": 23,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    -168.3845,
+    -3.798505
+   ],
+   "limb2_anchor_px": [
+    204.9549,
+    31.62011
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 8 - 25",
+   "limb1": 8,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -86.42073,
+    1.905803
+   ],
+   "limb2_anchor_px": [
+    105.5709,
+    -8.359675
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 25 - 26",
+   "limb1": 25,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    -116.4344,
+    -10.1447
+   ],
+   "limb2_anchor_px": [
+    113.1192,
+    -8.606905
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 26 - 27",
+   "limb1": 26,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    -130.9346,
+    -9.955917
+   ],
+   "limb2_anchor_px": [
+    154.1395,
+    -6.376718
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 9 - 29",
+   "limb1": 9,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    -113.9896,
+    19.77437
+   ],
+   "limb2_anchor_px": [
+    155.993,
+    15.67004
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 29 - 28",
+   "limb1": 29,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    -174.1752,
+    13.32974
+   ],
+   "limb2_anchor_px": [
+    196.8684,
+    1.048683
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 9",
+   "limb1": 0,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -269.4908,
+    24.92395
+   ],
+   "limb2_anchor_px": [
+    109.1308,
+    -9.167359
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 8",
+   "limb1": 0,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -179.9015,
+    115.6594
+   ],
+   "limb2_anchor_px": [
+    -18.15358,
+    45.9981
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -1334.4737043999999,
+  "max_y_px": 377.21233700000005,
+  "width": 2264,
+  "height": 1304
+ }
+}

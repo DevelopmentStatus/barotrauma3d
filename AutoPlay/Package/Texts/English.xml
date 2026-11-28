@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <barotraumaautoplay.active>Auto-Play active</barotraumaautoplay.active>
+  <barotraumaautoplay.ToggleAutoPlay.DisplayName>Toggle Auto-Play</barotraumaautoplay.ToggleAutoPlay.DisplayName>
+  <barotraumaautoplay.ToggleAutoPlay.Tooltip>Hand control to crew AI or take control back in single-player.</barotraumaautoplay.ToggleAutoPlay.Tooltip>
+  <barotraumaautoplay.category>Auto-Play</barotraumaautoplay.category>
+</infotexts>

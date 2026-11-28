@@ -1,0 +1,134 @@
+{
+ "species": "Leucocyte",
+ "ragdoll_xml": "Content/Characters/Leucocyte/Ragdolls/LeucocyteDefaultRagdoll.xml",
+ "texture": "Content/Map/Thalamus/thalamus.png",
+ "texture_size": [
+  2048,
+  1024
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Map/Thalamus/thalamus.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.6,
+ "joint_scale": 0.6,
+ "game_m_per_px": 0.006,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Limb 0",
+   "bone": "L0_Limb0",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 60.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Map/Thalamus/thalamus.png",
+   "rect": [
+    1856,
+    834,
+    192,
+    190
+   ],
+   "origin_px": [
+    96.0,
+    95.0
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier",
+    "decorativesprite",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Limb0.png",
+   "opaque_px": 6249
+  },
+  {
+   "id": 1,
+   "name": "ChargeAttack",
+   "bone": "L1_ChargeAttack",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 1.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Map/Thalamus/thalamus.png",
+   "rect": [
+    1664,
+    834,
+    192,
+    190
+   ],
+   "origin_px": [
+    96.0,
+    95.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L1_ChargeAttack.png",
+   "opaque_px": 6627
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -136.0,
+  "max_y_px": 135.0,
+  "width": 272,
+  "height": 270
+ }
+}

@@ -1,0 +1,1836 @@
+{
+ "species": "Husk_exosuit",
+ "ragdoll_xml": "Content/Characters/Husk_exosuit/Ragdolls/Husk_exosuitRagdoll.xml",
+ "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+ "texture_size": [
+  512,
+  256
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.5,
+ "joint_scale": 0.5,
+ "game_m_per_px": 0.005,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso (0)",
+   "bone": "L0_Torso(0)",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.06,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    171,
+    1,
+    211,
+    181
+   ],
+   "origin_px": [
+    105.02262516,
+    107.083763
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso(0).png",
+   "opaque_px": 18846
+  },
+  {
+   "id": 1,
+   "name": "Head",
+   "bone": "L1_Head",
+   "type": "Head",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": true,
+   "scale": 0.65,
+   "radius": 72.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.05,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    314,
+    185,
+    66,
+    67
+   ],
+   "origin_px": [
+    33.0,
+    33.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L1_Head.png",
+   "opaque_px": 4404
+  },
+  {
+   "id": 2,
+   "name": "RightArm (2)",
+   "bone": "L2_RightArm(2)",
+   "type": "RightArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 0.0,
+   "height": 50.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.019,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    382,
+    1,
+    64,
+    96
+   ],
+   "origin_px": [
+    31.76165568,
+    47.8555152
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 2",
+   "rest_centre_px": [
+    -12.970603800000001,
+    -33.7746686
+   ],
+   "pivot_px": [
+    -12.331056,
+    -5.206478599999997
+   ],
+   "segment_png": "references/segments/L2_RightArm(2).png",
+   "opaque_px": 4038
+  },
+  {
+   "id": 3,
+   "name": "RightHand (3)",
+   "bone": "L3_RightHand(3)",
+   "type": "RightHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 18.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.018,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    383,
+    160,
+    64,
+    48
+   ],
+   "origin_px": [
+    32.0,
+    30.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 14,
+   "parent_joint": "Joint 14 - 3",
+   "rest_centre_px": [
+    -13.146656140000001,
+    -130.3862576
+   ],
+   "pivot_px": [
+    -11.604315240000002,
+    -115.7880096
+   ],
+   "segment_png": "references/segments/L3_RightHand(3).png",
+   "opaque_px": 546
+  },
+  {
+   "id": 4,
+   "name": "LeftArm (4)",
+   "bone": "L4_LeftArm(4)",
+   "type": "LeftArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 0.0,
+   "height": 50.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.141,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    447,
+    1,
+    64,
+    96
+   ],
+   "origin_px": [
+    31.42539968,
+    46.939440000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 4",
+   "rest_centre_px": [
+    -4.6546636999999995,
+    -20.3685
+   ],
+   "pivot_px": [
+    -4.0546637,
+    8.204563
+   ],
+   "segment_png": "references/segments/L4_LeftArm(4).png",
+   "opaque_px": 4038
+  },
+  {
+   "id": 5,
+   "name": "LeftHand (5)",
+   "bone": "L5_LeftHand(5)",
+   "type": "LeftHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 20.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.14,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    447,
+    160,
+    64,
+    48
+   ],
+   "origin_px": [
+    34.0,
+    24.999998400000003
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 13,
+   "parent_joint": "Joint 13 - 5",
+   "rest_centre_px": [
+    -2.8844965099999995,
+    -119.11826699999999
+   ],
+   "pivot_px": [
+    -2.7816729999999996,
+    -104.639316
+   ],
+   "segment_png": "references/segments/L5_LeftHand(5).png",
+   "opaque_px": 740
+  },
+  {
+   "id": 6,
+   "name": "LeftThigh (6)",
+   "bone": "L6_LeftThigh(6)",
+   "type": "LeftThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 35.0,
+   "width": 0.0,
+   "height": 27.900005,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.13,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    65,
+    64,
+    96,
+    127
+   ],
+   "origin_px": [
+    48.0,
+    63.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 12,
+   "parent_joint": "Joint 12 - 6",
+   "rest_centre_px": [
+    18.918115399999998,
+    -137.28341500000002
+   ],
+   "pivot_px": [
+    8.231049399999998,
+    -101.13992900000002
+   ],
+   "segment_png": "references/segments/L6_LeftThigh(6).png",
+   "opaque_px": 7255
+  },
+  {
+   "id": 7,
+   "name": "LeftLeg (7)",
+   "bone": "L7_LeftLeg(7)",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 0.0,
+   "height": 49.500008,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.131,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    0,
+    128,
+    72,
+    127
+   ],
+   "origin_px": [
+    36.0,
+    63.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7",
+   "rest_centre_px": [
+    19.372816789999998,
+    -206.87584300000003
+   ],
+   "pivot_px": [
+    19.722037039999996,
+    -166.09776300000004
+   ],
+   "segment_png": "references/segments/L7_LeftLeg(7).png",
+   "opaque_px": 5731
+  },
+  {
+   "id": 8,
+   "name": "LeftFoot (8)",
+   "bone": "L8_LeftFoot(8)",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 17.999998,
+   "width": 35.999996,
+   "height": 0.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.132,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    71,
+    190,
+    80,
+    40
+   ],
+   "origin_px": [
+    38.0,
+    19.0
+   ],
+   "children_tags": [
+    "damagemodifier",
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 8",
+   "rest_centre_px": [
+    24.93482949,
+    -271.39235800000006
+   ],
+   "pivot_px": [
+    18.27199049,
+    -261.11853800000006
+   ],
+   "segment_png": "references/segments/L8_LeftFoot(8).png",
+   "opaque_px": 1862
+  },
+  {
+   "id": 9,
+   "name": "RightThigh (9)",
+   "bone": "L9_RightThigh(9)",
+   "type": "RightThigh",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 35.0,
+   "width": 0.0,
+   "height": 27.900005,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.12,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    65,
+    64,
+    96,
+    127
+   ],
+   "origin_px": [
+    48.0,
+    63.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 12,
+   "parent_joint": "Joint 12 - 9",
+   "rest_centre_px": [
+    19.06572266,
+    -136.730538
+   ],
+   "pivot_px": [
+    8.819516659999998,
+    -100.60945799999999
+   ],
+   "segment_png": "references/segments/L9_RightThigh(9).png",
+   "opaque_px": 7255
+  },
+  {
+   "id": 10,
+   "name": "RightLeg (10)",
+   "bone": "L10_RightLeg(10)",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 0.0,
+   "height": 49.5,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.121,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    0,
+    0,
+    72,
+    127
+   ],
+   "origin_px": [
+    36.0,
+    63.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 10",
+   "rest_centre_px": [
+    17.50833616,
+    -206.81284
+   ],
+   "pivot_px": [
+    19.92430436,
+    -164.962906
+   ],
+   "segment_png": "references/segments/L10_RightLeg(10).png",
+   "opaque_px": 5822
+  },
+  {
+   "id": 11,
+   "name": "RightFoot (11)",
+   "bone": "L11_RightFoot(11)",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 17.999998,
+   "width": 35.999996,
+   "height": 0.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.122,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    71,
+    190,
+    80,
+    40
+   ],
+   "origin_px": [
+    38.0,
+    18.0
+   ],
+   "children_tags": [
+    "damagemodifier",
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 11",
+   "rest_centre_px": [
+    23.40879881,
+    -270.52424
+   ],
+   "pivot_px": [
+    16.82122341,
+    -260.666066
+   ],
+   "segment_png": "references/segments/L11_RightFoot(11).png",
+   "opaque_px": 1862
+  },
+  {
+   "id": 12,
+   "name": "Waist (12)",
+   "bone": "L12_Waist(12)",
+   "type": "Waist",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 35.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.121,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    66,
+    0,
+    112,
+    64
+   ],
+   "origin_px": [
+    56.0,
+    32.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 12",
+   "rest_centre_px": [
+    9.4251653,
+    -91.172807
+   ],
+   "pivot_px": [
+    5.411646,
+    -69.26675
+   ],
+   "segment_png": "references/segments/L12_Waist(12).png",
+   "opaque_px": 3675
+  },
+  {
+   "id": 13,
+   "name": "LeftForearm (13)",
+   "bone": "L13_LeftForearm(13)",
+   "type": "LeftForearm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 20.0,
+   "width": 0.0,
+   "height": 35.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.142,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    447,
+    97,
+    64,
+    64
+   ],
+   "origin_px": [
+    32.0,
+    29.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 13",
+   "rest_centre_px": [
+    -2.9691896699999996,
+    -75.870841
+   ],
+   "pivot_px": [
+    -3.0398790999999994,
+    -50.964524
+   ],
+   "segment_png": "references/segments/L13_LeftForearm(13).png",
+   "opaque_px": 2122
+  },
+  {
+   "id": 14,
+   "name": "RightForearm (14)",
+   "bone": "L14_RightForearm(14)",
+   "type": "RightForearm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 20.0,
+   "width": 0.0,
+   "height": 35.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    383,
+    97,
+    64,
+    64
+   ],
+   "origin_px": [
+    32.0,
+    32.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 14",
+   "rest_centre_px": [
+    -13.099698540000002,
+    -89.8929766
+   ],
+   "pivot_px": [
+    -13.636943400000002,
+    -61.7266666
+   ],
+   "segment_png": "references/segments/L14_RightForearm(14).png",
+   "opaque_px": 2128
+  },
+  {
+   "id": 15,
+   "name": "Ovipositor1a",
+   "bone": "L15_Ovipositor1a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    159,
+    229,
+    60,
+    22
+   ],
+   "origin_px": [
+    30.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor1a",
+   "rest_centre_px": [
+    115.10720500000001,
+    94.673359
+   ],
+   "pivot_px": [
+    97.422165,
+    96.48959
+   ],
+   "segment_png": "references/segments/L15_Ovipositor1a.png",
+   "opaque_px": 782
+  },
+  {
+   "id": 16,
+   "name": "Ovipositor1b",
+   "bone": "L16_Ovipositor1b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    220,
+    228,
+    92,
+    28
+   ],
+   "origin_px": [
+    46.0,
+    14.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 15,
+   "parent_joint": "Ovipositor1b",
+   "rest_centre_px": [
+    173.544328,
+    95.2524669
+   ],
+   "pivot_px": [
+    133.82828800000001,
+    93.6297165
+   ],
+   "segment_png": "references/segments/L16_Ovipositor1b.png",
+   "opaque_px": 979
+  },
+  {
+   "id": 17,
+   "name": "Ovipositor2a",
+   "bone": "L17_Ovipositor2a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    163,
+    206,
+    68,
+    22
+   ],
+   "origin_px": [
+    34.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor2a",
+   "rest_centre_px": [
+    133.67224,
+    27.0828683
+   ],
+   "pivot_px": [
+    108.95151999999999,
+    25.672829
+   ],
+   "segment_png": "references/segments/L17_Ovipositor2a.png",
+   "opaque_px": 833
+  },
+  {
+   "id": 18,
+   "name": "Ovipositor2b",
+   "bone": "L18_Ovipositor2b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    220,
+    228,
+    92,
+    28
+   ],
+   "origin_px": [
+    46.0,
+    14.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 17,
+   "parent_joint": "Ovipositor2b",
+   "rest_centre_px": [
+    198.915385,
+    27.463903100000003
+   ],
+   "pivot_px": [
+    158.66333999999998,
+    25.807294300000002
+   ],
+   "segment_png": "references/segments/L18_Ovipositor2b.png",
+   "opaque_px": 979
+  },
+  {
+   "id": 19,
+   "name": "Ovipositor3a",
+   "bone": "L19_Ovipositor3a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.6,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    242,
+    184,
+    70,
+    20
+   ],
+   "origin_px": [
+    35.0,
+    10.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Ovipositor3a",
+   "rest_centre_px": [
+    138.056141,
+    18.822517370000003
+   ],
+   "pivot_px": [
+    112.30025499999999,
+    18.87974
+   ],
+   "segment_png": "references/segments/L19_Ovipositor3a.png",
+   "opaque_px": 854
+  },
+  {
+   "id": 20,
+   "name": "Ovipositor3b",
+   "bone": "L20_Ovipositor3b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.6,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    232,
+    205,
+    80,
+    22
+   ],
+   "origin_px": [
+    40.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 19,
+   "parent_joint": "Ovipositor3b",
+   "rest_centre_px": [
+    197.213287,
+    19.72126739
+   ],
+   "pivot_px": [
+    165.598299,
+    19.534427020000003
+   ],
+   "segment_png": "references/segments/L20_Ovipositor3b.png",
+   "opaque_px": 764
+  },
+  {
+   "id": 21,
+   "name": "OvipositorBig1a",
+   "bone": "L21_OvipositorBig1a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.7,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.125,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    163,
+    206,
+    68,
+    22
+   ],
+   "origin_px": [
+    34.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "OvipositorBig1a",
+   "rest_centre_px": [
+    99.182164,
+    45.15935874
+   ],
+   "pivot_px": [
+    74.37255,
+    44.455616
+   ],
+   "segment_png": "references/segments/L21_OvipositorBig1a.png",
+   "opaque_px": 833
+  },
+  {
+   "id": 22,
+   "name": "OvipositorBig1b",
+   "bone": "L22_OvipositorBig1b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.7,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.125,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    232,
+    205,
+    80,
+    22
+   ],
+   "origin_px": [
+    40.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 21,
+   "parent_joint": "OvipositorBig1b",
+   "rest_centre_px": [
+    157.846148,
+    44.305736530000004
+   ],
+   "pivot_px": [
+    124.291158,
+    44.084460740000004
+   ],
+   "segment_png": "references/segments/L22_OvipositorBig1b.png",
+   "opaque_px": 764
+  },
+  {
+   "id": 23,
+   "name": "OvipositorBig2a",
+   "bone": "L23_OvipositorBig2a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    242,
+    184,
+    70,
+    20
+   ],
+   "origin_px": [
+    35.0,
+    10.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "OvipositorBig2a",
+   "rest_centre_px": [
+    98.270646,
+    30.91415944
+   ],
+   "pivot_px": [
+    73.70230000000001,
+    31.656778
+   ],
+   "segment_png": "references/segments/L23_OvipositorBig2a.png",
+   "opaque_px": 854
+  },
+  {
+   "id": 24,
+   "name": "OvipositorBig2b",
+   "bone": "L24_OvipositorBig2b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    232,
+    205,
+    80,
+    22
+   ],
+   "origin_px": [
+    40.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 23,
+   "parent_joint": "OvipositorBig2b",
+   "rest_centre_px": [
+    158.42994,
+    32.854876929999996
+   ],
+   "pivot_px": [
+    126.214925,
+    32.633601139999996
+   ],
+   "segment_png": "references/segments/L24_OvipositorBig2b.png",
+   "opaque_px": 764
+  },
+  {
+   "id": 25,
+   "name": "OvipositorBig3a",
+   "bone": "L25_OvipositorBig3a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.9,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.125,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    161,
+    183,
+    80,
+    22
+   ],
+   "origin_px": [
+    40.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "OvipositorBig3a",
+   "rest_centre_px": [
+    75.323914,
+    34.492984230000005
+   ],
+   "pivot_px": [
+    46.266167,
+    34.061874
+   ],
+   "segment_png": "references/segments/L25_OvipositorBig3a.png",
+   "opaque_px": 1083
+  },
+  {
+   "id": 26,
+   "name": "OvipositorBig3b",
+   "bone": "L26_OvipositorBig3b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.9,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.125,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    220,
+    228,
+    92,
+    28
+   ],
+   "origin_px": [
+    46.0,
+    14.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 25,
+   "parent_joint": "OvipositorBig3b",
+   "rest_centre_px": [
+    143.347223,
+    37.29371562000001
+   ],
+   "pivot_px": [
+    103.55068800000001,
+    37.07243983000001
+   ],
+   "segment_png": "references/segments/L26_OvipositorBig3b.png",
+   "opaque_px": 979
+  },
+  {
+   "id": 27,
+   "name": "OvipositorBig4a",
+   "bone": "L27_OvipositorBig4a",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 50.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.12,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    159,
+    229,
+    60,
+    22
+   ],
+   "origin_px": [
+    30.0,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "OvipositorBig4a",
+   "rest_centre_px": [
+    103.78241,
+    3.5380774499999994
+   ],
+   "pivot_px": [
+    86.611595,
+    4.4474344
+   ],
+   "segment_png": "references/segments/L27_OvipositorBig4a.png",
+   "opaque_px": 782
+  },
+  {
+   "id": 28,
+   "name": "OvipositorBig4b",
+   "bone": "L28_OvipositorBig4b",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 20.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.12,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    220,
+    228,
+    92,
+    28
+   ],
+   "origin_px": [
+    46.0,
+    14.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 27,
+   "parent_joint": "OvipositorBig4b",
+   "rest_centre_px": [
+    163.842293,
+    3.910541029999999
+   ],
+   "pivot_px": [
+    124.045758,
+    3.6892652399999992
+   ],
+   "segment_png": "references/segments/L28_OvipositorBig4b.png",
+   "opaque_px": 979
+  },
+  {
+   "id": 29,
+   "name": "Structure Attack",
+   "bone": "L29_StructureAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 25.0,
+   "height": 20.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Husk_exosuit/Husk_exosuit.png",
+   "rect": [
+    458,
+    128,
+    50,
+    40
+   ],
+   "origin_px": [
+    22.3024385,
+    20.478048
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L29_StructureAttack.png",
+   "opaque_px": 1071
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    68.369865,
+    23.073145
+   ],
+   "limb2_anchor_px": [
+    -0.8903947,
+    -0.60644734
+   ],
+   "lower_limit_deg": -35.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 12",
+   "limb1": 0,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    5.411646,
+    -69.26675
+   ],
+   "limb2_anchor_px": [
+    -4.0135193,
+    21.906057
+   ],
+   "lower_limit_deg": -43.0,
+   "upper_limit_deg": 25.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 12 - 6",
+   "limb1": 12,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -1.1941159,
+    -9.967122
+   ],
+   "limb2_anchor_px": [
+    -10.687066,
+    36.143486
+   ],
+   "lower_limit_deg": -37.000008,
+   "upper_limit_deg": 50.000004,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 10 - 11",
+   "limb1": 10,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    -0.68711275,
+    -53.853226
+   ],
+   "limb2_anchor_px": [
+    -6.5875754,
+    9.858174
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 12 - 9",
+   "limb1": 12,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -0.60564864,
+    -9.436651
+   ],
+   "limb2_anchor_px": [
+    -10.246206,
+    36.12108
+   ],
+   "lower_limit_deg": -12.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 7 - 8",
+   "limb1": 7,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -1.1008263,
+    -54.242695
+   ],
+   "limb2_anchor_px": [
+    -6.662839,
+    10.27382
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 4",
+   "limb1": 0,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -4.0546637,
+    8.204563
+   ],
+   "limb2_anchor_px": [
+    0.6,
+    28.573063
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": false,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 13",
+   "limb1": 4,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    1.6147846,
+    -30.596024
+   ],
+   "limb2_anchor_px": [
+    -0.07068943,
+    24.906317
+   ],
+   "lower_limit_deg": 20.0,
+   "upper_limit_deg": 145.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 13 - 5",
+   "limb1": 13,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    0.18751667,
+    -28.768475
+   ],
+   "limb2_anchor_px": [
+    0.10282351,
+    14.478951
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 2",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -12.331056,
+    -5.2064786
+   ],
+   "limb2_anchor_px": [
+    0.6395478,
+    28.56819
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": false,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 14",
+   "limb1": 2,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    -0.6663396,
+    -27.951998
+   ],
+   "limb2_anchor_px": [
+    -0.53724486,
+    28.16631
+   ],
+   "lower_limit_deg": 20.0,
+   "upper_limit_deg": 145.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 14 - 3",
+   "limb1": 14,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    1.4953833,
+    -25.895033
+   ],
+   "limb2_anchor_px": [
+    1.5423409,
+    14.598248
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 10",
+   "limb1": 9,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    0.8585817,
+    -28.232368
+   ],
+   "limb2_anchor_px": [
+    2.4159682,
+    41.849934
+   ],
+   "lower_limit_deg": -120.0,
+   "upper_limit_deg": -20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    0.80392164,
+    -28.814348
+   ],
+   "limb2_anchor_px": [
+    0.34922025,
+    40.77808
+   ],
+   "lower_limit_deg": -120.0,
+   "upper_limit_deg": -20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor1a",
+   "limb1": 0,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    97.422165,
+    96.48959
+   ],
+   "limb2_anchor_px": [
+    -17.68504,
+    1.816231
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor1b",
+   "limb1": 15,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    18.721083,
+    -1.0436425
+   ],
+   "limb2_anchor_px": [
+    -39.71604,
+    -1.6227504
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor2a",
+   "limb1": 0,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    108.95152,
+    25.672829
+   ],
+   "limb2_anchor_px": [
+    -24.72072,
+    -1.4100393
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 110.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor2b",
+   "limb1": 17,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    24.9911,
+    -1.275574
+   ],
+   "limb2_anchor_px": [
+    -40.252045,
+    -1.6566088
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor3a",
+   "limb1": 0,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    112.300255,
+    18.87974
+   ],
+   "limb2_anchor_px": [
+    -25.755886,
+    0.05722263
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Ovipositor3b",
+   "limb1": 19,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    27.542158,
+    0.71190965
+   ],
+   "limb2_anchor_px": [
+    -31.614988,
+    -0.18684037
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig1a",
+   "limb1": 0,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    74.37255,
+    44.455616
+   ],
+   "limb2_anchor_px": [
+    -24.809614,
+    -0.70374274
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 70.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig1b",
+   "limb1": 21,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    25.108994,
+    -1.074898
+   ],
+   "limb2_anchor_px": [
+    -33.55499,
+    -0.22127579
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig2a",
+   "limb1": 0,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    73.7023,
+    31.656778
+   ],
+   "limb2_anchor_px": [
+    -24.568346,
+    0.74261856
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 70.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig2b",
+   "limb1": 23,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    27.944279,
+    1.7194417
+   ],
+   "limb2_anchor_px": [
+    -32.215015,
+    -0.22127579
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig3a",
+   "limb1": 0,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    46.266167,
+    34.061874
+   ],
+   "limb2_anchor_px": [
+    -29.057747,
+    -0.43111023
+   ],
+   "lower_limit_deg": 45.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": false,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig3b",
+   "limb1": 25,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    28.226774,
+    2.5794556
+   ],
+   "limb2_anchor_px": [
+    -39.796535,
+    -0.22127579
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig4a",
+   "limb1": 0,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    86.611595,
+    4.4474344
+   ],
+   "limb2_anchor_px": [
+    -17.170815,
+    0.90935695
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "OvipositorBig4b",
+   "limb1": 27,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    20.263348,
+    0.15118779
+   ],
+   "limb2_anchor_px": [
+    -39.796535,
+    -0.22127579
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Structure Attack",
+   "limb1": 1,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    -1.4919294,
+    -1.8067485
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -145.02262516000002,
+  "max_y_px": 149.2524669,
+  "width": 430,
+  "height": 482
+ }
+}

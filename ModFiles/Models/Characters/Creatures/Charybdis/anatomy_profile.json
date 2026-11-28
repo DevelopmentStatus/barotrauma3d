@@ -1,0 +1,571 @@
+{
+ "species": "Charybdis",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and CharybdisDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "body (Torso)",
+   "width_ratio": [
+    [
+     0.0,
+     0.66
+    ],
+    [
+     0.5,
+     0.76
+    ],
+    [
+     1.0,
+     0.7
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "2": {
+   "role": "jaw (Jaw)",
+   "width_ratio": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     1.0,
+     0.45
+    ]
+   ],
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "3": {
+   "role": "tail (Tail1)",
+   "width_ratio": 0.68,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "4": {
+   "role": "tail (Tail2)",
+   "width_ratio": 0.61,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "5": {
+   "role": "tail (Tail3)",
+   "width_ratio": 0.53,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "6": {
+   "role": "tail (Tail4)",
+   "width_ratio": 0.46,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "7": {
+   "role": "tail (TailEnd)",
+   "width_ratio": 0.38,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "8": {
+   "role": "fin (Fin1A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "9": {
+   "role": "fin (Fin1B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "10": {
+   "role": "fin (Fin1C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "11": {
+   "role": "fin (Fin2A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4,
+   "z_px": 151
+  },
+  "12": {
+   "role": "fin (Fin2B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4,
+   "z_px": 189
+  },
+  "13": {
+   "role": "fin (Fin2C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4,
+   "z_px": 227
+  },
+  "14": {
+   "role": "fin (FinSmall1A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "15": {
+   "role": "fin (FinSmall1B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "16": {
+   "role": "fin (FinSmall1C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "17": {
+   "role": "fin (FinSmall2A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "18": {
+   "role": "fin (FinSmall2B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "19": {
+   "role": "fin (FinSmall2C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "20": {
+   "role": "fin (FinSmall3A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "21": {
+   "role": "fin (FinSmall3B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "22": {
+   "role": "fin (FinSmall3C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "23": {
+   "role": "fin (FinSmall4A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "24": {
+   "role": "fin (FinSmall4B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "25": {
+   "role": "fin (FinSmall4C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "26": {
+   "role": "fin (FinSmall5A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "27": {
+   "role": "fin (FinSmall5B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "28": {
+   "role": "fin (FinSmall5C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "29": {
+   "role": "fin (Fin3A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "30": {
+   "role": "fin (Fin3B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "31": {
+   "role": "fin (Fin3C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "32": {
+   "role": "fin (Fin3A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4,
+   "z_px": -151
+  },
+  "33": {
+   "role": "fin (Fin3B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4,
+   "z_px": -189
+  },
+  "34": {
+   "role": "fin (Fin3C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4,
+   "z_px": -227
+  },
+  "35": {
+   "role": "fin (Fin5A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "36": {
+   "role": "fin (Fin5C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "37": {
+   "role": "fin (Fin5D)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "39": {
+   "role": "fin (FinSmallV1A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "40": {
+   "role": "fin (FinSmallV1B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "41": {
+   "role": "fin (FinSmallV1C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "42": {
+   "role": "fin (FinSmallV2A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "43": {
+   "role": "fin (FinSmallV2B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "44": {
+   "role": "fin (FinSmallV2C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "45": {
+   "role": "fin (FinSmallV3A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "46": {
+   "role": "fin (FinSmallV3B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "47": {
+   "role": "fin (FinSmallV3C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "48": {
+   "role": "fin (FinSmallV4A)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "49": {
+   "role": "fin (FinSmallV4B)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "50": {
+   "role": "fin (FinSmallV4C)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 0 (neck)": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2 (jaw)": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 3 (tail)": {
+   "radius_px": 220,
+   "sides": "both"
+  },
+  "Joint 3 - 4 (tail)": {
+   "radius_px": 220,
+   "sides": "both"
+  },
+  "Joint 4 - 5 (tail)": {
+   "radius_px": 220,
+   "sides": "both"
+  },
+  "Joint 5 - 6 (tail)": {
+   "radius_px": 220,
+   "sides": "both"
+  },
+  "Joint 6 - 7 (tail end)": {
+   "radius_px": 164,
+   "sides": "both"
+  },
+  "Joint 1 - 8 (Fin1)": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 8 - 9 (Fin1)": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 9 - 10 (Fin1)": {
+   "radius_px": 73,
+   "sides": "both"
+  },
+  "Joint 1 - 11 (Fin2)": {
+   "radius_px": 63,
+   "sides": "child"
+  },
+  "Joint 11 - 12 (Fin2)": {
+   "radius_px": 63,
+   "sides": "both"
+  },
+  "Joint 12 - 13 (Fin2)": {
+   "radius_px": 63,
+   "sides": "both"
+  },
+  "Joint 0 - 14 (SmallFin1)": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 15 (SmallFin1)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 15 - 16 (SmallFin1)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 1 - 17 (SmallFin2)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 17 - 18 (SmallFin2)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 18 - 19 (SmallFin2)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint01 - 20 (SmallFin3)": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 20 - 21 (SmallFin3)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 21 - 22 (SmallFin3)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 0 - 23 (SmallFin4)": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 23 - 24 (SmallFin4)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 24 - 25 (SmallFin4)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 0 - 26 (SmallFin5)": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 26 - 27 (SmallFin5)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 27 - 28 (SmallFin5)": {
+   "radius_px": 33,
+   "sides": "both"
+  },
+  "Joint 1 - 29 (Fin3)": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 29 - 30 (Fin3)": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 30 - 31 (Fin3)": {
+   "radius_px": 73,
+   "sides": "both"
+  },
+  "Joint 1 - 32 (Fin4)": {
+   "radius_px": 63,
+   "sides": "child"
+  },
+  "Joint 32 - 33 (Fin4)": {
+   "radius_px": 63,
+   "sides": "both"
+  },
+  "Joint 33 - 34 (Fin4)": {
+   "radius_px": 63,
+   "sides": "both"
+  },
+  "Joint 4 - 35 (Fin5)": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 35 - 36 (Fin5)": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 36 - 37 (Fin5)": {
+   "radius_px": 73,
+   "sides": "both"
+  },
+  "Joint 0 - 39": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 39 - 40": {
+   "radius_px": 40,
+   "sides": "both"
+  },
+  "Joint 40 - 41": {
+   "radius_px": 40,
+   "sides": "both"
+  },
+  "Joint 0 - 42": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 42 - 43": {
+   "radius_px": 41,
+   "sides": "both"
+  },
+  "Joint 43 - 44": {
+   "radius_px": 41,
+   "sides": "both"
+  },
+  "Joint 0 - 45": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 45 - 46": {
+   "radius_px": 41,
+   "sides": "both"
+  },
+  "Joint 46 - 47": {
+   "radius_px": 41,
+   "sides": "both"
+  },
+  "Joint 0 - 48": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 48 - 49": {
+   "radius_px": 41,
+   "sides": "both"
+  },
+  "Joint 49 - 50": {
+   "radius_px": 41,
+   "sides": "both"
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "species": "Huskcontainer",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and HuskcontainerDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.004686,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Head): a briefcase, so much thinner than it is tall",
+   "width_ratio": 0.38,
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "tentacle (Tentacle1a)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 0
+  },
+  "2": {
+   "role": "tentacle (Tentacle1b)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 0
+  },
+  "3": {
+   "role": "tentacle (Tentacle2a)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 28
+  },
+  "4": {
+   "role": "tentacle (Tentacle2b)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 28
+  },
+  "5": {
+   "role": "tentacle (Tentacle2a)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -28
+  },
+  "6": {
+   "role": "tentacle (Tentacle2b)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -28
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Tentacle1a": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Tentacle1b": {
+   "radius_px": 10,
+   "sides": "both"
+  },
+  "Tentacle2a": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Tentacle2b": {
+   "radius_px": 10,
+   "sides": "both"
+  },
+  "Tentacle3a": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Tentacle3b": {
+   "radius_px": 10,
+   "sides": "both"
+  }
+ }
+}

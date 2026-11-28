@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Read by the game's plugin loader (Barotrauma 1.15+). Client-only, so it is not synced in multiplayer. -->
+<PluginInfo>
+  <MainAssemblyInfo AssemblyPath="%ModDir%/bin/Client/Windows/BarotraumaAutoPlay.dll" Targets="Client" Platforms="Windows" />
+</PluginInfo>

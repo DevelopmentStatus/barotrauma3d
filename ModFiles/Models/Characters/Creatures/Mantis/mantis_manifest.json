@@ -1,0 +1,1654 @@
+{
+ "species": "Mantis",
+ "ragdoll_xml": "Content/Characters/Mantis/Ragdolls/MantisDefaultRagdoll.xml",
+ "texture": "Content/Characters/Mantis/mantis.png",
+ "texture_size": [
+  1024,
+  512
+ ],
+ "texture_scale": 0.5,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.005,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso",
+   "bone": "L0_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 40.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    504,
+    8,
+    198,
+    134
+   ],
+   "origin_px": [
+    95.91612228,
+    52.4264481
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso.png",
+   "opaque_px": 20243
+  },
+  {
+   "id": 1,
+   "name": "Tail Start",
+   "bone": "L1_TailStart",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 60.29999,
+   "height": 53.099995,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.021,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    370,
+    8,
+    126,
+    110
+   ],
+   "origin_px": [
+    59.141174400000004,
+    38.087854199999995
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    -121.718496,
+    -7.999746999999999
+   ],
+   "pivot_px": [
+    -72.74664,
+    -15.477144
+   ],
+   "segment_png": "references/segments/L1_TailStart.png",
+   "opaque_px": 10248
+  },
+  {
+   "id": 2,
+   "name": "Tail Middle",
+   "bone": "L2_TailMiddle",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 52.0,
+   "height": 32.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.022,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    209,
+    8,
+    152,
+    116
+   ],
+   "origin_px": [
+    94.00459760000001,
+    35.61191532
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    -203.8527,
+    -13.4334852
+   ],
+   "pivot_px": [
+    -158.207658,
+    -1.0435801999999992
+   ],
+   "segment_png": "references/segments/L2_TailMiddle.png",
+   "opaque_px": 9366
+  },
+  {
+   "id": 3,
+   "name": "Tail End",
+   "bone": "L3_TailEnd",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 20.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.023,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    8,
+    8,
+    191,
+    84
+   ],
+   "origin_px": [
+    124.41696069999999,
+    29.32713
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 3",
+   "rest_centre_px": [
+    -288.48139000000003,
+    -13.95175222
+   ],
+   "pivot_px": [
+    -235.41722200000004,
+    -13.605343099999999
+   ],
+   "segment_png": "references/segments/L3_TailEnd.png",
+   "opaque_px": 6595
+  },
+  {
+   "id": 4,
+   "name": "UpperArmRight",
+   "bone": "L4_UpperArmRight",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 56.699997,
+   "height": 19.8,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.012,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    272,
+    150,
+    122,
+    40
+   ],
+   "origin_px": [
+    58.57509506,
+    20.956232
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 4",
+   "rest_centre_px": [
+    113.58314200000001,
+    -68.2586406
+   ],
+   "pivot_px": [
+    59.85777000000001,
+    -62.022136
+   ],
+   "segment_png": "references/segments/L4_UpperArmRight.png",
+   "opaque_px": 3213
+  },
+  {
+   "id": 5,
+   "name": "LowerArmRight",
+   "bone": "L5_LowerArmRight",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 61.199997,
+   "height": 18.9,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.011,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    402,
+    150,
+    130,
+    46
+   ],
+   "origin_px": [
+    66.4156545,
+    21.3258829
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 5",
+   "rest_centre_px": [
+    223.78243600000002,
+    -72.07197520000001
+   ],
+   "pivot_px": [
+    165.683048,
+    -63.45198860000001
+   ],
+   "segment_png": "references/segments/L5_LowerArmRight.png",
+   "opaque_px": 3293
+  },
+  {
+   "id": 6,
+   "name": "ClawRight",
+   "bone": "L6_ClawRight",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 67.49999,
+   "height": 22.5,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.01,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    540,
+    150,
+    148,
+    48
+   ],
+   "origin_px": [
+    70.68904464,
+    22.24584672
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6",
+   "rest_centre_px": [
+    344.038696,
+    -60.44477460000001
+   ],
+   "pivot_px": [
+    283.063358,
+    -71.33030980000001
+   ],
+   "segment_png": "references/segments/L6_ClawRight.png",
+   "opaque_px": 2940
+  },
+  {
+   "id": 7,
+   "name": "UpperLegFrontLeft",
+   "bone": "L7_UpperLegFrontLeft",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 19.8,
+   "height": 58.499996,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.313,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    224,
+    132,
+    40,
+    126
+   ],
+   "origin_px": [
+    16.7548168,
+    63.59570784
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 7",
+   "rest_centre_px": [
+    30.219700539999998,
+    -114.28680399999999
+   ],
+   "pivot_px": [
+    29.551326,
+    -61.31045199999999
+   ],
+   "segment_png": "references/segments/L7_UpperLegFrontLeft.png",
+   "opaque_px": 3512
+  },
+  {
+   "id": 8,
+   "name": "LowerLegFrontLeft",
+   "bone": "L8_LowerLegFrontLeft",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 70.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.314,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    226,
+    266,
+    38,
+    168
+   ],
+   "origin_px": [
+    24.19003734,
+    75.24284376
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 8",
+   "rest_centre_px": [
+    33.525975939999995,
+    -229.574664
+   ],
+   "pivot_px": [
+    22.831586539999996,
+    -168.764678
+   ],
+   "segment_png": "references/segments/L8_LowerLegFrontLeft.png",
+   "opaque_px": 2982
+  },
+  {
+   "id": 9,
+   "name": "UpperLegBackLeft",
+   "bone": "L9_UpperLegBackLeft",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 35.999996,
+   "height": 60.29999,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.315,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    92,
+    101,
+    76,
+    129
+   ],
+   "origin_px": [
+    49.1827236,
+    72.6168864
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 9",
+   "rest_centre_px": [
+    -46.7198844,
+    -114.886504
+   ],
+   "pivot_px": [
+    -52.306808,
+    -48.614624000000006
+   ],
+   "segment_png": "references/segments/L9_UpperLegBackLeft.png",
+   "opaque_px": 5548
+  },
+  {
+   "id": 10,
+   "name": "LowerLegBackLeft",
+   "bone": "L10_LowerLegBackLeft",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 102.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.316,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    92,
+    238,
+    76,
+    220
+   ],
+   "origin_px": [
+    43.79941788,
+    101.751298
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 10",
+   "rest_centre_px": [
+    -69.4489516,
+    -248.674198
+   ],
+   "pivot_px": [
+    -56.2526336,
+    -157.272578
+   ],
+   "segment_png": "references/segments/L10_LowerLegBackLeft.png",
+   "opaque_px": 6320
+  },
+  {
+   "id": 11,
+   "name": "UpperLegFrontRight",
+   "bone": "L11_UpperLegFrontRight",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 63.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.009,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    176,
+    132,
+    40,
+    126
+   ],
+   "origin_px": [
+    9.8278464,
+    60.29838738
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 11",
+   "rest_centre_px": [
+    32.0952156,
+    -118.341336
+   ],
+   "pivot_px": [
+    39.10933,
+    -66.947846
+   ],
+   "segment_png": "references/segments/L11_UpperLegFrontRight.png",
+   "opaque_px": 3512
+  },
+  {
+   "id": 12,
+   "name": "LowerLegFrontRight",
+   "bone": "L12_LowerLegFrontRight",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 70.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.009,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    178,
+    266,
+    38,
+    168
+   ],
+   "origin_px": [
+    19.5370312,
+    78.10451376
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 12",
+   "rest_centre_px": [
+    36.949034940000004,
+    -234.27975999999998
+   ],
+   "pivot_px": [
+    32.19611374,
+    -173.131296
+   ],
+   "segment_png": "references/segments/L12_LowerLegFrontRight.png",
+   "opaque_px": 2982
+  },
+  {
+   "id": 13,
+   "name": "UpperLegBackRight",
+   "bone": "L13_UpperLegBackRight",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 34.199997,
+   "height": 60.29999,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.012,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    8,
+    101,
+    76,
+    129
+   ],
+   "origin_px": [
+    37.627907040000004,
+    54.91558122
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 13",
+   "rest_centre_px": [
+    -56.7802748,
+    -98.72775
+   ],
+   "pivot_px": [
+    -49.866268,
+    -54.77789
+   ],
+   "segment_png": "references/segments/L13_UpperLegBackRight.png",
+   "opaque_px": 5548
+  },
+  {
+   "id": 14,
+   "name": "LowerLegBackRight",
+   "bone": "L14_LowerLegBackRight",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 102.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.011,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    8,
+    238,
+    76,
+    220
+   ],
+   "origin_px": [
+    34.47300568,
+    91.72757440000001
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 13,
+   "parent_joint": "Joint 13 - 14",
+   "rest_centre_px": [
+    -82.21758952,
+    -250.991216
+   ],
+   "pivot_px": [
+    -56.41563552000001,
+    -166.177366
+   ],
+   "segment_png": "references/segments/L14_LowerLegBackRight.png",
+   "opaque_px": 6320
+  },
+  {
+   "id": 15,
+   "name": "Camouflage 1",
+   "bone": "L15_Camouflage1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 50.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    284,
+    262,
+    418,
+    200
+   ],
+   "origin_px": [
+    219.70850374,
+    109.04453999999998
+   ],
+   "children_tags": [
+    "StatusEffect"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 15 - 0",
+   "rest_centre_px": [
+    3.2871634000000007,
+    21.633536
+   ],
+   "pivot_px": [
+    -13.4759006,
+    -15.909959999999998
+   ],
+   "segment_png": "references/segments/L15_Camouflage1.png",
+   "opaque_px": 31520
+  },
+  {
+   "id": 16,
+   "name": "Camouflage 2",
+   "bone": "L16_Camouflage2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 28.8,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    710,
+    116,
+    166,
+    128
+   ],
+   "origin_px": [
+    84.48634242,
+    62.61085184
+   ],
+   "children_tags": [
+    "StatusEffect"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 16 - 2",
+   "rest_centre_px": [
+    -206.227439,
+    8.3875544
+   ],
+   "pivot_px": [
+    -206.6108346,
+    -9.1353356
+   ],
+   "segment_png": "references/segments/L16_Camouflage2.png",
+   "opaque_px": 8849
+  },
+  {
+   "id": 17,
+   "name": "Camouflage 3",
+   "bone": "L17_Camouflage3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 15.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    710,
+    252,
+    166,
+    132
+   ],
+   "origin_px": [
+    75.30414040000001,
+    66.9478128
+   ],
+   "children_tags": [
+    "StatusEffect"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 17 - 3",
+   "rest_centre_px": [
+    -298.1828904,
+    8.616708580000001
+   ],
+   "pivot_px": [
+    -284.720594,
+    -5.061411419999999
+   ],
+   "segment_png": "references/segments/L17_Camouflage3.png",
+   "opaque_px": 8317
+  },
+  {
+   "id": 18,
+   "name": "Head",
+   "bone": "L18_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 15.0,
+   "width": 20.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.025,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    714,
+    11,
+    151,
+    78
+   ],
+   "origin_px": [
+    53.9607258,
+    30.3079101
+   ],
+   "children_tags": [
+    "StatusEffect"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 18 - 0",
+   "rest_centre_px": [
+    123.445468,
+    -28.02550796
+   ],
+   "pivot_px": [
+    79.720664,
+    -27.367856
+   ],
+   "segment_png": "references/segments/L18_Head.png",
+   "opaque_px": 6115
+  },
+  {
+   "id": 19,
+   "name": "UpperArmLeft 19",
+   "bone": "L19_UpperArmLeft19",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 56.699997,
+   "height": 19.8,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.212,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    272,
+    198,
+    122,
+    40
+   ],
+   "origin_px": [
+    61.0,
+    20.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 19",
+   "rest_centre_px": [
+    127.962106,
+    -61.727715
+   ],
+   "pivot_px": [
+    75.18451,
+    -54.136848
+   ],
+   "segment_png": "references/segments/L19_UpperArmLeft19.png",
+   "opaque_px": 3213
+  },
+  {
+   "id": 20,
+   "name": "LowerArmLeft",
+   "bone": "L20_LowerArmLeft",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 59.399998,
+   "height": 18.9,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.213,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    402,
+    204,
+    130,
+    46
+   ],
+   "origin_px": [
+    65.0,
+    23.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 19,
+   "parent_joint": "Joint 19 - 20",
+   "rest_centre_px": [
+    230.16210600000002,
+    -60.207715
+   ],
+   "pivot_px": [
+    180.20210600000001,
+    -54.907715
+   ],
+   "segment_png": "references/segments/L20_LowerArmLeft.png",
+   "opaque_px": 3293
+  },
+  {
+   "id": 21,
+   "name": "ClawLeft",
+   "bone": "L21_ClawLeft",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 63.0,
+   "height": 15.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.214,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    540,
+    206,
+    148,
+    48
+   ],
+   "origin_px": [
+    74.0,
+    24.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 20,
+   "parent_joint": "Joint 20 - 21",
+   "rest_centre_px": [
+    347.358376,
+    -57.593586020000004
+   ],
+   "pivot_px": [
+    282.72927200000004,
+    -60.45866402
+   ],
+   "segment_png": "references/segments/L21_ClawLeft.png",
+   "opaque_px": 2942
+  },
+  {
+   "id": 22,
+   "name": "UpperLegMiddleLeft",
+   "bone": "L22_UpperLegMiddleLeft",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 19.8,
+   "height": 58.499996,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.315,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    224,
+    132,
+    40,
+    126
+   ],
+   "origin_px": [
+    16.7548168,
+    63.59570784
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 22",
+   "rest_centre_px": [
+    -33.86300146,
+    -107.484126
+   ],
+   "pivot_px": [
+    -34.531376,
+    -54.507774000000005
+   ],
+   "segment_png": "references/segments/L22_UpperLegMiddleLeft.png",
+   "opaque_px": 3512
+  },
+  {
+   "id": 23,
+   "name": "LowerLegMiddleLeft",
+   "bone": "L23_LowerLegMiddleLeft",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 70.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.316,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    226,
+    266,
+    38,
+    168
+   ],
+   "origin_px": [
+    24.19003734,
+    75.24284376
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 22,
+   "parent_joint": "Joint 22 - 23",
+   "rest_centre_px": [
+    -19.301935460000003,
+    -212.29461999999998
+   ],
+   "pivot_px": [
+    -41.25111546,
+    -161.962
+   ],
+   "segment_png": "references/segments/L23_LowerLegMiddleLeft.png",
+   "opaque_px": 2982
+  },
+  {
+   "id": 24,
+   "name": "UpperLegMiddleRight",
+   "bone": "L24_UpperLegMiddleRight",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 63.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.006,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    176,
+    132,
+    40,
+    126
+   ],
+   "origin_px": [
+    9.8278464,
+    60.29838738
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 24",
+   "rest_centre_px": [
+    -37.5233912,
+    -112.31538
+   ],
+   "pivot_px": [
+    -29.42915,
+    -62.664730000000006
+   ],
+   "segment_png": "references/segments/L24_UpperLegMiddleRight.png",
+   "opaque_px": 3512
+  },
+  {
+   "id": 25,
+   "name": "LowerLegMiddleRight",
+   "bone": "L25_LowerLegMiddleRight",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 70.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.005,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    178,
+    266,
+    38,
+    168
+   ],
+   "origin_px": [
+    19.5370312,
+    78.10451376
+   ],
+   "children_tags": [
+    "sound"
+   ],
+   "in_rig": true,
+   "parent": 24,
+   "parent_joint": "Joint 24 - 25",
+   "rest_centre_px": [
+    -22.0269226,
+    -231.492846
+   ],
+   "pivot_px": [
+    -29.661324,
+    -165.57464599999997
+   ],
+   "segment_png": "references/segments/L25_LowerLegMiddleRight.png",
+   "opaque_px": 2982
+  },
+  {
+   "id": 26,
+   "name": "Structure Attack",
+   "bone": "L26_StructureAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 5.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Mantis/mantis.png",
+   "rect": [
+    928,
+    50,
+    20,
+    20
+   ],
+   "origin_px": [
+    10.0,
+    10.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L26_StructureAttack.png",
+   "opaque_px": 0
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -72.74664,
+    -15.477144
+   ],
+   "limb2_anchor_px": [
+    48.971856,
+    -7.477397
+   ],
+   "lower_limit_deg": 4.999999,
+   "upper_limit_deg": 24.999994,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -36.489162,
+    6.9561668
+   ],
+   "limb2_anchor_px": [
+    45.645042,
+    12.389905
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 26.000004,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 3",
+   "limb1": 2,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -31.564522,
+    -0.1718579
+   ],
+   "limb2_anchor_px": [
+    53.064168,
+    0.34640912
+   ],
+   "lower_limit_deg": 4.999999,
+   "upper_limit_deg": 26.999998,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 4",
+   "limb1": 0,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    59.85777,
+    -62.022136
+   ],
+   "limb2_anchor_px": [
+    -53.725372,
+    6.2365046
+   ],
+   "lower_limit_deg": -91.0,
+   "upper_limit_deg": 9.000004,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 5",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    52.099906,
+    4.806652
+   ],
+   "limb2_anchor_px": [
+    -58.099388,
+    8.6199866
+   ],
+   "lower_limit_deg": 61.99999,
+   "upper_limit_deg": 148.99998,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    59.280922,
+    0.7416654
+   ],
+   "limb2_anchor_px": [
+    -60.975338,
+    -10.8855352
+   ],
+   "lower_limit_deg": -156.0,
+   "upper_limit_deg": -60.999996,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 7",
+   "limb1": 0,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    29.551326,
+    -61.310452
+   ],
+   "limb2_anchor_px": [
+    -0.66837454,
+    52.976352
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 7 - 8",
+   "limb1": 7,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -7.388114,
+    -54.477874
+   ],
+   "limb2_anchor_px": [
+    -10.6943894,
+    60.809986
+   ],
+   "lower_limit_deg": -190.0,
+   "upper_limit_deg": -30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 9",
+   "limb1": 0,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -52.306808,
+    -48.614624
+   ],
+   "limb2_anchor_px": [
+    -5.5869236,
+    66.27188
+   ],
+   "lower_limit_deg": -160.0,
+   "upper_limit_deg": 31.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 9 - 10",
+   "limb1": 9,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -9.5327492,
+    -42.386074
+   ],
+   "limb2_anchor_px": [
+    13.196318,
+    91.40162
+   ],
+   "lower_limit_deg": 7.0,
+   "upper_limit_deg": 127.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 11",
+   "limb1": 0,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    39.10933,
+    -66.947846
+   ],
+   "limb2_anchor_px": [
+    7.0141144,
+    51.39349
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 11 - 12",
+   "limb1": 11,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    0.10089814,
+    -54.78996
+   ],
+   "limb2_anchor_px": [
+    -4.7529212,
+    61.148464
+   ],
+   "lower_limit_deg": -190.0,
+   "upper_limit_deg": -30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 13",
+   "limb1": 0,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    -49.866268,
+    -54.77789
+   ],
+   "limb2_anchor_px": [
+    6.9140068,
+    43.94986
+   ],
+   "lower_limit_deg": -160.0,
+   "upper_limit_deg": 31.000002,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 13 - 14",
+   "limb1": 13,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    0.36463928,
+    -67.449616
+   ],
+   "limb2_anchor_px": [
+    25.801954,
+    84.81385
+   ],
+   "lower_limit_deg": 7.0000014,
+   "upper_limit_deg": 127.00001,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 15 - 0",
+   "limb1": 15,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    -16.763064,
+    -37.543496
+   ],
+   "limb2_anchor_px": [
+    -13.4759006,
+    -15.90996
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 16 - 2",
+   "limb1": 16,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -0.3833956,
+    -17.52289
+   ],
+   "limb2_anchor_px": [
+    -2.7581346,
+    4.2981496
+   ],
+   "lower_limit_deg": -18.000008,
+   "upper_limit_deg": 36.999996,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 17 - 3",
+   "limb1": 17,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    13.4622964,
+    -13.67812
+   ],
+   "limb2_anchor_px": [
+    3.760796,
+    8.8903408
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 18 - 0",
+   "limb1": 18,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    -43.724804,
+    0.65765196
+   ],
+   "limb2_anchor_px": [
+    79.720664,
+    -27.367856
+   ],
+   "lower_limit_deg": -43.999996,
+   "upper_limit_deg": 25.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 19",
+   "limb1": 0,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    75.18451,
+    -54.136848
+   ],
+   "limb2_anchor_px": [
+    -52.777596,
+    7.590867
+   ],
+   "lower_limit_deg": -91.0,
+   "upper_limit_deg": 9.999998,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 19 - 20",
+   "limb1": 19,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    52.24,
+    6.82
+   ],
+   "limb2_anchor_px": [
+    -49.96,
+    5.3
+   ],
+   "lower_limit_deg": 62.0,
+   "upper_limit_deg": 149.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 20 - 21",
+   "limb1": 20,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    52.567166,
+    -0.25094902
+   ],
+   "limb2_anchor_px": [
+    -64.629104,
+    -2.865078
+   ],
+   "lower_limit_deg": -156.0,
+   "upper_limit_deg": -61.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 22",
+   "limb1": 0,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    -34.531376,
+    -54.507774
+   ],
+   "limb2_anchor_px": [
+    -0.66837454,
+    52.976352
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 22 - 23",
+   "limb1": 22,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    -7.388114,
+    -54.477874
+   ],
+   "limb2_anchor_px": [
+    -21.94918,
+    50.33262
+   ],
+   "lower_limit_deg": -190.0,
+   "upper_limit_deg": -30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 24",
+   "limb1": 0,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    -29.42915,
+    -62.66473
+   ],
+   "limb2_anchor_px": [
+    8.0942412,
+    49.65065
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 24 - 25",
+   "limb1": 24,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    7.8620672,
+    -53.259266
+   ],
+   "limb2_anchor_px": [
+    -7.6344014,
+    65.9182
+   ],
+   "lower_limit_deg": -190.0,
+   "upper_limit_deg": -30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 21 - 26",
+   "limb1": 21,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": false,
+   "can_be_severed": false,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -452.89835070000004,
+  "max_y_px": 170.67807599999998,
+  "width": 915,
+  "height": 590
+ }
+}

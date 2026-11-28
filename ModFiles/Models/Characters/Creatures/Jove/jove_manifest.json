@@ -1,0 +1,2131 @@
+{
+ "species": "Jove",
+ "ragdoll_xml": "Content/Characters/Jove/Ragdolls/JoveDefaultRagdoll.xml",
+ "texture": "Content/Characters/Jove/Jove.png",
+ "texture_size": [
+  2048,
+  2048
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Jove/Jove.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "CenterPoint",
+   "bone": "L0_CenterPoint",
+   "type": "Waist",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 134.0,
+   "height": 102.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    1343,
+    1940,
+    134,
+    102
+   ],
+   "origin_px": [
+    63.12682916,
+    58.0487814
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_CenterPoint.png",
+   "opaque_px": 0
+  },
+  {
+   "id": 1,
+   "name": "Torso",
+   "bone": "L1_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 400.0,
+   "height": 1300.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    1487,
+    532,
+    560,
+    1518
+   ],
+   "origin_px": [
+    336.0,
+    759.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Root-Torso",
+   "rest_centre_px": [
+    -226.25322,
+    -77.89179
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L1_Torso.png",
+   "opaque_px": 663453
+  },
+  {
+   "id": 2,
+   "name": "Head",
+   "bone": "L2_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 200.0,
+   "width": 800.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    951,
+    0,
+    1099,
+    546
+   ],
+   "origin_px": [
+    549.5,
+    273.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    -550.6423599999999,
+    942.3049699999999
+   ],
+   "pivot_px": [
+    -10.209659999999985,
+    686.9824099999998
+   ],
+   "segment_png": "references/segments/L2_Head.png",
+   "opaque_px": 275981
+  },
+  {
+   "id": 3,
+   "name": "TorsoMirrored",
+   "bone": "L3_TorsoMirrored",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 400.0,
+   "height": 1300.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    1487,
+    532,
+    560,
+    1518
+   ],
+   "origin_px": [
+    224.0,
+    759.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Torso",
+   "rest_centre_px": [
+    208.89283,
+    -78.68897999999999
+   ],
+   "pivot_px": [
+    -1.9782199999999932,
+    -231.64553999999998
+   ],
+   "segment_png": "references/segments/L3_TorsoMirrored.png",
+   "opaque_px": 663453
+  },
+  {
+   "id": 4,
+   "name": "HeadMirrored",
+   "bone": "L4_HeadMirrored",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 200.0,
+   "width": 800.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    951,
+    0,
+    1099,
+    541
+   ],
+   "origin_px": [
+    550.2490783999999,
+    270.56326454
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Head",
+   "rest_centre_px": [
+    530.79524,
+    942.3049699999999
+   ],
+   "pivot_px": [
+    -3.52875999999992,
+    942.3049699999999
+   ],
+   "segment_png": "references/segments/L4_HeadMirrored.png",
+   "opaque_px": 273681
+  },
+  {
+   "id": 5,
+   "name": "UpperArm",
+   "bone": "L5_UpperArm",
+   "type": "RightArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 250.0,
+   "height": 904.5,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    0,
+    300,
+    458,
+    1005
+   ],
+   "origin_px": [
+    229.12666906,
+    501.0122583
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 5",
+   "rest_centre_px": [
+    -484.77782,
+    60.00122999999999
+   ],
+   "pivot_px": [
+    -484.77782,
+    305.89315
+   ],
+   "segment_png": "references/segments/L5_UpperArm.png",
+   "opaque_px": 257143
+  },
+  {
+   "id": 6,
+   "name": "LowerArm",
+   "bone": "L6_LowerArm",
+   "type": "RightForearm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 850.0,
+   "height": 200.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    2,
+    1304,
+    914,
+    326
+   ],
+   "origin_px": [
+    457.0,
+    195.6
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6",
+   "rest_centre_px": [
+    -126.86351630000001,
+    -437.13310000000007
+   ],
+   "pivot_px": [
+    -478.8386463,
+    -362.03807000000006
+   ],
+   "segment_png": "references/segments/L6_LowerArm.png",
+   "opaque_px": 155226
+  },
+  {
+   "id": 7,
+   "name": "Hand",
+   "bone": "L7_Hand",
+   "type": "RightHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 500.0,
+   "height": 200.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    914,
+    1304,
+    570,
+    329
+   ],
+   "origin_px": [
+    285.0,
+    164.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7",
+   "rest_centre_px": [
+    557.6832137,
+    -572.9429900000001
+   ],
+   "pivot_px": [
+    302.7135437,
+    -480.5732700000001
+   ],
+   "segment_png": "references/segments/L7_Hand.png",
+   "opaque_px": 87860
+  },
+  {
+   "id": 8,
+   "name": "UpperArmMirrored",
+   "bone": "L8_UpperArmMirrored",
+   "type": "LeftArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 250.0,
+   "height": 904.5,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    0,
+    300,
+    458,
+    1005
+   ],
+   "origin_px": [
+    229.0,
+    502.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 8",
+   "rest_centre_px": [
+    459.00365493,
+    71.0418
+   ],
+   "pivot_px": [
+    458.95263,
+    314.09002
+   ],
+   "segment_png": "references/segments/L8_UpperArmMirrored.png",
+   "opaque_px": 257143
+  },
+  {
+   "id": 9,
+   "name": "LowerArmMirrored",
+   "bone": "L9_LowerArmMirrored",
+   "type": "LeftForearm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 850.0,
+   "height": 200.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    2,
+    1304,
+    914,
+    326
+   ],
+   "origin_px": [
+    457.0,
+    195.6
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 9",
+   "rest_centre_px": [
+    81.01102392999996,
+    -433.06922399999996
+   ],
+   "pivot_px": [
+    459.79652393,
+    -381.38797999999997
+   ],
+   "segment_png": "references/segments/L9_LowerArmMirrored.png",
+   "opaque_px": 155226
+  },
+  {
+   "id": 10,
+   "name": "HandMirrored",
+   "bone": "L10_HandMirrored",
+   "type": "LeftHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 500.0,
+   "height": 200.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    914,
+    1304,
+    570,
+    329
+   ],
+   "origin_px": [
+    285.0,
+    98.7
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 10",
+   "rest_centre_px": [
+    -601.01153607,
+    -505.62710699999997
+   ],
+   "pivot_px": [
+    -351.27843607,
+    -423.448627
+   ],
+   "segment_png": "references/segments/L10_HandMirrored.png",
+   "opaque_px": 87860
+  },
+  {
+   "id": 11,
+   "name": "UpperLeg",
+   "bone": "L11_UpperLeg",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 1000.0,
+   "height": 400.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.491,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    755,
+    1016,
+    551
+   ],
+   "origin_px": [
+    507.8395736,
+    275.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 11",
+   "rest_centre_px": [
+    -496.08065999999997,
+    -561.730778
+   ],
+   "pivot_px": [
+    -106.56203999999997,
+    -535.46583
+   ],
+   "segment_png": "references/segments/L11_UpperLeg.png",
+   "opaque_px": 414604
+  },
+  {
+   "id": 12,
+   "name": "LowerLeg",
+   "bone": "L12_LowerLeg",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 1300.0,
+   "height": 150.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.49,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    2,
+    1628,
+    1477,
+    420
+   ],
+   "origin_px": [
+    739.4344979000001,
+    212.05989
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 12",
+   "rest_centre_px": [
+    -298.64217999999994,
+    -549.046611
+   ],
+   "pivot_px": [
+    -946.6598799999999,
+    -498.942458
+   ],
+   "segment_png": "references/segments/L12_LowerLeg.png",
+   "opaque_px": 322529
+  },
+  {
+   "id": 13,
+   "name": "UpperLegMirrored",
+   "bone": "L13_UpperLegMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 1000.0,
+   "height": 400.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.491,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    755,
+    1016,
+    551
+   ],
+   "origin_px": [
+    508.0,
+    275.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 13",
+   "rest_centre_px": [
+    490.69728,
+    -560.151873
+   ],
+   "pivot_px": [
+    34.52168,
+    -564.18922
+   ],
+   "segment_png": "references/segments/L13_UpperLegMirrored.png",
+   "opaque_px": 414604
+  },
+  {
+   "id": 14,
+   "name": "LowerLegMirrored",
+   "bone": "L14_LowerLegMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 1300.0,
+   "height": 150.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.49,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    2,
+    1628,
+    1477,
+    420
+   ],
+   "origin_px": [
+    738.5,
+    168.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 13,
+   "parent_joint": "Joint 13 - 14",
+   "rest_centre_px": [
+    383.91763000000003,
+    -511.356377
+   ],
+   "pivot_px": [
+    971.25133,
+    -570.692447
+   ],
+   "segment_png": "references/segments/L14_LowerLegMirrored.png",
+   "opaque_px": 322529
+  },
+  {
+   "id": 15,
+   "name": "Chin",
+   "bone": "L15_Chin",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 606.0,
+   "height": 150.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    734,
+    544,
+    606,
+    212
+   ],
+   "origin_px": [
+    303.0,
+    106.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 15",
+   "rest_centre_px": [
+    9.390948500000082,
+    780.7777599999998
+   ],
+   "pivot_px": [
+    4.440890000000082,
+    767.6679599999999
+   ],
+   "segment_png": "references/segments/L15_Chin.png",
+   "opaque_px": 54820
+  },
+  {
+   "id": 16,
+   "name": "EyeLipUpper",
+   "bone": "L16_EyeLipUpper",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    545,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    63.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 16",
+   "rest_centre_px": [
+    -133.47046,
+    255.41985999999997
+   ],
+   "pivot_px": [
+    -133.47046,
+    255.41985999999997
+   ],
+   "segment_png": "references/segments/L16_EyeLipUpper.png",
+   "opaque_px": 18679
+  },
+  {
+   "id": 17,
+   "name": "EyeLipLower",
+   "bone": "L17_EyeLipLower",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    458,
+    650,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    42.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 17",
+   "rest_centre_px": [
+    -131.143586,
+    110.38510000000001
+   ],
+   "pivot_px": [
+    -131.143586,
+    110.38510000000001
+   ],
+   "segment_png": "references/segments/L17_EyeLipLower.png",
+   "opaque_px": 18870
+  },
+  {
+   "id": 18,
+   "name": "EyeballBottom",
+   "bone": "L18_EyeballBottom",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    702,
+    298,
+    247,
+    248
+   ],
+   "origin_px": [
+    123.5,
+    124.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 18",
+   "rest_centre_px": [
+    -128.37498499999998,
+    186.60213999999996
+   ],
+   "pivot_px": [
+    -128.37498499999998,
+    186.60213999999996
+   ],
+   "segment_png": "references/segments/L18_EyeballBottom.png",
+   "opaque_px": 45379
+  },
+  {
+   "id": 19,
+   "name": "EyeballBottomMirrored",
+   "bone": "L19_EyeballBottomMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    702,
+    298,
+    247,
+    248
+   ],
+   "origin_px": [
+    123.5,
+    124.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 19",
+   "rest_centre_px": [
+    109.75906,
+    190.60972
+   ],
+   "pivot_px": [
+    109.75906,
+    190.60972
+   ],
+   "segment_png": "references/segments/L19_EyeballBottomMirrored.png",
+   "opaque_px": 45379
+  },
+  {
+   "id": 20,
+   "name": "EyeballTop",
+   "bone": "L20_EyeballTop",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    702,
+    298,
+    247,
+    248
+   ],
+   "origin_px": [
+    123.5,
+    124.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 20",
+   "rest_centre_px": [
+    -143.79463999999996,
+    1063.1400449999999
+   ],
+   "pivot_px": [
+    -143.79463999999996,
+    1063.1400449999999
+   ],
+   "segment_png": "references/segments/L20_EyeballTop.png",
+   "opaque_px": 45379
+  },
+  {
+   "id": 21,
+   "name": "EyeballTopMirrored",
+   "bone": "L21_EyeballTopMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    702,
+    298,
+    247,
+    248
+   ],
+   "origin_px": [
+    123.5,
+    124.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 21",
+   "rest_centre_px": [
+    126.56534000000005,
+    1054.37844
+   ],
+   "pivot_px": [
+    126.56534000000005,
+    1054.37844
+   ],
+   "segment_png": "references/segments/L21_EyeballTopMirrored.png",
+   "opaque_px": 45379
+  },
+  {
+   "id": 22,
+   "name": "EyelipBottomUpperMirrored",
+   "bone": "L22_EyelipBottomUpperMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    545,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    63.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 22",
+   "rest_centre_px": [
+    111.82497999999998,
+    255.75430999999998
+   ],
+   "pivot_px": [
+    111.82497999999998,
+    255.75430999999998
+   ],
+   "segment_png": "references/segments/L22_EyelipBottomUpperMirrored.png",
+   "opaque_px": 18679
+  },
+  {
+   "id": 23,
+   "name": "EyelipBottomLowerMirrored",
+   "bone": "L23_EyelipBottomLowerMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    458,
+    650,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    42.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 23",
+   "rest_centre_px": [
+    115.71266000000003,
+    107.68443
+   ],
+   "pivot_px": [
+    115.71266000000003,
+    107.68443
+   ],
+   "segment_png": "references/segments/L23_EyelipBottomLowerMirrored.png",
+   "opaque_px": 18870
+  },
+  {
+   "id": 24,
+   "name": "EyeballMiddle",
+   "bone": "L24_EyeballMiddle",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.3,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    702,
+    298,
+    247,
+    248
+   ],
+   "origin_px": [
+    123.5,
+    124.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 24",
+   "rest_centre_px": [
+    -125.17757999999992,
+    920.1985599999999
+   ],
+   "pivot_px": [
+    -125.17757999999992,
+    920.1985599999999
+   ],
+   "segment_png": "references/segments/L24_EyeballMiddle.png",
+   "opaque_px": 45379
+  },
+  {
+   "id": 25,
+   "name": "EyeballMiddleMirrored",
+   "bone": "L25_EyeballMiddleMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.3,
+   "radius": 80.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    702,
+    298,
+    247,
+    248
+   ],
+   "origin_px": [
+    123.5,
+    124.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 25",
+   "rest_centre_px": [
+    105.84746000000001,
+    920.3512579999999
+   ],
+   "pivot_px": [
+    105.84746000000001,
+    920.3512579999999
+   ],
+   "segment_png": "references/segments/L25_EyeballMiddleMirrored.png",
+   "opaque_px": 45379
+  },
+  {
+   "id": 26,
+   "name": "EyelipMiddleUpper",
+   "bone": "L26_EyelipMiddleUpper",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 0.3,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    545,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    63.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 26",
+   "rest_centre_px": [
+    106.68964000000005,
+    940.6118482999999
+   ],
+   "pivot_px": [
+    106.68964000000005,
+    940.6118482999999
+   ],
+   "segment_png": "references/segments/L26_EyelipMiddleUpper.png",
+   "opaque_px": 18679
+  },
+  {
+   "id": 27,
+   "name": "EyelipMiddleLower",
+   "bone": "L27_EyelipMiddleLower",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 0.3,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    458,
+    650,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    42.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 27",
+   "rest_centre_px": [
+    107.02624000000003,
+    896.5491559999999
+   ],
+   "pivot_px": [
+    107.02624000000003,
+    896.5491559999999
+   ],
+   "segment_png": "references/segments/L27_EyelipMiddleLower.png",
+   "opaque_px": 18870
+  },
+  {
+   "id": 28,
+   "name": "EyelipTopUpper",
+   "bone": "L28_EyelipTopUpper",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    545,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    63.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 28",
+   "rest_centre_px": [
+    -139.92368999999997,
+    1091.3178699999999
+   ],
+   "pivot_px": [
+    -139.92368999999997,
+    1091.3178699999999
+   ],
+   "segment_png": "references/segments/L28_EyelipTopUpper.png",
+   "opaque_px": 18679
+  },
+  {
+   "id": 29,
+   "name": "EyelipTopLower",
+   "bone": "L29_EyelipTopLower",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    458,
+    650,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    42.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 29",
+   "rest_centre_px": [
+    -146.21561999999994,
+    1021.4262399999999
+   ],
+   "pivot_px": [
+    -146.21561999999994,
+    1021.4262399999999
+   ],
+   "segment_png": "references/segments/L29_EyelipTopLower.png",
+   "opaque_px": 18870
+  },
+  {
+   "id": 30,
+   "name": "EyelipMiddleUpperMirrored",
+   "bone": "L30_EyelipMiddleUpperMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.3,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    545,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    63.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 30",
+   "rest_centre_px": [
+    -121.01827999999995,
+    943.4526900999999
+   ],
+   "pivot_px": [
+    -121.01827999999995,
+    943.4526900999999
+   ],
+   "segment_png": "references/segments/L30_EyelipMiddleUpperMirrored.png",
+   "opaque_px": 18679
+  },
+  {
+   "id": 31,
+   "name": "EyelipMiddleLowerMirrored",
+   "bone": "L31_EyelipMiddleLowerMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.3,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    458,
+    650,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    42.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 31",
+   "rest_centre_px": [
+    -126.31679999999994,
+    899.7375259999999
+   ],
+   "pivot_px": [
+    -126.31679999999994,
+    899.7375259999999
+   ],
+   "segment_png": "references/segments/L31_EyelipMiddleLowerMirrored.png",
+   "opaque_px": 18870
+  },
+  {
+   "id": 32,
+   "name": "EyelipTopUpperMirrored",
+   "bone": "L32_EyelipTopUpperMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    457,
+    545,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    63.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 32",
+   "rest_centre_px": [
+    115.16862000000003,
+    1089.05037
+   ],
+   "pivot_px": [
+    115.16862000000003,
+    1089.05037
+   ],
+   "segment_png": "references/segments/L32_EyelipTopUpperMirrored.png",
+   "opaque_px": 18679
+  },
+  {
+   "id": 33,
+   "name": "EyelipTopLowerMirrored",
+   "bone": "L33_EyelipTopLowerMirrored",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    458,
+    650,
+    277,
+    105
+   ],
+   "origin_px": [
+    138.5,
+    42.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 33",
+   "rest_centre_px": [
+    133.93919000000005,
+    1017.9615099999999
+   ],
+   "pivot_px": [
+    133.93919000000005,
+    1017.9615099999999
+   ],
+   "segment_png": "references/segments/L33_EyelipTopLowerMirrored.png",
+   "opaque_px": 18870
+  },
+  {
+   "id": 34,
+   "name": "Shield",
+   "bone": "L34_Shield",
+   "type": "Jaw",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": true,
+   "mirror_v": false,
+   "scale": 20.0,
+   "radius": 95.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Jove/Jove.png",
+   "rect": [
+    2048,
+    2048,
+    212,
+    206
+   ],
+   "origin_px": [
+    106.0,
+    103.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier",
+    "decorativesprite",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Root-Shield",
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L34_Shield.png",
+   "opaque_px": 0
+  }
+ ],
+ "joints": [
+  {
+   "name": "Root-Torso",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    226.25322,
+    77.89179
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    216.04356,
+    764.8742
+   ],
+   "limb2_anchor_px": [
+    540.4327,
+    -255.32256
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Torso",
+   "limb1": 3,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -210.87105,
+    -152.95656
+   ],
+   "limb2_anchor_px": [
+    224.275,
+    -153.75375
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Head",
+   "limb1": 4,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -534.324,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    547.1136,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 5",
+   "limb1": 1,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -258.5246,
+    383.78494
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    245.89192
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": -45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    5.9391737,
+    -422.0393
+   ],
+   "limb2_anchor_px": [
+    -351.97513,
+    75.09503
+   ],
+   "lower_limit_deg": 25.0,
+   "upper_limit_deg": 25.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    429.57706,
+    -43.44017
+   ],
+   "limb2_anchor_px": [
+    -254.96967,
+    92.36972
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 8",
+   "limb1": 3,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    250.0598,
+    392.779
+   ],
+   "limb2_anchor_px": [
+    -0.05102493,
+    243.04822
+   ],
+   "lower_limit_deg": 45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 8 - 9",
+   "limb1": 8,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    0.792869,
+    -452.42978
+   ],
+   "limb2_anchor_px": [
+    378.7855,
+    51.681244
+   ],
+   "lower_limit_deg": -25.0,
+   "upper_limit_deg": -25.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 9 - 10",
+   "limb1": 9,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -432.28946,
+    9.620597
+   ],
+   "limb2_anchor_px": [
+    249.7331,
+    82.17848
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 11",
+   "limb1": 1,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    119.69118,
+    -457.57404
+   ],
+   "limb2_anchor_px": [
+    389.51862,
+    26.264948
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 11 - 12",
+   "limb1": 11,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    -450.57922,
+    62.78832
+   ],
+   "limb2_anchor_px": [
+    -648.0177,
+    50.104153
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": -20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 13",
+   "limb1": 3,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    -174.37115,
+    -485.50024
+   ],
+   "limb2_anchor_px": [
+    -456.1756,
+    -4.037347
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 13 - 14",
+   "limb1": 13,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    480.55405,
+    -10.540574
+   ],
+   "limb2_anchor_px": [
+    587.3337,
+    -59.33607
+   ],
+   "lower_limit_deg": 20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 15",
+   "limb1": 2,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    555.08325,
+    -174.63701
+   ],
+   "limb2_anchor_px": [
+    -4.9500585,
+    -13.1098
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 18",
+   "limb1": 1,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    97.878235,
+    264.49393
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 19",
+   "limb1": 3,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    -99.13377,
+    269.2987
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 20",
+   "limb1": 2,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    406.84772,
+    120.835075
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 21",
+   "limb1": 4,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -404.2299,
+    112.07347
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 24",
+   "limb1": 2,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    425.46478,
+    -22.10641
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 25",
+   "limb1": 4,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -424.94778,
+    -21.953712
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 16",
+   "limb1": 1,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    92.78276,
+    333.31165
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 17",
+   "limb1": 1,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    95.109634,
+    188.27689
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 22",
+   "limb1": 1,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    338.0782,
+    333.6461
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 23",
+   "limb1": 1,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    341.96588,
+    185.57622
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 26",
+   "limb1": 2,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    657.332,
+    -1.6931217
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 27",
+   "limb1": 2,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    657.6686,
+    -45.755814
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 28",
+   "limb1": 4,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    -670.71893,
+    149.0129
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 29",
+   "limb1": 4,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    -677.01086,
+    79.12127
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 30",
+   "limb1": 2,
+   "limb2": 30,
+   "limb1_anchor_px": [
+    429.62408,
+    1.1477201
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 31",
+   "limb1": 2,
+   "limb2": 31,
+   "limb1_anchor_px": [
+    424.32556,
+    -42.567444
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 32",
+   "limb1": 4,
+   "limb2": 32,
+   "limb1_anchor_px": [
+    -415.62662,
+    146.7454
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 33",
+   "limb1": 4,
+   "limb2": 33,
+   "limb1_anchor_px": [
+    -396.85605,
+    75.65654
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Root-Shield",
+   "limb1": 0,
+   "limb2": 34,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -1140.1423599999998,
+  "max_y_px": 1255.30497,
+  "width": 2303,
+  "height": 2133
+ }
+}

@@ -1,0 +1,476 @@
+{
+ "species": "Husk_chimera",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and Husk_chimeraDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.0027,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "body (Torso (0))",
+   "width_ratio": [
+    [
+     0.0,
+     0.9
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     0.9
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "head (Head (1))",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "2": {
+   "role": "part (Waist)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "3": {
+   "role": "body (Pelvis)",
+   "width_ratio": [
+    [
+     0.0,
+     0.9
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     0.9
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "4": {
+   "role": "leg (HumanLeg1)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "5": {
+   "role": "leg (HumanLeg2)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "6": {
+   "role": "leg (BackLegA1)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 95
+  },
+  "7": {
+   "role": "leg (BackLegA2)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 109
+  },
+  "8": {
+   "role": "leg (BackLegA3)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 124
+  },
+  "9": {
+   "role": "armour (LegArmor)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true,
+   "z_px": 109
+  },
+  "10": {
+   "role": "leg (FrontLegA1)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 70
+  },
+  "11": {
+   "role": "leg (FrontLegA2)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 80
+  },
+  "12": {
+   "role": "leg (FrontLegA3)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 91
+  },
+  "13": {
+   "role": "leg (LeftArm1)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -120
+  },
+  "14": {
+   "role": "leg (LeftArm2)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -138
+  },
+  "15": {
+   "role": "leg (LeftArm3)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -156
+  },
+  "16": {
+   "role": "leg (FrontLegB1)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -70
+  },
+  "17": {
+   "role": "leg (FrontLegB2)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -80
+  },
+  "18": {
+   "role": "leg (FrontLegB3)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -91
+  },
+  "19": {
+   "role": "leg (BackLegB1)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -95
+  },
+  "20": {
+   "role": "leg (BackLegB2)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -109
+  },
+  "21": {
+   "role": "leg (BackLegB3)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -124
+  },
+  "22": {
+   "role": "leg (FrontLegC1)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 120
+  },
+  "23": {
+   "role": "leg (FrontLegC2)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 138
+  },
+  "24": {
+   "role": "leg (FrontLegC3)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 156
+  },
+  "25": {
+   "role": "leg (RightArm)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "26": {
+   "role": "claw (RightHand)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true
+  },
+  "27": {
+   "role": "part (Spike1)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "28": {
+   "role": "part (Spike2)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "29": {
+   "role": "part (Spike3)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "30": {
+   "role": "part (Spike4)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "31": {
+   "role": "part (Spike5)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "32": {
+   "role": "part (Spike6)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "33": {
+   "role": "part (Spike7)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "34": {
+   "role": "part (Spike8)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "35": {
+   "role": "part (Ovipositor1a)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "36": {
+   "role": "part (Ovipositor1b)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "37": {
+   "role": "part (Ovipositor2a)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "38": {
+   "role": "part (Ovipositor2b)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "39": {
+   "role": "part (Ovipositor3a)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "40": {
+   "role": "part (Ovipositor3b)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "41": {
+   "role": "part (Ovipositor4a)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "42": {
+   "role": "part (Ovipositor4b)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Neck": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Waist": {
+   "radius_px": 47,
+   "sides": "both"
+  },
+  "Pelvis": {
+   "radius_px": 35,
+   "sides": "both"
+  },
+  "HumanLeg1": {
+   "radius_px": 35,
+   "sides": "both"
+  },
+  "HumanLeg2": {
+   "radius_px": 27,
+   "sides": "both"
+  },
+  "BackLegA1": {
+   "radius_px": 38,
+   "sides": "child"
+  },
+  "BackLegA2": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "BackLegA3": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "LegArmor": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "FrontLegA1": {
+   "radius_px": 30,
+   "sides": "both"
+  },
+  "FrontLegA2": {
+   "radius_px": 29,
+   "sides": "both"
+  },
+  "FrontLegA3": {
+   "radius_px": 29,
+   "sides": "both"
+  },
+  "LeftArm1": {
+   "radius_px": 38,
+   "sides": "both"
+  },
+  "LeftArm2": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "LeftArm3": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "FrontLegB1": {
+   "radius_px": 30,
+   "sides": "both"
+  },
+  "FrontLegB2": {
+   "radius_px": 28,
+   "sides": "both"
+  },
+  "FrontLegB3": {
+   "radius_px": 28,
+   "sides": "both"
+  },
+  "BackLegB1": {
+   "radius_px": 38,
+   "sides": "child"
+  },
+  "BackLegB2": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "BackLegB3": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "FrontLegC1": {
+   "radius_px": 38,
+   "sides": "both"
+  },
+  "FrontLegC2": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "FrontLegC3": {
+   "radius_px": 31,
+   "sides": "both"
+  },
+  "RightArm": {
+   "radius_px": 26,
+   "sides": "both"
+  },
+  "RightHand": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Spike1": {
+   "radius_px": 15,
+   "sides": "both"
+  },
+  "Spike2": {
+   "radius_px": 15,
+   "sides": "both"
+  },
+  "Spike3": {
+   "radius_px": 15,
+   "sides": "both"
+  },
+  "Spike4": {
+   "radius_px": 15,
+   "sides": "child"
+  },
+  "Spike5": {
+   "radius_px": 15,
+   "sides": "child"
+  },
+  "Spike6": {
+   "radius_px": 15,
+   "sides": "child"
+  },
+  "Spike7": {
+   "radius_px": 15,
+   "sides": "child"
+  },
+  "Spike8": {
+   "radius_px": 15,
+   "sides": "both"
+  },
+  "Ovipositor1a": {
+   "radius_px": 14,
+   "sides": "both"
+  },
+  "Ovipositor1b": {
+   "radius_px": 14,
+   "sides": "child"
+  },
+  "Ovipositor2a": {
+   "radius_px": 13,
+   "sides": "both"
+  },
+  "Ovipositor2b": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Ovipositor3a": {
+   "radius_px": 12,
+   "sides": "both"
+  },
+  "Ovipositor3b": {
+   "radius_px": 12,
+   "sides": "both"
+  },
+  "Ovipositor4a": {
+   "radius_px": 14,
+   "sides": "both"
+  },
+  "Ovipositor4b": {
+   "radius_px": 14,
+   "sides": "both"
+  }
+ }
+}

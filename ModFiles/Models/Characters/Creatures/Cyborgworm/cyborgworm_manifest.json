@@ -1,0 +1,5794 @@
+{
+ "species": "Cyborgworm",
+ "ragdoll_xml": "Content/Characters/Cyborgworm/Ragdolls/CyborgwormDefaultRagdoll.xml",
+ "texture": "Content/Characters/Endworm/endworm.png",
+ "texture_size": [
+  3621,
+  2048
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "texture": "Content/Characters/Fractalguardian/fractalguardian.png",
+   "dx": 1849,
+   "dy": -347
+  },
+  {
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "dx": 1818,
+   "dy": -373
+  },
+  {
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "dx": 2462,
+   "dy": -350
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Head",
+   "bone": "L0_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 400.0,
+   "width": 0.0,
+   "height": 300.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1,
+    2,
+    1071,
+    1117
+   ],
+   "origin_px": [
+    535.5,
+    558.5
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Head.png",
+   "opaque_px": 789974
+  },
+  {
+   "id": 1,
+   "name": "Tail1",
+   "bone": "L1_Tail1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    0.0,
+    -660.40549
+   ],
+   "pivot_px": [
+    0.0,
+    -380.89972
+   ],
+   "segment_png": "references/segments/L1_Tail1.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 2,
+   "name": "Tail2",
+   "bone": "L2_Tail2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.3,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    0.0,
+    -1018.86502
+   ],
+   "pivot_px": [
+    0.0,
+    -726.40549
+   ],
+   "segment_png": "references/segments/L2_Tail2.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 3,
+   "name": "Tail3",
+   "bone": "L3_Tail3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 3",
+   "rest_centre_px": [
+    0.0,
+    -1377.3245499999998
+   ],
+   "pivot_px": [
+    0.0,
+    -1084.8650199999997
+   ],
+   "segment_png": "references/segments/L3_Tail3.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 4,
+   "name": "Tail4",
+   "bone": "L4_Tail4",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.6,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 4",
+   "rest_centre_px": [
+    0.0,
+    -1735.78408
+   ],
+   "pivot_px": [
+    0.0,
+    -1443.3245499999998
+   ],
+   "segment_png": "references/segments/L4_Tail4.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 5,
+   "name": "Tail5",
+   "bone": "L5_Tail5",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.3,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 5",
+   "rest_centre_px": [
+    0.0,
+    -2094.24361
+   ],
+   "pivot_px": [
+    0.0,
+    -1801.78408
+   ],
+   "segment_png": "references/segments/L5_Tail5.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 6,
+   "name": "Tail6",
+   "bone": "L6_Tail6",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.1,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6",
+   "rest_centre_px": [
+    0.0,
+    -2452.70314
+   ],
+   "pivot_px": [
+    0.0,
+    -2160.24361
+   ],
+   "segment_png": "references/segments/L6_Tail6.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 7,
+   "name": "Tail7",
+   "bone": "L7_Tail7",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7",
+   "rest_centre_px": [
+    0.0,
+    -2811.16267
+   ],
+   "pivot_px": [
+    0.0,
+    -2518.70314
+   ],
+   "segment_png": "references/segments/L7_Tail7.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 8,
+   "name": "Tail8",
+   "bone": "L8_Tail8",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 8",
+   "rest_centre_px": [
+    0.0,
+    -3169.6222000000002
+   ],
+   "pivot_px": [
+    0.0,
+    -2877.16267
+   ],
+   "segment_png": "references/segments/L8_Tail8.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 9,
+   "name": "Tail9",
+   "bone": "L9_Tail9",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.9,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 9",
+   "rest_centre_px": [
+    0.0,
+    -3528.0817300000003
+   ],
+   "pivot_px": [
+    0.0,
+    -3235.6222000000002
+   ],
+   "segment_png": "references/segments/L9_Tail9.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 10,
+   "name": "Tail10",
+   "bone": "L10_Tail10",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 10",
+   "rest_centre_px": [
+    0.0,
+    -3886.5412600000004
+   ],
+   "pivot_px": [
+    0.0,
+    -3594.0817300000003
+   ],
+   "segment_png": "references/segments/L10_Tail10.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 11,
+   "name": "Tail11",
+   "bone": "L11_Tail11",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.7,
+   "radius": 220.0,
+   "width": 250.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    37,
+    1118,
+    999,
+    569
+   ],
+   "origin_px": [
+    499.5,
+    312.95000000000005
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 11",
+   "rest_centre_px": [
+    0.0,
+    -4245.00079
+   ],
+   "pivot_px": [
+    0.0,
+    -3952.54126
+   ],
+   "segment_png": "references/segments/L11_Tail11.png",
+   "opaque_px": 351967
+  },
+  {
+   "id": 12,
+   "name": "Limb 12",
+   "bone": "L12_Limb12",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 12",
+   "rest_centre_px": [
+    0.0,
+    -194.97296
+   ],
+   "pivot_px": [
+    0.0,
+    -194.97296
+   ],
+   "segment_png": "references/segments/L12_Limb12.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 13,
+   "name": "Limb 13",
+   "bone": "L13_Limb13",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 13",
+   "rest_centre_px": [
+    0.0,
+    -369.79453
+   ],
+   "pivot_px": [
+    0.0,
+    -369.79453
+   ],
+   "segment_png": "references/segments/L13_Limb13.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 14,
+   "name": "Limb 14",
+   "bone": "L14_Limb14",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 14",
+   "rest_centre_px": [
+    -291.8012,
+    -252.56577
+   ],
+   "pivot_px": [
+    -291.8012,
+    -252.56577
+   ],
+   "segment_png": "references/segments/L14_Limb14.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 15,
+   "name": "Limb 15",
+   "bone": "L15_Limb15",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 15",
+   "rest_centre_px": [
+    294.518,
+    -251.7986
+   ],
+   "pivot_px": [
+    294.518,
+    -251.7986
+   ],
+   "segment_png": "references/segments/L15_Limb15.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 16,
+   "name": "Limb 16",
+   "bone": "L16_Limb16",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 16",
+   "rest_centre_px": [
+    -291.2596,
+    -436.29465
+   ],
+   "pivot_px": [
+    -291.2596,
+    -436.29465
+   ],
+   "segment_png": "references/segments/L16_Limb16.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 17,
+   "name": "Limb 17",
+   "bone": "L17_Limb17",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    153.49264808
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 17",
+   "rest_centre_px": [
+    0.0,
+    -500.86827
+   ],
+   "pivot_px": [
+    0.0,
+    -500.86827
+   ],
+   "segment_png": "references/segments/L17_Limb17.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 18,
+   "name": "Limb 18",
+   "bone": "L18_Limb18",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 18",
+   "rest_centre_px": [
+    0.0,
+    -695.92863
+   ],
+   "pivot_px": [
+    0.0,
+    -695.92863
+   ],
+   "segment_png": "references/segments/L18_Limb18.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 19,
+   "name": "Limb 19",
+   "bone": "L19_Limb19",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 19",
+   "rest_centre_px": [
+    -285.5553,
+    -601.67788
+   ],
+   "pivot_px": [
+    -285.5553,
+    -601.67788
+   ],
+   "segment_png": "references/segments/L19_Limb19.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 20,
+   "name": "Limb 20",
+   "bone": "L20_Limb20",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 20",
+   "rest_centre_px": [
+    285.8914,
+    -598.921905
+   ],
+   "pivot_px": [
+    285.8914,
+    -598.921905
+   ],
+   "segment_png": "references/segments/L20_Limb20.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 21,
+   "name": "Limb 21",
+   "bone": "L21_Limb21",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 21",
+   "rest_centre_px": [
+    -284.95465,
+    -794.9268099999999
+   ],
+   "pivot_px": [
+    -284.95465,
+    -794.9268099999999
+   ],
+   "segment_png": "references/segments/L21_Limb21.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 22,
+   "name": "Limb 22",
+   "bone": "L22_Limb22",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 22",
+   "rest_centre_px": [
+    283.57355,
+    -782.117816
+   ],
+   "pivot_px": [
+    283.57355,
+    -782.117816
+   ],
+   "segment_png": "references/segments/L22_Limb22.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 23,
+   "name": "Limb 23",
+   "bone": "L23_Limb23",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 23",
+   "rest_centre_px": [
+    0.0,
+    -859.3278
+   ],
+   "pivot_px": [
+    0.0,
+    -859.3278
+   ],
+   "segment_png": "references/segments/L23_Limb23.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 24,
+   "name": "Limb 24",
+   "bone": "L24_Limb24",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 24",
+   "rest_centre_px": [
+    0.0,
+    -1054.38816
+   ],
+   "pivot_px": [
+    0.0,
+    -1054.38816
+   ],
+   "segment_png": "references/segments/L24_Limb24.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 25,
+   "name": "Limb 25",
+   "bone": "L25_Limb25",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 25",
+   "rest_centre_px": [
+    -285.5553,
+    -960.1374099999999
+   ],
+   "pivot_px": [
+    -285.5553,
+    -960.1374099999999
+   ],
+   "segment_png": "references/segments/L25_Limb25.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 26,
+   "name": "Limb 26",
+   "bone": "L26_Limb26",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 26",
+   "rest_centre_px": [
+    285.8914,
+    -957.381435
+   ],
+   "pivot_px": [
+    285.8914,
+    -957.381435
+   ],
+   "segment_png": "references/segments/L26_Limb26.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 27,
+   "name": "Limb 27",
+   "bone": "L27_Limb27",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 27",
+   "rest_centre_px": [
+    -284.95465,
+    -1153.38634
+   ],
+   "pivot_px": [
+    -284.95465,
+    -1153.38634
+   ],
+   "segment_png": "references/segments/L27_Limb27.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 28,
+   "name": "Limb 28",
+   "bone": "L28_Limb28",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 28",
+   "rest_centre_px": [
+    283.57355,
+    -1140.577346
+   ],
+   "pivot_px": [
+    283.57355,
+    -1140.577346
+   ],
+   "segment_png": "references/segments/L28_Limb28.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 29,
+   "name": "Limb 29",
+   "bone": "L29_Limb29",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 29",
+   "rest_centre_px": [
+    0.0,
+    -1217.7873299999999
+   ],
+   "pivot_px": [
+    0.0,
+    -1217.7873299999999
+   ],
+   "segment_png": "references/segments/L29_Limb29.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 30,
+   "name": "Limb 30",
+   "bone": "L30_Limb30",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 30",
+   "rest_centre_px": [
+    0.0,
+    -1412.8476899999998
+   ],
+   "pivot_px": [
+    0.0,
+    -1412.8476899999998
+   ],
+   "segment_png": "references/segments/L30_Limb30.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 31,
+   "name": "Limb 31",
+   "bone": "L31_Limb31",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 31",
+   "rest_centre_px": [
+    -285.5553,
+    -1318.59694
+   ],
+   "pivot_px": [
+    -285.5553,
+    -1318.59694
+   ],
+   "segment_png": "references/segments/L31_Limb31.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 32,
+   "name": "Limb 32",
+   "bone": "L32_Limb32",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 32",
+   "rest_centre_px": [
+    285.8914,
+    -1315.8409649999999
+   ],
+   "pivot_px": [
+    285.8914,
+    -1315.8409649999999
+   ],
+   "segment_png": "references/segments/L32_Limb32.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 33,
+   "name": "Limb 33",
+   "bone": "L33_Limb33",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 33",
+   "rest_centre_px": [
+    -284.95465,
+    -1511.8458699999999
+   ],
+   "pivot_px": [
+    -284.95465,
+    -1511.8458699999999
+   ],
+   "segment_png": "references/segments/L33_Limb33.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 34,
+   "name": "Limb 34",
+   "bone": "L34_Limb34",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 34",
+   "rest_centre_px": [
+    283.57355,
+    -1499.036876
+   ],
+   "pivot_px": [
+    283.57355,
+    -1499.036876
+   ],
+   "segment_png": "references/segments/L34_Limb34.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 35,
+   "name": "Limb 35",
+   "bone": "L35_Limb35",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 35",
+   "rest_centre_px": [
+    0.0,
+    -1576.24686
+   ],
+   "pivot_px": [
+    0.0,
+    -1576.24686
+   ],
+   "segment_png": "references/segments/L35_Limb35.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 36,
+   "name": "Limb 36",
+   "bone": "L36_Limb36",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 36",
+   "rest_centre_px": [
+    0.0,
+    -1771.30722
+   ],
+   "pivot_px": [
+    0.0,
+    -1771.30722
+   ],
+   "segment_png": "references/segments/L36_Limb36.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 37,
+   "name": "Limb 37",
+   "bone": "L37_Limb37",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 37",
+   "rest_centre_px": [
+    -285.5553,
+    -1677.05647
+   ],
+   "pivot_px": [
+    -285.5553,
+    -1677.05647
+   ],
+   "segment_png": "references/segments/L37_Limb37.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 38,
+   "name": "Limb 38",
+   "bone": "L38_Limb38",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 38",
+   "rest_centre_px": [
+    285.8914,
+    -1674.300495
+   ],
+   "pivot_px": [
+    285.8914,
+    -1674.300495
+   ],
+   "segment_png": "references/segments/L38_Limb38.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 39,
+   "name": "Limb 39",
+   "bone": "L39_Limb39",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 39",
+   "rest_centre_px": [
+    -284.95465,
+    -1870.3054
+   ],
+   "pivot_px": [
+    -284.95465,
+    -1870.3054
+   ],
+   "segment_png": "references/segments/L39_Limb39.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 40,
+   "name": "Limb 40",
+   "bone": "L40_Limb40",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 40",
+   "rest_centre_px": [
+    283.57355,
+    -1857.496406
+   ],
+   "pivot_px": [
+    283.57355,
+    -1857.496406
+   ],
+   "segment_png": "references/segments/L40_Limb40.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 41,
+   "name": "Limb 41",
+   "bone": "L41_Limb41",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 41",
+   "rest_centre_px": [
+    0.0,
+    -1934.70639
+   ],
+   "pivot_px": [
+    0.0,
+    -1934.70639
+   ],
+   "segment_png": "references/segments/L41_Limb41.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 42,
+   "name": "Limb 42",
+   "bone": "L42_Limb42",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 42",
+   "rest_centre_px": [
+    0.0,
+    -2129.76675
+   ],
+   "pivot_px": [
+    0.0,
+    -2129.76675
+   ],
+   "segment_png": "references/segments/L42_Limb42.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 43,
+   "name": "Limb 43",
+   "bone": "L43_Limb43",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 43",
+   "rest_centre_px": [
+    -285.5553,
+    -2035.516
+   ],
+   "pivot_px": [
+    -285.5553,
+    -2035.516
+   ],
+   "segment_png": "references/segments/L43_Limb43.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 44,
+   "name": "Limb 44",
+   "bone": "L44_Limb44",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 44",
+   "rest_centre_px": [
+    285.8914,
+    -2032.760025
+   ],
+   "pivot_px": [
+    285.8914,
+    -2032.760025
+   ],
+   "segment_png": "references/segments/L44_Limb44.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 45,
+   "name": "Limb 45",
+   "bone": "L45_Limb45",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 45",
+   "rest_centre_px": [
+    -284.95465,
+    -2228.76493
+   ],
+   "pivot_px": [
+    -284.95465,
+    -2228.76493
+   ],
+   "segment_png": "references/segments/L45_Limb45.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 46,
+   "name": "Limb 46",
+   "bone": "L46_Limb46",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 46",
+   "rest_centre_px": [
+    283.57355,
+    -2215.955936
+   ],
+   "pivot_px": [
+    283.57355,
+    -2215.955936
+   ],
+   "segment_png": "references/segments/L46_Limb46.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 47,
+   "name": "Limb 47",
+   "bone": "L47_Limb47",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 47",
+   "rest_centre_px": [
+    0.0,
+    -2293.16592
+   ],
+   "pivot_px": [
+    0.0,
+    -2293.16592
+   ],
+   "segment_png": "references/segments/L47_Limb47.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 48,
+   "name": "Limb 48",
+   "bone": "L48_Limb48",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 48",
+   "rest_centre_px": [
+    0.0,
+    -2488.22628
+   ],
+   "pivot_px": [
+    0.0,
+    -2488.22628
+   ],
+   "segment_png": "references/segments/L48_Limb48.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 49,
+   "name": "Limb 49",
+   "bone": "L49_Limb49",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 49",
+   "rest_centre_px": [
+    -285.5553,
+    -2393.97553
+   ],
+   "pivot_px": [
+    -285.5553,
+    -2393.97553
+   ],
+   "segment_png": "references/segments/L49_Limb49.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 50,
+   "name": "Limb 50",
+   "bone": "L50_Limb50",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 50",
+   "rest_centre_px": [
+    285.8914,
+    -2391.219555
+   ],
+   "pivot_px": [
+    285.8914,
+    -2391.219555
+   ],
+   "segment_png": "references/segments/L50_Limb50.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 51,
+   "name": "Limb 51",
+   "bone": "L51_Limb51",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 51",
+   "rest_centre_px": [
+    -284.95465,
+    -2587.22446
+   ],
+   "pivot_px": [
+    -284.95465,
+    -2587.22446
+   ],
+   "segment_png": "references/segments/L51_Limb51.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 52,
+   "name": "Limb 52",
+   "bone": "L52_Limb52",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 52",
+   "rest_centre_px": [
+    283.57355,
+    -2574.415466
+   ],
+   "pivot_px": [
+    283.57355,
+    -2574.415466
+   ],
+   "segment_png": "references/segments/L52_Limb52.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 53,
+   "name": "Limb 53",
+   "bone": "L53_Limb53",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 53",
+   "rest_centre_px": [
+    0.0,
+    -2651.62545
+   ],
+   "pivot_px": [
+    0.0,
+    -2651.62545
+   ],
+   "segment_png": "references/segments/L53_Limb53.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 54,
+   "name": "Limb 54",
+   "bone": "L54_Limb54",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 54",
+   "rest_centre_px": [
+    0.0,
+    -2846.68581
+   ],
+   "pivot_px": [
+    0.0,
+    -2846.68581
+   ],
+   "segment_png": "references/segments/L54_Limb54.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 55,
+   "name": "Limb 55",
+   "bone": "L55_Limb55",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 55",
+   "rest_centre_px": [
+    -285.5553,
+    -2752.4350600000002
+   ],
+   "pivot_px": [
+    -285.5553,
+    -2752.4350600000002
+   ],
+   "segment_png": "references/segments/L55_Limb55.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 56,
+   "name": "Limb 56",
+   "bone": "L56_Limb56",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 56",
+   "rest_centre_px": [
+    285.8914,
+    -2749.679085
+   ],
+   "pivot_px": [
+    285.8914,
+    -2749.679085
+   ],
+   "segment_png": "references/segments/L56_Limb56.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 57,
+   "name": "Limb 57",
+   "bone": "L57_Limb57",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 57",
+   "rest_centre_px": [
+    283.57355,
+    -2932.874996
+   ],
+   "pivot_px": [
+    283.57355,
+    -2932.874996
+   ],
+   "segment_png": "references/segments/L57_Limb57.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 58,
+   "name": "Limb 58",
+   "bone": "L58_Limb58",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 58",
+   "rest_centre_px": [
+    0.0,
+    -3010.08498
+   ],
+   "pivot_px": [
+    0.0,
+    -3010.08498
+   ],
+   "segment_png": "references/segments/L58_Limb58.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 59,
+   "name": "Limb 59",
+   "bone": "L59_Limb59",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 59",
+   "rest_centre_px": [
+    0.0,
+    -3205.14534
+   ],
+   "pivot_px": [
+    0.0,
+    -3205.14534
+   ],
+   "segment_png": "references/segments/L59_Limb59.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 60,
+   "name": "Limb 60",
+   "bone": "L60_Limb60",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 60",
+   "rest_centre_px": [
+    -285.5553,
+    -3110.8945900000003
+   ],
+   "pivot_px": [
+    -285.5553,
+    -3110.8945900000003
+   ],
+   "segment_png": "references/segments/L60_Limb60.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 61,
+   "name": "Limb 61",
+   "bone": "L61_Limb61",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    2959,
+    8,
+    533,
+    519
+   ],
+   "origin_px": [
+    266.5,
+    259.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    497,
+    358,
+    533,
+    519
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 61",
+   "rest_centre_px": [
+    -284.95465,
+    -3304.14352
+   ],
+   "pivot_px": [
+    -284.95465,
+    -3304.14352
+   ],
+   "segment_png": "references/segments/L61_Limb61.png",
+   "opaque_px": 147592
+  },
+  {
+   "id": 62,
+   "name": "Limb 62",
+   "bone": "L62_Limb62",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 62",
+   "rest_centre_px": [
+    0.0,
+    -3368.54451
+   ],
+   "pivot_px": [
+    0.0,
+    -3368.54451
+   ],
+   "segment_png": "references/segments/L62_Limb62.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 63,
+   "name": "Limb 63",
+   "bone": "L63_Limb63",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 63",
+   "rest_centre_px": [
+    0.0,
+    -3563.60487
+   ],
+   "pivot_px": [
+    0.0,
+    -3563.60487
+   ],
+   "segment_png": "references/segments/L63_Limb63.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 64,
+   "name": "Limb 64",
+   "bone": "L64_Limb64",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 64",
+   "rest_centre_px": [
+    -285.5553,
+    -3469.3541200000004
+   ],
+   "pivot_px": [
+    -285.5553,
+    -3469.3541200000004
+   ],
+   "segment_png": "references/segments/L64_Limb64.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 65,
+   "name": "Limb 65",
+   "bone": "L65_Limb65",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 65",
+   "rest_centre_px": [
+    285.8914,
+    -3466.5981450000004
+   ],
+   "pivot_px": [
+    285.8914,
+    -3466.5981450000004
+   ],
+   "segment_png": "references/segments/L65_Limb65.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 66,
+   "name": "Limb 66",
+   "bone": "L66_Limb66",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 66",
+   "rest_centre_px": [
+    -284.95465,
+    -3662.60305
+   ],
+   "pivot_px": [
+    -284.95465,
+    -3662.60305
+   ],
+   "segment_png": "references/segments/L66_Limb66.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 67,
+   "name": "Limb 67",
+   "bone": "L67_Limb67",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 67",
+   "rest_centre_px": [
+    283.57355,
+    -3649.794056
+   ],
+   "pivot_px": [
+    283.57355,
+    -3649.794056
+   ],
+   "segment_png": "references/segments/L67_Limb67.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 68,
+   "name": "Limb 68",
+   "bone": "L68_Limb68",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 68",
+   "rest_centre_px": [
+    0.0,
+    -3727.0040400000003
+   ],
+   "pivot_px": [
+    0.0,
+    -3727.0040400000003
+   ],
+   "segment_png": "references/segments/L68_Limb68.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 69,
+   "name": "Limb 69",
+   "bone": "L69_Limb69",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 69",
+   "rest_centre_px": [
+    0.0,
+    -3922.0644
+   ],
+   "pivot_px": [
+    0.0,
+    -3922.0644
+   ],
+   "segment_png": "references/segments/L69_Limb69.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 70,
+   "name": "Limb 70",
+   "bone": "L70_Limb70",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1216,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 70",
+   "rest_centre_px": [
+    -285.5553,
+    -3827.8136500000005
+   ],
+   "pivot_px": [
+    -285.5553,
+    -3827.8136500000005
+   ],
+   "segment_png": "references/segments/L70_Limb70.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 71,
+   "name": "Limb 71",
+   "bone": "L71_Limb71",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 71",
+   "rest_centre_px": [
+    285.8914,
+    -3825.0576750000005
+   ],
+   "pivot_px": [
+    285.8914,
+    -3825.0576750000005
+   ],
+   "segment_png": "references/segments/L71_Limb71.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 72,
+   "name": "Limb 72",
+   "bone": "L72_Limb72",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    1553,
+    58,
+    338,
+    278
+   ],
+   "origin_px": [
+    169.0,
+    139.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint 10 - 72",
+   "rest_centre_px": [
+    283.57355,
+    -4008.2535860000003
+   ],
+   "pivot_px": [
+    283.57355,
+    -4008.2535860000003
+   ],
+   "segment_png": "references/segments/L72_Limb72.png",
+   "opaque_px": 51974
+  },
+  {
+   "id": 73,
+   "name": "Limb 73",
+   "bone": "L73_Limb73",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 73",
+   "rest_centre_px": [
+    0.0,
+    -4085.46357
+   ],
+   "pivot_px": [
+    0.0,
+    -4085.46357
+   ],
+   "segment_png": "references/segments/L73_Limb73.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 74,
+   "name": "Limb 74",
+   "bone": "L74_Limb74",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.5,
+   "radius": 155.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.02,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    575,
+    1684,
+    464,
+    362
+   ],
+   "origin_px": [
+    232.0,
+    181.0
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 74",
+   "rest_centre_px": [
+    0.0,
+    -4280.52393
+   ],
+   "pivot_px": [
+    0.0,
+    -4280.52393
+   ],
+   "segment_png": "references/segments/L74_Limb74.png",
+   "opaque_px": 90153
+  },
+  {
+   "id": 75,
+   "name": "Limb 75",
+   "bone": "L75_Limb75",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 75",
+   "rest_centre_px": [
+    285.8914,
+    -4183.517205
+   ],
+   "pivot_px": [
+    285.8914,
+    -4183.517205
+   ],
+   "segment_png": "references/segments/L75_Limb75.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 76,
+   "name": "Limb 76",
+   "bone": "L76_Limb76",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 304.19998,
+   "height": 250.19998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.04,
+   "deformable": false,
+   "texture": "Content/Map/AlienRuins_CornerWebbing.png",
+   "rect": [
+    3019,
+    526,
+    594,
+    757
+   ],
+   "origin_px": [
+    297.0,
+    378.5
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    557,
+    876,
+    594,
+    757
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 76",
+   "rest_centre_px": [
+    283.57355,
+    -4366.713116
+   ],
+   "pivot_px": [
+    283.57355,
+    -4366.713116
+   ],
+   "segment_png": "references/segments/L76_Limb76.png",
+   "opaque_px": 251180
+  },
+  {
+   "id": 77,
+   "name": "Limb 77",
+   "bone": "L77_Limb77",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.2,
+   "radius": 0.0,
+   "width": 2.0,
+   "height": 2.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    459,
+    8,
+    164,
+    139
+   ],
+   "origin_px": [
+    82.0,
+    69.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L77_Limb77.png",
+   "opaque_px": 9428
+  },
+  {
+   "id": 78,
+   "name": "Limb 78",
+   "bone": "L78_Limb78",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 2.0,
+   "height": 2.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    459,
+    8,
+    164,
+    139
+   ],
+   "origin_px": [
+    82.0,
+    69.5
+   ],
+   "children_tags": [],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L78_Limb78.png",
+   "opaque_px": 9428
+  },
+  {
+   "id": 79,
+   "name": "LeftTurretBase",
+   "bone": "L79_LeftTurretBase",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 130.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2221,
+    49,
+    318,
+    348
+   ],
+   "origin_px": [
+    158.15677212,
+    211.707366
+   ],
+   "children_tags": [],
+   "source_rect": [
+    403,
+    422,
+    318,
+    348
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Left Turret Base",
+   "rest_centre_px": [
+    -395.3971,
+    -662.5899971
+   ],
+   "pivot_px": [
+    -395.3971,
+    -662.5899971
+   ],
+   "segment_png": "references/segments/L79_LeftTurretBase.png",
+   "opaque_px": 62380
+  },
+  {
+   "id": 80,
+   "name": "LeftTurretBarrel",
+   "bone": "L80_LeftTurretBarrel",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 350.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.45,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2582,
+    8,
+    121,
+    389
+   ],
+   "origin_px": [
+    60.5,
+    194.5
+   ],
+   "children_tags": [],
+   "source_rect": [
+    764,
+    381,
+    121,
+    389
+   ],
+   "in_rig": true,
+   "parent": 79,
+   "parent_joint": "Left Turret Barrel",
+   "rest_centre_px": [
+    -395.3971,
+    -532.5899971
+   ],
+   "pivot_px": [
+    -395.3971,
+    -662.5899971
+   ],
+   "segment_png": "references/segments/L80_LeftTurretBarrel.png",
+   "opaque_px": 35825
+  },
+  {
+   "id": 81,
+   "name": "RightTurretBase",
+   "bone": "L81_RightTurretBase",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 130.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2221,
+    49,
+    318,
+    348
+   ],
+   "origin_px": [
+    158.15677212,
+    211.707366
+   ],
+   "children_tags": [],
+   "source_rect": [
+    403,
+    422,
+    318,
+    348
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Right Turret Base",
+   "rest_centre_px": [
+    361.51672,
+    -851.87451
+   ],
+   "pivot_px": [
+    361.51672,
+    -851.87451
+   ],
+   "segment_png": "references/segments/L81_RightTurretBase.png",
+   "opaque_px": 62380
+  },
+  {
+   "id": 82,
+   "name": "RightTurretBarrel",
+   "bone": "L82_RightTurretBarrel",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 350.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.45,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2582,
+    8,
+    121,
+    389
+   ],
+   "origin_px": [
+    60.5,
+    194.5
+   ],
+   "children_tags": [],
+   "source_rect": [
+    764,
+    381,
+    121,
+    389
+   ],
+   "in_rig": true,
+   "parent": 81,
+   "parent_joint": "Right Turret Barrel",
+   "rest_centre_px": [
+    361.51672,
+    -721.87451
+   ],
+   "pivot_px": [
+    361.51672,
+    -851.87451
+   ],
+   "segment_png": "references/segments/L82_RightTurretBarrel.png",
+   "opaque_px": 35825
+  },
+  {
+   "id": 83,
+   "name": "Eye",
+   "bone": "L83_Eye",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.7,
+   "radius": 50.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.05,
+   "deformable": false,
+   "texture": "Content/Characters/Fractalguardian/fractalguardian.png",
+   "rect": [
+    2056,
+    8,
+    149,
+    149
+   ],
+   "origin_px": [
+    74.5,
+    74.5
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier",
+    "decorativesprite",
+    "lightsource"
+   ],
+   "source_rect": [
+    207,
+    355,
+    149,
+    149
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Eyeball",
+   "rest_centre_px": [
+    309.8677,
+    28.315601
+   ],
+   "pivot_px": [
+    309.8677,
+    28.315601
+   ],
+   "segment_png": "references/segments/L83_Eye.png",
+   "opaque_px": 12617
+  },
+  {
+   "id": 84,
+   "name": "EyeBase",
+   "bone": "L84_EyeBase",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.8,
+   "radius": 0.0,
+   "width": 192.0,
+   "height": 207.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2733,
+    225,
+    210,
+    210
+   ],
+   "origin_px": [
+    105.0,
+    105.0
+   ],
+   "children_tags": [],
+   "source_rect": [
+    915,
+    598,
+    210,
+    210
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Eyebase",
+   "rest_centre_px": [
+    314.82626,
+    31.88386
+   ],
+   "pivot_px": [
+    314.82626,
+    31.88386
+   ],
+   "segment_png": "references/segments/L84_EyeBase.png",
+   "opaque_px": 37045
+  },
+  {
+   "id": 85,
+   "name": "LeftTurretEnd",
+   "bone": "L85_LeftTurretEnd",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 10.0,
+   "height": 10.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    392,
+    4884,
+    24,
+    36
+   ],
+   "origin_px": [
+    12.0,
+    18.0
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 80,
+   "parent_joint": "Left Turret End",
+   "rest_centre_px": [
+    -395.3971,
+    -352.5899971
+   ],
+   "pivot_px": [
+    -395.3971,
+    -352.5899971
+   ],
+   "segment_png": "references/segments/L85_LeftTurretEnd.png",
+   "opaque_px": 0
+  },
+  {
+   "id": 86,
+   "name": "RightTurretEnd",
+   "bone": "L86_RightTurretEnd",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 10.0,
+   "height": 10.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    392,
+    4884,
+    24,
+    36
+   ],
+   "origin_px": [
+    12.0,
+    18.0
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 82,
+   "parent_joint": "Right Turret End",
+   "rest_centre_px": [
+    361.51672,
+    -541.87451
+   ],
+   "pivot_px": [
+    361.51672,
+    -541.87451
+   ],
+   "segment_png": "references/segments/L86_RightTurretEnd.png",
+   "opaque_px": 0
+  },
+  {
+   "id": 87,
+   "name": "FrontTurretBase",
+   "bone": "L87_FrontTurretBase",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 130.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2221,
+    49,
+    318,
+    348
+   ],
+   "origin_px": [
+    158.15677212,
+    211.707366
+   ],
+   "children_tags": [],
+   "source_rect": [
+    403,
+    422,
+    318,
+    348
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Front Turret Base",
+   "rest_centre_px": [
+    -315.92377,
+    61.883713
+   ],
+   "pivot_px": [
+    -315.92377,
+    61.883713
+   ],
+   "segment_png": "references/segments/L87_FrontTurretBase.png",
+   "opaque_px": 62380
+  },
+  {
+   "id": 88,
+   "name": "FrontTurretBarrel",
+   "bone": "L88_FrontTurretBarrel",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 350.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.11,
+   "deformable": false,
+   "texture": "Content/Items/Alien/EndRuin_Items.png",
+   "rect": [
+    2582,
+    8,
+    121,
+    389
+   ],
+   "origin_px": [
+    60.5,
+    194.5
+   ],
+   "children_tags": [],
+   "source_rect": [
+    764,
+    381,
+    121,
+    389
+   ],
+   "in_rig": true,
+   "parent": 87,
+   "parent_joint": "Front Turret Barrel",
+   "rest_centre_px": [
+    -315.92377,
+    191.883713
+   ],
+   "pivot_px": [
+    -315.92377,
+    61.883713
+   ],
+   "segment_png": "references/segments/L88_FrontTurretBarrel.png",
+   "opaque_px": 35825
+  },
+  {
+   "id": 89,
+   "name": "FrontTurretEnd",
+   "bone": "L89_FrontTurretEnd",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 10.0,
+   "height": 10.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Endworm/endworm.png",
+   "rect": [
+    392,
+    4884,
+    24,
+    36
+   ],
+   "origin_px": [
+    12.0,
+    18.0
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 88,
+   "parent_joint": "Front Turret End",
+   "rest_centre_px": [
+    -315.92377,
+    371.883713
+   ],
+   "pivot_px": [
+    -315.92377,
+    371.883713
+   ],
+   "segment_png": "references/segments/L89_FrontTurretEnd.png",
+   "opaque_px": 0
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    0.0,
+    -380.89972
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    279.50577
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 3",
+   "limb1": 2,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 4",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 5",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 7 - 8",
+   "limb1": 7,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 8 - 9",
+   "limb1": 8,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 9 - 10",
+   "limb1": 9,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 10 - 11",
+   "limb1": 10,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    0.0,
+    -66.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    292.45953
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 12",
+   "limb1": 0,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    0.0,
+    -194.97296
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 13",
+   "limb1": 0,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    0.0,
+    -369.79453
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 14",
+   "limb1": 0,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    -291.8012,
+    -252.56577
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 15",
+   "limb1": 0,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    294.518,
+    -251.7986
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 16",
+   "limb1": 0,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    -291.2596,
+    -436.29465
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 17",
+   "limb1": 1,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 18",
+   "limb1": 1,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 19",
+   "limb1": 1,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 20",
+   "limb1": 1,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 21",
+   "limb1": 1,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 1 - 22",
+   "limb1": 1,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 2 - 23",
+   "limb1": 2,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 2 - 24",
+   "limb1": 2,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 2 - 25",
+   "limb1": 2,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 2 - 26",
+   "limb1": 2,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 2 - 27",
+   "limb1": 2,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 2 - 28",
+   "limb1": 2,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 3 - 29",
+   "limb1": 3,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 3 - 30",
+   "limb1": 3,
+   "limb2": 30,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 3 - 31",
+   "limb1": 3,
+   "limb2": 31,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 3 - 32",
+   "limb1": 3,
+   "limb2": 32,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 3 - 33",
+   "limb1": 3,
+   "limb2": 33,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 3 - 34",
+   "limb1": 3,
+   "limb2": 34,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 4 - 35",
+   "limb1": 4,
+   "limb2": 35,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 4 - 36",
+   "limb1": 4,
+   "limb2": 36,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 4 - 37",
+   "limb1": 4,
+   "limb2": 37,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 4 - 38",
+   "limb1": 4,
+   "limb2": 38,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 4 - 39",
+   "limb1": 4,
+   "limb2": 39,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 4 - 40",
+   "limb1": 4,
+   "limb2": 40,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 5 - 41",
+   "limb1": 5,
+   "limb2": 41,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 5 - 42",
+   "limb1": 5,
+   "limb2": 42,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 5 - 43",
+   "limb1": 5,
+   "limb2": 43,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 5 - 44",
+   "limb1": 5,
+   "limb2": 44,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 5 - 45",
+   "limb1": 5,
+   "limb2": 45,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 5 - 46",
+   "limb1": 5,
+   "limb2": 46,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 6 - 47",
+   "limb1": 6,
+   "limb2": 47,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 6 - 48",
+   "limb1": 6,
+   "limb2": 48,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 6 - 49",
+   "limb1": 6,
+   "limb2": 49,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 6 - 50",
+   "limb1": 6,
+   "limb2": 50,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 6 - 51",
+   "limb1": 6,
+   "limb2": 51,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 6 - 52",
+   "limb1": 6,
+   "limb2": 52,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 7 - 53",
+   "limb1": 7,
+   "limb2": 53,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 7 - 54",
+   "limb1": 7,
+   "limb2": 54,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 7 - 55",
+   "limb1": 7,
+   "limb2": 55,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 7 - 56",
+   "limb1": 7,
+   "limb2": 56,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 7 - 57",
+   "limb1": 7,
+   "limb2": 57,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 8 - 58",
+   "limb1": 8,
+   "limb2": 58,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 8 - 59",
+   "limb1": 8,
+   "limb2": 59,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 8 - 60",
+   "limb1": 8,
+   "limb2": 60,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 8 - 61",
+   "limb1": 8,
+   "limb2": 61,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 62",
+   "limb1": 9,
+   "limb2": 62,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 63",
+   "limb1": 9,
+   "limb2": 63,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 64",
+   "limb1": 9,
+   "limb2": 64,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 65",
+   "limb1": 9,
+   "limb2": 65,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 66",
+   "limb1": 9,
+   "limb2": 66,
+   "limb1_anchor_px": [
+    -284.95465,
+    -134.52132
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 9 - 67",
+   "limb1": 9,
+   "limb2": 67,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 10 - 68",
+   "limb1": 10,
+   "limb2": 68,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 10 - 69",
+   "limb1": 10,
+   "limb2": 69,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 10 - 70",
+   "limb1": 10,
+   "limb2": 70,
+   "limb1_anchor_px": [
+    -285.5553,
+    58.72761
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 10 - 71",
+   "limb1": 10,
+   "limb2": 71,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 10 - 72",
+   "limb1": 10,
+   "limb2": 72,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 11 - 73",
+   "limb1": 11,
+   "limb2": 73,
+   "limb1_anchor_px": [
+    0.0,
+    159.53722
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 11 - 74",
+   "limb1": 11,
+   "limb2": 74,
+   "limb1_anchor_px": [
+    0.0,
+    -35.52314
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 11 - 75",
+   "limb1": 11,
+   "limb2": 75,
+   "limb1_anchor_px": [
+    285.8914,
+    61.483585
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 11 - 76",
+   "limb1": 11,
+   "limb2": 76,
+   "limb1_anchor_px": [
+    283.57355,
+    -121.712326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 77",
+   "limb1": 0,
+   "limb2": 77,
+   "limb1_anchor_px": [
+    0.0,
+    400.0
+   ],
+   "limb2_anchor_px": [
+    -0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 78",
+   "limb1": 0,
+   "limb2": 78,
+   "limb1_anchor_px": [
+    0.0,
+    200.0
+   ],
+   "limb2_anchor_px": [
+    -0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Left Turret Base",
+   "limb1": 1,
+   "limb2": 79,
+   "limb1_anchor_px": [
+    -395.3971,
+    -2.1845071
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 10.0,
+   "upper_limit_deg": 150.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Left Turret Barrel",
+   "limb1": 79,
+   "limb2": 80,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -130.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Left Turret End",
+   "limb1": 80,
+   "limb2": 85,
+   "limb1_anchor_px": [
+    0.0,
+    180.0
+   ],
+   "limb2_anchor_px": [
+    -0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Right Turret Base",
+   "limb1": 1,
+   "limb2": 81,
+   "limb1_anchor_px": [
+    361.51672,
+    -191.46902
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -150.0,
+   "upper_limit_deg": -10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Right Turret Barrel",
+   "limb1": 81,
+   "limb2": 82,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -130.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Right Turret End",
+   "limb1": 82,
+   "limb2": 86,
+   "limb1_anchor_px": [
+    0.0,
+    180.0
+   ],
+   "limb2_anchor_px": [
+    -0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Front Turret Base",
+   "limb1": 0,
+   "limb2": 87,
+   "limb1_anchor_px": [
+    -315.92377,
+    61.883713
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -75.0,
+   "upper_limit_deg": 130.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Front Turret Barrel",
+   "limb1": 87,
+   "limb2": 88,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -130.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Front Turret End",
+   "limb1": 88,
+   "limb2": 89,
+   "limb1_anchor_px": [
+    0.0,
+    180.0
+   ],
+   "limb2_anchor_px": [
+    -0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Eyeball",
+   "limb1": 0,
+   "limb2": 83,
+   "limb1_anchor_px": [
+    309.8677,
+    28.315601
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Eyebase",
+   "limb1": 84,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    314.82626,
+    31.88386
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -622.5553,
+  "max_y_px": 598.5,
+  "width": 1246,
+  "height": 5384
+ }
+}

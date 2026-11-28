@@ -1,0 +1,1295 @@
+{
+ "species": "Endworm",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and EndwormDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 90
+  },
+  "1": {
+   "role": "tail (Tail1)",
+   "width_ratio": 0.68,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "2": {
+   "role": "tail (Tail2)",
+   "width_ratio": 0.66,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "3": {
+   "role": "tail (Tail3)",
+   "width_ratio": 0.64,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "4": {
+   "role": "tail (Tail4)",
+   "width_ratio": 0.62,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "5": {
+   "role": "tail (Tail5)",
+   "width_ratio": 0.6,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "6": {
+   "role": "tail (Tail6)",
+   "width_ratio": 0.58,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "7": {
+   "role": "tail (Tail7)",
+   "width_ratio": 0.56,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "8": {
+   "role": "tail (Tail8)",
+   "width_ratio": 0.54,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "9": {
+   "role": "tail (Tail9)",
+   "width_ratio": 0.52,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "10": {
+   "role": "tail (Tail10)",
+   "width_ratio": 0.5,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "11": {
+   "role": "tail (Tail11)",
+   "width_ratio": 0.48,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "12": {
+   "role": "tail (Tail12)",
+   "width_ratio": 0.46,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "13": {
+   "role": "tail (Tail13)",
+   "width_ratio": 0.44,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "14": {
+   "role": "tail (Tail14)",
+   "width_ratio": 0.42,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "15": {
+   "role": "tail (Tail15)",
+   "width_ratio": 0.4,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "16": {
+   "role": "tail (TailEnd)",
+   "width_ratio": 0.38,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "17": {
+   "role": "armour (ArmorHeadMiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "18": {
+   "role": "armour (ArmorHeadMiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "19": {
+   "role": "armour (ArmorHeadLeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "20": {
+   "role": "armour (ArmorHeadRightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "21": {
+   "role": "armour (ArmorHeadLeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "22": {
+   "role": "armour (ArmorheadRightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "23": {
+   "role": "armour (Armor1MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "24": {
+   "role": "armour (Armor1MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "25": {
+   "role": "armour (Armor1LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "26": {
+   "role": "armour (Armor1RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "27": {
+   "role": "armour (Armor1LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "28": {
+   "role": "armour (Armor1RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "29": {
+   "role": "armour (Armor2MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "30": {
+   "role": "armour (Armor2MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "31": {
+   "role": "armour (Armor2LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "32": {
+   "role": "armour (Armor2RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "33": {
+   "role": "armour (Armor2LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "34": {
+   "role": "armour (Armor2RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "35": {
+   "role": "armour (Armor3MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "36": {
+   "role": "armour (Armor3MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "37": {
+   "role": "armour (Armor3LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "38": {
+   "role": "armour (Armor3RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "39": {
+   "role": "armour (Armor3LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "40": {
+   "role": "armour (Armor3RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "41": {
+   "role": "armour (Armor4MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "42": {
+   "role": "armour (Armor4MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "43": {
+   "role": "armour (Armor4LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "44": {
+   "role": "armour (Armor4RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "45": {
+   "role": "armour (Armor4LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "46": {
+   "role": "armour (Armor4RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "47": {
+   "role": "armour (Armor5MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "48": {
+   "role": "armour (Armor5MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "49": {
+   "role": "armour (Armor5LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "50": {
+   "role": "armour (Armor5RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "51": {
+   "role": "armour (Armor5LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "52": {
+   "role": "armour (Armor1RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "53": {
+   "role": "armour (Armor6MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "54": {
+   "role": "armour (Armor6MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "55": {
+   "role": "armour (Armor1LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "56": {
+   "role": "armour (Armor6RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "57": {
+   "role": "armour (Armor6LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "58": {
+   "role": "armour (Armor6RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "59": {
+   "role": "armour (Armor7MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "60": {
+   "role": "armour (Armor1MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "61": {
+   "role": "armour (Armor7LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "62": {
+   "role": "armour (Armor7RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "63": {
+   "role": "armour (Armor1LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "64": {
+   "role": "armour (Armor7RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "65": {
+   "role": "armour (Armor8MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "66": {
+   "role": "armour (Armor8MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "67": {
+   "role": "armour (Armor8LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "68": {
+   "role": "armour (Armor8RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "69": {
+   "role": "armour (Armor8LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "70": {
+   "role": "armour (Armor8RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "71": {
+   "role": "armour (Armor9MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "72": {
+   "role": "armour (Armor9MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "73": {
+   "role": "armour (Armor9LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "74": {
+   "role": "armour (Armor1RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "75": {
+   "role": "armour (Armor9LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "76": {
+   "role": "armour (Armor9RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "77": {
+   "role": "armour (Armor10MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "78": {
+   "role": "armour (Armor10MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "79": {
+   "role": "armour (Armor10LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "80": {
+   "role": "armour (Armor10RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "81": {
+   "role": "armour (Armor1LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "82": {
+   "role": "armour (Armor10RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "83": {
+   "role": "armour (Armor11MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "84": {
+   "role": "armour (Armor11MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "85": {
+   "role": "armour (Armor11LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "86": {
+   "role": "armour (Armor11RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "87": {
+   "role": "armour (Armor11LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "88": {
+   "role": "armour (Armor11RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "89": {
+   "role": "armour (Armor12MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "90": {
+   "role": "armour (Armor12MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "91": {
+   "role": "armour (Armor1LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "92": {
+   "role": "armour (Armor12RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "93": {
+   "role": "armour (Armor12LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "94": {
+   "role": "armour (Armor12RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "95": {
+   "role": "armour (Armor13MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "96": {
+   "role": "armour (Armor13MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "97": {
+   "role": "armour (Armor13LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "98": {
+   "role": "armour (Armor13RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "99": {
+   "role": "armour (Armor13LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "100": {
+   "role": "armour (Armor1RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "101": {
+   "role": "armour (Armor14MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "102": {
+   "role": "armour (Armor1MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "103": {
+   "role": "armour (Armor14LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "104": {
+   "role": "armour (Armor1RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "105": {
+   "role": "armour (Armor14LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "106": {
+   "role": "armour (Armor14RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "107": {
+   "role": "armour (Armor15MiddleUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "108": {
+   "role": "armour (Armor15MiddleLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "109": {
+   "role": "armour (Armor15LeftUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "110": {
+   "role": "armour (Armor15RightUpper)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "111": {
+   "role": "armour (Armor15LeftLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "112": {
+   "role": "armour (Armor15RightLower)",
+   "width_ratio": 0.85,
+   "open_px": 5,
+   "thin_k": 0.6,
+   "rigid": true
+  },
+  "113": {
+   "role": "part (Left Tooth)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "114": {
+   "role": "part (Right Tooth)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 2": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 2 - 3": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 3 - 4": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 4 - 5": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 5 - 6": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 6 - 7": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 7 - 8": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 8 - 9": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 9 - 10": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 10 - 11": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 11 - 12": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 12 - 13": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 13 - 14": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 14 - 15": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 15 - 16": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 0 - 18": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 17": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 19": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 20": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 21": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 22": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 24": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 23": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 25": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 26": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 27": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 28": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 29": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 30": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 31": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 32": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 33": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 34": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 35": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 36": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 37": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 38": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 39": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 40": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 41": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 42": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 43": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 44": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 45": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 46": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 47": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 48": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 49": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 50": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 51": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 52": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 6 - 53": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 6 - 54": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 6 - 55": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 6 - 56": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 6 - 57": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 6 - 58": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 7 - 59": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 7 - 60": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 7 - 61": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 7 - 62": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 7 - 63": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 7 - 64": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 65": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 66": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 67": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 68": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 69": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 70": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 9 - 71": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 9 - 72": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 9 - 73": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 9 - 74": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 9 - 75": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 9 - 76": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 77": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 78": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 79": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 80": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 81": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 82": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 83": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 84": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 85": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 86": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 87": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 88": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 12 - 89": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 12 - 90": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 12 - 91": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 12 - 92": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 12 - 93": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 12 - 94": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 95": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 96": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 97": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 98": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 99": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 100": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 101": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 102": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 103": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 104": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 105": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 106": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 107": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 108": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 109": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 110": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 111": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 112": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 113": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 114": {
+   "radius_px": 0,
+   "sides": "none"
+  }
+ }
+}

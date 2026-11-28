@@ -1,0 +1,316 @@
+{
+ "species": "Psilotoad",
+ "ragdoll_xml": "Content/Characters/Psilotoad/Ragdolls/PsilotoadDefaultRagdoll.xml",
+ "texture": "Content/Characters/Pets/pets.png",
+ "texture_size": [
+  512,
+  512
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Pets/pets.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.4686,
+ "joint_scale": 0.4686,
+ "game_m_per_px": 0.004686,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso",
+   "bone": "L0_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 25.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    100,
+    181,
+    84,
+    71
+   ],
+   "origin_px": [
+    42.0,
+    35.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso.png",
+   "opaque_px": 3823
+  },
+  {
+   "id": 1,
+   "name": "Tail",
+   "bone": "L1_Tail",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 15.0,
+   "width": 60.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.21,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    7,
+    210,
+    92,
+    42
+   ],
+   "origin_px": [
+    46.0,
+    21.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    -60.0,
+    -17.0
+   ],
+   "pivot_px": [
+    -30.0,
+    -17.0
+   ],
+   "segment_png": "references/segments/L1_Tail.png",
+   "opaque_px": 1763
+  },
+  {
+   "id": 2,
+   "name": "Shell",
+   "bone": "L2_Shell",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 25.0,
+   "height": 15.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.19,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    0,
+    130,
+    67,
+    60
+   ],
+   "origin_px": [
+    33.5,
+    30.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    -20.0,
+    10.0
+   ],
+   "pivot_px": [
+    -20.0,
+    10.0
+   ],
+   "segment_png": "references/segments/L2_Shell.png",
+   "opaque_px": 1957
+  },
+  {
+   "id": 3,
+   "name": "Head",
+   "bone": "L3_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 25.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.18,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    70,
+    111,
+    65,
+    70
+   ],
+   "origin_px": [
+    32.5,
+    35.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 3",
+   "rest_centre_px": [
+    23.0,
+    49.0
+   ],
+   "pivot_px": [
+    16.0,
+    25.0
+   ],
+   "segment_png": "references/segments/L3_Head.png",
+   "opaque_px": 2394
+  },
+  {
+   "id": 4,
+   "name": "Eye Scar",
+   "bone": "L4_EyeScar",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 8.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.17,
+   "deformable": false,
+   "color_alpha": 0,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    150,
+    142,
+    16,
+    16
+   ],
+   "origin_px": [
+    8.0,
+    8.0
+   ],
+   "children_tags": [],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L4_EyeScar.png",
+   "opaque_px": 59
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -30.0,
+    -17.0
+   ],
+   "limb2_anchor_px": [
+    30.0,
+    0.0
+   ],
+   "lower_limit_deg": -50.0,
+   "upper_limit_deg": 15.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -20.0,
+    10.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 5.0,
+   "upper_limit_deg": 6.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  },
+  {
+   "name": "Joint 0 - 3",
+   "limb1": 0,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    16.0,
+    25.0
+   ],
+   "limb2_anchor_px": [
+    -7.0,
+    -24.0
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 4",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -4.0,
+    -4.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -146.0,
+  "max_y_px": 124.0,
+  "width": 242,
+  "height": 202
+ }
+}

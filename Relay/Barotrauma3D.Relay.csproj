@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Optional server half of Barotrauma 3D: a plugin for the dedicated server that relays 3D view state between
+       players who have the mod (docs/multiplayer-support.md, "Optional 3D relay"). Built by Workshop/Build-Workshop.ps1,
+       which passes BarotraumaDirectory, PublicizedDirectory, GameVersion and ModVersion. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Barotrauma3D.Relay</AssemblyName>
+    <RootNamespace>Barotrauma3D.Relay</RootNamespace>
+    <Version>$(ModVersion)</Version>
+    <Company>Barotrauma 3D</Company>
+    <Authors>Barotrauma 3D</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Message types shared with the client renderer. -->
+    <Compile Include="../Shared/RelayProtocol.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameVersion</_Parameter1>
+      <_Parameter2>$(GameVersion)</_Parameter2>
+    </AssemblyAttribute>
+    <Reference Include="DedicatedServer">
+      <HintPath>$(PublicizedDirectory)/DedicatedServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BarotraumaCore">
+      <HintPath>$(PublicizedDirectory)/BarotraumaCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="XNATypes">
+      <HintPath>$(BarotraumaDirectory)/XNATypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Collections.Immutable">
+      <!-- The game is built against Immutable 9; the net8.0 reference pack only has 8. -->
+      <HintPath>$(BarotraumaDirectory)/System.Collections.Immutable.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

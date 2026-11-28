@@ -1,0 +1,74 @@
+{
+ "species": "Carrier",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and CarrierDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Limb 0)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "part (Limb 1)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -126
+  },
+  "2": {
+   "role": "part (Limb 2)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 126
+  },
+  "3": {
+   "role": "part (Limb 3)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 3": {
+   "radius_px": 0,
+   "sides": "none"
+  }
+ }
+}

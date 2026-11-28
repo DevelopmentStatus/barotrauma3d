@@ -1,0 +1,362 @@
+{
+ "species": "Hammerheadmatriarch",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and HammerheadmatriarchDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 60,
+  "min_island_px": 15,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "body (Torso)",
+   "width_ratio": [
+    [
+     0.0,
+     0.43
+    ],
+    [
+     0.5,
+     0.49
+    ],
+    [
+     1.0,
+     0.45
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.39
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     1.0,
+     0.39
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "2": {
+   "role": "tail (Tail1)",
+   "width_ratio": 0.44,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "3": {
+   "role": "fin (Fin1)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "4": {
+   "role": "fin (Fin2)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "5": {
+   "role": "fin (RoundFin1)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "6": {
+   "role": "fin (RoundFin2)",
+   "width_ratio": 0.28,
+   "open_px": 3,
+   "thin_k": 0.4
+  },
+  "7": {
+   "role": "tentacle (SkirtA1)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "8": {
+   "role": "tentacle (SkirtB1)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "9": {
+   "role": "tentacle (SkirtC1)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "10": {
+   "role": "tentacle (SkirtD1)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "11": {
+   "role": "leg (LeftArm1)",
+   "width_ratio": 0.42,
+   "open_px": 4,
+   "z_px": -59
+  },
+  "12": {
+   "role": "leg (LeftArm2)",
+   "width_ratio": 0.42,
+   "open_px": 4,
+   "z_px": -59
+  },
+  "13": {
+   "role": "leg (RightArm2)",
+   "width_ratio": 0.42,
+   "open_px": 4,
+   "z_px": 59
+  },
+  "14": {
+   "role": "leg (RightArm1)",
+   "width_ratio": 0.42,
+   "open_px": 4,
+   "z_px": 59
+  },
+  "15": {
+   "role": "claw (LeftClaw1)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -73
+  },
+  "16": {
+   "role": "claw (RightClaw1)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 73
+  },
+  "17": {
+   "role": "claw (LeftClaw2)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -73
+  },
+  "18": {
+   "role": "claw (RightClaw2)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 73
+  },
+  "19": {
+   "role": "tentacle (SkirtD2)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "20": {
+   "role": "tentacle (SkirtD3)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "21": {
+   "role": "tentacle (SkirtD4)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "23": {
+   "role": "tentacle (SkirtA2)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "24": {
+   "role": "tentacle (SkirtA3)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "25": {
+   "role": "tentacle (SkirtB2)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "26": {
+   "role": "tentacle (SkirtB3)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "27": {
+   "role": "tentacle (SkirtB4)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "28": {
+   "role": "tentacle (SkirtC3)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  },
+  "29": {
+   "role": "tentacle (SkirtC2)",
+   "width_ratio": 0.55,
+   "open_px": 2,
+   "thin_k": 0.6,
+   "grid_px": 4
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 0": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2": {
+   "radius_px": 143,
+   "sides": "both"
+  },
+  "Joint 0 - 3": {
+   "radius_px": 67,
+   "sides": "both"
+  },
+  "Joint 0 - 4": {
+   "radius_px": 68,
+   "sides": "both"
+  },
+  "Joint 0 - 5": {
+   "radius_px": 70,
+   "sides": "both"
+  },
+  "Joint 0 - 6": {
+   "radius_px": 78,
+   "sides": "both"
+  },
+  "Joint 0 - 7": {
+   "radius_px": 96,
+   "sides": "both"
+  },
+  "Joint 0 - 8": {
+   "radius_px": 70,
+   "sides": "both"
+  },
+  "Joint 0 - 9": {
+   "radius_px": 89,
+   "sides": "both"
+  },
+  "Joint 2 - 10": {
+   "radius_px": 64,
+   "sides": "both"
+  },
+  "Joint 0 - 11": {
+   "radius_px": 53,
+   "sides": "child"
+  },
+  "Joint 0 - 12": {
+   "radius_px": 48,
+   "sides": "child"
+  },
+  "Joint 0 - 13": {
+   "radius_px": 48,
+   "sides": "child"
+  },
+  "Joint 0 - 14": {
+   "radius_px": 49,
+   "sides": "child"
+  },
+  "Joint 12 - 15": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 14 - 16": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 17": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 13 - 18": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 10 - 19": {
+   "radius_px": 64,
+   "sides": "both"
+  },
+  "Joint 19 - 20": {
+   "radius_px": 72,
+   "sides": "both"
+  },
+  "Joint 20 - 21": {
+   "radius_px": 74,
+   "sides": "both"
+  },
+  "Joint 7 - 23": {
+   "radius_px": 96,
+   "sides": "both"
+  },
+  "Joint 23 - 24": {
+   "radius_px": 108,
+   "sides": "both"
+  },
+  "Joint 8 - 25": {
+   "radius_px": 70,
+   "sides": "both"
+  },
+  "Joint 25 - 26": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 26 - 27": {
+   "radius_px": 85,
+   "sides": "both"
+  },
+  "Joint 29 - 28": {
+   "radius_px": 113,
+   "sides": "both"
+  },
+  "Joint 9 - 29": {
+   "radius_px": 89,
+   "sides": "both"
+  }
+ }
+}

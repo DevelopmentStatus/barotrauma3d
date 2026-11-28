@@ -1,0 +1,854 @@
+{
+ "species": "Cyborgworm",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and CyborgwormDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 90
+  },
+  "1": {
+   "role": "tail (Tail1)",
+   "width_ratio": 0.68,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "2": {
+   "role": "tail (Tail2)",
+   "width_ratio": 0.65,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "3": {
+   "role": "tail (Tail3)",
+   "width_ratio": 0.62,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "4": {
+   "role": "tail (Tail4)",
+   "width_ratio": 0.59,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "5": {
+   "role": "tail (Tail5)",
+   "width_ratio": 0.56,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "6": {
+   "role": "tail (Tail6)",
+   "width_ratio": 0.53,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "7": {
+   "role": "tail (Tail7)",
+   "width_ratio": 0.5,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "8": {
+   "role": "tail (Tail8)",
+   "width_ratio": 0.47,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "9": {
+   "role": "tail (Tail9)",
+   "width_ratio": 0.44,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "10": {
+   "role": "tail (Tail10)",
+   "width_ratio": 0.41,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "11": {
+   "role": "tail (Tail11)",
+   "width_ratio": 0.38,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "12": {
+   "role": "part (Limb 12)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "13": {
+   "role": "part (Limb 13)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "14": {
+   "role": "part (Limb 14)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "15": {
+   "role": "part (Limb 15)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "16": {
+   "role": "part (Limb 16)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "17": {
+   "role": "part (Limb 17)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "18": {
+   "role": "part (Limb 18)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "19": {
+   "role": "part (Limb 19)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "20": {
+   "role": "part (Limb 20)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "21": {
+   "role": "part (Limb 21)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "22": {
+   "role": "part (Limb 22)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "23": {
+   "role": "part (Limb 23)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "24": {
+   "role": "part (Limb 24)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "25": {
+   "role": "part (Limb 25)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "26": {
+   "role": "part (Limb 26)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "27": {
+   "role": "part (Limb 27)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "28": {
+   "role": "part (Limb 28)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "29": {
+   "role": "part (Limb 29)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "30": {
+   "role": "part (Limb 30)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "31": {
+   "role": "part (Limb 31)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "32": {
+   "role": "part (Limb 32)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -174
+  },
+  "33": {
+   "role": "part (Limb 33)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "34": {
+   "role": "part (Limb 34)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 174
+  },
+  "35": {
+   "role": "part (Limb 35)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "36": {
+   "role": "part (Limb 36)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "37": {
+   "role": "part (Limb 37)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "38": {
+   "role": "part (Limb 38)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "39": {
+   "role": "part (Limb 39)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "40": {
+   "role": "part (Limb 40)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "41": {
+   "role": "part (Limb 41)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "42": {
+   "role": "part (Limb 42)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "43": {
+   "role": "part (Limb 43)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "44": {
+   "role": "part (Limb 44)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "45": {
+   "role": "part (Limb 45)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "46": {
+   "role": "part (Limb 46)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "47": {
+   "role": "part (Limb 47)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "48": {
+   "role": "part (Limb 48)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "49": {
+   "role": "part (Limb 49)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "50": {
+   "role": "part (Limb 50)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "51": {
+   "role": "part (Limb 51)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "52": {
+   "role": "part (Limb 52)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "53": {
+   "role": "part (Limb 53)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "54": {
+   "role": "part (Limb 54)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "55": {
+   "role": "part (Limb 55)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "56": {
+   "role": "part (Limb 56)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "57": {
+   "role": "part (Limb 57)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "58": {
+   "role": "part (Limb 58)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "59": {
+   "role": "part (Limb 59)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "60": {
+   "role": "part (Limb 60)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "61": {
+   "role": "part (Limb 61)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "62": {
+   "role": "part (Limb 62)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "63": {
+   "role": "part (Limb 63)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "64": {
+   "role": "part (Limb 64)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "65": {
+   "role": "part (Limb 65)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "66": {
+   "role": "part (Limb 66)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "67": {
+   "role": "part (Limb 67)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "68": {
+   "role": "part (Limb 68)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "69": {
+   "role": "part (Limb 69)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "70": {
+   "role": "part (Limb 70)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "71": {
+   "role": "part (Limb 71)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "72": {
+   "role": "part (Limb 72)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "73": {
+   "role": "part (Limb 73)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "74": {
+   "role": "part (Limb 74)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "75": {
+   "role": "part (Limb 75)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -174
+  },
+  "76": {
+   "role": "part (Limb 76)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 174
+  },
+  "79": {
+   "role": "part (LeftTurretBase)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "80": {
+   "role": "part (LeftTurretBarrel)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "81": {
+   "role": "part (RightTurretBase)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "82": {
+   "role": "part (RightTurretBarrel)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "83": {
+   "role": "part (Eye)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "84": {
+   "role": "part (EyeBase)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "85": {
+   "role": "part (LeftTurretEnd)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "86": {
+   "role": "part (RightTurretEnd)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "87": {
+   "role": "part (FrontTurretBase)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "88": {
+   "role": "part (FrontTurretBarrel)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "89": {
+   "role": "part (FrontTurretEnd)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 2": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 2 - 3": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 3 - 4": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 4 - 5": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 5 - 6": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 6 - 7": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 7 - 8": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 8 - 9": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 9 - 10": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 10 - 11": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 0 - 12": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 13": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 14": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 15": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 16": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 17": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 1 - 18": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 1 - 19": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 1 - 20": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 1 - 21": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 1 - 22": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 2 - 23": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 2 - 24": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 2 - 25": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 2 - 26": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 2 - 27": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 2 - 28": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 3 - 29": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 3 - 30": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 3 - 31": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 3 - 32": {
+   "radius_px": 190,
+   "sides": "child"
+  },
+  "Joint 3 - 33": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 3 - 34": {
+   "radius_px": 190,
+   "sides": "child"
+  },
+  "Joint 4 - 35": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 4 - 36": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 4 - 37": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 4 - 38": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 4 - 39": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 4 - 40": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 5 - 41": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 5 - 42": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 5 - 43": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 5 - 44": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 5 - 45": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 5 - 46": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 6 - 47": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 6 - 48": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 6 - 49": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 6 - 50": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 6 - 51": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 6 - 52": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 7 - 53": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 7 - 54": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 7 - 55": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 7 - 56": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 7 - 57": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 8 - 58": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 8 - 59": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 8 - 60": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 8 - 61": {
+   "radius_px": 173,
+   "sides": "both"
+  },
+  "Joint 9 - 62": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 9 - 63": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 9 - 64": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 9 - 65": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 9 - 66": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 9 - 67": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 10 - 68": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 10 - 69": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 10 - 70": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 10 - 71": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 10 - 72": {
+   "radius_px": 93,
+   "sides": "both"
+  },
+  "Joint 11 - 73": {
+   "radius_px": 190,
+   "sides": "both"
+  },
+  "Joint 11 - 74": {
+   "radius_px": 121,
+   "sides": "both"
+  },
+  "Joint 11 - 75": {
+   "radius_px": 190,
+   "sides": "child"
+  },
+  "Joint 11 - 76": {
+   "radius_px": 190,
+   "sides": "child"
+  },
+  "Left Turret Base": {
+   "radius_px": 106,
+   "sides": "both"
+  },
+  "Left Turret Barrel": {
+   "radius_px": 40,
+   "sides": "both"
+  },
+  "Right Turret Base": {
+   "radius_px": 106,
+   "sides": "both"
+  },
+  "Right Turret Barrel": {
+   "radius_px": 40,
+   "sides": "both"
+  },
+  "Eyeball": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Eyebase": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Left Turret End": {
+   "radius_px": 8,
+   "sides": "both"
+  },
+  "Right Turret End": {
+   "radius_px": 8,
+   "sides": "both"
+  },
+  "Front Turret Base": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Front Turret Barrel": {
+   "radius_px": 40,
+   "sides": "both"
+  },
+  "Front Turret End": {
+   "radius_px": 8,
+   "sides": "both"
+  }
+ }
+}

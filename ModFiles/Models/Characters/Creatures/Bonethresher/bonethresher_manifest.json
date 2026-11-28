@@ -1,0 +1,743 @@
+{
+ "species": "Bonethresher",
+ "ragdoll_xml": "Content/Characters/Bonethresher/Ragdolls/BonethresherDefaultRagdoll.xml",
+ "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+ "texture_size": [
+  1024,
+  1024
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Head",
+   "bone": "L0_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 70.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    762,
+    236,
+    146,
+    95
+   ],
+   "origin_px": [
+    79.5932286,
+    44.1743445
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Head.png",
+   "opaque_px": 6500
+  },
+  {
+   "id": 1,
+   "name": "Neck",
+   "bone": "L1_Neck",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 90.0,
+   "height": 70.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    655,
+    238,
+    105,
+    149
+   ],
+   "origin_px": [
+    43.7967495,
+    74.5693595
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    -77.12782,
+    -51.20756
+   ],
+   "pivot_px": [
+    -32.70639,
+    -13.928110000000004
+   ],
+   "segment_png": "references/segments/L1_Neck.png",
+   "opaque_px": 8583
+  },
+  {
+   "id": 2,
+   "name": "Jaw",
+   "bone": "L2_Jaw",
+   "type": "Jaw",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 110.0,
+   "height": 30.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.025,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    763,
+    331,
+    145,
+    58
+   ],
+   "origin_px": [
+    73.99999600000001,
+    27.9999988
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    -20.87439,
+    -49.926625
+   ],
+   "pivot_px": [
+    -40.8771,
+    -47.912799
+   ],
+   "segment_png": "references/segments/L2_Jaw.png",
+   "opaque_px": 4092
+  },
+  {
+   "id": 3,
+   "name": "Torso",
+   "bone": "L3_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 110.0,
+   "height": 110.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    552,
+    238,
+    106,
+    149
+   ],
+   "origin_px": [
+    53.211289799999996,
+    77.5718585
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 3",
+   "rest_centre_px": [
+    -166.38416,
+    -55.30948
+   ],
+   "pivot_px": [
+    -117.29897000000001,
+    -49.923736
+   ],
+   "segment_png": "references/segments/L3_Torso.png",
+   "opaque_px": 12902
+  },
+  {
+   "id": 4,
+   "name": "Tail1",
+   "bone": "L4_Tail1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 70.0,
+   "height": 90.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    481,
+    238,
+    73,
+    149
+   ],
+   "origin_px": [
+    33.9436787,
+    70.8303684
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 4",
+   "rest_centre_px": [
+    -253.24903999999998,
+    -50.200565000000005
+   ],
+   "pivot_px": [
+    -214.26484,
+    -51.466878
+   ],
+   "segment_png": "references/segments/L4_Tail1.png",
+   "opaque_px": 7540
+  },
+  {
+   "id": 5,
+   "name": "Tail2",
+   "bone": "L5_Tail2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 130.0,
+   "height": 65.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    352,
+    251,
+    131,
+    137
+   ],
+   "origin_px": [
+    68.4227672,
+    59.8572591
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 5",
+   "rest_centre_px": [
+    -345.48688999999996,
+    -51.49418320000001
+   ],
+   "pivot_px": [
+    -283.81676999999996,
+    -51.216589000000006
+   ],
+   "segment_png": "references/segments/L5_Tail2.png",
+   "opaque_px": 9723
+  },
+  {
+   "id": 6,
+   "name": "Tail3",
+   "bone": "L6_Tail3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 130.0,
+   "height": 50.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    226,
+    251,
+    129,
+    137
+   ],
+   "origin_px": [
+    67.8111462,
+    70.08474749999999
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6",
+   "rest_centre_px": [
+    -472.17604,
+    -61.50154420000001
+   ],
+   "pivot_px": [
+    -411.50692,
+    -60.18704020000001
+   ],
+   "segment_png": "references/segments/L6_Tail3.png",
+   "opaque_px": 6494
+  },
+  {
+   "id": 7,
+   "name": "Tail4",
+   "bone": "L7_Tail4",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 20.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    132,
+    251,
+    97,
+    137
+   ],
+   "origin_px": [
+    48.9975809,
+    60.1670709
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7",
+   "rest_centre_px": [
+    -585.80295,
+    -51.63783120000001
+   ],
+   "pivot_px": [
+    -538.30044,
+    -57.99348220000001
+   ],
+   "segment_png": "references/segments/L7_Tail4.png",
+   "opaque_px": 2361
+  },
+  {
+   "id": 8,
+   "name": "Tail5",
+   "bone": "L8_Tail5",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 20.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    1,
+    251,
+    134,
+    137
+   ],
+   "origin_px": [
+    80.820827,
+    58.927371599999994
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 7,
+   "parent_joint": "Joint 7 - 8",
+   "rest_centre_px": [
+    -683.0908800000001,
+    -49.88769680000001
+   ],
+   "pivot_px": [
+    -632.51142,
+    -51.47167580000001
+   ],
+   "segment_png": "references/segments/L8_Tail5.png",
+   "opaque_px": 1648
+  },
+  {
+   "id": 9,
+   "name": "Limb 9",
+   "bone": "L9_Limb9",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 43.35,
+   "height": 44.2,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    902,
+    386,
+    51,
+    61
+   ],
+   "origin_px": [
+    25.5,
+    30.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 9",
+   "rest_centre_px": [
+    -118.836379,
+    -109.84300000000002
+   ],
+   "pivot_px": [
+    -115.52937,
+    -91.78755000000001
+   ],
+   "segment_png": "references/segments/L9_Limb9.png",
+   "opaque_px": 890
+  },
+  {
+   "id": 10,
+   "name": "Limb 10",
+   "bone": "L10_Limb10",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 42.5,
+   "height": 47.6,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    899,
+    450,
+    50,
+    63
+   ],
+   "origin_px": [
+    22.174515,
+    32.2136388
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 10",
+   "rest_centre_px": [
+    -91.91926,
+    -104.49635
+   ],
+   "pivot_px": [
+    -88.05341,
+    -86.46602000000001
+   ],
+   "segment_png": "references/segments/L10_Limb10.png",
+   "opaque_px": 933
+  },
+  {
+   "id": 11,
+   "name": "StructureBite",
+   "bone": "L11_StructureBite",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 19.0,
+   "height": 40.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Tigerthresher/Tigerthresher.png",
+   "rect": [
+    851,
+    268,
+    19,
+    40
+   ],
+   "origin_px": [
+    9.5,
+    20.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L11_StructureBite.png",
+   "opaque_px": 407
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -32.70639,
+    -13.92811
+   ],
+   "limb2_anchor_px": [
+    44.42143,
+    37.27945
+   ],
+   "lower_limit_deg": 10.18363,
+   "upper_limit_deg": 29.98326,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 3",
+   "limb1": 1,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -40.17115,
+    1.283824
+   ],
+   "limb2_anchor_px": [
+    49.08519,
+    5.385744
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 4",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -47.88068,
+    3.842602
+   ],
+   "limb2_anchor_px": [
+    38.9842,
+    -1.266313
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 5",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -30.56773,
+    -1.016024
+   ],
+   "limb2_anchor_px": [
+    61.67012,
+    0.2775942
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -66.02003,
+    -8.692857
+   ],
+   "limb2_anchor_px": [
+    60.66912,
+    1.314504
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    -66.1244,
+    3.508062
+   ],
+   "limb2_anchor_px": [
+    47.50251,
+    -6.355651
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 7 - 8",
+   "limb1": 7,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -46.70847,
+    0.1661554
+   ],
+   "limb2_anchor_px": [
+    50.57946,
+    -1.583979
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    36.25072,
+    3.294761
+   ],
+   "limb2_anchor_px": [
+    -20.00271,
+    2.013826
+   ],
+   "lower_limit_deg": -33.39247,
+   "upper_limit_deg": -18.25742,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 10",
+   "limb1": 1,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -10.92559,
+    -35.25846
+   ],
+   "limb2_anchor_px": [
+    3.86585,
+    18.03033
+   ],
+   "lower_limit_deg": -15.96447,
+   "upper_limit_deg": 10.66339,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 9",
+   "limb1": 1,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -38.40155,
+    -40.57999
+   ],
+   "limb2_anchor_px": [
+    3.307009,
+    18.05545
+   ],
+   "lower_limit_deg": -19.75739,
+   "upper_limit_deg": 7.110166,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 11",
+   "limb1": 0,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    18.481989,
+    -12.334791
+   ],
+   "limb2_anchor_px": [
+    -1.24,
+    -2.48
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -803.9117070000001,
+  "max_y_px": 84.17434449999999,
+  "width": 911,
+  "height": 265
+ }
+}

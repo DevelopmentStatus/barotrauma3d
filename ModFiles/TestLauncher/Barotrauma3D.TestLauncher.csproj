@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- Workshop build: a plugin for the game's own loader. Build-Workshop.ps1 passes PublicizedDirectory
+       (publicized game assemblies from Tools/Publicize-GameAssemblies.ps1), GameVersion and ModVersion. -->
+  <PropertyGroup Condition="'$(WorkshopBuild)' == 'true'">
+    <AssemblyName>Barotrauma3D.Workshop</AssemblyName>
+    <DefineConstants>$(DefineConstants);WORKSHOP</DefineConstants>
+    <Version>$(ModVersion)</Version>
+    <Company>Barotrauma 3D</Company>
+    <Authors>Barotrauma 3D</Authors>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WorkshopBuild)' == 'true'">
+    <Compile Remove="StartupHook.cs;SandboxStartup.cs;SandboxPresentation.cs;DebugCommandBridge.cs" />
+    <Compile Include="../../Workshop/WorkshopPlugin.cs;../../Workshop/WorkshopSettings.cs;../../Shared/PluginSettings.cs" />
+    <!-- Client half of the optional server relay; Relay/ compiles the same protocol file for the server. -->
+    <Compile Include="../../Workshop/RelayClient.cs;../../Shared/RelayProtocol.cs" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameVersion</_Parameter1>
+      <_Parameter2>$(GameVersion)</_Parameter2>
+    </AssemblyAttribute>
+    <Reference Include="Barotrauma">
+      <HintPath>$(PublicizedDirectory)/Barotrauma.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Collections.Immutable">
+      <!-- The game is built against Immutable 9; the net8.0 reference pack only has 8. -->
+      <HintPath>$(BarotraumaDirectory)/System.Collections.Immutable.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BarotraumaCore">
+      <HintPath>$(PublicizedDirectory)/BarotraumaCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(BarotraumaDirectory)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework.Windows.NetStandard">
+      <HintPath>$(BarotraumaDirectory)/MonoGame.Framework.Windows.NetStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="XNATypes">
+      <HintPath>$(BarotraumaDirectory)/XNATypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Compiled by Shaders/Build-Shaders.ps1 (fxc, feature level 9_3); wrapped into MGFX at run time.
+         WithCulture="false": MSBuild would otherwise read "ps" in terrain.ps.bin as a culture and move it to a satellite assembly. -->
+    <EmbeddedResource Include="Shaders/vs.bin" LogicalName="ItemLights.vs.bin" />
+    <EmbeddedResource Include="Shaders/itemlights.quad.vs.bin" LogicalName="ItemLights.quad.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/propinstanced.vs.bin" LogicalName="PropInstanced.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/propinstanced.ps.bin" LogicalName="PropInstanced.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/wirelighting.vs.bin" LogicalName="WireLighting.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/wirelighting.ps.bin" LogicalName="WireLighting.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/ps.bin" LogicalName="ItemLights.ps.bin" />
+    <EmbeddedResource Include="Shaders/itemlights.shadowed.ps.bin" LogicalName="ItemLights.shadowed.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/terrain.vs.bin" LogicalName="Terrain.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/terrain.ps.bin" LogicalName="Terrain.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.surface.vs.bin" LogicalName="HullDamage.surface.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.model.vs.bin" LogicalName="HullDamage.model.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.surface.ps.bin" LogicalName="HullDamage.surface.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.lights.ps.bin" LogicalName="HullDamage.lights.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.shadowed.ps.bin" LogicalName="HullDamage.shadowed.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.shadow.ps.bin" LogicalName="HullDamage.shadow.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/hulldamage.model.ps.bin" LogicalName="HullDamage.model.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/skinned.vs.bin" LogicalName="Skinned.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/skinned.ps.bin" LogicalName="Skinned.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/skinned.lights.ps.bin" LogicalName="Skinned.lights.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/skinned.shadowed.ps.bin" LogicalName="Skinned.shadowed.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/shadowcaster.mesh.vs.bin" LogicalName="ShadowCaster.mesh.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/shadowcaster.instanced.vs.bin" LogicalName="ShadowCaster.instanced.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/shadowcaster.skinned.vs.bin" LogicalName="ShadowCaster.skinned.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/shadowcaster.rock.vs.bin" LogicalName="ShadowCaster.rock.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/shadowcaster.ps.bin" LogicalName="ShadowCaster.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/volumetricbeams.vs.bin" LogicalName="VolumetricBeams.vs.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/volumetricbeams.ps.bin" LogicalName="VolumetricBeams.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/volumetricbeams.point.ps.bin" LogicalName="VolumetricBeams.point.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Textures/r29-captain-window.png" LogicalName="r29-captain-window.png" />
+  </ItemGroup>
+</Project>

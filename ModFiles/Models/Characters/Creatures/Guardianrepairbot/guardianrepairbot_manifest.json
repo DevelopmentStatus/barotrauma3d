@@ -1,0 +1,140 @@
+{
+ "species": "Guardianrepairbot",
+ "ragdoll_xml": "Content/Characters/Guardianrepairbot/Ragdolls/GuardianrepairbotDefaultRagdoll.xml",
+ "texture": "Content/Characters/Fractalguardian/fractalguardian.png",
+ "texture_size": [
+  512,
+  1024
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Fractalguardian/fractalguardian.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.75,
+ "joint_scale": 0.75,
+ "game_m_per_px": 0.0075,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Sensor",
+   "bone": "L0_Sensor",
+   "type": "Torso",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 70.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Fractalguardian/fractalguardian.png",
+   "rect": [
+    356,
+    355,
+    149,
+    149
+   ],
+   "origin_px": [
+    74.5,
+    74.5
+   ],
+   "children_tags": [
+    "damagemodifier",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Sensor.png",
+   "opaque_px": 6685
+  },
+  {
+   "id": 1,
+   "name": "RightHand",
+   "bone": "L1_RightHand",
+   "type": "RightHand",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 5.0,
+   "height": 10.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Fractalguardian/fractalguardian.png",
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "origin_px": [
+    0.49506646,
+    0.6
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L1_RightHand.png",
+   "opaque_px": 0
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 360.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": false,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -114.5,
+  "max_y_px": 114.5,
+  "width": 229,
+  "height": 229
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "species": "Spineling_morbusine",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and Spineling_morbusine_ragdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.005,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "body (Torso)",
+   "width_ratio": [
+    [
+     0.0,
+     0.66
+    ],
+    [
+     0.5,
+     0.76
+    ],
+    [
+     1.0,
+     0.7
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "2": {
+   "role": "tail (Tail1)",
+   "width_ratio": 0.68,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "3": {
+   "role": "tail (Tail2)",
+   "width_ratio": 0.58,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "4": {
+   "role": "tail (Tail3)",
+   "width_ratio": 0.48,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "5": {
+   "role": "tail (TailEnd)",
+   "width_ratio": 0.38,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "6": {
+   "role": "part (Spike1)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -13
+  },
+  "7": {
+   "role": "part (Spike2)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 13
+  },
+  "8": {
+   "role": "part (Spike3)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -13
+  },
+  "9": {
+   "role": "part (Spike4)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 13
+  },
+  "10": {
+   "role": "part (Spike5)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -13
+  },
+  "11": {
+   "role": "part (Spike6)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 13
+  },
+  "12": {
+   "role": "part (Spike7)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -13
+  },
+  "13": {
+   "role": "part (Spike8)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 13
+  },
+  "14": {
+   "role": "part (Spike9)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -13
+  },
+  "15": {
+   "role": "part (Spike10)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 13
+  },
+  "16": {
+   "role": "part (Spike11)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 13
+  },
+  "17": {
+   "role": "part (Spike12)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -13
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 0": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 2": {
+   "radius_px": 28,
+   "sides": "both"
+  },
+  "Joint 2 - 3": {
+   "radius_px": 29,
+   "sides": "both"
+  },
+  "Joint 3 - 4": {
+   "radius_px": 29,
+   "sides": "both"
+  },
+  "Joint 4 - 5": {
+   "radius_px": 14,
+   "sides": "both"
+  },
+  "Joint 1 - 6": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 7": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 8": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 9": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 10": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 11": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 12": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 13": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 14": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 15": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 16": {
+   "radius_px": 9,
+   "sides": "child"
+  },
+  "Joint 1 - 17": {
+   "radius_px": 9,
+   "sides": "child"
+  }
+ }
+}

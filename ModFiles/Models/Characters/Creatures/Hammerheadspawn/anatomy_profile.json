@@ -1,0 +1,80 @@
+{
+ "species": "Hammerheadspawn",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and HammerheadspawnDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.001969,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "body (Torso)",
+   "width_ratio": [
+    [
+     0.0,
+     0.43
+    ],
+    [
+     0.5,
+     0.49
+    ],
+    [
+     1.0,
+     0.45
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.39
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     1.0,
+     0.39
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "2": {
+   "role": "tail (Tail)",
+   "width_ratio": 0.44,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 0": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2": {
+   "radius_px": 38,
+   "sides": "both"
+  }
+ }
+}

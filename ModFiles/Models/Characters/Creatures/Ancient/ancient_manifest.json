@@ -1,0 +1,556 @@
+{
+ "species": "Ancient",
+ "ragdoll_xml": "Content/Characters/Ancient/Ragdolls/AncientDefaultRagdoll.xml",
+ "texture": "Content/Characters/Ancient/Ancient.png",
+ "texture_size": [
+  512,
+  512
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.5,
+ "joint_scale": 0.5,
+ "game_m_per_px": 0.005,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso",
+   "bone": "L0_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 103.5,
+   "width": 0.0,
+   "height": 67.49999,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    254,
+    0,
+    230,
+    305
+   ],
+   "origin_px": [
+    115.999994,
+    136.22191515
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso.png",
+   "opaque_px": 46190
+  },
+  {
+   "id": 1,
+   "name": "TailA1",
+   "bone": "L1_TailA1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 144.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    128,
+    2,
+    126,
+    160
+   ],
+   "origin_px": [
+    63.0,
+    80.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 1",
+   "rest_centre_px": [
+    -34.898520600000005,
+    -222.21848900000003
+   ],
+   "pivot_px": [
+    -44.319216600000004,
+    -176.97141100000005
+   ],
+   "segment_png": "references/segments/L1_TailA1.png",
+   "opaque_px": 12807
+  },
+  {
+   "id": 2,
+   "name": "TailA2",
+   "bone": "L2_TailA2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 150.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    128,
+    161,
+    126,
+    160
+   ],
+   "origin_px": [
+    63.0,
+    80.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    -33.299691300000006,
+    -376.747879
+   ],
+   "pivot_px": [
+    -38.44927800000001,
+    -298.746049
+   ],
+   "segment_png": "references/segments/L2_TailA2.png",
+   "opaque_px": 12582
+  },
+  {
+   "id": 3,
+   "name": "TailA3",
+   "bone": "L3_TailA3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 40.0,
+   "width": 0.0,
+   "height": 100.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    117,
+    320,
+    127,
+    189
+   ],
+   "origin_px": [
+    63.5,
+    94.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 3",
+   "rest_centre_px": [
+    -43.56961180000001,
+    -547.249419
+   ],
+   "pivot_px": [
+    -37.62409430000001,
+    -454.687959
+   ],
+   "segment_png": "references/segments/L3_TailA3.png",
+   "opaque_px": 9215
+  },
+  {
+   "id": 4,
+   "name": "TailB1",
+   "bone": "L4_TailB1",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 120.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    0,
+    0,
+    116,
+    129
+   ],
+   "origin_px": [
+    58.0,
+    64.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 4",
+   "rest_centre_px": [
+    -35.807023,
+    -30.827209940000003
+   ],
+   "pivot_px": [
+    -26.947054,
+    0.9269560599999984
+   ],
+   "segment_png": "references/segments/L4_TailB1.png",
+   "opaque_px": 7260
+  },
+  {
+   "id": 5,
+   "name": "TailB2",
+   "bone": "L5_TailB2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 90.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    0,
+    128,
+    116,
+    91
+   ],
+   "origin_px": [
+    58.0,
+    45.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 5",
+   "rest_centre_px": [
+    -36.8504853,
+    -132.90078494
+   ],
+   "pivot_px": [
+    -31.155120300000004,
+    -93.40071993999999
+   ],
+   "segment_png": "references/segments/L5_TailB2.png",
+   "opaque_px": 5048
+  },
+  {
+   "id": 6,
+   "name": "TailB3",
+   "bone": "L6_TailB3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 60.0,
+   "height": 90.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    0,
+    218,
+    116,
+    96
+   ],
+   "origin_px": [
+    58.0,
+    48.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6",
+   "rest_centre_px": [
+    -36.454283000000004,
+    -222.55066094
+   ],
+   "pivot_px": [
+    -32.1925533,
+    -176.45657494
+   ],
+   "segment_png": "references/segments/L6_TailB3.png",
+   "opaque_px": 6276
+  },
+  {
+   "id": 7,
+   "name": "TailB4",
+   "bone": "L7_TailB4",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 40.0,
+   "width": 0.0,
+   "height": 100.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    0,
+    313,
+    116,
+    199
+   ],
+   "origin_px": [
+    58.0,
+    99.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7",
+   "rest_centre_px": [
+    -35.649383300000004,
+    -365.92209094
+   ],
+   "pivot_px": [
+    -34.377572300000004,
+    -268.22517594
+   ],
+   "segment_png": "references/segments/L7_TailB4.png",
+   "opaque_px": 9298
+  },
+  {
+   "id": 8,
+   "name": "Waist",
+   "bone": "L8_Waist",
+   "type": "Waist",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 52.649998,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Ancient/Ancient.png",
+   "rect": [
+    255,
+    304,
+    117,
+    122
+   ],
+   "origin_px": [
+    58.5,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 8",
+   "rest_centre_px": [
+    -41.370015,
+    -163.84978
+   ],
+   "pivot_px": [
+    -27.852736,
+    -127.99422000000001
+   ],
+   "segment_png": "references/segments/L8_Waist.png",
+   "opaque_px": 9059
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 8 - 1",
+   "limb1": 8,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -2.9492016,
+    -13.121631
+   ],
+   "limb2_anchor_px": [
+    -9.420696,
+    45.247078
+   ],
+   "lower_limit_deg": -60.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -3.5507574,
+    -76.52756
+   ],
+   "limb2_anchor_px": [
+    -5.1495867,
+    78.00183
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 3",
+   "limb1": 2,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -4.324403,
+    -77.94008
+   ],
+   "limb2_anchor_px": [
+    5.9455175,
+    92.56146
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 4",
+   "limb1": 0,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -26.947054,
+    0.92695606
+   ],
+   "limb2_anchor_px": [
+    8.859969,
+    31.754166
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 5",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    4.6519027,
+    -62.57351
+   ],
+   "limb2_anchor_px": [
+    5.695365,
+    39.500065
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    4.657932,
+    -43.55579
+   ],
+   "limb2_anchor_px": [
+    4.2617297,
+    46.094086
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    2.0767107,
+    -45.674515
+   ],
+   "limb2_anchor_px": [
+    1.271811,
+    97.696915
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 8",
+   "limb1": 0,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -27.852736,
+    -127.99422
+   ],
+   "limb2_anchor_px": [
+    13.517279,
+    35.85556
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -155.99999400000002,
+  "max_y_px": 176.22191515,
+  "width": 310,
+  "height": 858
+ }
+}

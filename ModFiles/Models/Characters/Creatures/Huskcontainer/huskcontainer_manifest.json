@@ -1,0 +1,501 @@
+{
+ "species": "Huskcontainer",
+ "ragdoll_xml": "Content/Characters/Huskcontainer/Ragdolls/HuskcontainerDefaultRagdoll.xml",
+ "texture": "Content/Characters/Pets/pets.png",
+ "texture_size": [
+  651,
+  512
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Pets/pets.png",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "dx": 512,
+   "dy": -393
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.4686,
+ "joint_scale": 0.4686,
+ "game_m_per_px": 0.004686,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Head",
+   "bone": "L0_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 90.0,
+   "height": 60.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    517,
+    8,
+    88,
+    77
+   ],
+   "origin_px": [
+    44.0,
+    38.5
+   ],
+   "children_tags": [],
+   "source_rect": [
+    5,
+    401,
+    88,
+    77
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Head.png",
+   "opaque_px": 5320
+  },
+  {
+   "id": 1,
+   "name": "Tentacle1a",
+   "bone": "L1_Tentacle1a",
+   "type": "Tail",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 34.850002,
+   "height": 25.5,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    512,
+    89,
+    41,
+    30
+   ],
+   "origin_px": [
+    20.5,
+    15.0
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier"
+   ],
+   "source_rect": [
+    0,
+    482,
+    41,
+    30
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Tentacle1a",
+   "rest_centre_px": [
+    99.40516,
+    -12.388574
+   ],
+   "pivot_px": [
+    81.72012,
+    -10.572343
+   ],
+   "segment_png": "references/segments/L1_Tentacle1a.png",
+   "opaque_px": 591
+  },
+  {
+   "id": 2,
+   "name": "Tentacle1b",
+   "bone": "L2_Tentacle1b",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 76.5,
+   "height": 24.649998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    553,
+    89,
+    90,
+    30
+   ],
+   "origin_px": [
+    45.0,
+    15.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "source_rect": [
+    41,
+    482,
+    90,
+    30
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Tentacle1b",
+   "rest_centre_px": [
+    162.208026,
+    -11.774391020000001
+   ],
+   "pivot_px": [
+    119.59357,
+    -11.39250177
+   ],
+   "segment_png": "references/segments/L2_Tentacle1b.png",
+   "opaque_px": 1046
+  },
+  {
+   "id": 3,
+   "name": "Tentacle2a",
+   "bone": "L3_Tentacle2a",
+   "type": "Tail",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.4,
+   "radius": 0.0,
+   "width": 34.850002,
+   "height": 25.5,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    512,
+    89,
+    41,
+    30
+   ],
+   "origin_px": [
+    20.5,
+    15.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "source_rect": [
+    0,
+    482,
+    41,
+    30
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Tentacle2a",
+   "rest_centre_px": [
+    115.09259,
+    6.805204
+   ],
+   "pivot_px": [
+    97.40755,
+    8.621435
+   ],
+   "segment_png": "references/segments/L3_Tentacle2a.png",
+   "opaque_px": 591
+  },
+  {
+   "id": 4,
+   "name": "Tentacle2b",
+   "bone": "L4_Tentacle2b",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.4,
+   "radius": 0.0,
+   "width": 76.5,
+   "height": 24.649998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    553,
+    89,
+    90,
+    30
+   ],
+   "origin_px": [
+    45.0,
+    15.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "source_rect": [
+    41,
+    482,
+    90,
+    30
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Tentacle2b",
+   "rest_centre_px": [
+    177.895456,
+    7.41938698
+   ],
+   "pivot_px": [
+    135.281,
+    7.80127623
+   ],
+   "segment_png": "references/segments/L4_Tentacle2b.png",
+   "opaque_px": 1046
+  },
+  {
+   "id": 5,
+   "name": "Tentacle2a",
+   "bone": "L5_Tentacle2a",
+   "type": "Tail",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.35,
+   "radius": 0.0,
+   "width": 34.850002,
+   "height": 25.5,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    512,
+    89,
+    41,
+    30
+   ],
+   "origin_px": [
+    20.5,
+    15.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "source_rect": [
+    0,
+    482,
+    41,
+    30
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Tentacle3a",
+   "rest_centre_px": [
+    137.61039,
+    -47.421936
+   ],
+   "pivot_px": [
+    119.92535,
+    -45.605705
+   ],
+   "segment_png": "references/segments/L5_Tentacle2a.png",
+   "opaque_px": 591
+  },
+  {
+   "id": 6,
+   "name": "Tentacle2b",
+   "bone": "L6_Tentacle2b",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.35,
+   "radius": 0.0,
+   "width": 76.5,
+   "height": 24.649998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Particles/ParticleAtlas.png",
+   "rect": [
+    553,
+    89,
+    90,
+    30
+   ],
+   "origin_px": [
+    45.0,
+    15.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "source_rect": [
+    41,
+    482,
+    90,
+    30
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Tentacle3b",
+   "rest_centre_px": [
+    200.413256,
+    -46.80775302
+   ],
+   "pivot_px": [
+    157.7988,
+    -46.42586377
+   ],
+   "segment_png": "references/segments/L6_Tentacle2b.png",
+   "opaque_px": 1046
+  }
+ ],
+ "joints": [
+  {
+   "name": "Tentacle1a",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    81.72012,
+    -10.572343
+   ],
+   "limb2_anchor_px": [
+    -17.68504,
+    1.816231
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Tentacle1b",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    20.18841,
+    0.99607223
+   ],
+   "limb2_anchor_px": [
+    -42.614456,
+    0.38188925
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Tentacle2a",
+   "limb1": 0,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    97.40755,
+    8.621435
+   ],
+   "limb2_anchor_px": [
+    -17.68504,
+    1.816231
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Tentacle2b",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    20.18841,
+    0.99607223
+   ],
+   "limb2_anchor_px": [
+    -42.614456,
+    0.38188925
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Tentacle3a",
+   "limb1": 0,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    119.92535,
+    -45.605705
+   ],
+   "limb2_anchor_px": [
+    -17.68504,
+    1.816231
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Tentacle3b",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    20.18841,
+    0.99607223
+   ],
+   "limb2_anchor_px": [
+    -42.614456,
+    0.38188925
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -84.0,
+  "max_y_px": 78.5,
+  "width": 370,
+  "height": 181
+ }
+}

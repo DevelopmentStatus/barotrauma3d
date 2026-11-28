@@ -1,0 +1,542 @@
+{
+ "species": "Defensebot",
+ "ragdoll_xml": "Content/Characters/Defensebot/Ragdolls/DefensebotDefaultRagdoll.xml",
+ "texture": "Content/Characters/Defensebot/DefenseBot.png",
+ "texture_size": [
+  256,
+  256
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.4,
+ "joint_scale": 0.4,
+ "game_m_per_px": 0.004,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso (0)",
+   "bone": "L0_Torso(0)",
+   "type": "Torso",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 138.59999,
+   "height": 120.59998,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": false,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    0,
+    0,
+    154,
+    134
+   ],
+   "origin_px": [
+    77.2343264,
+    67.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso(0).png",
+   "opaque_px": 13708
+  },
+  {
+   "id": 1,
+   "name": "PropellerLeft",
+   "bone": "L1_PropellerLeft",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 12.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": false,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    42,
+    133,
+    42,
+    13
+   ],
+   "origin_px": [
+    21.0,
+    6.5
+   ],
+   "children_tags": [
+    "decorativesprite"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    -48.6114,
+    58.955128
+   ],
+   "pivot_px": [
+    -48.6114,
+    58.955128
+   ],
+   "segment_png": "references/segments/L1_PropellerLeft.png",
+   "opaque_px": 0
+  },
+  {
+   "id": 2,
+   "name": "PropellerRight",
+   "bone": "L2_PropellerRight",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 80.0,
+   "height": 12.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    42,
+    133,
+    42,
+    13
+   ],
+   "origin_px": [
+    21.0,
+    6.5
+   ],
+   "children_tags": [
+    "decorativesprite"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 2",
+   "rest_centre_px": [
+    47.55433,
+    59.16373
+   ],
+   "pivot_px": [
+    47.55433,
+    59.16373
+   ],
+   "segment_png": "references/segments/L2_PropellerRight.png",
+   "opaque_px": 0
+  },
+  {
+   "id": 3,
+   "name": "Turret",
+   "bone": "L3_Turret",
+   "type": "Head",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 40.0,
+   "height": 116.09999,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    165,
+    0,
+    55,
+    130
+   ],
+   "origin_px": [
+    27.5,
+    65.22990499999999
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 3",
+   "rest_centre_px": [
+    0.027473169999999936,
+    -89.447724
+   ],
+   "pivot_px": [
+    -0.82164353,
+    -55.579609999999995
+   ],
+   "segment_png": "references/segments/L3_Turret.png",
+   "opaque_px": 3726
+  },
+  {
+   "id": 4,
+   "name": "BarrelEnd",
+   "bone": "L4_BarrelEnd",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 10.0,
+   "height": 10.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    230,
+    8,
+    10,
+    10
+   ],
+   "origin_px": [
+    5.0,
+    5.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L4_BarrelEnd.png",
+   "opaque_px": 0
+  },
+  {
+   "id": 5,
+   "name": "EscapeIndicator",
+   "bone": "L5_EscapeIndicator",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 25.2,
+   "height": 18.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 0,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    0,
+    149,
+    28,
+    20
+   ],
+   "origin_px": [
+    14.0,
+    10.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L5_EscapeIndicator.png",
+   "opaque_px": 198
+  },
+  {
+   "id": 6,
+   "name": "IdleIndicator",
+   "bone": "L6_IdleIndicator",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 25.2,
+   "height": 18.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 0,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    0,
+    149,
+    28,
+    20
+   ],
+   "origin_px": [
+    14.0,
+    10.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L6_IdleIndicator.png",
+   "opaque_px": 198
+  },
+  {
+   "id": 7,
+   "name": "AttackIndicator",
+   "bone": "L7_AttackIndicator",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 25.2,
+   "height": 18.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 0,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    0,
+    149,
+    28,
+    20
+   ],
+   "origin_px": [
+    14.0,
+    10.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L7_AttackIndicator.png",
+   "opaque_px": 198
+  },
+  {
+   "id": 8,
+   "name": "ProtectIndicator",
+   "bone": "L8_ProtectIndicator",
+   "type": "None",
+   "hidden": false,
+   "flip": false,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 25.2,
+   "height": 18.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "color_alpha": 0,
+   "texture": "Content/Characters/Defensebot/DefenseBot.png",
+   "rect": [
+    0,
+    149,
+    28,
+    20
+   ],
+   "origin_px": [
+    14.0,
+    10.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L8_ProtectIndicator.png",
+   "opaque_px": 198
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -48.6114,
+    58.955128
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 2",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    47.55433,
+    59.16373
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 3",
+   "limb1": 0,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -0.82164353,
+    -55.57961
+   ],
+   "limb2_anchor_px": [
+    -0.8491167,
+    33.868114
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": false,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "BarrelEnd",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    0.0,
+    -65.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "EscapeIndicator",
+   "limb1": 0,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -2.6294203,
+    36.501225
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "IdleIndicator",
+   "limb1": 0,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -2.6294203,
+    36.501225
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "AttackIndicator",
+   "limb1": 0,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    -2.6294203,
+    36.501225
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "ProtectIndicator",
+   "limb1": 0,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -2.6294203,
+    36.501225
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -117.2343264,
+  "max_y_px": 107.0,
+  "width": 234,
+  "height": 302
+ }
+}

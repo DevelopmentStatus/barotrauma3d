@@ -1,0 +1,17 @@
+v0.1.2 - Multiplayer
+
+- Multiplayer support: the 3D view and controls now work on servers, including servers hosted from the menu. Only players who want 3D need the mod.
+- New setting: Camera > 3D in multiplayer (on by default).
+- Swimming online uses the stock eight directions so movement matches the server; dropping through platforms with Ctrl also matches the server.
+- Optional server relay: with the mod also enabled on the server, 3D players see each other at their real depth and facing. It stays optional for players joining.
+
+v0.1.0 - First release
+
+- First public release of Barotrauma 3D.
+- First- and third-person 3D view of the submarine, toggled with F8 (F7 switches views).
+- 3D models for crew, outfits, headgear, creatures, items, crates and ship props.
+- 3D hull water, outside caves, biome scenery, hazards and ambient fish.
+- 3D lamp, screen and flashlight lighting, with shadows and volumetric beams.
+- Periscope and turret 3D camera.
+- Mod Settings page for rebinding the 3D keys and adjusting camera, graphics, lighting, render distance and water options.
+- Runs on Barotrauma 1.15's built-in plugin loader. No LuaCs needed.

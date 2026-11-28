@@ -1,0 +1,125 @@
+{
+ "species": "Molochbaby",
+ "ragdoll_xml": "Content/Characters/Molochbaby/Ragdolls/MolochbabyDefaultRagdoll.xml",
+ "texture": "Content/Characters/Molochbaby/molochbaby.png",
+ "texture_size": [
+  512,
+  512
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "MainLimb",
+   "bone": "L0_MainLimb",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 100.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Molochbaby/molochbaby.png",
+   "rect": [
+    0,
+    0,
+    256,
+    256
+   ],
+   "origin_px": [
+    127.0,
+    104.0
+   ],
+   "children_tags": [
+    "conditionalsprite",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_MainLimb.png",
+   "opaque_px": 19398
+  },
+  {
+   "id": 1,
+   "name": "AttachTarget",
+   "bone": "L1_AttachTarget",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 9.775,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Molochbaby/molochbaby.png",
+   "rect": [
+    211,
+    179,
+    25,
+    23
+   ],
+   "origin_px": [
+    12.5,
+    11.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L1_AttachTarget.png",
+   "opaque_px": 0
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -0.21192738,
+    -68.7254
+   ],
+   "limb2_anchor_px": [
+    -0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -167.0,
+  "max_y_px": 144.0,
+  "width": 336,
+  "height": 336
+ }
+}

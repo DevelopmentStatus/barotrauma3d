@@ -1,0 +1,376 @@
+{
+ "species": "Jove",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and JoveDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "part (CenterPoint)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "1": {
+   "role": "body (Torso) (mirrored halves fused)",
+   "width_ratio": 0.55,
+   "open_px": 7,
+   "thin_k": 0.55,
+   "revolve": "torso"
+  },
+  "2": {
+   "role": "head (Head) (mirrored halves fused)",
+   "width_ratio": 0.55,
+   "open_px": 6,
+   "rigid": true,
+   "revolve": "head"
+  },
+  "3": {
+   "role": "body (TorsoMirrored) (mirrored halves fused)",
+   "width_ratio": 0.55,
+   "open_px": 7,
+   "thin_k": 0.55,
+   "revolve": "torso"
+  },
+  "4": {
+   "role": "head (HeadMirrored) (mirrored halves fused)",
+   "width_ratio": 0.55,
+   "open_px": 6,
+   "rigid": true,
+   "revolve": "head"
+  },
+  "5": {
+   "role": "leg (UpperArm)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "6": {
+   "role": "leg (LowerArm)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -22
+  },
+  "7": {
+   "role": "claw (Hand)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -27
+  },
+  "8": {
+   "role": "leg (UpperArmMirrored)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "9": {
+   "role": "leg (LowerArmMirrored)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 22
+  },
+  "10": {
+   "role": "claw (HandMirrored)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 27
+  },
+  "11": {
+   "role": "leg (UpperLeg)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "12": {
+   "role": "leg (LowerLeg)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "13": {
+   "role": "leg (UpperLegMirrored)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "14": {
+   "role": "leg (LowerLegMirrored)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "15": {
+   "role": "jaw (Chin)",
+   "width_ratio": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     1.0,
+     0.45
+    ]
+   ],
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "axis_deg": 90
+  },
+  "16": {
+   "role": "part (EyeLipUpper)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "17": {
+   "role": "part (EyeLipLower)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "18": {
+   "role": "part (EyeballBottom)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "19": {
+   "role": "part (EyeballBottomMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "20": {
+   "role": "part (EyeballTop)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "21": {
+   "role": "part (EyeballTopMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "22": {
+   "role": "part (EyelipBottomUpperMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "23": {
+   "role": "part (EyelipBottomLowerMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "24": {
+   "role": "part (EyeballMiddle)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "25": {
+   "role": "part (EyeballMiddleMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "26": {
+   "role": "part (EyelipMiddleUpper)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "27": {
+   "role": "part (EyelipMiddleLower)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "28": {
+   "role": "part (EyelipTopUpper)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "29": {
+   "role": "part (EyelipTopLower)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "30": {
+   "role": "part (EyelipMiddleUpperMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "31": {
+   "role": "part (EyelipMiddleLowerMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "32": {
+   "role": "part (EyelipTopUpperMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "33": {
+   "role": "part (EyelipTopLowerMirrored)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "34": {
+   "role": "jaw (Shield)",
+   "width_ratio": [
+    [
+     0.0,
+     0.7
+    ],
+    [
+     1.0,
+     0.45
+    ]
+   ],
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "axis_deg": 90
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Root-Torso": {
+   "radius_px": 34,
+   "sides": "both"
+  },
+  "Joint 1 - 2": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Torso": {
+   "radius_px": 187,
+   "sides": "both"
+  },
+  "Head": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 5": {
+   "radius_px": 153,
+   "sides": "both"
+  },
+  "Joint 5 - 6": {
+   "radius_px": 109,
+   "sides": "child"
+  },
+  "Joint 6 - 7": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 3 - 8": {
+   "radius_px": 153,
+   "sides": "both"
+  },
+  "Joint 8 - 9": {
+   "radius_px": 109,
+   "sides": "child"
+  },
+  "Joint 9 - 10": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 11": {
+   "radius_px": 184,
+   "sides": "both"
+  },
+  "Joint 11 - 12": {
+   "radius_px": 140,
+   "sides": "both"
+  },
+  "Joint 3 - 13": {
+   "radius_px": 184,
+   "sides": "both"
+  },
+  "Joint 13 - 14": {
+   "radius_px": 140,
+   "sides": "both"
+  },
+  "Joint 2 - 15": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 16": {
+   "radius_px": 35,
+   "sides": "both"
+  },
+  "Joint 1 - 17": {
+   "radius_px": 35,
+   "sides": "both"
+  },
+  "Joint 1 - 18": {
+   "radius_px": 82,
+   "sides": "both"
+  },
+  "Joint 3 - 19": {
+   "radius_px": 82,
+   "sides": "both"
+  },
+  "Joint 2 - 20": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 21": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 1 - 22": {
+   "radius_px": 35,
+   "sides": "both"
+  },
+  "Joint 1 - 23": {
+   "radius_px": 35,
+   "sides": "both"
+  },
+  "Joint 2 - 24": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 25": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 26": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 27": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 28": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 29": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 30": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 31": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 32": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 4 - 33": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Root-Shield": {
+   "radius_px": 0,
+   "sides": "none"
+  }
+ }
+}

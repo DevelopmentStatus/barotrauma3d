@@ -1,0 +1,64 @@
+[h1]Barotrauma 3D[/h1]
+
+Play Barotrauma in full 3D. Walk your submarine in first or third person, look out through the periscope at a 3D ocean, and swim out into caves lit by your own flashlight. Press [b]F8[/b] at any time to switch between the 3D view and the normal 2D game.
+
+The game itself is unchanged: the same simulation, items, crew, monsters, flooding and fires. This mod only changes how you see it and how you move.
+
+[h2]Features[/h2]
+[list]
+[*][b]First and third person[/b] - walk, climb, crouch and swim with mouse-look. Switch views with [b]F7[/b].
+[*][b]3D submarines[/b] - hulls, rooms, props, crates, wiring, doors and hatches built from your sub's layout.
+[*][b]3D characters and creatures[/b] - crew models with outfits and headgear, plus 3D models for the monsters and wildlife.
+[*][b]3D water[/b] - flooding rooms fill up with real water driven by the game's own simulation, with waves, leaks and underwater distortion.
+[*][b]The outside world[/b] - cave walls, biome scenery, hazards, vents and schools of fish around the sub, each biome with its own look.
+[*][b]Lighting[/b] - lamps, screens and flashlights light the rooms in 3D, cast shadows and show beams in the water and air.
+[*][b]Periscope and turrets[/b] - look out of the sub through a 3D camera.
+[*][b]Lots of settings[/b] - field of view, mouse sensitivity, render distances, light quality, water fog and more.
+[/list]
+
+[h2]Controls[/h2]
+[list]
+[*][b]F8[/b] - turn 3D on and off
+[*][b]F7[/b] - switch first and third person
+[*]WASD to move, mouse to look. Interacting, using items and the inventory work with your normal Barotrauma controls.
+[/list]
+All 3D keys can be rebound in [b]Settings > Mod Settings > Barotrauma 3D[/b], where you will also find the camera, graphics, lighting and water options.
+
+[h2]Installation[/h2]
+[olist]
+[*]Subscribe.
+[*]Enable [b]Barotrauma 3D[/b] in the Mods tab.
+[*]The game will ask you to approve the mod's code the first time (and again after updates). Accept it.
+[*]Start a round, take control of a character and press [b]F8[/b].
+[/olist]
+
+[h2]Requirements and compatibility[/h2]
+[list]
+[*]Barotrauma 1.15 or later, Windows only.
+[*]No LuaCs or other mods needed. This uses the game's built-in plugin loader.
+[*]Works in multiplayer, including servers you host yourself. Each player who wants the 3D view needs to subscribe; everyone else keeps playing in 2D and needs nothing. See [b]Multiplayer[/b] below.
+[*]Mods that add new items, subs or creatures should still work. Things without a 3D model fall back to their 2D sprites.
+[/list]
+
+[h2]Multiplayer[/h2]
+[list]
+[*][b]No server mod needed.[/b] The 3D view only changes what you see and how you steer your character; the server still runs the normal game. Any server works, and players without the mod are unaffected.
+[*][b]Optional: the server can run it too.[/b] If the server also has Barotrauma 3D enabled, players using 3D see each other at their real position across the room and turned the way they are really looking. Without it, other players are drawn in the middle of the room. Enabling it on the server does [b]not[/b] make it required: players can still join without the mod. Everyone using it must have the same version.
+[*]Swimming online uses the game's eight swim directions, so your movement matches the server.
+[*]You can turn 3D off for multiplayer only in [b]Mod Settings > Camera > 3D in multiplayer[/b].
+[/list]
+
+[h2]Performance[/h2]
+This is a full 3D renderer, so it is heavier than the 2D game. If you need more frames, lower the light count, turn off shadows and beam shadows, or reduce the render distances in Mod Settings.
+
+[h2]Bug reports[/h2]
+This is an early version. If something looks wrong or crashes, please post in the comments or the discussions tab with what you were doing. The mod writes a log called [b]barotrauma3d-workshop.log[/b] to your Barotrauma folder; attaching it helps a lot.
+
+[h2]Credits[/h2]
+Made using [b]Opus 5.5[/b] and [b]Sol 6.2[/b]
+Models, textures, and scripts are all generated with AI. 
+If you don't like that, then oh well.
+I do want to be transparent about it.
+
+Barotrauma is developed by FakeFish and Undertow Games. 
+This is a fan-made mod and is not affiliated with or endorsed by them.

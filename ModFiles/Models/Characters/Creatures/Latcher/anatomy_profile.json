@@ -1,0 +1,550 @@
+{
+ "species": "Latcher",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and LatcherDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 90
+  },
+  "1": {
+   "role": "body (Belly)",
+   "width_ratio": [
+    [
+     0.0,
+     0.66
+    ],
+    [
+     0.5,
+     0.76
+    ],
+    [
+     1.0,
+     0.7
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 90
+  },
+  "2": {
+   "role": "leg (Right Leg 1A)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 214
+  },
+  "3": {
+   "role": "leg (Right Leg 1B)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 267
+  },
+  "4": {
+   "role": "leg (Right Leg 1C)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 320
+  },
+  "5": {
+   "role": "leg (Left Leg 1A)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -214
+  },
+  "6": {
+   "role": "leg (Left Leg 1B)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -267
+  },
+  "7": {
+   "role": "leg (Left Leg 1C)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -320
+  },
+  "8": {
+   "role": "leg (Right Leg 2A)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -214
+  },
+  "9": {
+   "role": "leg (Right Leg 2B)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -267
+  },
+  "10": {
+   "role": "leg (Right Leg 2C)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -320
+  },
+  "11": {
+   "role": "leg (Left Leg 2A)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 214
+  },
+  "12": {
+   "role": "leg (Left Leg 2B)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 267
+  },
+  "13": {
+   "role": "leg (Left Leg 2C)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 320
+  },
+  "16": {
+   "role": "part (Tooth Right 1)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 214
+  },
+  "17": {
+   "role": "part (Tooth Left 1)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -214
+  },
+  "18": {
+   "role": "part (Tooth Right 2)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 214
+  },
+  "19": {
+   "role": "part (Tooth Left 2)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 214
+  },
+  "20": {
+   "role": "part (Tooth Right 3)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -214
+  },
+  "21": {
+   "role": "part (Tooth Left 3)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -214
+  },
+  "22": {
+   "role": "part (Tooth Right 4)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -214
+  },
+  "23": {
+   "role": "part (Tooth Left 4)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 214
+  },
+  "24": {
+   "role": "part (Tooth Right 5)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "25": {
+   "role": "part (Tooth Left 5)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": -214
+  },
+  "26": {
+   "role": "part (Tooth Right 6)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "27": {
+   "role": "part (Tooth Left 6)",
+   "width_ratio": 0.7,
+   "open_px": 5,
+   "z_px": 214
+  },
+  "28": {
+   "role": "part (Eye 1)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "29": {
+   "role": "part (Eye 2)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "30": {
+   "role": "part (Eye 3)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "31": {
+   "role": "part (Eye 4)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "32": {
+   "role": "part (Eye 5)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "33": {
+   "role": "part (Hair 1)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "34": {
+   "role": "part (Hair 2)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "35": {
+   "role": "part (Hair 3)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "36": {
+   "role": "part (Hair 4)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "37": {
+   "role": "part (Hair 5)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "38": {
+   "role": "part (Hair 6)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "39": {
+   "role": "part (Hair 7)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "40": {
+   "role": "part (Hair 8)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "41": {
+   "role": "part (Long Hair 1)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "42": {
+   "role": "part (Long Hair 2)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "43": {
+   "role": "part (Long Hair 3)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "44": {
+   "role": "part (Long Hair 4)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "48": {
+   "role": "part (Eye 6)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "49": {
+   "role": "part (Eye 7)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "50": {
+   "role": "part (Eye 8)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "51": {
+   "role": "part (Eye 9)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "52": {
+   "role": "part (Eye 10)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "53": {
+   "role": "part (Eye 11)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "54": {
+   "role": "part (Eye 12)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "55": {
+   "role": "part (Eye 13)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "56": {
+   "role": "part (Eye 14)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "57": {
+   "role": "part (Eye 15)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 2 - 3": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 3 - 4": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 0 - 5": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 5 - 6": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 6 - 7": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 0 - 8": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 8 - 9": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 9 - 10": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 0 - 11": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 11 - 12": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 12 - 13": {
+   "radius_px": 75,
+   "sides": "both"
+  },
+  "Joint 0 - 16": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 17": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 18": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 19": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 20": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 21": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 22": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 23": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 24": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 25": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 26": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 27": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 28": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 29": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 30": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 31": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 32": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 33": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 34": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 35": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 36": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 37": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 38": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 39": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 40": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 41": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 42": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 43": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 44": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 48": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 49": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 50": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 51": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 52": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 53": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 54": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 55": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 56": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 57": {
+   "radius_px": 0,
+   "sides": "none"
+  }
+ }
+}

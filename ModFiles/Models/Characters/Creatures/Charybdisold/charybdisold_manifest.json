@@ -1,0 +1,1724 @@
+{
+ "species": "Charybdisold",
+ "ragdoll_xml": "Content/Characters/Charybdisold/Ragdolls/CharybdisoldDefaultRagdoll.xml",
+ "texture": "Content/Characters/Charybdisold/Charybdis.png",
+ "texture_size": [
+  2048,
+  2048
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 8,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Jaw",
+   "bone": "L0_Jaw",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 60.0,
+   "width": 152.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    936,
+    51,
+    305,
+    153
+   ],
+   "origin_px": [
+    152.5,
+    76.5
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint Neck - Jaw",
+   "rest_centre_px": [
+    541.84582,
+    -29.067939999999997
+   ],
+   "pivot_px": [
+    444.77111,
+    -5.498549999999998
+   ],
+   "segment_png": "references/segments/L0_Jaw.png",
+   "opaque_px": 19916
+  },
+  {
+   "id": 1,
+   "name": "Head",
+   "bone": "L1_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 63.0,
+   "width": 177.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    285,
+    54,
+    303,
+    126
+   ],
+   "origin_px": [
+    151.5,
+    63.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint Neck - Head",
+   "rest_centre_px": [
+    517.0691400000001,
+    100.69526
+   ],
+   "pivot_px": [
+    425.89736000000005,
+    78.73071
+   ],
+   "segment_png": "references/segments/L1_Head.png",
+   "opaque_px": 19682
+  },
+  {
+   "id": 2,
+   "name": "Neck",
+   "bone": "L2_Neck",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 90.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    285,
+    243,
+    252,
+    214
+   ],
+   "origin_px": [
+    126.0,
+    107.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Neck",
+   "rest_centre_px": [
+    336.17681000000005,
+    13.789760000000001
+   ],
+   "pivot_px": [
+    286.3722,
+    39.22549
+   ],
+   "segment_png": "references/segments/L2_Neck.png",
+   "opaque_px": 28511
+  },
+  {
+   "id": 3,
+   "name": "Cocktail4",
+   "bone": "L3_Cocktail4",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 80.0,
+   "width": 60.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    795,
+    270,
+    182,
+    262
+   ],
+   "origin_px": [
+    104.339963,
+    81.0135702
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint Cocktail3 - Cocktail4",
+   "rest_centre_px": [
+    -510.19655000000006,
+    146.89770699999997
+   ],
+   "pivot_px": [
+    -441.21765000000005,
+    148.34455699999998
+   ],
+   "segment_png": "references/segments/L3_Cocktail4.png",
+   "opaque_px": 7956
+  },
+  {
+   "id": 4,
+   "name": "Cocktail3",
+   "bone": "L4_Cocktail3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 140.0,
+   "height": 150.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    972,
+    270,
+    171,
+    262
+   ],
+   "origin_px": [
+    86.0912325,
+    73.43773540000001
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint Cocktail2 - Cocktail3",
+   "rest_centre_px": [
+    -358.22313,
+    154.772677
+   ],
+   "pivot_px": [
+    -286.26409,
+    139.321077
+   ],
+   "segment_png": "references/segments/L4_Cocktail3.png",
+   "opaque_px": 18042
+  },
+  {
+   "id": 5,
+   "name": "Cocktail2",
+   "bone": "L5_Cocktail2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 180.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1142,
+    270,
+    118,
+    265
+   ],
+   "origin_px": [
+    63.315342599999994,
+    120.259703
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint Cocktail1 - Cocktail2",
+   "rest_centre_px": [
+    -233.06372,
+    112.416897
+   ],
+   "pivot_px": [
+    -187.30052999999998,
+    102.97399
+   ],
+   "segment_png": "references/segments/L5_Cocktail2.png",
+   "opaque_px": 20243
+  },
+  {
+   "id": 6,
+   "name": "Cocktail1",
+   "bone": "L6_Cocktail1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 122.25,
+   "height": 196.5,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1256,
+    270,
+    163,
+    262
+   ],
+   "origin_px": [
+    72.29592790000001,
+    164.3477268
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Cocktail1",
+   "rest_centre_px": [
+    -120.40718,
+    71.08149
+   ],
+   "pivot_px": [
+    -87.1976,
+    39.45522
+   ],
+   "segment_png": "references/segments/L6_Cocktail1.png",
+   "opaque_px": 21015
+  },
+  {
+   "id": 7,
+   "name": "Fin",
+   "bone": "L7_Fin",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 80.0,
+   "width": 312.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1475,
+    270,
+    573,
+    261
+   ],
+   "origin_px": [
+    360.8766606,
+    136.5696594
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Fin",
+   "rest_centre_px": [
+    -128.28323,
+    -110.49229
+   ],
+   "pivot_px": [
+    82.85587000000001,
+    -71.69215
+   ],
+   "segment_png": "references/segments/L7_Fin.png",
+   "opaque_px": 35187
+  },
+  {
+   "id": 8,
+   "name": "Torso",
+   "bone": "L8_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 220.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    3,
+    462,
+    633,
+    464
+   ],
+   "origin_px": [
+    316.5,
+    232.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L8_Torso.png",
+   "opaque_px": 175725
+  },
+  {
+   "id": 9,
+   "name": "Tentacle23",
+   "bone": "L9_Tentacle23",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 140.0,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1537,
+    888,
+    162,
+    187
+   ],
+   "origin_px": [
+    81.702837,
+    58.979033300000005
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 10,
+   "parent_joint": "Joint Tentacle22 - Tentacle23",
+   "rest_centre_px": [
+    -293.25048000000004,
+    200.419157
+   ],
+   "pivot_px": [
+    -222.05975000000004,
+    187.662157
+   ],
+   "segment_png": "references/segments/L9_Tentacle23.png",
+   "opaque_px": 6197
+  },
+  {
+   "id": 10,
+   "name": "Tentacle22",
+   "bone": "L10_Tentacle22",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 50.0,
+   "width": 70.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1696,
+    888,
+    154,
+    188
+   ],
+   "origin_px": [
+    76.7447604,
+    94.33292920000001
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 12,
+   "parent_joint": "Joint Tentacle21 - Tentacle22",
+   "rest_centre_px": [
+    -143.03693,
+    165.465857
+   ],
+   "pivot_px": [
+    -70.42989000000001,
+    138.084477
+   ],
+   "segment_png": "references/segments/L10_Tentacle22.png",
+   "opaque_px": 12409
+  },
+  {
+   "id": 11,
+   "name": "Tentacle24",
+   "bone": "L11_Tentacle24",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 20.0,
+   "width": 120.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1320,
+    888,
+    222,
+    190
+   ],
+   "origin_px": [
+    114.6599808,
+    68.1302
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint Tentacle23 - Tentacle24",
+   "rest_centre_px": [
+    -482.03965000000005,
+    191.573629
+   ],
+   "pivot_px": [
+    -378.90025,
+    202.65791900000002
+   ],
+   "segment_png": "references/segments/L11_Tentacle24.png",
+   "opaque_px": 3310
+  },
+  {
+   "id": 12,
+   "name": "Tentacle21",
+   "bone": "L12_Tentacle21",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 60.0,
+   "width": 50.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1847,
+    888,
+    203,
+    185
+   ],
+   "origin_px": [
+    94.9383498,
+    119.585702
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Tentacle21",
+   "rest_centre_px": [
+    24.08082999999999,
+    141.24639
+   ],
+   "pivot_px": [
+    108.3899,
+    101.2216
+   ],
+   "segment_png": "references/segments/L12_Tentacle21.png",
+   "opaque_px": 18470
+  },
+  {
+   "id": 13,
+   "name": "Tentacle14",
+   "bone": "L13_Tentacle14",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 40.0,
+   "width": 120.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    50,
+    934,
+    247,
+    189
+   ],
+   "origin_px": [
+    118.1854245,
+    59.361743700000005
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 14,
+   "parent_joint": "Joint Tentacle13 - Tentacle14",
+   "rest_centre_px": [
+    -1220.5331,
+    169.50845300000003
+   ],
+   "pivot_px": [
+    -1107.0904,
+    161.22797500000004
+   ],
+   "segment_png": "references/segments/L13_Tentacle14.png",
+   "opaque_px": 15020
+  },
+  {
+   "id": 14,
+   "name": "Tentacle13",
+   "bone": "L14_Tentacle13",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 220.0,
+   "height": 80.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    295,
+    934,
+    273,
+    187
+   ],
+   "origin_px": [
+    136.8224403,
+    78.6362489
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 15,
+   "parent_joint": "Joint Tentacle12 - Tentacle13",
+   "rest_centre_px": [
+    -983.5731000000001,
+    150.94132500000003
+   ],
+   "pivot_px": [
+    -849.8584000000001,
+    134.87986500000002
+   ],
+   "segment_png": "references/segments/L14_Tentacle13.png",
+   "opaque_px": 17057
+  },
+  {
+   "id": 15,
+   "name": "Tentacle12",
+   "bone": "L15_Tentacle12",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 60.0,
+   "width": 200.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    570,
+    939,
+    308,
+    182
+   ],
+   "origin_px": [
+    154.75459999999998,
+    96.36375840000001
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 16,
+   "parent_joint": "Joint Tentacle11 - Tentacle12",
+   "rest_centre_px": [
+    -696.7498,
+    131.050573
+   ],
+   "pivot_px": [
+    -543.2925,
+    139.305092
+   ],
+   "segment_png": "references/segments/L15_Tentacle12.png",
+   "opaque_px": 29071
+  },
+  {
+   "id": 16,
+   "name": "Tentacle11",
+   "bone": "L16_Tentacle11",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 310.0,
+   "height": 120.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    876,
+    939,
+    391,
+    182
+   ],
+   "origin_px": [
+    193.335815,
+    96.1673076
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Tentacle11",
+   "rest_centre_px": [
+    -357.98879999999997,
+    132.968501
+   ],
+   "pivot_px": [
+    -221.95189999999997,
+    127.5674
+   ],
+   "segment_png": "references/segments/L16_Tentacle11.png",
+   "opaque_px": 50351
+  },
+  {
+   "id": 17,
+   "name": "Tentacle42",
+   "bone": "L17_Tentacle42",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 50.0,
+   "width": 100.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1654,
+    1075,
+    193,
+    129
+   ],
+   "origin_px": [
+    96.0172684,
+    68.9506806
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 18,
+   "parent_joint": "Joint Tentacle41 - Tentacle42",
+   "rest_centre_px": [
+    -332.46168,
+    -161.8297028
+   ],
+   "pivot_px": [
+    -242.55635999999998,
+    -161.492432
+   ],
+   "segment_png": "references/segments/L17_Tentacle42.png",
+   "opaque_px": 15280
+  },
+  {
+   "id": 18,
+   "name": "Tentacle41",
+   "bone": "L18_Tentacle41",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 110.0,
+   "height": 96.75,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1845,
+    1073,
+    160,
+    131
+   ],
+   "origin_px": [
+    69.16028800000001,
+    64.3573918
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Tentacle41",
+   "rest_centre_px": [
+    -178.94147999999998,
+    -152.8263
+   ],
+   "pivot_px": [
+    -139.724,
+    -140.7443
+   ],
+   "segment_png": "references/segments/L18_Tentacle41.png",
+   "opaque_px": 8860
+  },
+  {
+   "id": 19,
+   "name": "Tentacle43",
+   "bone": "L19_Tentacle43",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 140.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1431,
+    1075,
+    224,
+    128
+   ],
+   "origin_px": [
+    127.0961888,
+    48.7484544
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 17,
+   "parent_joint": "Joint Tentacle42 - Tentacle43",
+   "rest_centre_px": [
+    -510.78612000000004,
+    -142.4717863
+   ],
+   "pivot_px": [
+    -422.93452,
+    -162.1183863
+   ],
+   "segment_png": "references/segments/L19_Tentacle43.png",
+   "opaque_px": 8395
+  },
+  {
+   "id": 20,
+   "name": "Tentacle35",
+   "bone": "L20_Tentacle35",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 100.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    85,
+    1131,
+    205,
+    159
+   ],
+   "origin_px": [
+    122.072744,
+    33.1528992
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 21,
+   "parent_joint": "Joint Tentacle34 - Tentacle35",
+   "rest_centre_px": [
+    -1170.7186299999998,
+    14.9250809
+   ],
+   "pivot_px": [
+    -1083.02758,
+    25.0818509
+   ],
+   "segment_png": "references/segments/L20_Tentacle35.png",
+   "opaque_px": 2871
+  },
+  {
+   "id": 21,
+   "name": "Tentacle34",
+   "bone": "L21_Tentacle34",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 160.5,
+   "height": 50.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    290,
+    1128,
+    214,
+    166
+   ],
+   "origin_px": [
+    106.4685524,
+    28.577066
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 22,
+   "parent_joint": "Joint Tentacle33 - Tentacle34",
+   "rest_centre_px": [
+    -981.1136799999999,
+    24.361669
+   ],
+   "pivot_px": [
+    -881.3365399999999,
+    3.9409290000000006
+   ],
+   "segment_png": "references/segments/L21_Tentacle34.png",
+   "opaque_px": 7802
+  },
+  {
+   "id": 22,
+   "name": "Tentacle33",
+   "bone": "L22_Tentacle33",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 40.0,
+   "width": 130.0,
+   "height": 90.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    501,
+    1126,
+    214,
+    169
+   ],
+   "origin_px": [
+    107.6148434,
+    65.9309391
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 23,
+   "parent_joint": "Joint Tentacle32 - Tentacle33",
+   "rest_centre_px": [
+    -776.1120399999999,
+    -9.219110999999998
+   ],
+   "pivot_px": [
+    -676.5302999999999,
+    -13.428256999999999
+   ],
+   "segment_png": "references/segments/L22_Tentacle33.png",
+   "opaque_px": 14971
+  },
+  {
+   "id": 23,
+   "name": "Tentacle32",
+   "bone": "L23_Tentacle32",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 220.0,
+   "height": 100.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    712,
+    1126,
+    234,
+    169
+   ],
+   "origin_px": [
+    116.29100340000001,
+    65.9309391
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": 24,
+   "parent_joint": "Joint Tentacle31 - Tentacle32",
+   "rest_centre_px": [
+    -564.795,
+    -8.980449999999998
+   ],
+   "pivot_px": [
+    -454.30589999999995,
+    -11.043909999999997
+   ],
+   "segment_png": "references/segments/L23_Tentacle32.png",
+   "opaque_px": 23057
+  },
+  {
+   "id": 24,
+   "name": "Tentacle31",
+   "bone": "L24_Tentacle31",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 260.0,
+   "height": 100.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    944,
+    1126,
+    328,
+    169
+   ],
+   "origin_px": [
+    159.5462192,
+    93.7089959
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Tentacle31",
+   "rest_centre_px": [
+    -300.6445,
+    -35.94215
+   ],
+   "pivot_px": [
+    -182.5351,
+    -49.83457
+   ],
+   "segment_png": "references/segments/L24_Tentacle31.png",
+   "opaque_px": 25809
+  },
+  {
+   "id": 25,
+   "name": "Tentacle53",
+   "bone": "L25_Tentacle53",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 108.75,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1348,
+    1212,
+    253,
+    108
+   ],
+   "origin_px": [
+    146.96423389999998,
+    45.5881608
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 26,
+   "parent_joint": "Joint Tentacle52 - Tentacle53",
+   "rest_centre_px": [
+    -720.0481500000001,
+    31.07976
+   ],
+   "pivot_px": [
+    -622.9110400000001,
+    20.51175
+   ],
+   "segment_png": "references/segments/L25_Tentacle53.png",
+   "opaque_px": 6667
+  },
+  {
+   "id": 26,
+   "name": "Tentacle52",
+   "bone": "L26_Tentacle52",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 141.75,
+   "height": 60.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1601,
+    1212,
+    189,
+    110
+   ],
+   "origin_px": [
+    95.98642829999999,
+    55.689271000000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 27,
+   "parent_joint": "Joint Tentacle51 - Tentacle52",
+   "rest_centre_px": [
+    -532.80713,
+    20.51175
+   ],
+   "pivot_px": [
+    -442.86777000000006,
+    23.018034999999998
+   ],
+   "segment_png": "references/segments/L26_Tentacle52.png",
+   "opaque_px": 7681
+  },
+  {
+   "id": 27,
+   "name": "Tentacle51",
+   "bone": "L27_Tentacle51",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 182.25,
+   "height": 83.25,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdisold/Charybdis.png",
+   "rect": [
+    1787,
+    1212,
+    243,
+    111
+   ],
+   "origin_px": [
+    112.00863869999999,
+    55.689266100000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint Torso - Tentacle51",
+   "rest_centre_px": [
+    -335.62737000000004,
+    20.889241
+   ],
+   "pivot_px": [
+    -247.83260000000004,
+    15.772559999999999
+   ],
+   "segment_png": "references/segments/L27_Tentacle51.png",
+   "opaque_px": 12856
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint Neck - Jaw",
+   "limb1": 2,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    108.5943,
+    -19.28831
+   ],
+   "limb2_anchor_px": [
+    -97.07471,
+    23.56939
+   ],
+   "lower_limit_deg": 23.22472,
+   "upper_limit_deg": 39.80279,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Neck - Head",
+   "limb1": 2,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    89.72055,
+    64.94095
+   ],
+   "limb2_anchor_px": [
+    -91.17178,
+    -21.96455
+   ],
+   "lower_limit_deg": 36.83701,
+   "upper_limit_deg": 52.20382,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Neck",
+   "limb1": 8,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    286.3722,
+    39.22549
+   ],
+   "limb2_anchor_px": [
+    -49.80461,
+    25.43573
+   ],
+   "lower_limit_deg": -53.38123,
+   "upper_limit_deg": 14.17262,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Cocktail3 - Cocktail4",
+   "limb1": 4,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -82.99452,
+    -6.42812
+   ],
+   "limb2_anchor_px": [
+    68.9789,
+    1.44685
+   ],
+   "lower_limit_deg": -10.22378,
+   "upper_limit_deg": 9.863469,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Cocktail2 - Cocktail3",
+   "limb1": 5,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -53.20037,
+    26.90418
+   ],
+   "limb2_anchor_px": [
+    71.95904,
+    -15.4516
+   ],
+   "lower_limit_deg": -9.97541,
+   "upper_limit_deg": 10.38699,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Cocktail1 - Cocktail2",
+   "limb1": 6,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -66.89335,
+    31.8925
+   ],
+   "limb2_anchor_px": [
+    45.76319,
+    -9.442907
+   ],
+   "lower_limit_deg": -10.29706,
+   "upper_limit_deg": 9.993643,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Cocktail1",
+   "limb1": 8,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -87.1976,
+    39.45522
+   ],
+   "limb2_anchor_px": [
+    33.20958,
+    -31.62627
+   ],
+   "lower_limit_deg": -26.60031,
+   "upper_limit_deg": 45.99631,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Fin",
+   "limb1": 8,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    82.85587,
+    -71.69215
+   ],
+   "limb2_anchor_px": [
+    211.1391,
+    38.80014
+   ],
+   "lower_limit_deg": -16.99253,
+   "upper_limit_deg": 65.1684,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle22 - Tentacle23",
+   "limb1": 10,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -79.02282,
+    22.1963
+   ],
+   "limb2_anchor_px": [
+    71.19073,
+    -12.757
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle21 - Tentacle22",
+   "limb1": 12,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -94.51072,
+    -3.161913
+   ],
+   "limb2_anchor_px": [
+    72.60704,
+    -27.38138
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle23 - Tentacle24",
+   "limb1": 9,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    -85.64977,
+    2.238762
+   ],
+   "limb2_anchor_px": [
+    103.1394,
+    11.08429
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Tentacle21",
+   "limb1": 8,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    108.3899,
+    101.2216
+   ],
+   "limb2_anchor_px": [
+    84.30907,
+    -40.02479
+   ],
+   "lower_limit_deg": -67.83711,
+   "upper_limit_deg": -24.38383,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle13 - Tentacle14",
+   "limb1": 14,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    -123.5173,
+    10.28665
+   ],
+   "limb2_anchor_px": [
+    113.4427,
+    -8.280478
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle12 - Tentacle13",
+   "limb1": 15,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    -153.1086,
+    3.829292
+   ],
+   "limb2_anchor_px": [
+    133.7147,
+    -16.06146
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle11 - Tentacle12",
+   "limb1": 16,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    -185.3037,
+    6.336591
+   ],
+   "limb2_anchor_px": [
+    153.4573,
+    8.254519
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Tentacle11",
+   "limb1": 8,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    -221.9519,
+    127.5674
+   ],
+   "limb2_anchor_px": [
+    136.0369,
+    -5.401101
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle41 - Tentacle42",
+   "limb1": 18,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    -63.61488,
+    -8.666132
+   ],
+   "limb2_anchor_px": [
+    89.90532,
+    0.3372708
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Tentacle41",
+   "limb1": 8,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    -139.724,
+    -140.7443
+   ],
+   "limb2_anchor_px": [
+    39.21748,
+    12.082
+   ],
+   "lower_limit_deg": -8.582214,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle42 - Tentacle43",
+   "limb1": 17,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    -90.47284,
+    -0.2886835
+   ],
+   "limb2_anchor_px": [
+    87.8516,
+    -19.6466
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle34 - Tentacle35",
+   "limb1": 21,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    -101.9139,
+    0.7201819
+   ],
+   "limb2_anchor_px": [
+    87.69105,
+    10.15677
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle33 - Tentacle34",
+   "limb1": 22,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -105.2245,
+    13.16004
+   ],
+   "limb2_anchor_px": [
+    99.77714,
+    -20.42074
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle32 - Tentacle33",
+   "limb1": 23,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    -111.7353,
+    -4.447807
+   ],
+   "limb2_anchor_px": [
+    99.58174,
+    -4.209146
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle31 - Tentacle32",
+   "limb1": 24,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    -153.6614,
+    24.89824
+   ],
+   "limb2_anchor_px": [
+    110.4891,
+    -2.06346
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Tentacle31",
+   "limb1": 8,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    -182.5351,
+    -49.83457
+   ],
+   "limb2_anchor_px": [
+    118.1094,
+    -13.89242
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle52 - Tentacle53",
+   "limb1": 26,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -90.10391,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    97.13711,
+    -10.56801
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Tentacle51 - Tentacle52",
+   "limb1": 27,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    -107.2404,
+    2.128794
+   ],
+   "limb2_anchor_px": [
+    89.93936,
+    2.506285
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint Torso - Tentacle51",
+   "limb1": 8,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    -247.8326,
+    15.77256
+   ],
+   "limb2_anchor_px": [
+    87.79477,
+    -5.116681
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -1378.7185245,
+  "max_y_px": 300.832092,
+  "width": 2114,
+  "height": 576
+ }
+}

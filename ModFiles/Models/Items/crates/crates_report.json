@@ -1,0 +1,92 @@
+{
+  "metalcrate": {
+    "triangles": 268,
+    "size_w_h_d": [
+      1.872,
+      1.0,
+      1.021
+    ],
+    "grip_fraction_x": 0.9797,
+    "grip_fraction_y": 0.53
+  },
+  "securemetalcrate": {
+    "triangles": 268,
+    "size_w_h_d": [
+      1.872,
+      1.0,
+      1.021
+    ],
+    "grip_fraction_x": 0.9797,
+    "grip_fraction_y": 0.53
+  },
+  "explosivecrate": {
+    "triangles": 292,
+    "size_w_h_d": [
+      1.897,
+      1.0,
+      1.033
+    ],
+    "grip_fraction_x": 0.9788,
+    "grip_fraction_y": 0.53
+  },
+  "chemicalcrate": {
+    "triangles": 244,
+    "size_w_h_d": [
+      1.889,
+      1.0,
+      1.033
+    ],
+    "grip_fraction_x": 0.9796,
+    "grip_fraction_y": 0.53
+  },
+  "mediccrate": {
+    "triangles": 268,
+    "size_w_h_d": [
+      1.892,
+      1.0,
+      1.03
+    ],
+    "grip_fraction_x": 0.9794,
+    "grip_fraction_y": 0.53
+  },
+  "sealedsupplycrate": {
+    "triangles": 268,
+    "size_w_h_d": [
+      1.872,
+      1.0,
+      1.021
+    ],
+    "grip_fraction_x": 0.9797,
+    "grip_fraction_y": 0.53
+  },
+  "magneticsuspensioncrate": {
+    "triangles": 396,
+    "size_w_h_d": [
+      1.92,
+      1.0,
+      0.991
+    ],
+    "grip_fraction_x": 0.9932,
+    "grip_fraction_y": 0.53
+  },
+  "chemicalcratedamaged": {
+    "triangles": 244,
+    "size_w_h_d": [
+      1.889,
+      1.0,
+      1.033
+    ],
+    "grip_fraction_x": 0.9796,
+    "grip_fraction_y": 0.53
+  },
+  "clowncrate": {
+    "triangles": 340,
+    "size_w_h_d": [
+      1.88,
+      1.0,
+      1.03
+    ],
+    "grip_fraction_x": 0.9689,
+    "grip_fraction_y": 0.53
+  }
+}

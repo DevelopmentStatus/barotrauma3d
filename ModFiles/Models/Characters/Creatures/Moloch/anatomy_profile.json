@@ -1,0 +1,530 @@
+{
+ "species": "Moloch",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and MolochDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.01,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "core (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 7,
+   "thin_k": 0.55,
+   "revolve": "bell"
+  },
+  "1": {
+   "role": "shell piece 1 (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "revolve": "bell"
+  },
+  "2": {
+   "role": "shell piece 2 (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "revolve": "bell"
+  },
+  "3": {
+   "role": "shell piece 3 (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "revolve": "bell"
+  },
+  "4": {
+   "role": "shell piece 4 (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "revolve": "bell"
+  },
+  "5": {
+   "role": "shell piece 5 (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "revolve": "bell"
+  },
+  "6": {
+   "role": "shell piece 6 (bell dome)",
+   "width_ratio": 1.0,
+   "open_px": 6,
+   "thin_k": 0.6,
+   "rigid": true,
+   "revolve": "bell"
+  },
+  "7": {
+   "role": "leg (TentacleA1)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 150,
+   "axis_deg": 90
+  },
+  "8": {
+   "role": "leg (TentacleA2)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 150,
+   "axis_deg": 90
+  },
+  "9": {
+   "role": "leg (TentacleA3)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 150,
+   "axis_deg": 90
+  },
+  "10": {
+   "role": "leg (TentacleA4)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 150,
+   "axis_deg": 90
+  },
+  "11": {
+   "role": "leg (TentacleB1)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 0,
+   "axis_deg": 90
+  },
+  "12": {
+   "role": "leg (TentacleB2)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 0,
+   "axis_deg": 90
+  },
+  "13": {
+   "role": "leg (TentacleB3)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 0,
+   "axis_deg": 90
+  },
+  "14": {
+   "role": "leg (TentacleB4)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": 0,
+   "axis_deg": 90
+  },
+  "15": {
+   "role": "leg (TentacleC1)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": -150,
+   "axis_deg": 90
+  },
+  "16": {
+   "role": "leg (TentacleC2)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": -150,
+   "axis_deg": 90
+  },
+  "17": {
+   "role": "leg (TentacleC3)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": -150,
+   "axis_deg": 90
+  },
+  "18": {
+   "role": "leg (TentacleC4)",
+   "width_ratio": 0.8,
+   "open_px": 4,
+   "z_px": -150,
+   "axis_deg": 90
+  },
+  "19": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "20": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "21": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "22": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "23": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "24": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "25": {
+   "role": "skirt sheet 19",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "26": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "27": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "28": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "29": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "30": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "31": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "32": {
+   "role": "skirt sheet 26",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": -191,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "33": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "34": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "35": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "36": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "37": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "38": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  },
+  "39": {
+   "role": "skirt sheet 33",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "z_px": 0,
+   "thin_k": 0.5,
+   "grid_px": 4,
+   "alpha_threshold": 80,
+   "min_island_px": 20
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 3": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 4": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 5": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 6": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 7": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 7 - 8": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 8 - 9": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 9 - 10": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 0 - 11": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 11 - 12": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 12 - 13": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 13 - 14": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 0 - 15": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 15 - 16": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 16 - 17": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 17 - 18": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 0 - 19": {
+   "radius_px": 108,
+   "sides": "child"
+  },
+  "Joint 19 - 20": {
+   "radius_px": 97,
+   "sides": "both"
+  },
+  "Joint 20 - 21": {
+   "radius_px": 82,
+   "sides": "both"
+  },
+  "Joint 21 - 22": {
+   "radius_px": 77,
+   "sides": "both"
+  },
+  "Joint 22 - 23": {
+   "radius_px": 57,
+   "sides": "both"
+  },
+  "Joint 23 - 24": {
+   "radius_px": 57,
+   "sides": "both"
+  },
+  "Joint 24 - 25": {
+   "radius_px": 71,
+   "sides": "both"
+  },
+  "Joint 0 - 26": {
+   "radius_px": 108,
+   "sides": "child"
+  },
+  "Joint 26 - 27": {
+   "radius_px": 97,
+   "sides": "both"
+  },
+  "Joint 27 - 28": {
+   "radius_px": 82,
+   "sides": "both"
+  },
+  "Joint 28 - 29": {
+   "radius_px": 77,
+   "sides": "both"
+  },
+  "Joint 29 - 30": {
+   "radius_px": 57,
+   "sides": "both"
+  },
+  "Joint 30 - 31": {
+   "radius_px": 57,
+   "sides": "both"
+  },
+  "Joint 31 - 32": {
+   "radius_px": 71,
+   "sides": "both"
+  },
+  "Joint 0 - 33": {
+   "radius_px": 108,
+   "sides": "both"
+  },
+  "Joint 33 - 34": {
+   "radius_px": 97,
+   "sides": "both"
+  },
+  "Joint 34 - 35": {
+   "radius_px": 82,
+   "sides": "both"
+  },
+  "Joint 35 - 36": {
+   "radius_px": 77,
+   "sides": "both"
+  },
+  "Joint 36 - 37": {
+   "radius_px": 57,
+   "sides": "both"
+  },
+  "Joint 37 - 38": {
+   "radius_px": 57,
+   "sides": "both"
+  },
+  "Joint 38 - 39": {
+   "radius_px": 71,
+   "sides": "both"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A plugin for the game's own loader (Barotrauma 1.15+). Built by ../Build-AutoPlay.ps1, which passes
+       BarotraumaDirectory, PublicizedDirectory (from ../../Tools/Publicize-GameAssemblies.ps1), GameVersion and ModVersion. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>BarotraumaAutoPlay</AssemblyName>
+    <RootNamespace>BarotraumaAutoPlay</RootNamespace>
+    <Version>$(ModVersion)</Version>
+    <Company>Barotrauma Auto-Play</Company>
+    <Authors>Barotrauma Auto-Play</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Shared/PluginSettings.cs" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameVersion</_Parameter1>
+      <_Parameter2>$(GameVersion)</_Parameter2>
+    </AssemblyAttribute>
+    <Reference Include="Barotrauma">
+      <HintPath>$(PublicizedDirectory)/Barotrauma.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BarotraumaCore">
+      <HintPath>$(PublicizedDirectory)/BarotraumaCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Collections.Immutable">
+      <!-- The game is built against Immutable 9; the net8.0 reference pack only has 8. -->
+      <HintPath>$(BarotraumaDirectory)/System.Collections.Immutable.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BarotraumaDirectory)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework.Windows.NetStandard">
+      <HintPath>$(BarotraumaDirectory)/MonoGame.Framework.Windows.NetStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="XNATypes">
+      <HintPath>$(BarotraumaDirectory)/XNATypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

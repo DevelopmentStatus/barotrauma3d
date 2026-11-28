@@ -1,0 +1,3526 @@
+{
+ "species": "Latcher",
+ "ragdoll_xml": "Content/Characters/Latcher/Ragdolls/LatcherDefaultRagdoll.xml",
+ "texture": "Content/Characters/Latcher/Latcher.png",
+ "texture_size": [
+  2048,
+  2048
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 1,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Head",
+   "bone": "L0_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 300.0,
+   "width": 600.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    19,
+    264,
+    1497,
+    887
+   ],
+   "origin_px": [
+    741.76510179,
+    447.0599745
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    0.0,
+    430.47042
+   ],
+   "pivot_px": [
+    0.0,
+    205.06482
+   ],
+   "segment_png": "references/segments/L0_Head.png",
+   "opaque_px": 906404
+  },
+  {
+   "id": 1,
+   "name": "Belly",
+   "bone": "L1_Belly",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 500.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.9,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    110,
+    1145,
+    1318,
+    903
+   ],
+   "origin_px": [
+    658.50829374,
+    390.90502478999997
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L1_Belly.png",
+   "opaque_px": 675646
+  },
+  {
+   "id": 2,
+   "name": "Right Leg 1A",
+   "bone": "L2_RightLeg1A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.9333184,
+    447.3433854
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 2",
+   "rest_centre_px": [
+    353.2766623,
+    -323.86476
+   ],
+   "pivot_px": [
+    350.8046,
+    35.842420000000004
+   ],
+   "segment_png": "references/segments/L2_RightLeg1A.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 3,
+   "name": "Right Leg 1B",
+   "bone": "L3_RightLeg1B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.0,
+    447.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 3",
+   "rest_centre_px": [
+    353.9215856,
+    -1035.5146
+   ],
+   "pivot_px": [
+    351.4495233,
+    -675.80742
+   ],
+   "segment_png": "references/segments/L3_RightLeg1B.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 4,
+   "name": "Right Leg 1C",
+   "bone": "L4_RightLeg1C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 1000.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1550,
+    911,
+    235,
+    1114
+   ],
+   "origin_px": [
+    117.9095674,
+    556.66551036
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 4",
+   "rest_centre_px": [
+    357.0855613,
+    -1844.89583
+   ],
+   "pivot_px": [
+    352.1610127,
+    -1392.6412799999998
+   ],
+   "segment_png": "references/segments/L4_RightLeg1C.png",
+   "opaque_px": 144567
+  },
+  {
+   "id": 5,
+   "name": "Left Leg 1A",
+   "bone": "L5_LeftLeg1A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    111.1407472,
+    447.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 5",
+   "rest_centre_px": [
+    -272.2369377,
+    -117.95553000000001
+   ],
+   "pivot_px": [
+    -274.709,
+    241.75164999999998
+   ],
+   "segment_png": "references/segments/L5_LeftLeg1A.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 6,
+   "name": "Left Leg 1B",
+   "bone": "L6_LeftLeg1B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.0,
+    447.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6",
+   "rest_centre_px": [
+    -271.5242324,
+    -834.54308
+   ],
+   "pivot_px": [
+    -273.9962947,
+    -474.83590000000004
+   ],
+   "segment_png": "references/segments/L6_LeftLeg1B.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 7,
+   "name": "Left Leg 1C",
+   "bone": "L7_LeftLeg1C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 1000.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1550,
+    911,
+    235,
+    1114
+   ],
+   "origin_px": [
+    117.5,
+    557.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7",
+   "rest_centre_px": [
+    -268.5882546,
+    -1646.36634
+   ],
+   "pivot_px": [
+    -273.51463520000004,
+    -1191.68184
+   ],
+   "segment_png": "references/segments/L7_LeftLeg1C.png",
+   "opaque_px": 144567
+  },
+  {
+   "id": 8,
+   "name": "Right Leg 2A",
+   "bone": "L8_RightLeg2A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.0,
+    447.47057478
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 8",
+   "rest_centre_px": [
+    281.9072623,
+    -127.9356
+   ],
+   "pivot_px": [
+    279.4352,
+    231.77158
+   ],
+   "segment_png": "references/segments/L8_RightLeg2A.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 9,
+   "name": "Right Leg 2B",
+   "bone": "L9_RightLeg2B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.0,
+    447.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 9",
+   "rest_centre_px": [
+    282.55218560000003,
+    -839.58544
+   ],
+   "pivot_px": [
+    280.0801233,
+    -479.87825999999995
+   ],
+   "segment_png": "references/segments/L9_RightLeg2B.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 10,
+   "name": "Right Leg 2C",
+   "bone": "L10_RightLeg2C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 1000.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 1.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1550,
+    911,
+    235,
+    1114
+   ],
+   "origin_px": [
+    117.5,
+    557.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 10",
+   "rest_centre_px": [
+    285.7161613,
+    -1648.9666699999998
+   ],
+   "pivot_px": [
+    280.79161270000003,
+    -1196.7121199999997
+   ],
+   "segment_png": "references/segments/L10_RightLeg2C.png",
+   "opaque_px": 144567
+  },
+  {
+   "id": 11,
+   "name": "Left Leg 2A",
+   "bone": "L11_LeftLeg2A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.0,
+    447.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 11",
+   "rest_centre_px": [
+    -361.9213677,
+    -327.25904
+   ],
+   "pivot_px": [
+    -364.39343,
+    32.44813999999997
+   ],
+   "segment_png": "references/segments/L11_LeftLeg2A.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 12,
+   "name": "Left Leg 2B",
+   "bone": "L12_LeftLeg2B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 100.0,
+   "height": 800.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1553,
+    5,
+    224,
+    894
+   ],
+   "origin_px": [
+    112.0,
+    447.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 12",
+   "rest_centre_px": [
+    -361.20866240000004,
+    -1043.84659
+   ],
+   "pivot_px": [
+    -363.68072470000004,
+    -684.1394100000001
+   ],
+   "segment_png": "references/segments/L12_LeftLeg2B.png",
+   "opaque_px": 150179
+  },
+  {
+   "id": 13,
+   "name": "Left Leg 2C",
+   "bone": "L13_LeftLeg2C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 150.0,
+   "height": 1000.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1550,
+    911,
+    235,
+    1114
+   ],
+   "origin_px": [
+    117.5,
+    557.0
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 12,
+   "parent_joint": "Joint 12 - 13",
+   "rest_centre_px": [
+    -358.27268460000005,
+    -1855.6698500000002
+   ],
+   "pivot_px": [
+    -363.19906520000006,
+    -1400.9853500000002
+   ],
+   "segment_png": "references/segments/L13_LeftLeg2C.png",
+   "opaque_px": 144567
+  },
+  {
+   "id": 14,
+   "name": "SpikeAttack",
+   "bone": "L14_SpikeAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 57.6,
+   "height": 66.6,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    741,
+    429,
+    64,
+    74
+   ],
+   "origin_px": [
+    32.0,
+    37.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L14_SpikeAttack.png",
+   "opaque_px": 4736
+  },
+  {
+   "id": 15,
+   "name": "Tongue",
+   "bone": "L15_Tongue",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 219.6,
+   "height": 201.6,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    0,
+    0,
+    244,
+    224
+   ],
+   "origin_px": [
+    117.38536708000001,
+    99.90243199999999
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L15_Tongue.png",
+   "opaque_px": 35012
+  },
+  {
+   "id": 16,
+   "name": "Tooth Right 1",
+   "bone": "L16_ToothRight1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1949,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    39.68319012,
+    189.26585665000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 16",
+   "rest_centre_px": [
+    136.78802199999998,
+    808.9423800000001
+   ],
+   "pivot_px": [
+    129.9194,
+    650.69172
+   ],
+   "segment_png": "references/segments/L16_ToothRight1.png",
+   "opaque_px": 9925
+  },
+  {
+   "id": 17,
+   "name": "Tooth Left 1",
+   "bone": "L17_ToothLeft1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1810,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    42.0,
+    188.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 17",
+   "rest_centre_px": [
+    -87.85396850000001,
+    796.12683
+   ],
+   "pivot_px": [
+    -83.91706,
+    642.42908
+   ],
+   "segment_png": "references/segments/L17_ToothLeft1.png",
+   "opaque_px": 9729
+  },
+  {
+   "id": 18,
+   "name": "Tooth Right 2",
+   "bone": "L18_ToothRight2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1949,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    39.68319012,
+    189.26585665000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 18",
+   "rest_centre_px": [
+    257.465162,
+    819.28932
+   ],
+   "pivot_px": [
+    250.59654000000003,
+    661.0386599999999
+   ],
+   "segment_png": "references/segments/L18_ToothRight2.png",
+   "opaque_px": 9925
+  },
+  {
+   "id": 19,
+   "name": "Tooth Left 2",
+   "bone": "L19_ToothLeft2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1810,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    42.0,
+    188.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 19",
+   "rest_centre_px": [
+    -104.8268925,
+    806.00872
+   ],
+   "pivot_px": [
+    -100.889984,
+    652.31097
+   ],
+   "segment_png": "references/segments/L19_ToothLeft2.png",
+   "opaque_px": 9729
+  },
+  {
+   "id": 20,
+   "name": "Tooth Right 3",
+   "bone": "L20_ToothRight3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1949,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    39.68319012,
+    189.26585665000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 20",
+   "rest_centre_px": [
+    179.87880199999998,
+    830.80355
+   ],
+   "pivot_px": [
+    173.01018,
+    672.5528899999999
+   ],
+   "segment_png": "references/segments/L20_ToothRight3.png",
+   "opaque_px": 9925
+  },
+  {
+   "id": 21,
+   "name": "Tooth Left 3",
+   "bone": "L21_ToothLeft3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1810,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    42.0,
+    188.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 21",
+   "rest_centre_px": [
+    -154.2836385,
+    790.57788
+   ],
+   "pivot_px": [
+    -150.34673,
+    636.88013
+   ],
+   "segment_png": "references/segments/L21_ToothLeft3.png",
+   "opaque_px": 9729
+  },
+  {
+   "id": 22,
+   "name": "Tooth Right 4",
+   "bone": "L22_ToothRight4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1949,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    39.68319012,
+    189.26585665000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 22",
+   "rest_centre_px": [
+    320.66864200000003,
+    811.58586
+   ],
+   "pivot_px": [
+    313.80002,
+    653.3352
+   ],
+   "segment_png": "references/segments/L22_ToothRight4.png",
+   "opaque_px": 9925
+  },
+  {
+   "id": 23,
+   "name": "Tooth Left 4",
+   "bone": "L23_ToothLeft4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1810,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    42.0,
+    188.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 23",
+   "rest_centre_px": [
+    -200.6313085,
+    802.96166
+   ],
+   "pivot_px": [
+    -196.6944,
+    649.26391
+   ],
+   "segment_png": "references/segments/L23_ToothLeft4.png",
+   "opaque_px": 9729
+  },
+  {
+   "id": 24,
+   "name": "Tooth Right 5",
+   "bone": "L24_ToothRight5",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1949,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    39.68319012,
+    189.26585665000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 24",
+   "rest_centre_px": [
+    72.680142,
+    772.7565000000001
+   ],
+   "pivot_px": [
+    65.81152,
+    614.50584
+   ],
+   "segment_png": "references/segments/L24_ToothRight5.png",
+   "opaque_px": 9925
+  },
+  {
+   "id": 25,
+   "name": "Tooth Left 5",
+   "bone": "L25_ToothLeft5",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1810,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    42.0,
+    188.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 25",
+   "rest_centre_px": [
+    -249.58589849999998,
+    809.3595300000001
+   ],
+   "pivot_px": [
+    -245.64899,
+    655.66178
+   ],
+   "segment_png": "references/segments/L25_ToothLeft5.png",
+   "opaque_px": 9729
+  },
+  {
+   "id": 26,
+   "name": "Tooth Right 6",
+   "bone": "L26_ToothRight6",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1949,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    39.68319012,
+    189.26585665000002
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 26",
+   "rest_centre_px": [
+    231.59082199999997,
+    837.73109
+   ],
+   "pivot_px": [
+    224.7222,
+    679.48043
+   ],
+   "segment_png": "references/segments/L26_ToothRight6.png",
+   "opaque_px": 9925
+  },
+  {
+   "id": 27,
+   "name": "Tooth Left 6",
+   "bone": "L27_ToothLeft6",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 75.6,
+   "height": 339.3,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1810,
+    512,
+    84,
+    377
+   ],
+   "origin_px": [
+    42.0,
+    188.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 27",
+   "rest_centre_px": [
+    -299.0933685,
+    808.1447800000001
+   ],
+   "pivot_px": [
+    -295.15646,
+    654.44703
+   ],
+   "segment_png": "references/segments/L27_ToothLeft6.png",
+   "opaque_px": 9729
+  },
+  {
+   "id": 28,
+   "name": "Eye 1",
+   "bone": "L28_Eye1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 28",
+   "rest_centre_px": [
+    305.44772,
+    375.766753
+   ],
+   "pivot_px": [
+    305.44772,
+    375.766753
+   ],
+   "segment_png": "references/segments/L28_Eye1.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 29,
+   "name": "Eye 2",
+   "bone": "L29_Eye2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 29",
+   "rest_centre_px": [
+    -576.42615,
+    427.41785899999996
+   ],
+   "pivot_px": [
+    -576.42615,
+    427.41785899999996
+   ],
+   "segment_png": "references/segments/L29_Eye2.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 30,
+   "name": "Eye 3",
+   "bone": "L30_Eye3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 30",
+   "rest_centre_px": [
+    351.12473,
+    502.87037
+   ],
+   "pivot_px": [
+    351.12473,
+    502.87037
+   ],
+   "segment_png": "references/segments/L30_Eye3.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 31,
+   "name": "Eye 4",
+   "bone": "L31_Eye4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 31",
+   "rest_centre_px": [
+    443.94354,
+    471.926746
+   ],
+   "pivot_px": [
+    443.94354,
+    471.926746
+   ],
+   "segment_png": "references/segments/L31_Eye4.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 32,
+   "name": "Eye 5",
+   "bone": "L32_Eye5",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 32",
+   "rest_centre_px": [
+    -166.5538,
+    455.964753
+   ],
+   "pivot_px": [
+    -166.5538,
+    455.964753
+   ],
+   "segment_png": "references/segments/L32_Eye5.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 33,
+   "name": "Hair 1",
+   "bone": "L33_Hair1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 120.0,
+   "height": 200.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1829,
+    1021,
+    194,
+    262
+   ],
+   "origin_px": [
+    97.0,
+    131.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 33",
+   "rest_centre_px": [
+    240.1464834,
+    185.850165
+   ],
+   "pivot_px": [
+    237.47108,
+    88.42620000000001
+   ],
+   "segment_png": "references/segments/L33_Hair1.png",
+   "opaque_px": 17436
+  },
+  {
+   "id": 34,
+   "name": "Hair 2",
+   "bone": "L34_Hair2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 180.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    1298,
+    254,
+    233
+   ],
+   "origin_px": [
+    127.0,
+    116.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 34",
+   "rest_centre_px": [
+    -520.0411,
+    163.98489999999998
+   ],
+   "pivot_px": [
+    -525.0411,
+    84.06489999999998
+   ],
+   "segment_png": "references/segments/L34_Hair2.png",
+   "opaque_px": 33471
+  },
+  {
+   "id": 35,
+   "name": "Hair 3",
+   "bone": "L35_Hair3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 120.0,
+   "height": 200.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1829,
+    1021,
+    194,
+    262
+   ],
+   "origin_px": [
+    97.0,
+    131.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 35",
+   "rest_centre_px": [
+    -268.8623766,
+    279.680565
+   ],
+   "pivot_px": [
+    -271.53778,
+    182.2566
+   ],
+   "segment_png": "references/segments/L35_Hair3.png",
+   "opaque_px": 17436
+  },
+  {
+   "id": 36,
+   "name": "Hair 4",
+   "bone": "L36_Hair4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 180.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    1298,
+    254,
+    233
+   ],
+   "origin_px": [
+    127.0,
+    116.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 36",
+   "rest_centre_px": [
+    -395.40015,
+    193.20346999999998
+   ],
+   "pivot_px": [
+    -400.40015,
+    113.28346999999998
+   ],
+   "segment_png": "references/segments/L36_Hair4.png",
+   "opaque_px": 33471
+  },
+  {
+   "id": 37,
+   "name": "Hair 5",
+   "bone": "L37_Hair5",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 120.0,
+   "height": 200.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1829,
+    1021,
+    194,
+    262
+   ],
+   "origin_px": [
+    97.0,
+    131.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 37",
+   "rest_centre_px": [
+    -219.7178766,
+    209.723385
+   ],
+   "pivot_px": [
+    -222.39328,
+    112.29942000000001
+   ],
+   "segment_png": "references/segments/L37_Hair5.png",
+   "opaque_px": 17436
+  },
+  {
+   "id": 38,
+   "name": "Hair 6",
+   "bone": "L38_Hair6",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 180.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    1298,
+    254,
+    233
+   ],
+   "origin_px": [
+    127.0,
+    116.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 38",
+   "rest_centre_px": [
+    329.28287,
+    245.51646
+   ],
+   "pivot_px": [
+    324.28287,
+    165.59645999999998
+   ],
+   "segment_png": "references/segments/L38_Hair6.png",
+   "opaque_px": 33471
+  },
+  {
+   "id": 39,
+   "name": "Hair 7",
+   "bone": "L39_Hair7",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 120.0,
+   "height": 200.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1829,
+    1021,
+    194,
+    262
+   ],
+   "origin_px": [
+    97.0,
+    131.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 39",
+   "rest_centre_px": [
+    600.5536334000001,
+    194.600685
+   ],
+   "pivot_px": [
+    597.87823,
+    97.17672
+   ],
+   "segment_png": "references/segments/L39_Hair7.png",
+   "opaque_px": 17436
+  },
+  {
+   "id": 40,
+   "name": "Hair 8",
+   "bone": "L40_Hair8",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 180.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    1298,
+    254,
+    233
+   ],
+   "origin_px": [
+    127.0,
+    116.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 40",
+   "rest_centre_px": [
+    468.0705,
+    184.77128
+   ],
+   "pivot_px": [
+    463.0705,
+    104.85127999999999
+   ],
+   "segment_png": "references/segments/L40_Hair8.png",
+   "opaque_px": 33471
+  },
+  {
+   "id": 41,
+   "name": "Long Hair 1",
+   "bone": "L41_LongHair1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 400.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1792,
+    1563,
+    258,
+    486
+   ],
+   "origin_px": [
+    129.0,
+    243.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 41",
+   "rest_centre_px": [
+    199.48306,
+    424.22872
+   ],
+   "pivot_px": [
+    199.48306,
+    221.92872
+   ],
+   "segment_png": "references/segments/L41_LongHair1.png",
+   "opaque_px": 74221
+  },
+  {
+   "id": 42,
+   "name": "Long Hair 2",
+   "bone": "L42_LongHair2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 400.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1792,
+    1563,
+    258,
+    486
+   ],
+   "origin_px": [
+    129.0,
+    243.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 42",
+   "rest_centre_px": [
+    -396.24622,
+    327.7324
+   ],
+   "pivot_px": [
+    -396.24622,
+    125.43239999999997
+   ],
+   "segment_png": "references/segments/L42_LongHair2.png",
+   "opaque_px": 74221
+  },
+  {
+   "id": 43,
+   "name": "Long Hair 3",
+   "bone": "L43_LongHair3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 400.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1792,
+    1563,
+    258,
+    486
+   ],
+   "origin_px": [
+    129.0,
+    243.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 43",
+   "rest_centre_px": [
+    -211.46222,
+    334.62946
+   ],
+   "pivot_px": [
+    -211.46222,
+    132.32945999999998
+   ],
+   "segment_png": "references/segments/L43_LongHair3.png",
+   "opaque_px": 74221
+  },
+  {
+   "id": 44,
+   "name": "Long Hair 4",
+   "bone": "L44_LongHair4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 400.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.3,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1792,
+    1563,
+    258,
+    486
+   ],
+   "origin_px": [
+    129.0,
+    243.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 44",
+   "rest_centre_px": [
+    24.845488,
+    372.46207
+   ],
+   "pivot_px": [
+    24.845488,
+    170.16206999999997
+   ],
+   "segment_png": "references/segments/L44_LongHair4.png",
+   "opaque_px": 74221
+  },
+  {
+   "id": 45,
+   "name": "CharacterTongueAttack",
+   "bone": "L45_CharacterTongueAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 219.6,
+   "height": 201.6,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    0,
+    0,
+    244,
+    224
+   ],
+   "origin_px": [
+    117.38536708000001,
+    99.90243199999999
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L45_CharacterTongueAttack.png",
+   "opaque_px": 35012
+  },
+  {
+   "id": 46,
+   "name": "CharacterBite",
+   "bone": "L46_CharacterBite",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 219.6,
+   "height": 201.6,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    0,
+    0,
+    244,
+    224
+   ],
+   "origin_px": [
+    122.0,
+    112.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L46_CharacterBite.png",
+   "opaque_px": 35012
+  },
+  {
+   "id": 47,
+   "name": "StructureBite",
+   "bone": "L47_StructureBite",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 219.6,
+   "height": 201.6,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    0,
+    0,
+    244,
+    224
+   ],
+   "origin_px": [
+    122.0,
+    112.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L47_StructureBite.png",
+   "opaque_px": 35012
+  },
+  {
+   "id": 48,
+   "name": "Eye 6",
+   "bone": "L48_Eye6",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 48",
+   "rest_centre_px": [
+    -438.33566,
+    460.78945799999997
+   ],
+   "pivot_px": [
+    -438.33566,
+    460.78945799999997
+   ],
+   "segment_png": "references/segments/L48_Eye6.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 49,
+   "name": "Eye 7",
+   "bone": "L49_Eye7",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 49",
+   "rest_centre_px": [
+    -441.20612,
+    549.45196
+   ],
+   "pivot_px": [
+    -441.20612,
+    549.45196
+   ],
+   "segment_png": "references/segments/L49_Eye7.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 50,
+   "name": "Eye 8",
+   "bone": "L50_Eye8",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 50",
+   "rest_centre_px": [
+    185.68326,
+    465.883865
+   ],
+   "pivot_px": [
+    185.68326,
+    465.883865
+   ],
+   "segment_png": "references/segments/L50_Eye8.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 51,
+   "name": "Eye 9",
+   "bone": "L51_Eye9",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 51",
+   "rest_centre_px": [
+    458.1458,
+    552.705695
+   ],
+   "pivot_px": [
+    458.1458,
+    552.705695
+   ],
+   "segment_png": "references/segments/L51_Eye9.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 52,
+   "name": "Eye 10",
+   "bone": "L52_Eye10",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 52",
+   "rest_centre_px": [
+    9.19831,
+    428.9217962
+   ],
+   "pivot_px": [
+    9.19831,
+    428.9217962
+   ],
+   "segment_png": "references/segments/L52_Eye10.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 53,
+   "name": "Eye 11",
+   "bone": "L53_Eye11",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 53",
+   "rest_centre_px": [
+    -442.03052,
+    343.404174
+   ],
+   "pivot_px": [
+    -442.03052,
+    343.404174
+   ],
+   "segment_png": "references/segments/L53_Eye11.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 54,
+   "name": "Eye 12",
+   "bone": "L54_Eye12",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 54",
+   "rest_centre_px": [
+    -332.1161,
+    486.271613
+   ],
+   "pivot_px": [
+    -332.1161,
+    486.271613
+   ],
+   "segment_png": "references/segments/L54_Eye12.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 55,
+   "name": "Eye 13",
+   "bone": "L55_Eye13",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 55",
+   "rest_centre_px": [
+    -284.50482,
+    368.47691
+   ],
+   "pivot_px": [
+    -284.50482,
+    368.47691
+   ],
+   "segment_png": "references/segments/L55_Eye13.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 56,
+   "name": "Eye 14",
+   "bone": "L56_Eye14",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 56",
+   "rest_centre_px": [
+    598.56885,
+    423.2453586
+   ],
+   "pivot_px": [
+    598.56885,
+    423.2453586
+   ],
+   "segment_png": "references/segments/L56_Eye14.png",
+   "opaque_px": 15176
+  },
+  {
+   "id": 57,
+   "name": "Eye 15",
+   "bone": "L57_Eye15",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.8,
+   "deformable": true,
+   "texture": "Content/Characters/Latcher/Latcher.png",
+   "rect": [
+    1798,
+    0,
+    253,
+    256
+   ],
+   "origin_px": [
+    126.5,
+    128.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 57",
+   "rest_centre_px": [
+    458.16623,
+    355.17516
+   ],
+   "pivot_px": [
+    458.16623,
+    355.17516
+   ],
+   "segment_png": "references/segments/L57_Eye15.png",
+   "opaque_px": 15176
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    0.0,
+    -225.4056
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    205.06482
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 2",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    350.8046,
+    -394.628
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 3",
+   "limb1": 2,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -1.827139,
+    -351.94266
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 140.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 4",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -1.7605729,
+    -357.12668
+   ],
+   "limb2_anchor_px": [
+    -4.9245486,
+    452.25455
+   ],
+   "lower_limit_deg": -140.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 5",
+   "limb1": 0,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -274.709,
+    -188.71877
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -1.759357,
+    -356.88037
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": -140.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    -1.9904028,
+    -357.13876
+   ],
+   "limb2_anchor_px": [
+    -4.9263806,
+    454.6845
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 140.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 8",
+   "limb1": 0,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    279.4352,
+    -198.69884
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 8 - 9",
+   "limb1": 8,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -1.827139,
+    -351.94266
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 140.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 9 - 10",
+   "limb1": 9,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -1.7605729,
+    -357.12668
+   ],
+   "limb2_anchor_px": [
+    -4.9245486,
+    452.25455
+   ],
+   "lower_limit_deg": -140.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 11",
+   "limb1": 0,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    -364.39343,
+    -398.02228
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 11 - 12",
+   "limb1": 11,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    -1.759357,
+    -356.88037
+   ],
+   "limb2_anchor_px": [
+    -2.4720623,
+    359.70718
+   ],
+   "lower_limit_deg": -140.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 12 - 13",
+   "limb1": 12,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    -1.9904028,
+    -357.13876
+   ],
+   "limb2_anchor_px": [
+    -4.9263806,
+    454.6845
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 140.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "SpikeAttackJoint",
+   "limb1": 0,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    1.8949302,
+    75.06292
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "TongueJoint1",
+   "limb1": 0,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    0.0,
+    112.41449
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "TongueJoint2",
+   "limb1": 0,
+   "limb2": 45,
+   "limb1_anchor_px": [
+    0.0,
+    112.41449
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "CharacterBiteAttackJoint",
+   "limb1": 0,
+   "limb2": 46,
+   "limb1_anchor_px": [
+    0.0,
+    240.26215
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "StructureBiteAttackJoint",
+   "limb1": 0,
+   "limb2": 47,
+   "limb1_anchor_px": [
+    0.0,
+    167.1759
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 16",
+   "limb1": 0,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    129.9194,
+    220.2213
+   ],
+   "limb2_anchor_px": [
+    -6.868622,
+    -158.25066
+   ],
+   "lower_limit_deg": 10.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 17",
+   "limb1": 0,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    -83.91706,
+    211.95866
+   ],
+   "limb2_anchor_px": [
+    3.9369085,
+    -153.69775
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": -10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 18",
+   "limb1": 0,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    250.59654,
+    230.56824
+   ],
+   "limb2_anchor_px": [
+    -6.868622,
+    -158.25066
+   ],
+   "lower_limit_deg": 20.0,
+   "upper_limit_deg": 50.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 19",
+   "limb1": 0,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    -100.889984,
+    221.84055
+   ],
+   "limb2_anchor_px": [
+    3.9369085,
+    -153.69775
+   ],
+   "lower_limit_deg": -15.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 20",
+   "limb1": 0,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    173.01018,
+    242.08247
+   ],
+   "limb2_anchor_px": [
+    -6.868622,
+    -158.25066
+   ],
+   "lower_limit_deg": 5.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 21",
+   "limb1": 0,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -150.34673,
+    206.40971
+   ],
+   "limb2_anchor_px": [
+    3.9369085,
+    -153.69775
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 5.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 22",
+   "limb1": 0,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    313.80002,
+    222.86478
+   ],
+   "limb2_anchor_px": [
+    -6.868622,
+    -158.25066
+   ],
+   "lower_limit_deg": 10.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 23",
+   "limb1": 0,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    -196.6944,
+    218.79349
+   ],
+   "limb2_anchor_px": [
+    3.9369085,
+    -153.69775
+   ],
+   "lower_limit_deg": -25.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 24",
+   "limb1": 0,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    65.81152,
+    184.03542
+   ],
+   "limb2_anchor_px": [
+    -6.868622,
+    -158.25066
+   ],
+   "lower_limit_deg": 10.0,
+   "upper_limit_deg": 25.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 25",
+   "limb1": 0,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -245.64899,
+    225.19136
+   ],
+   "limb2_anchor_px": [
+    3.9369085,
+    -153.69775
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": -10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 26",
+   "limb1": 0,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    224.7222,
+    249.01001
+   ],
+   "limb2_anchor_px": [
+    -6.868622,
+    -158.25066
+   ],
+   "lower_limit_deg": 20.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 27",
+   "limb1": 0,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    -295.15646,
+    223.97661
+   ],
+   "limb2_anchor_px": [
+    3.9369085,
+    -153.69775
+   ],
+   "lower_limit_deg": -40.0,
+   "upper_limit_deg": -10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 28",
+   "limb1": 0,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    305.44772,
+    -54.703667
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 29",
+   "limb1": 0,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    -576.42615,
+    -3.052561
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 30",
+   "limb1": 0,
+   "limb2": 30,
+   "limb1_anchor_px": [
+    351.12473,
+    72.39995
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 31",
+   "limb1": 0,
+   "limb2": 31,
+   "limb1_anchor_px": [
+    443.94354,
+    41.456326
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 32",
+   "limb1": 0,
+   "limb2": 32,
+   "limb1_anchor_px": [
+    -166.5538,
+    25.494333
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 33",
+   "limb1": 0,
+   "limb2": 33,
+   "limb1_anchor_px": [
+    237.47108,
+    -342.04422
+   ],
+   "limb2_anchor_px": [
+    -2.6754034,
+    -97.423965
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 34",
+   "limb1": 0,
+   "limb2": 34,
+   "limb1_anchor_px": [
+    -525.0411,
+    -346.40552
+   ],
+   "limb2_anchor_px": [
+    -5.0,
+    -79.92
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 35",
+   "limb1": 0,
+   "limb2": 35,
+   "limb1_anchor_px": [
+    -271.53778,
+    -248.21382
+   ],
+   "limb2_anchor_px": [
+    -2.6754034,
+    -97.423965
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 36",
+   "limb1": 0,
+   "limb2": 36,
+   "limb1_anchor_px": [
+    -400.40015,
+    -317.18695
+   ],
+   "limb2_anchor_px": [
+    -5.0,
+    -79.92
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 37",
+   "limb1": 0,
+   "limb2": 37,
+   "limb1_anchor_px": [
+    -222.39328,
+    -318.171
+   ],
+   "limb2_anchor_px": [
+    -2.6754034,
+    -97.423965
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 38",
+   "limb1": 0,
+   "limb2": 38,
+   "limb1_anchor_px": [
+    324.28287,
+    -264.87396
+   ],
+   "limb2_anchor_px": [
+    -5.0,
+    -79.92
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 39",
+   "limb1": 0,
+   "limb2": 39,
+   "limb1_anchor_px": [
+    597.87823,
+    -333.2937
+   ],
+   "limb2_anchor_px": [
+    -2.6754034,
+    -97.423965
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 40",
+   "limb1": 0,
+   "limb2": 40,
+   "limb1_anchor_px": [
+    463.0705,
+    -325.61914
+   ],
+   "limb2_anchor_px": [
+    -5.0,
+    -79.92
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 41",
+   "limb1": 0,
+   "limb2": 41,
+   "limb1_anchor_px": [
+    199.48306,
+    -208.5417
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -202.3
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 42",
+   "limb1": 0,
+   "limb2": 42,
+   "limb1_anchor_px": [
+    -396.24622,
+    -305.03802
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -202.3
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 43",
+   "limb1": 0,
+   "limb2": 43,
+   "limb1_anchor_px": [
+    -211.46222,
+    -298.14096
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -202.3
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 44",
+   "limb1": 0,
+   "limb2": 44,
+   "limb1_anchor_px": [
+    24.845488,
+    -260.30835
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    -202.3
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": -180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 48",
+   "limb1": 0,
+   "limb2": 48,
+   "limb1_anchor_px": [
+    -438.33566,
+    30.319038
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 49",
+   "limb1": 0,
+   "limb2": 49,
+   "limb1_anchor_px": [
+    -441.20612,
+    118.98154
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 50",
+   "limb1": 0,
+   "limb2": 50,
+   "limb1_anchor_px": [
+    185.68326,
+    35.413445
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 51",
+   "limb1": 0,
+   "limb2": 51,
+   "limb1_anchor_px": [
+    458.1458,
+    122.235275
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 52",
+   "limb1": 0,
+   "limb2": 52,
+   "limb1_anchor_px": [
+    9.19831,
+    -1.5486238
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 53",
+   "limb1": 0,
+   "limb2": 53,
+   "limb1_anchor_px": [
+    -442.03052,
+    -87.066246
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 54",
+   "limb1": 0,
+   "limb2": 54,
+   "limb1_anchor_px": [
+    -332.1161,
+    55.801193
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 55",
+   "limb1": 0,
+   "limb2": 55,
+   "limb1_anchor_px": [
+    -284.50482,
+    -61.99351
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 56",
+   "limb1": 0,
+   "limb2": 56,
+   "limb1_anchor_px": [
+    598.56885,
+    -7.2250614
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 57",
+   "limb1": 0,
+   "limb2": 57,
+   "limb1_anchor_px": [
+    458.16623,
+    -75.29526
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": -180.0,
+   "upper_limit_deg": 180.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -781.76510179,
+  "max_y_px": 1066.99694665,
+  "width": 1577,
+  "height": 3520
+ }
+}

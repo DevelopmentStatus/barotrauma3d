@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Read by the game's plugin loader (Barotrauma 1.15+). Each side loads the first entry matching its target:
+     players get the 3D renderer, a dedicated server gets the optional relay.
+     notSyncedInMultiplayer: with both a client and a server assembly the game would otherwise treat the package as
+     multiplayer content and make everyone on a server that has it download it. The mod stays optional on both sides. -->
+<PluginInfo notSyncedInMultiplayer="true">
+  <MainAssemblyInfo AssemblyPath="%ModDir%/bin/Client/Windows/Barotrauma3D.Workshop.dll" Targets="Client" Platforms="Windows" />
+  <MainAssemblyInfo AssemblyPath="%ModDir%/bin/Server/Barotrauma3D.Relay.dll" Targets="Server" />
+</PluginInfo>

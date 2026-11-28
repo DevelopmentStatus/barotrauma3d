@@ -1,0 +1,1136 @@
+{
+ "species": "Spineling_morbusine",
+ "ragdoll_xml": "Content/Characters/Spineling_morbusine/Spineling_morbusine_ragdoll.xml",
+ "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+ "texture_size": [
+  512,
+  256
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.5,
+ "joint_scale": 0.5,
+ "game_m_per_px": 0.005,
+ "main_limb": 1,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Head",
+   "bone": "L0_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 45.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.01,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    138,
+    0,
+    91,
+    121
+   ],
+   "origin_px": [
+    33.094422269999995,
+    60.10909014
+   ],
+   "children_tags": [
+    "damagemodifier",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 0",
+   "rest_centre_px": [
+    66.147611,
+    -0.89645301
+   ],
+   "pivot_px": [
+    53.459984,
+    0.13700119
+   ],
+   "segment_png": "references/segments/L0_Head.png",
+   "opaque_px": 3912
+  },
+  {
+   "id": 1,
+   "name": "Torso",
+   "bone": "L1_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 164.69998,
+   "height": 65.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.5,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    0,
+    129,
+    183,
+    83
+   ],
+   "origin_px": [
+    91.5,
+    41.5
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L1_Torso.png",
+   "opaque_px": 7234
+  },
+  {
+   "id": 2,
+   "name": "Tail1",
+   "bone": "L2_Tail1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 125.09999,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 1.0,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    0,
+    43,
+    139,
+    86
+   ],
+   "origin_px": [
+    69.5,
+    43.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 2",
+   "rest_centre_px": [
+    -117.90593000000001,
+    -0.713309195
+   ],
+   "pivot_px": [
+    -68.91254,
+    -0.04207279500000005
+   ],
+   "segment_png": "references/segments/L2_Tail1.png",
+   "opaque_px": 5010
+  },
+  {
+   "id": 3,
+   "name": "Tail2",
+   "bone": "L3_Tail2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 125.09999,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.9,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    0,
+    43,
+    139,
+    86
+   ],
+   "origin_px": [
+    69.5,
+    43.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 2 - 3",
+   "rest_centre_px": [
+    -211.05600700000002,
+    -0.318731195
+   ],
+   "pivot_px": [
+    -162.16152200000002,
+    0.680917205
+   ],
+   "segment_png": "references/segments/L3_Tail2.png",
+   "opaque_px": 5010
+  },
+  {
+   "id": 4,
+   "name": "Tail3",
+   "bone": "L4_Tail3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 125.09999,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.8,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    0,
+    43,
+    139,
+    86
+   ],
+   "origin_px": [
+    69.5,
+    43.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 4",
+   "rest_centre_px": [
+    -304.71862000000004,
+    0.31136970499999994
+   ],
+   "pivot_px": [
+    -255.57795700000003,
+    0.849646205
+   ],
+   "segment_png": "references/segments/L4_Tail3.png",
+   "opaque_px": 5010
+  },
+  {
+   "id": 5,
+   "name": "TailEnd",
+   "bone": "L5_TailEnd",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 113.40001,
+   "height": 39.6,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.7,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    0,
+    0,
+    126,
+    43
+   ],
+   "origin_px": [
+    63.0,
+    21.5
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 5",
+   "rest_centre_px": [
+    -411.91734800000006,
+    1.342765545
+   ],
+   "pivot_px": [
+    -363.30162800000005,
+    0.815784745
+   ],
+   "segment_png": "references/segments/L5_TailEnd.png",
+   "opaque_px": 2649
+  },
+  {
+   "id": 6,
+   "name": "Spike1",
+   "bone": "L6_Spike1",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 6",
+   "rest_centre_px": [
+    39.4708592,
+    112.809923
+   ],
+   "pivot_px": [
+    38.803356,
+    32.105002999999996
+   ],
+   "segment_png": "references/segments/L6_Spike1.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 7,
+   "name": "Spike2",
+   "bone": "L7_Spike2",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 7",
+   "rest_centre_px": [
+    19.81187164,
+    113.54874
+   ],
+   "pivot_px": [
+    19.144674,
+    32.90096
+   ],
+   "segment_png": "references/segments/L7_Spike2.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 8,
+   "name": "Spike3",
+   "bone": "L8_Spike3",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 8",
+   "rest_centre_px": [
+    1.2256691499999999,
+    111.330726
+   ],
+   "pivot_px": [
+    0.6117803499999999,
+    30.470445999999995
+   ],
+   "segment_png": "references/segments/L8_Spike3.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 9,
+   "name": "Spike4",
+   "bone": "L9_Spike4",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 9",
+   "rest_centre_px": [
+    -15.43381598,
+    107.37790700000001
+   ],
+   "pivot_px": [
+    -15.78891,
+    26.618137000000004
+   ],
+   "segment_png": "references/segments/L9_Spike4.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 10,
+   "name": "Spike5",
+   "bone": "L10_Spike5",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 10",
+   "rest_centre_px": [
+    -31.511291200000002,
+    107.193397
+   ],
+   "pivot_px": [
+    -32.171745,
+    25.870317
+   ],
+   "segment_png": "references/segments/L10_Spike5.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 11,
+   "name": "Spike6",
+   "bone": "L11_Spike6",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 11",
+   "rest_centre_px": [
+    -51.90090536,
+    101.957862
+   ],
+   "pivot_px": [
+    -52.232475,
+    21.229612000000003
+   ],
+   "segment_png": "references/segments/L11_Spike6.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 12,
+   "name": "Spike7",
+   "bone": "L12_Spike7",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 12",
+   "rest_centre_px": [
+    40.7270892,
+    51.01305000000001
+   ],
+   "pivot_px": [
+    40.20516,
+    -29.857974999999996
+   ],
+   "segment_png": "references/segments/L12_Spike7.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 13,
+   "name": "Spike8",
+   "bone": "L13_Spike8",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.0033894,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 13",
+   "rest_centre_px": [
+    21.67065856,
+    49.087723
+   ],
+   "pivot_px": [
+    21.3416,
+    -31.680763
+   ],
+   "segment_png": "references/segments/L13_Spike8.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 14,
+   "name": "Spike9",
+   "bone": "L14_Spike9",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.014000000000001,
+    87.66725898
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 14",
+   "rest_centre_px": [
+    2.45486733,
+    49.58442
+   ],
+   "pivot_px": [
+    2.1109644999999997,
+    -31.09153
+   ],
+   "segment_png": "references/segments/L14_Spike9.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 15,
+   "name": "Spike10",
+   "bone": "L15_Spike10",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.014000000000001,
+    87.657
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 15",
+   "rest_centre_px": [
+    -13.76037152,
+    54.355688
+   ],
+   "pivot_px": [
+    -14.091572,
+    -26.078642000000002
+   ],
+   "segment_png": "references/segments/L15_Spike10.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 16,
+   "name": "Spike11",
+   "bone": "L16_Spike11",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.6,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.014000000000001,
+    87.657
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 16",
+   "rest_centre_px": [
+    -31.7691924,
+    59.48192400000001
+   ],
+   "pivot_px": [
+    -32.452126,
+    -21.518395999999996
+   ],
+   "segment_png": "references/segments/L16_Spike11.png",
+   "opaque_px": 1243
+  },
+  {
+   "id": 17,
+   "name": "Spike12",
+   "bone": "L17_Spike12",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 15.0,
+   "height": 160.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.61,
+   "deformable": false,
+   "texture": "Content/Characters/Spineling_morbusine/Spineling_morbusine.png",
+   "rect": [
+    229,
+    0,
+    26,
+    183
+   ],
+   "origin_px": [
+    14.014000000000001,
+    87.657
+   ],
+   "children_tags": [
+    "attack",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 17",
+   "rest_centre_px": [
+    -50.60080382,
+    61.197109999999995
+   ],
+   "pivot_px": [
+    -51.084232,
+    -19.630340000000004
+   ],
+   "segment_png": "references/segments/L17_Spike12.png",
+   "opaque_px": 1243
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 1 - 0",
+   "limb1": 1,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    53.459984,
+    0.13700119
+   ],
+   "limb2_anchor_px": [
+    -12.687627,
+    1.0334542
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 2",
+   "limb1": 1,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -68.91254,
+    -0.042072795
+   ],
+   "limb2_anchor_px": [
+    48.99339,
+    0.6712364
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 2 - 3",
+   "limb1": 2,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -44.255592,
+    1.3942264
+   ],
+   "limb2_anchor_px": [
+    48.894485,
+    0.9996484
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 4",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -44.52195,
+    1.1683774
+   ],
+   "limb2_anchor_px": [
+    49.140663,
+    0.5382765
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 5",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -58.583008,
+    0.50441504
+   ],
+   "limb2_anchor_px": [
+    48.61572,
+    -0.5269808
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 6",
+   "limb1": 1,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    38.803356,
+    32.105003
+   ],
+   "limb2_anchor_px": [
+    -0.6675032,
+    -80.70492
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 7",
+   "limb1": 1,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    19.144674,
+    32.90096
+   ],
+   "limb2_anchor_px": [
+    -0.66719764,
+    -80.64778
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 8",
+   "limb1": 1,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    0.61178035,
+    30.470446
+   ],
+   "limb2_anchor_px": [
+    -0.6138888,
+    -80.86028
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 9",
+   "limb1": 1,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -15.78891,
+    26.618137
+   ],
+   "limb2_anchor_px": [
+    -0.35509402,
+    -80.75977
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 10",
+   "limb1": 1,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -32.171745,
+    25.870317
+   ],
+   "limb2_anchor_px": [
+    -0.6604538,
+    -81.32308
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 11",
+   "limb1": 1,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    -52.232475,
+    21.229612
+   ],
+   "limb2_anchor_px": [
+    -0.33156964,
+    -80.72825
+   ],
+   "lower_limit_deg": -90.0,
+   "upper_limit_deg": 90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 12",
+   "limb1": 1,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    40.20516,
+    -29.857975
+   ],
+   "limb2_anchor_px": [
+    -0.5219292,
+    -80.871025
+   ],
+   "lower_limit_deg": -270.0,
+   "upper_limit_deg": -90.0,
+   "limit_enabled": false,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 13",
+   "limb1": 1,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    21.3416,
+    -31.680763
+   ],
+   "limb2_anchor_px": [
+    -0.32905856,
+    -80.768486
+   ],
+   "lower_limit_deg": -270.0,
+   "upper_limit_deg": -90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 14",
+   "limb1": 1,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    2.1109645,
+    -31.09153
+   ],
+   "limb2_anchor_px": [
+    -0.34390283,
+    -80.67595
+   ],
+   "lower_limit_deg": -270.0,
+   "upper_limit_deg": -90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 15",
+   "limb1": 1,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    -14.091572,
+    -26.078642
+   ],
+   "limb2_anchor_px": [
+    -0.33120048,
+    -80.43433
+   ],
+   "lower_limit_deg": -270.0,
+   "upper_limit_deg": -90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 16",
+   "limb1": 1,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    -32.452126,
+    -21.518396
+   ],
+   "limb2_anchor_px": [
+    -0.6829336,
+    -81.00032
+   ],
+   "lower_limit_deg": -270.0,
+   "upper_limit_deg": -90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 17",
+   "limb1": 1,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    -51.084232,
+    -19.63034
+   ],
+   "limb2_anchor_px": [
+    -0.48342818,
+    -80.82745
+   ],
+   "lower_limit_deg": -270.0,
+   "upper_limit_deg": -90.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -514.9173480000001,
+  "max_y_px": 241.21599898,
+  "width": 679,
+  "height": 344
+ }
+}

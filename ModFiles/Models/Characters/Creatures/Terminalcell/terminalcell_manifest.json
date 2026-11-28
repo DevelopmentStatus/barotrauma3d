@@ -1,0 +1,133 @@
+{
+ "species": "Terminalcell",
+ "ragdoll_xml": "Content/Characters/Terminalcell/Ragdolls/TerminalcellDefaultRagdoll.xml",
+ "texture": "Content/Map/Thalamus/thalamus.png",
+ "texture_size": [
+  2048,
+  1024
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Map/Thalamus/thalamus.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.5,
+ "joint_scale": 0.5,
+ "game_m_per_px": 0.005,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Limb 0",
+   "bone": "L0_Limb0",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 35.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Map/Thalamus/thalamus.png",
+   "rect": [
+    288,
+    928,
+    96,
+    96
+   ],
+   "origin_px": [
+    48.0,
+    48.0
+   ],
+   "children_tags": [
+    "attack",
+    "damagemodifier",
+    "lightsource"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Limb0.png",
+   "opaque_px": 1163
+  },
+  {
+   "id": 1,
+   "name": "NormalAttack",
+   "bone": "L1_NormalAttack",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 1.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Map/Thalamus/thalamus.png",
+   "rect": [
+    96,
+    928,
+    96,
+    96
+   ],
+   "origin_px": [
+    48.0,
+    48.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L1_NormalAttack.png",
+   "opaque_px": 1076
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -88.0,
+  "max_y_px": 88.0,
+  "width": 176,
+  "height": 176
+ }
+}

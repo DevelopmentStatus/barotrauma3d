@@ -1,0 +1,743 @@
+{
+ "species": "Balloon",
+ "ragdoll_xml": "Content/Characters/Balloon/Ragdolls/BalloonDefaultRagdoll.xml",
+ "texture": "Content/Characters/Pets/pets.png",
+ "texture_size": [
+  512,
+  512
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Pets/pets.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 0.5,
+ "joint_scale": 0.5,
+ "game_m_per_px": 0.005,
+ "main_limb": 0,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Torso",
+   "bone": "L0_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 30.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.13,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    416,
+    414,
+    77,
+    94
+   ],
+   "origin_px": [
+    38.5,
+    47.0
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L0_Torso.png",
+   "opaque_px": 4344
+  },
+  {
+   "id": 1,
+   "name": "Wings",
+   "bone": "L1_Wings",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 15.0,
+   "width": 30.0,
+   "height": 0.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.16,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    293,
+    402,
+    72,
+    46
+   ],
+   "origin_px": [
+    36.0,
+    23.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 1",
+   "rest_centre_px": [
+    -46.0,
+    34.0
+   ],
+   "pivot_px": [
+    -21.0,
+    20.0
+   ],
+   "segment_png": "references/segments/L1_Wings.png",
+   "opaque_px": 1816
+  },
+  {
+   "id": 2,
+   "name": "Head",
+   "bone": "L2_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 30.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "0",
+   "sprite_depth": 0.12,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    386,
+    337,
+    78,
+    65
+   ],
+   "origin_px": [
+    39.0,
+    32.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 2",
+   "rest_centre_px": [
+    12.0,
+    63.0
+   ],
+   "pivot_px": [
+    10.0,
+    40.0
+   ],
+   "segment_png": "references/segments/L2_Head.png",
+   "opaque_px": 3093
+  },
+  {
+   "id": 3,
+   "name": "Leg front",
+   "bone": "L3_LegFront",
+   "type": "RightLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 18.0,
+   "width": 10.0,
+   "height": 35.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.11,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    372,
+    405,
+    40,
+    60
+   ],
+   "origin_px": [
+    20.0,
+    30.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 3 - 0",
+   "rest_centre_px": [
+    -3.0,
+    -43.0
+   ],
+   "pivot_px": [
+    -3.0,
+    -18.0
+   ],
+   "segment_png": "references/segments/L3_LegFront.png",
+   "opaque_px": 1361
+  },
+  {
+   "id": 4,
+   "name": "Leg back",
+   "bone": "L4_LegBack",
+   "type": "LeftLeg",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 18.0,
+   "width": 10.0,
+   "height": 30.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    372,
+    405,
+    40,
+    60
+   ],
+   "origin_px": [
+    20.0,
+    30.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 4 - 0",
+   "rest_centre_px": [
+    7.0,
+    -37.0
+   ],
+   "pivot_px": [
+    7.0,
+    -12.0
+   ],
+   "segment_png": "references/segments/L4_LegBack.png",
+   "opaque_px": 1361
+  },
+  {
+   "id": 5,
+   "name": "Arm front",
+   "bone": "L5_ArmFront",
+   "type": "RightArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 8.0,
+   "width": 50.0,
+   "height": 0.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    317,
+    362,
+    63,
+    22
+   ],
+   "origin_px": [
+    31.5,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 5 - 0",
+   "rest_centre_px": [
+    27.0,
+    12.0
+   ],
+   "pivot_px": [
+    5.0,
+    12.0
+   ],
+   "segment_png": "references/segments/L5_ArmFront.png",
+   "opaque_px": 759
+  },
+  {
+   "id": 6,
+   "name": "Arm back",
+   "bone": "L6_ArmBack",
+   "type": "LeftArm",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 8.0,
+   "width": 50.0,
+   "height": 0.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.19,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    317,
+    362,
+    63,
+    22
+   ],
+   "origin_px": [
+    31.5,
+    11.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 6 - 0",
+   "rest_centre_px": [
+    37.0,
+    18.0
+   ],
+   "pivot_px": [
+    15.0,
+    18.0
+   ],
+   "segment_png": "references/segments/L6_ArmBack.png",
+   "opaque_px": 759
+  },
+  {
+   "id": 7,
+   "name": "Small tail",
+   "bone": "L7_SmallTail",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 30.0,
+   "height": 20.0,
+   "sprite_orientation": "230",
+   "sprite_depth": 0.17,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    319,
+    457,
+    45,
+    46
+   ],
+   "origin_px": [
+    22.5,
+    23.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 7 - 0",
+   "rest_centre_px": [
+    -39.0,
+    -31.7
+   ],
+   "pivot_px": [
+    -25.0,
+    -25.0
+   ],
+   "segment_png": "references/segments/L7_SmallTail.png",
+   "opaque_px": 492
+  },
+  {
+   "id": 8,
+   "name": "Foot front",
+   "bone": "L8_FootFront",
+   "type": "RightFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 10.0,
+   "width": 10.0,
+   "height": 15.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.11,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    388,
+    468,
+    22,
+    38
+   ],
+   "origin_px": [
+    11.0,
+    19.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 8",
+   "rest_centre_px": [
+    1.0,
+    -73.0
+   ],
+   "pivot_px": [
+    1.0,
+    -63.0
+   ],
+   "segment_png": "references/segments/L8_FootFront.png",
+   "opaque_px": 512
+  },
+  {
+   "id": 9,
+   "name": "Foot back",
+   "bone": "L9_FootBack",
+   "type": "LeftFoot",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 10.0,
+   "width": 10.0,
+   "height": 15.0,
+   "sprite_orientation": "180",
+   "sprite_depth": 0.14,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    388,
+    468,
+    22,
+    38
+   ],
+   "origin_px": [
+    11.0,
+    19.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 9",
+   "rest_centre_px": [
+    11.0,
+    -67.0
+   ],
+   "pivot_px": [
+    11.0,
+    -57.0
+   ],
+   "segment_png": "references/segments/L9_FootBack.png",
+   "opaque_px": 512
+  },
+  {
+   "id": 10,
+   "name": "Mouth",
+   "bone": "L10_Mouth",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 15.0,
+   "width": 0.0,
+   "height": 0.0,
+   "sprite_orientation": "150",
+   "sprite_depth": 0.11,
+   "deformable": true,
+   "color_alpha": 255,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    465,
+    371,
+    38,
+    39
+   ],
+   "origin_px": [
+    19.0,
+    19.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 2,
+   "parent_joint": "Joint 10 - 2",
+   "rest_centre_px": [
+    43.0,
+    42.0
+   ],
+   "pivot_px": [
+    37.0,
+    53.0
+   ],
+   "segment_png": "references/segments/L10_Mouth.png",
+   "opaque_px": 660
+  },
+  {
+   "id": 11,
+   "name": "Eye Scar",
+   "bone": "L11_EyeScar",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 13.0,
+   "height": 12.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.11,
+   "deformable": true,
+   "color_alpha": 0,
+   "texture": "Content/Characters/Pets/pets.png",
+   "rect": [
+    151,
+    143,
+    13,
+    12
+   ],
+   "origin_px": [
+    6.5,
+    6.0
+   ],
+   "children_tags": [
+    "lightsource"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L11_EyeScar.png",
+   "opaque_px": 58
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 0 - 1",
+   "limb1": 0,
+   "limb2": 1,
+   "limb1_anchor_px": [
+    -21.0,
+    20.0
+   ],
+   "limb2_anchor_px": [
+    25.0,
+    -14.0
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 70.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 2",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    10.0,
+    40.0
+   ],
+   "limb2_anchor_px": [
+    -2.0,
+    -23.0
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 0",
+   "limb1": 3,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    0.0,
+    25.0
+   ],
+   "limb2_anchor_px": [
+    -3.0,
+    -18.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 0",
+   "limb1": 4,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    0.0,
+    25.0
+   ],
+   "limb2_anchor_px": [
+    7.0,
+    -12.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 0",
+   "limb1": 5,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    -22.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    5.0,
+    12.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 60.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 0",
+   "limb1": 6,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    -22.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    15.0,
+    18.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 60.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 7 - 0",
+   "limb1": 7,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    14.0,
+    6.7
+   ],
+   "limb2_anchor_px": [
+    -25.0,
+    -25.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 80.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 8",
+   "limb1": 3,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    4.0,
+    -20.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    10.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 9",
+   "limb1": 4,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    4.0,
+    -20.0
+   ],
+   "limb2_anchor_px": [
+    0.0,
+    10.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 10 - 2",
+   "limb1": 10,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -6.0,
+    11.0
+   ],
+   "limb2_anchor_px": [
+    25.0,
+    -10.0
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 11 - 2",
+   "limb1": 11,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    0.0,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    11.477398,
+    -1.0378826
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -122.0,
+  "max_y_px": 135.5,
+  "width": 231,
+  "height": 268
+ }
+}

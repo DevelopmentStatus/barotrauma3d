@@ -1,0 +1,323 @@
+{
+ "species": "Mantis",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and MantisDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.005,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "body (Torso)",
+   "width_ratio": [
+    [
+     0.0,
+     0.66
+    ],
+    [
+     0.5,
+     0.76
+    ],
+    [
+     1.0,
+     0.7
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "tail (Tail Start)",
+   "width_ratio": 0.68,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "2": {
+   "role": "tail (Tail Middle)",
+   "width_ratio": 0.53,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "3": {
+   "role": "tail (Tail End)",
+   "width_ratio": 0.38,
+   "open_px": 6,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "4": {
+   "role": "leg (UpperArmRight)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "5": {
+   "role": "leg (LowerArmRight)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 22
+  },
+  "6": {
+   "role": "claw (ClawRight)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 27
+  },
+  "7": {
+   "role": "leg (UpperLegFrontLeft)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -22
+  },
+  "8": {
+   "role": "claw (LowerLegFrontLeft)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -27
+  },
+  "9": {
+   "role": "leg (UpperLegBackLeft)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -22
+  },
+  "10": {
+   "role": "claw (LowerLegBackLeft)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -27
+  },
+  "11": {
+   "role": "leg (UpperLegFrontRight)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 22
+  },
+  "12": {
+   "role": "claw (LowerLegFrontRight)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 27
+  },
+  "13": {
+   "role": "leg (UpperLegBackRight)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 22
+  },
+  "14": {
+   "role": "claw (LowerLegBackRight)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 27
+  },
+  "15": {
+   "role": "part (Camouflage 1)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "16": {
+   "role": "part (Camouflage 2)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "17": {
+   "role": "part (Camouflage 3)",
+   "width_ratio": 0.7,
+   "open_px": 5
+  },
+  "18": {
+   "role": "head (Head)",
+   "width_ratio": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ],
+   "open_px": 6,
+   "rigid": true,
+   "axis_deg": 0
+  },
+  "19": {
+   "role": "leg (UpperArmLeft 19)",
+   "width_ratio": 0.65,
+   "open_px": 4
+  },
+  "20": {
+   "role": "leg (LowerArmLeft)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -22
+  },
+  "21": {
+   "role": "claw (ClawLeft)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -27
+  },
+  "22": {
+   "role": "leg (UpperLegMiddleLeft)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": -22
+  },
+  "23": {
+   "role": "claw (LowerLegMiddleLeft)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -27
+  },
+  "24": {
+   "role": "leg (UpperLegMiddleRight)",
+   "width_ratio": 0.65,
+   "open_px": 4,
+   "z_px": 22
+  },
+  "25": {
+   "role": "claw (LowerLegMiddleRight)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 27
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 1 - 2": {
+   "radius_px": 37,
+   "sides": "both"
+  },
+  "Joint 2 - 3": {
+   "radius_px": 28,
+   "sides": "both"
+  },
+  "Joint 0 - 4": {
+   "radius_px": 13,
+   "sides": "both"
+  },
+  "Joint 4 - 5": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Joint 5 - 6": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 7": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Joint 7 - 8": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 9": {
+   "radius_px": 25,
+   "sides": "child"
+  },
+  "Joint 9 - 10": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 11": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Joint 11 - 12": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 13": {
+   "radius_px": 25,
+   "sides": "child"
+  },
+  "Joint 13 - 14": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 15 - 0": {
+   "radius_px": 45,
+   "sides": "both"
+  },
+  "Joint 16 - 2": {
+   "radius_px": 39,
+   "sides": "both"
+  },
+  "Joint 17 - 3": {
+   "radius_px": 28,
+   "sides": "both"
+  },
+  "Joint 18 - 0": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 19": {
+   "radius_px": 13,
+   "sides": "both"
+  },
+  "Joint 19 - 20": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Joint 20 - 21": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 22": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Joint 22 - 23": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 24": {
+   "radius_px": 13,
+   "sides": "child"
+  },
+  "Joint 24 - 25": {
+   "radius_px": 0,
+   "sides": "none"
+  }
+ }
+}

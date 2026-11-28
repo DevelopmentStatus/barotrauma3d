@@ -1,0 +1,89 @@
+{
+ "species": "Swarmfeeder",
+ "_measured": "Length, height, side silhouette, joint pivots and limits come from the sprites and SwarmfeederDefaultRagdoll.xml.",
+ "_inferred": "Drafted by creature_profile_draft.py, then tuned by hand: widths, lateral offsets of mirror pairs, thin-feature rounding and joint blending. A side sprite cannot establish these.",
+ "px_to_m": 0.003,
+ "defaults": {
+  "width_ratio": 0.7,
+  "z_px": 0,
+  "open_px": 5,
+  "thin_k": 0.85,
+  "grid_px": 6,
+  "alpha_threshold": 110,
+  "min_island_px": 60,
+  "rigid": false
+ },
+ "limbs": {
+  "0": {
+   "role": "body (Limb 0)",
+   "width_ratio": [
+    [
+     0.0,
+     0.53
+    ],
+    [
+     0.5,
+     0.61
+    ],
+    [
+     1.0,
+     0.56
+    ]
+   ],
+   "open_px": 7,
+   "thin_k": 0.55,
+   "axis_deg": 0
+  },
+  "1": {
+   "role": "claw (Limb 1)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": -8
+  },
+  "2": {
+   "role": "part (Limb 2)",
+   "width_ratio": 0.56,
+   "open_px": 5,
+   "z_px": -8
+  },
+  "3": {
+   "role": "claw (Limb 3)",
+   "width_ratio": 0.35,
+   "open_px": 3,
+   "thin_k": 0.45,
+   "rigid": true,
+   "z_px": 8
+  },
+  "4": {
+   "role": "part (Limb 4)",
+   "width_ratio": 0.56,
+   "open_px": 5,
+   "z_px": 8
+  }
+ },
+ "joints": {
+  "_doc": "blend: vertices within radius_px of the pivot take up to 50% of the other limb's bone (50/50 at the pivot). sides: both | child | parent | none.",
+  "default": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 1": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 2": {
+   "radius_px": 6,
+   "sides": "child"
+  },
+  "Joint 0 - 3": {
+   "radius_px": 0,
+   "sides": "none"
+  },
+  "Joint 0 - 4": {
+   "radius_px": 6,
+   "sides": "child"
+  }
+ }
+}

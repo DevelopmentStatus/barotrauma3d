@@ -1,0 +1,3132 @@
+{
+ "species": "Charybdis",
+ "ragdoll_xml": "Content/Characters/Charybdis/Ragdolls/CharybdisDefaultRagdoll.xml",
+ "texture": "Content/Characters/Charybdis/Charybdis.png",
+ "texture_size": [
+  2048,
+  2048
+ ],
+ "texture_packing": [
+  {
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "texture_scale": 1.0,
+ "limb_scale": 1.0,
+ "joint_scale": 1.0,
+ "game_m_per_px": 0.01,
+ "main_limb": 1,
+ "limbs": [
+  {
+   "id": 0,
+   "name": "Head",
+   "bone": "L0_Head",
+   "type": "Head",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 200.0,
+   "width": 170.0,
+   "height": 0.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.4,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1430,
+    0,
+    623,
+    457
+   ],
+   "origin_px": [
+    319.50604840000005,
+    236.30768962
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 0 (neck)",
+   "rest_centre_px": [
+    676.95293,
+    118.562821
+   ],
+   "pivot_px": [
+    424.6412700000001,
+    30.523571000000004
+   ],
+   "segment_png": "references/segments/L0_Head.png",
+   "opaque_px": 163077
+  },
+  {
+   "id": 1,
+   "name": "Torso",
+   "bone": "L1_Torso",
+   "type": "Torso",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 350.0,
+   "width": 350.0,
+   "height": 0.0,
+   "sprite_orientation": "90",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    0,
+    459,
+    1431,
+    934
+   ],
+   "origin_px": [
+    854.1658461600001,
+    467.5951448
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": [
+    0.0,
+    0.0
+   ],
+   "pivot_px": [
+    0.0,
+    0.0
+   ],
+   "segment_png": "references/segments/L1_Torso.png",
+   "opaque_px": 790452
+  },
+  {
+   "id": 2,
+   "name": "Jaw",
+   "bone": "L2_Jaw",
+   "type": "Jaw",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 50.0,
+   "width": 200.0,
+   "height": 0.0,
+   "sprite_orientation": "120",
+   "sprite_depth": 0.39,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1511,
+    464,
+    541,
+    389
+   ],
+   "origin_px": [
+    227.3024484,
+    200.35122130000002
+   ],
+   "children_tags": [
+    "StatusEffect",
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 2 (jaw)",
+   "rest_centre_px": [
+    735.80923,
+    0.005986000000007152
+   ],
+   "pivot_px": [
+    565.19453,
+    144.642506
+   ],
+   "segment_png": "references/segments/L2_Jaw.png",
+   "opaque_px": 56376
+  },
+  {
+   "id": 3,
+   "name": "Tail1",
+   "bone": "L3_Tail1",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 800.0,
+   "height": 500.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    974,
+    1390,
+    1074,
+    659
+   ],
+   "origin_px": [
+    589.4731698,
+    313.33657519999997
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 3 (tail)",
+   "rest_centre_px": [
+    -634.1083,
+    2.3952683000000006
+   ],
+   "pivot_px": [
+    -331.2529,
+    8.264108
+   ],
+   "segment_png": "references/segments/L3_Tail1.png",
+   "opaque_px": 360313
+  },
+  {
+   "id": 4,
+   "name": "Tail2",
+   "bone": "L4_Tail2",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 800.0,
+   "height": 500.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    974,
+    1390,
+    1074,
+    659
+   ],
+   "origin_px": [
+    589.4731698,
+    313.33657519999997
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 3,
+   "parent_joint": "Joint 3 - 4 (tail)",
+   "rest_centre_px": [
+    -1268.2166,
+    4.790536600000002
+   ],
+   "pivot_px": [
+    -965.3612,
+    10.659376300000002
+   ],
+   "segment_png": "references/segments/L4_Tail2.png",
+   "opaque_px": 360313
+  },
+  {
+   "id": 5,
+   "name": "Tail3",
+   "bone": "L5_Tail3",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 800.0,
+   "height": 500.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    974,
+    1390,
+    1074,
+    659
+   ],
+   "origin_px": [
+    589.4731698,
+    313.33657519999997
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 5 (tail)",
+   "rest_centre_px": [
+    -1902.3248999999998,
+    7.1858049000000035
+   ],
+   "pivot_px": [
+    -1599.4695,
+    13.054644600000003
+   ],
+   "segment_png": "references/segments/L5_Tail3.png",
+   "opaque_px": 360313
+  },
+  {
+   "id": 6,
+   "name": "Tail4",
+   "bone": "L6_Tail4",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 800.0,
+   "height": 500.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.5,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    974,
+    1390,
+    1074,
+    659
+   ],
+   "origin_px": [
+    589.4731698,
+    313.33657519999997
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 5,
+   "parent_joint": "Joint 5 - 6 (tail)",
+   "rest_centre_px": [
+    -2536.4332,
+    9.581073200000006
+   ],
+   "pivot_px": [
+    -2233.5778,
+    15.449912900000005
+   ],
+   "segment_png": "references/segments/L6_Tail4.png",
+   "opaque_px": 360313
+  },
+  {
+   "id": 7,
+   "name": "TailEnd",
+   "bone": "L7_TailEnd",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 180.0,
+   "width": 400.0,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    4,
+    1555,
+    974,
+    492
+   ],
+   "origin_px": [
+    407.42721939999996,
+    213.34396248
+   ],
+   "children_tags": [
+    "damagemodifier"
+   ],
+   "in_rig": true,
+   "parent": 6,
+   "parent_joint": "Joint 6 - 7 (tail end)",
+   "rest_centre_px": [
+    -3077.55702,
+    3.808469400000007
+   ],
+   "pivot_px": [
+    -2699.45442,
+    9.111670400000007
+   ],
+   "segment_png": "references/segments/L7_TailEnd.png",
+   "opaque_px": 248539
+  },
+  {
+   "id": 8,
+   "name": "Fin1A",
+   "bone": "L8_Fin1A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 388.79996,
+   "height": 193.49998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    931,
+    7,
+    432,
+    215
+   ],
+   "origin_px": [
+    172.9219536,
+    70.42439594999999
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 8 (Fin1)",
+   "rest_centre_px": [
+    -242.15369900000002,
+    -95.064326
+   ],
+   "pivot_px": [
+    -22.420519000000013,
+    -114.89643
+   ],
+   "segment_png": "references/segments/L8_Fin1A.png",
+   "opaque_px": 38487
+  },
+  {
+   "id": 9,
+   "name": "Fin1B",
+   "bone": "L9_Fin1B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 387.9,
+   "height": 197.09999,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    506,
+    4,
+    426,
+    219
+   ],
+   "origin_px": [
+    213.0,
+    109.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 8,
+   "parent_joint": "Joint 8 - 9 (Fin1)",
+   "rest_centre_px": [
+    -619.808029,
+    -130.303562
+   ],
+   "pivot_px": [
+    -407.83669900000007,
+    -115.301274
+   ],
+   "segment_png": "references/segments/L9_Fin1B.png",
+   "opaque_px": 78015
+  },
+  {
+   "id": 10,
+   "name": "Fin1C",
+   "bone": "L10_Fin1C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 100.0,
+   "width": 300.0,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    4,
+    4,
+    503,
+    219
+   ],
+   "origin_px": [
+    283.21950192,
+    85.91219547
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 9,
+   "parent_joint": "Joint 9 - 10 (Fin1)",
+   "rest_centre_px": [
+    -1045.766059,
+    -106.5430144
+   ],
+   "pivot_px": [
+    -828.958889,
+    -122.8342684
+   ],
+   "segment_png": "references/segments/L10_Fin1C.png",
+   "opaque_px": 57902
+  },
+  {
+   "id": 11,
+   "name": "Fin2A",
+   "bone": "L11_Fin2A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 450.0,
+   "height": 170.99998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    931,
+    222,
+    430,
+    190
+   ],
+   "origin_px": [
+    215.0,
+    95.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 11 (Fin2)",
+   "rest_centre_px": [
+    225.93255,
+    50.5953801
+   ],
+   "pivot_px": [
+    370.46884,
+    52.965916
+   ],
+   "segment_png": "references/segments/L11_Fin2A.png",
+   "opaque_px": 55990
+  },
+  {
+   "id": 12,
+   "name": "Fin2B",
+   "bone": "L12_Fin2B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 390.0,
+   "height": 150.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    507,
+    222,
+    425,
+    190
+   ],
+   "origin_px": [
+    212.5,
+    95.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 11,
+   "parent_joint": "Joint 11 - 12 (Fin2)",
+   "rest_centre_px": [
+    -191.62673,
+    51.0260071
+   ],
+   "pivot_px": [
+    19.12126999999998,
+    51.17992315
+   ],
+   "segment_png": "references/segments/L12_Fin2B.png",
+   "opaque_px": 56124
+  },
+  {
+   "id": 13,
+   "name": "Fin2C",
+   "bone": "L13_Fin2C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 40.0,
+   "width": 453.59998,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.1,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    4,
+    222,
+    504,
+    190
+   ],
+   "origin_px": [
+    261.25981559999997,
+    72.7121944
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 12,
+   "parent_joint": "Joint 12 - 13 (Fin2)",
+   "rest_centre_px": [
+    -638.03701,
+    73.0803451
+   ],
+   "pivot_px": [
+    -400.07841,
+    62.088511100000005
+   ],
+   "segment_png": "references/segments/L13_Fin2C.png",
+   "opaque_px": 30037
+  },
+  {
+   "id": 14,
+   "name": "FinSmall1A",
+   "bone": "L14_FinSmall1A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 226.79999,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    724,
+    1392,
+    252,
+    100
+   ],
+   "origin_px": [
+    124.09815599999999,
+    43.484660000000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 14 (SmallFin1)",
+   "rest_centre_px": [
+    325.20160000000004,
+    332.42614899999995
+   ],
+   "pivot_px": [
+    417.40443000000005,
+    321.239901
+   ],
+   "segment_png": "references/segments/L14_FinSmall1A.png",
+   "opaque_px": 14848
+  },
+  {
+   "id": 15,
+   "name": "FinSmall1B",
+   "bone": "L15_FinSmall1B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 214.19997,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    488,
+    1392,
+    238,
+    100
+   ],
+   "origin_px": [
+    119.0,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 14,
+   "parent_joint": "Joint 14 - 15 (SmallFin1)",
+   "rest_centre_px": [
+    98.25333600000003,
+    325.45717229999997
+   ],
+   "pivot_px": [
+    208.85776600000003,
+    327.49358099999995
+   ],
+   "segment_png": "references/segments/L15_FinSmall1B.png",
+   "opaque_px": 14828
+  },
+  {
+   "id": 16,
+   "name": "FinSmall1C",
+   "bone": "L16_FinSmall1C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 244.8,
+   "height": 50.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    219,
+    1392,
+    272,
+    100
+   ],
+   "origin_px": [
+    135.49999872,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 15,
+   "parent_joint": "Joint 15 - 16 (SmallFin1)",
+   "rest_centre_px": [
+    -140.12387399999994,
+    325.43271919999995
+   ],
+   "pivot_px": [
+    -13.006183999999948,
+    323.8555469
+   ],
+   "segment_png": "references/segments/L16_FinSmall1C.png",
+   "opaque_px": 7085
+  },
+  {
+   "id": 17,
+   "name": "FinSmall2A",
+   "bone": "L17_FinSmall2A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 226.79999,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    724,
+    1392,
+    252,
+    100
+   ],
+   "origin_px": [
+    124.09815599999999,
+    43.484660000000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 17 (SmallFin2)",
+   "rest_centre_px": [
+    217.99401,
+    178.707978
+   ],
+   "pivot_px": [
+    310.19684,
+    167.52173
+   ],
+   "segment_png": "references/segments/L17_FinSmall2A.png",
+   "opaque_px": 14848
+  },
+  {
+   "id": 18,
+   "name": "FinSmall2B",
+   "bone": "L18_FinSmall2B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 214.19997,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    488,
+    1392,
+    238,
+    100
+   ],
+   "origin_px": [
+    119.0,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 17,
+   "parent_joint": "Joint 17 - 18 (SmallFin2)",
+   "rest_centre_px": [
+    -8.954253999999992,
+    171.73900129999998
+   ],
+   "pivot_px": [
+    101.650176,
+    173.77541
+   ],
+   "segment_png": "references/segments/L18_FinSmall2B.png",
+   "opaque_px": 14828
+  },
+  {
+   "id": 19,
+   "name": "FinSmall2C",
+   "bone": "L19_FinSmall2C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 244.79999,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    219,
+    1392,
+    272,
+    100
+   ],
+   "origin_px": [
+    135.49999872,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 18,
+   "parent_joint": "Joint 18 - 19 (SmallFin2)",
+   "rest_centre_px": [
+    -247.33146399999998,
+    171.7145482
+   ],
+   "pivot_px": [
+    -120.21377399999999,
+    170.1373759
+   ],
+   "segment_png": "references/segments/L19_FinSmall2C.png",
+   "opaque_px": 7085
+  },
+  {
+   "id": 20,
+   "name": "FinSmall3A",
+   "bone": "L20_FinSmall3A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 226.79999,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    724,
+    1392,
+    252,
+    100
+   ],
+   "origin_px": [
+    124.09815599999999,
+    43.484660000000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint01 - 20 (SmallFin3)",
+   "rest_centre_px": [
+    335.89382000000006,
+    -15.173830999999998
+   ],
+   "pivot_px": [
+    428.09665000000007,
+    -26.360079
+   ],
+   "segment_png": "references/segments/L20_FinSmall3A.png",
+   "opaque_px": 14848
+  },
+  {
+   "id": 21,
+   "name": "FinSmall3B",
+   "bone": "L21_FinSmall3B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 214.19997,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    488,
+    1392,
+    238,
+    100
+   ],
+   "origin_px": [
+    119.0,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 20,
+   "parent_joint": "Joint 20 - 21 (SmallFin3)",
+   "rest_centre_px": [
+    108.94555600000005,
+    -22.142807699999995
+   ],
+   "pivot_px": [
+    219.54998600000005,
+    -20.106398999999996
+   ],
+   "segment_png": "references/segments/L21_FinSmall3B.png",
+   "opaque_px": 14828
+  },
+  {
+   "id": 22,
+   "name": "FinSmall3C",
+   "bone": "L22_FinSmall3C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 244.79999,
+   "height": 50.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.05,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    219,
+    1392,
+    272,
+    100
+   ],
+   "origin_px": [
+    135.49999872,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 21,
+   "parent_joint": "Joint 21 - 22 (SmallFin3)",
+   "rest_centre_px": [
+    -129.43165399999992,
+    -22.167260799999994
+   ],
+   "pivot_px": [
+    -2.3139639999999275,
+    -23.744433099999995
+   ],
+   "segment_png": "references/segments/L22_FinSmall3C.png",
+   "opaque_px": 7085
+  },
+  {
+   "id": 23,
+   "name": "FinSmall4A",
+   "bone": "L23_FinSmall4A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 226.79999,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    724,
+    1392,
+    252,
+    100
+   ],
+   "origin_px": [
+    124.09815599999999,
+    43.484660000000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 23 (SmallFin4)",
+   "rest_centre_px": [
+    416.9998350000001,
+    287.44225400000005
+   ],
+   "pivot_px": [
+    512.66875,
+    275.155971
+   ],
+   "segment_png": "references/segments/L23_FinSmall4A.png",
+   "opaque_px": 14848
+  },
+  {
+   "id": 24,
+   "name": "FinSmall4B",
+   "bone": "L24_FinSmall4B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 214.19997,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    488,
+    1392,
+    238,
+    100
+   ],
+   "origin_px": [
+    119.0,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 23,
+   "parent_joint": "Joint 23 - 24 (SmallFin4)",
+   "rest_centre_px": [
+    190.05157100000008,
+    280.47327730000006
+   ],
+   "pivot_px": [
+    300.65600100000006,
+    282.50968600000004
+   ],
+   "segment_png": "references/segments/L24_FinSmall4B.png",
+   "opaque_px": 14828
+  },
+  {
+   "id": 25,
+   "name": "FinSmall4C",
+   "bone": "L25_FinSmall4C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 244.79999,
+   "height": 50.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    219,
+    1392,
+    272,
+    100
+   ],
+   "origin_px": [
+    135.49999872,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 24,
+   "parent_joint": "Joint 24 - 25 (SmallFin4)",
+   "rest_centre_px": [
+    -48.32563899999991,
+    280.44882420000005
+   ],
+   "pivot_px": [
+    78.79205100000009,
+    278.8716519000001
+   ],
+   "segment_png": "references/segments/L25_FinSmall4C.png",
+   "opaque_px": 7085
+  },
+  {
+   "id": 26,
+   "name": "FinSmall5A",
+   "bone": "L26_FinSmall5A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 226.79999,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.49,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    724,
+    1392,
+    252,
+    100
+   ],
+   "origin_px": [
+    124.09815599999999,
+    43.484660000000005
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 26 (SmallFin5)",
+   "rest_centre_px": [
+    245.60932000000003,
+    242.152879
+   ],
+   "pivot_px": [
+    337.81215000000003,
+    230.966631
+   ],
+   "segment_png": "references/segments/L26_FinSmall5A.png",
+   "opaque_px": 14848
+  },
+  {
+   "id": 27,
+   "name": "FinSmall5B",
+   "bone": "L27_FinSmall5B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 214.19997,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.49,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    488,
+    1392,
+    238,
+    100
+   ],
+   "origin_px": [
+    119.0,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 26,
+   "parent_joint": "Joint 26 - 27 (SmallFin5)",
+   "rest_centre_px": [
+    18.661056000000016,
+    235.1839023
+   ],
+   "pivot_px": [
+    129.265486,
+    237.220311
+   ],
+   "segment_png": "references/segments/L27_FinSmall5B.png",
+   "opaque_px": 14828
+  },
+  {
+   "id": 28,
+   "name": "FinSmall5C",
+   "bone": "L28_FinSmall5C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 244.79999,
+   "height": 50.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.49,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    219,
+    1392,
+    272,
+    100
+   ],
+   "origin_px": [
+    135.49999872,
+    50.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 27,
+   "parent_joint": "Joint 27 - 28 (SmallFin5)",
+   "rest_centre_px": [
+    -219.71615399999996,
+    235.1594492
+   ],
+   "pivot_px": [
+    -92.59846399999996,
+    233.5822769
+   ],
+   "segment_png": "references/segments/L28_FinSmall5C.png",
+   "opaque_px": 7085
+  },
+  {
+   "id": 29,
+   "name": "Fin3A",
+   "bone": "L29_Fin3A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 388.79996,
+   "height": 193.49998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    931,
+    7,
+    432,
+    215
+   ],
+   "origin_px": [
+    172.9219536,
+    70.42439594999999
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 29 (Fin3)",
+   "rest_centre_px": [
+    -55.640240000000006,
+    50.900408
+   ],
+   "pivot_px": [
+    164.09294,
+    31.068303999999998
+   ],
+   "segment_png": "references/segments/L29_Fin3A.png",
+   "opaque_px": 38487
+  },
+  {
+   "id": 30,
+   "name": "Fin3B",
+   "bone": "L30_Fin3B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 387.9,
+   "height": 197.09999,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    506,
+    4,
+    426,
+    219
+   ],
+   "origin_px": [
+    213.0,
+    109.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 29,
+   "parent_joint": "Joint 29 - 30 (Fin3)",
+   "rest_centre_px": [
+    -433.29457,
+    15.661171999999997
+   ],
+   "pivot_px": [
+    -221.32324000000003,
+    30.663459999999997
+   ],
+   "segment_png": "references/segments/L30_Fin3B.png",
+   "opaque_px": 78015
+  },
+  {
+   "id": 31,
+   "name": "Fin3C",
+   "bone": "L31_Fin3C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 100.0,
+   "width": 300.0,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.6,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    4,
+    4,
+    503,
+    219
+   ],
+   "origin_px": [
+    283.21950192,
+    85.91219547
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 30,
+   "parent_joint": "Joint 30 - 31 (Fin3)",
+   "rest_centre_px": [
+    -859.2526,
+    39.421719599999996
+   ],
+   "pivot_px": [
+    -642.44543,
+    23.130465599999997
+   ],
+   "segment_png": "references/segments/L31_Fin3C.png",
+   "opaque_px": 57902
+  },
+  {
+   "id": 32,
+   "name": "Fin3A",
+   "bone": "L32_Fin3A",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 450.0,
+   "height": 170.99998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.55,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    931,
+    222,
+    430,
+    190
+   ],
+   "origin_px": [
+    215.0,
+    95.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 1,
+   "parent_joint": "Joint 1 - 32 (Fin4)",
+   "rest_centre_px": [
+    304.56958,
+    109.9893941
+   ],
+   "pivot_px": [
+    451.54233,
+    112.35992999999999
+   ],
+   "segment_png": "references/segments/L32_Fin3A.png",
+   "opaque_px": 55990
+  },
+  {
+   "id": 33,
+   "name": "Fin3B",
+   "bone": "L33_Fin3B",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 390.0,
+   "height": 150.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.55,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    507,
+    222,
+    425,
+    190
+   ],
+   "origin_px": [
+    212.5,
+    95.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 32,
+   "parent_joint": "Joint 32 - 33 (Fin4)",
+   "rest_centre_px": [
+    -112.98970000000003,
+    110.42002109999999
+   ],
+   "pivot_px": [
+    97.75829999999996,
+    110.57393714999999
+   ],
+   "segment_png": "references/segments/L33_Fin3B.png",
+   "opaque_px": 56124
+  },
+  {
+   "id": 34,
+   "name": "Fin3C",
+   "bone": "L34_Fin3C",
+   "type": "Tail",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 40.0,
+   "width": 453.59998,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.55,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    4,
+    222,
+    504,
+    190
+   ],
+   "origin_px": [
+    261.25981559999997,
+    72.7121944
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 33,
+   "parent_joint": "Joint 33 - 34 (Fin4)",
+   "rest_centre_px": [
+    -559.39998,
+    132.4743591
+   ],
+   "pivot_px": [
+    -321.44138000000004,
+    121.48252509999999
+   ],
+   "segment_png": "references/segments/L34_Fin3C.png",
+   "opaque_px": 30037
+  },
+  {
+   "id": 35,
+   "name": "Fin5A",
+   "bone": "L35_Fin5A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 388.79996,
+   "height": 193.49998,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    931,
+    7,
+    432,
+    215
+   ],
+   "origin_px": [
+    172.9219536,
+    70.42439594999999
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 4,
+   "parent_joint": "Joint 4 - 35 (Fin5)",
+   "rest_centre_px": [
+    -1483.589625,
+    -41.0056744
+   ],
+   "pivot_px": [
+    -1359.39374,
+    -45.8440034
+   ],
+   "segment_png": "references/segments/L35_Fin5A.png",
+   "opaque_px": 38487
+  },
+  {
+   "id": 36,
+   "name": "Fin5C",
+   "bone": "L36_Fin5C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 0.0,
+   "width": 387.9,
+   "height": 197.09999,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    506,
+    4,
+    426,
+    219
+   ],
+   "origin_px": [
+    213.0,
+    109.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 35,
+   "parent_joint": "Joint 35 - 36 (Fin5)",
+   "rest_centre_px": [
+    -1670.5611950000002,
+    -60.379875399999996
+   ],
+   "pivot_px": [
+    -1569.0158450000001,
+    -49.795345399999995
+   ],
+   "segment_png": "references/segments/L36_Fin5C.png",
+   "opaque_px": 78015
+  },
+  {
+   "id": 37,
+   "name": "Fin5D",
+   "bone": "L37_Fin5D",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 0.5,
+   "radius": 100.0,
+   "width": 300.0,
+   "height": 0.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.2,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    4,
+    4,
+    503,
+    219
+   ],
+   "origin_px": [
+    283.21950192,
+    85.91219547
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 36,
+   "parent_joint": "Joint 36 - 37 (Fin5)",
+   "rest_centre_px": [
+    -1879.5611950000002,
+    -48.5798754
+   ],
+   "pivot_px": [
+    -1775.5611950000002,
+    -56.5798754
+   ],
+   "segment_png": "references/segments/L37_Fin5D.png",
+   "opaque_px": 57902
+  },
+  {
+   "id": 38,
+   "name": "StructureAttack",
+   "bone": "L38_StructureAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 62.0,
+   "height": 62.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1835,
+    222,
+    62,
+    62
+   ],
+   "origin_px": [
+    30.67804888,
+    25.2585365
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L38_StructureAttack.png",
+   "opaque_px": 3353
+  },
+  {
+   "id": 39,
+   "name": "FinSmallV1A",
+   "bone": "L39_FinSmallV1A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 187.19998,
+   "height": 80.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1840,
+    852,
+    208,
+    121
+   ],
+   "origin_px": [
+    94.84056192,
+    40.303432619999995
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 39",
+   "rest_centre_px": [
+    295.41733000000005,
+    264.30711174
+   ],
+   "pivot_px": [
+    372.78038000000004,
+    263.464481
+   ],
+   "segment_png": "references/segments/L39_FinSmallV1A.png",
+   "opaque_px": 12996
+  },
+  {
+   "id": 40,
+   "name": "FinSmallV1B",
+   "bone": "L40_FinSmallV1B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 187.19998,
+   "height": 108.89999,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1634,
+    852,
+    207,
+    121
+   ],
+   "origin_px": [
+    102.5050131,
+    60.5
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 39,
+   "parent_joint": "Joint 39 - 40",
+   "rest_centre_px": [
+    100.56786000000007,
+    245.93966573999998
+   ],
+   "pivot_px": [
+    192.45760000000007,
+    252.28814573999998
+   ],
+   "segment_png": "references/segments/L40_FinSmallV1B.png",
+   "opaque_px": 19217
+  },
+  {
+   "id": 41,
+   "name": "FinSmallV1C",
+   "bone": "L41_FinSmallV1C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 187.19998,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1428,
+    852,
+    208,
+    121
+   ],
+   "origin_px": [
+    103.95546096000001,
+    53.65208123
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 40,
+   "parent_joint": "Joint 40 - 41",
+   "rest_centre_px": [
+    -97.27008999999994,
+    251.33147294
+   ],
+   "pivot_px": [
+    -1.7983799999999377,
+    253.01552274
+   ],
+   "segment_png": "references/segments/L41_FinSmallV1C.png",
+   "opaque_px": 9644
+  },
+  {
+   "id": 42,
+   "name": "FinSmallV2A",
+   "bone": "L42_FinSmallV2A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 190.0,
+   "height": 109.8,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1840,
+    996,
+    208,
+    122
+   ],
+   "origin_px": [
+    104.0,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 42",
+   "rest_centre_px": [
+    292.0186800000001,
+    193.60444999999999
+   ],
+   "pivot_px": [
+    361.04093000000006,
+    199.25966699999998
+   ],
+   "segment_png": "references/segments/L42_FinSmallV2A.png",
+   "opaque_px": 17513
+  },
+  {
+   "id": 43,
+   "name": "FinSmallV2B",
+   "bone": "L43_FinSmallV2B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 190.0,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1636,
+    996,
+    206,
+    122
+   ],
+   "origin_px": [
+    103.1537893,
+    50.58193932
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 42,
+   "parent_joint": "Joint 42 - 43",
+   "rest_centre_px": [
+    96.59154000000007,
+    201.97489499999998
+   ],
+   "pivot_px": [
+    182.48974000000007,
+    206.99577799999997
+   ],
+   "segment_png": "references/segments/L43_FinSmallV2B.png",
+   "opaque_px": 16643
+  },
+  {
+   "id": 44,
+   "name": "FinSmallV2C",
+   "bone": "L44_FinSmallV2C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 187.2,
+   "height": 60.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1430,
+    996,
+    208,
+    122
+   ],
+   "origin_px": [
+    118.4878032,
+    37.99024734
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 43,
+   "parent_joint": "Joint 43 - 44",
+   "rest_centre_px": [
+    -88.21104999999993,
+    214.78830639999998
+   ],
+   "pivot_px": [
+    2.7814600000000667,
+    213.19640399999997
+   ],
+   "segment_png": "references/segments/L44_FinSmallV2C.png",
+   "opaque_px": 6842
+  },
+  {
+   "id": 45,
+   "name": "FinSmallV3A",
+   "bone": "L45_FinSmallV3A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 187.19998,
+   "height": 100.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1840,
+    1133,
+    208,
+    122
+   ],
+   "origin_px": [
+    104.0,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 45",
+   "rest_centre_px": [
+    300.703684,
+    134.309648
+   ],
+   "pivot_px": [
+    369.84746,
+    126.80010000000001
+   ],
+   "segment_png": "references/segments/L45_FinSmallV3A.png",
+   "opaque_px": 16402
+  },
+  {
+   "id": 46,
+   "name": "FinSmallV3B",
+   "bone": "L46_FinSmallV3B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 200.0,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1637,
+    1133,
+    205,
+    122
+   ],
+   "origin_px": [
+    102.5,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 45,
+   "parent_joint": "Joint 45 - 46",
+   "rest_centre_px": [
+    106.60076300000003,
+    133.6882636
+   ],
+   "pivot_px": [
+    202.40873900000003,
+    134.309648
+   ],
+   "segment_png": "references/segments/L46_FinSmallV3B.png",
+   "opaque_px": 15843
+  },
+  {
+   "id": 47,
+   "name": "FinSmallV3C",
+   "bone": "L47_FinSmallV3C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 187.2,
+   "height": 70.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1431,
+    1133,
+    208,
+    122
+   ],
+   "origin_px": [
+    104.0,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 46,
+   "parent_joint": "Joint 46 - 47",
+   "rest_centre_px": [
+    -87.91023699999997,
+    133.6382103
+   ],
+   "pivot_px": [
+    10.533423000000028,
+    134.9887438
+   ],
+   "segment_png": "references/segments/L47_FinSmallV3C.png",
+   "opaque_px": 8729
+  },
+  {
+   "id": 48,
+   "name": "FinSmallV4A",
+   "bone": "L48_FinSmallV4A",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 143.99998,
+   "height": 90.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1888,
+    1258,
+    159,
+    122
+   ],
+   "origin_px": [
+    79.5,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 0,
+   "parent_joint": "Joint 0 - 48",
+   "rest_centre_px": [
+    320.43072,
+    58.320565
+   ],
+   "pivot_px": [
+    371.74691,
+    47.100071
+   ],
+   "segment_png": "references/segments/L48_FinSmallV4A.png",
+   "opaque_px": 9346
+  },
+  {
+   "id": 49,
+   "name": "FinSmallV4B",
+   "bone": "L49_FinSmallV4B",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 143.99998,
+   "height": 80.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1730,
+    1258,
+    160,
+    122
+   ],
+   "origin_px": [
+    80.0,
+    61.0
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 48,
+   "parent_joint": "Joint 48 - 49",
+   "rest_centre_px": [
+    166.52896,
+    56.20645142
+   ],
+   "pivot_px": [
+    242.28236,
+    55.985834600000004
+   ],
+   "segment_png": "references/segments/L49_FinSmallV4B.png",
+   "opaque_px": 9662
+  },
+  {
+   "id": 50,
+   "name": "FinSmallV4C",
+   "bone": "L50_FinSmallV4C",
+   "type": "None",
+   "hidden": false,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 143.99998,
+   "height": 40.0,
+   "sprite_orientation": "270",
+   "sprite_depth": 0.0,
+   "deformable": true,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1573,
+    1258,
+    160,
+    122
+   ],
+   "origin_px": [
+    77.8878016,
+    53.219511
+   ],
+   "children_tags": [],
+   "in_rig": true,
+   "parent": 49,
+   "parent_joint": "Joint 49 - 50",
+   "rest_centre_px": [
+    17.667585000000017,
+    61.13252862
+   ],
+   "pivot_px": [
+    94.90537000000002,
+    52.52289562
+   ],
+   "segment_png": "references/segments/L50_FinSmallV4C.png",
+   "opaque_px": 3731
+  },
+  {
+   "id": 51,
+   "name": "CharacterAttack",
+   "bone": "L51_CharacterAttack",
+   "type": "None",
+   "hidden": true,
+   "flip": true,
+   "mirror_h": false,
+   "mirror_v": false,
+   "scale": 1.0,
+   "radius": 0.0,
+   "width": 62.0,
+   "height": 62.0,
+   "sprite_orientation": "NaN",
+   "sprite_depth": 0.0,
+   "deformable": false,
+   "texture": "Content/Characters/Charybdis/Charybdis.png",
+   "rect": [
+    1835,
+    222,
+    62,
+    62
+   ],
+   "origin_px": [
+    30.67804888,
+    25.2585365
+   ],
+   "children_tags": [
+    "attack"
+   ],
+   "in_rig": false,
+   "parent": null,
+   "parent_joint": null,
+   "rest_centre_px": null,
+   "segment_png": "references/segments/L51_CharacterAttack.png",
+   "opaque_px": 3353
+  }
+ ],
+ "joints": [
+  {
+   "name": "Joint 1 - 0 (neck)",
+   "limb1": 1,
+   "limb2": 0,
+   "limb1_anchor_px": [
+    424.64127,
+    30.523571
+   ],
+   "limb2_anchor_px": [
+    -252.31166,
+    -88.03925
+   ],
+   "lower_limit_deg": -22.000011,
+   "upper_limit_deg": 23.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 2 (jaw)",
+   "limb1": 0,
+   "limb2": 2,
+   "limb1_anchor_px": [
+    -111.7584,
+    26.079685
+   ],
+   "limb2_anchor_px": [
+    -170.6147,
+    144.63652
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 28.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 3 (tail)",
+   "limb1": 1,
+   "limb2": 3,
+   "limb1_anchor_px": [
+    -331.2529,
+    8.264108
+   ],
+   "limb2_anchor_px": [
+    302.8554,
+    5.8688397
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 3 - 4 (tail)",
+   "limb1": 3,
+   "limb2": 4,
+   "limb1_anchor_px": [
+    -331.2529,
+    8.264108
+   ],
+   "limb2_anchor_px": [
+    302.8554,
+    5.8688397
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 5 (tail)",
+   "limb1": 4,
+   "limb2": 5,
+   "limb1_anchor_px": [
+    -331.2529,
+    8.264108
+   ],
+   "limb2_anchor_px": [
+    302.8554,
+    5.8688397
+   ],
+   "lower_limit_deg": -40.0,
+   "upper_limit_deg": 40.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 5 - 6 (tail)",
+   "limb1": 5,
+   "limb2": 6,
+   "limb1_anchor_px": [
+    -331.2529,
+    8.264108
+   ],
+   "limb2_anchor_px": [
+    302.8554,
+    5.8688397
+   ],
+   "lower_limit_deg": -40.0,
+   "upper_limit_deg": 40.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 6 - 7 (tail end)",
+   "limb1": 6,
+   "limb2": 7,
+   "limb1_anchor_px": [
+    -163.02122,
+    -0.4694028
+   ],
+   "limb2_anchor_px": [
+    378.1026,
+    5.303201
+   ],
+   "lower_limit_deg": -10.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 8 (Fin1)",
+   "limb1": 1,
+   "limb2": 8,
+   "limb1_anchor_px": [
+    -22.420519,
+    -114.89643
+   ],
+   "limb2_anchor_px": [
+    219.73318,
+    -19.832104
+   ],
+   "lower_limit_deg": 20.0,
+   "upper_limit_deg": 40.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 8 - 9 (Fin1)",
+   "limb1": 8,
+   "limb2": 9,
+   "limb1_anchor_px": [
+    -165.683,
+    -20.236948
+   ],
+   "limb2_anchor_px": [
+    211.97133,
+    15.002288
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 9 - 10 (Fin1)",
+   "limb1": 9,
+   "limb2": 10,
+   "limb1_anchor_px": [
+    -209.15086,
+    7.4692936
+   ],
+   "limb2_anchor_px": [
+    216.80717,
+    -16.291254
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 11 (Fin2)",
+   "limb1": 1,
+   "limb2": 11,
+   "limb1_anchor_px": [
+    370.46884,
+    52.965916
+   ],
+   "limb2_anchor_px": [
+    144.53629,
+    2.3705359
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": 45.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 11 - 12 (Fin2)",
+   "limb1": 11,
+   "limb2": 12,
+   "limb1_anchor_px": [
+    -206.81128,
+    0.58454305
+   ],
+   "limb2_anchor_px": [
+    210.748,
+    0.15391605
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 12 - 13 (Fin2)",
+   "limb1": 12,
+   "limb2": 13,
+   "limb1_anchor_px": [
+    -208.45168,
+    11.062504
+   ],
+   "limb2_anchor_px": [
+    237.9586,
+    -10.991834
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 14 (SmallFin1)",
+   "limb1": 0,
+   "limb2": 14,
+   "limb1_anchor_px": [
+    -259.5485,
+    202.67708
+   ],
+   "limb2_anchor_px": [
+    92.20283,
+    -11.186248
+   ],
+   "lower_limit_deg": -60.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 14 - 15 (SmallFin1)",
+   "limb1": 14,
+   "limb2": 15,
+   "limb1_anchor_px": [
+    -116.343834,
+    -4.932568
+   ],
+   "limb2_anchor_px": [
+    110.60443,
+    2.0364087
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 15 - 16 (SmallFin1)",
+   "limb1": 15,
+   "limb2": 16,
+   "limb1_anchor_px": [
+    -111.25952,
+    -1.6016254
+   ],
+   "limb2_anchor_px": [
+    127.11769,
+    -1.5771723
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 17 (SmallFin2)",
+   "limb1": 1,
+   "limb2": 17,
+   "limb1_anchor_px": [
+    310.19684,
+    167.52173
+   ],
+   "limb2_anchor_px": [
+    92.20283,
+    -11.186248
+   ],
+   "lower_limit_deg": -40.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 17 - 18 (SmallFin2)",
+   "limb1": 17,
+   "limb2": 18,
+   "limb1_anchor_px": [
+    -116.343834,
+    -4.932568
+   ],
+   "limb2_anchor_px": [
+    110.60443,
+    2.0364087
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 18 - 19 (SmallFin2)",
+   "limb1": 18,
+   "limb2": 19,
+   "limb1_anchor_px": [
+    -111.25952,
+    -1.6016254
+   ],
+   "limb2_anchor_px": [
+    127.11769,
+    -1.5771723
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint01 - 20 (SmallFin3)",
+   "limb1": 0,
+   "limb2": 20,
+   "limb1_anchor_px": [
+    -248.85628,
+    -144.9229
+   ],
+   "limb2_anchor_px": [
+    92.20283,
+    -11.186248
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 60.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 20 - 21 (SmallFin3)",
+   "limb1": 20,
+   "limb2": 21,
+   "limb1_anchor_px": [
+    -116.343834,
+    -4.932568
+   ],
+   "limb2_anchor_px": [
+    110.60443,
+    2.0364087
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 21 - 22 (SmallFin3)",
+   "limb1": 21,
+   "limb2": 22,
+   "limb1_anchor_px": [
+    -111.25952,
+    -1.6016254
+   ],
+   "limb2_anchor_px": [
+    127.11769,
+    -1.5771723
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 23 (SmallFin4)",
+   "limb1": 0,
+   "limb2": 23,
+   "limb1_anchor_px": [
+    -164.28418,
+    156.59315
+   ],
+   "limb2_anchor_px": [
+    95.668915,
+    -12.286283
+   ],
+   "lower_limit_deg": -60.0,
+   "upper_limit_deg": -20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 23 - 24 (SmallFin4)",
+   "limb1": 23,
+   "limb2": 24,
+   "limb1_anchor_px": [
+    -116.343834,
+    -4.932568
+   ],
+   "limb2_anchor_px": [
+    110.60443,
+    2.0364087
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 24 - 25 (SmallFin4)",
+   "limb1": 24,
+   "limb2": 25,
+   "limb1_anchor_px": [
+    -111.25952,
+    -1.6016254
+   ],
+   "limb2_anchor_px": [
+    127.11769,
+    -1.5771723
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 26 (SmallFin5)",
+   "limb1": 0,
+   "limb2": 26,
+   "limb1_anchor_px": [
+    -339.14078,
+    112.40381
+   ],
+   "limb2_anchor_px": [
+    92.20283,
+    -11.186248
+   ],
+   "lower_limit_deg": -40.00002,
+   "upper_limit_deg": -9.999998,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 26 - 27 (SmallFin5)",
+   "limb1": 26,
+   "limb2": 27,
+   "limb1_anchor_px": [
+    -116.343834,
+    -4.932568
+   ],
+   "limb2_anchor_px": [
+    110.60443,
+    2.0364087
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 27 - 28 (SmallFin5)",
+   "limb1": 27,
+   "limb2": 28,
+   "limb1_anchor_px": [
+    -111.25952,
+    -1.6016254
+   ],
+   "limb2_anchor_px": [
+    127.11769,
+    -1.5771723
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 29 (Fin3)",
+   "limb1": 1,
+   "limb2": 29,
+   "limb1_anchor_px": [
+    164.09294,
+    31.068304
+   ],
+   "limb2_anchor_px": [
+    219.73318,
+    -19.832104
+   ],
+   "lower_limit_deg": -40.0,
+   "upper_limit_deg": -20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 29 - 30 (Fin3)",
+   "limb1": 29,
+   "limb2": 30,
+   "limb1_anchor_px": [
+    -165.683,
+    -20.236948
+   ],
+   "limb2_anchor_px": [
+    211.97133,
+    15.002288
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 30 - 31 (Fin3)",
+   "limb1": 30,
+   "limb2": 31,
+   "limb1_anchor_px": [
+    -209.15086,
+    7.4692936
+   ],
+   "limb2_anchor_px": [
+    216.80717,
+    -16.291254
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 1 - 32 (Fin4)",
+   "limb1": 1,
+   "limb2": 32,
+   "limb1_anchor_px": [
+    451.54233,
+    112.35993
+   ],
+   "limb2_anchor_px": [
+    146.97275,
+    2.3705359
+   ],
+   "lower_limit_deg": -45.0,
+   "upper_limit_deg": -20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 32 - 33 (Fin4)",
+   "limb1": 32,
+   "limb2": 33,
+   "limb1_anchor_px": [
+    -206.81128,
+    0.58454305
+   ],
+   "limb2_anchor_px": [
+    210.748,
+    0.15391605
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 33 - 34 (Fin4)",
+   "limb1": 33,
+   "limb2": 34,
+   "limb1_anchor_px": [
+    -208.45168,
+    11.062504
+   ],
+   "limb2_anchor_px": [
+    237.9586,
+    -10.991834
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 4 - 35 (Fin5)",
+   "limb1": 4,
+   "limb2": 35,
+   "limb1_anchor_px": [
+    -91.17714,
+    -50.63454
+   ],
+   "limb2_anchor_px": [
+    124.195885,
+    -4.838329
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 35 - 36 (Fin5)",
+   "limb1": 35,
+   "limb2": 36,
+   "limb1_anchor_px": [
+    -85.42622,
+    -8.789671
+   ],
+   "limb2_anchor_px": [
+    101.54535,
+    10.58453
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 36 - 37 (Fin5)",
+   "limb1": 36,
+   "limb2": 37,
+   "limb1_anchor_px": [
+    -105.0,
+    3.8
+   ],
+   "limb2_anchor_px": [
+    104.0,
+    -8.0
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 38 (StructureAttack)",
+   "limb1": 0,
+   "limb2": 38,
+   "limb1_anchor_px": [
+    125.0,
+    30.0
+   ],
+   "limb2_anchor_px": [
+    2.5,
+    2.5
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  },
+  {
+   "name": "Joint 39 - 40",
+   "limb1": 39,
+   "limb2": 40,
+   "limb1_anchor_px": [
+    -102.95973,
+    -12.018966
+   ],
+   "limb2_anchor_px": [
+    91.88974,
+    6.34848
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 40 - 41",
+   "limb1": 40,
+   "limb2": 41,
+   "limb1_anchor_px": [
+    -102.36624,
+    7.075857
+   ],
+   "limb2_anchor_px": [
+    95.47171,
+    1.6840498
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 42 - 43",
+   "limb1": 42,
+   "limb2": 43,
+   "limb1_anchor_px": [
+    -109.52894,
+    13.391328
+   ],
+   "limb2_anchor_px": [
+    85.8982,
+    5.020883
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 43 - 44",
+   "limb1": 43,
+   "limb2": 44,
+   "limb1_anchor_px": [
+    -93.81008,
+    11.221509
+   ],
+   "limb2_anchor_px": [
+    90.99251,
+    -1.5919024
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 45 - 46",
+   "limb1": 45,
+   "limb2": 46,
+   "limb1_anchor_px": [
+    -98.294945,
+    0.0
+   ],
+   "limb2_anchor_px": [
+    95.807976,
+    0.6213844
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 46 - 47",
+   "limb1": 46,
+   "limb2": 47,
+   "limb1_anchor_px": [
+    -96.06734,
+    1.3004802
+   ],
+   "limb2_anchor_px": [
+    98.44366,
+    1.3505335
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 48 - 49",
+   "limb1": 48,
+   "limb2": 49,
+   "limb1_anchor_px": [
+    -78.14836,
+    -2.3347304
+   ],
+   "limb2_anchor_px": [
+    75.7534,
+    -0.22061682
+   ],
+   "lower_limit_deg": -20.0,
+   "upper_limit_deg": 20.0,
+   "limit_enabled": true,
+   "can_be_severed": true,
+   "weld": false
+  },
+  {
+   "name": "Joint 49 - 50",
+   "limb1": 49,
+   "limb2": 50,
+   "limb1_anchor_px": [
+    -71.62359,
+    -3.6835558
+   ],
+   "limb2_anchor_px": [
+    77.237785,
+    -8.609633
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 39",
+   "limb1": 0,
+   "limb2": 39,
+   "limb1_anchor_px": [
+    -304.17255,
+    144.90166
+   ],
+   "limb2_anchor_px": [
+    77.36305,
+    -0.84263074
+   ],
+   "lower_limit_deg": -40.0,
+   "upper_limit_deg": 10.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 42",
+   "limb1": 0,
+   "limb2": 42,
+   "limb1_anchor_px": [
+    -315.912,
+    80.696846
+   ],
+   "limb2_anchor_px": [
+    69.02225,
+    5.655217
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 45",
+   "limb1": 0,
+   "limb2": 45,
+   "limb1_anchor_px": [
+    -307.10547,
+    8.237279
+   ],
+   "limb2_anchor_px": [
+    69.143776,
+    -7.509548
+   ],
+   "lower_limit_deg": -30.0,
+   "upper_limit_deg": 30.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 48",
+   "limb1": 0,
+   "limb2": 48,
+   "limb1_anchor_px": [
+    -305.20602,
+    -71.46275
+   ],
+   "limb2_anchor_px": [
+    51.31619,
+    -11.220494
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 50.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": false
+  },
+  {
+   "name": "Joint 0 - 51 (CharacterAttack)",
+   "limb1": 0,
+   "limb2": 51,
+   "limb1_anchor_px": [
+    125.0,
+    30.0
+   ],
+   "limb2_anchor_px": [
+    2.5,
+    2.5
+   ],
+   "lower_limit_deg": 0.0,
+   "upper_limit_deg": 0.0,
+   "limit_enabled": true,
+   "can_be_severed": false,
+   "weld": true
+  }
+ ],
+ "notes": "Pixels are atlas pixels, +Y up, relative to the limb's sprite origin unless stated. rest_centre_px is the body centre in the assembled rest pose (all bodies at angle 0), main limb at 0,0.",
+ "assembled_frame": {
+  "min_x_px": -3524.9842394,
+  "max_y_px": 507.5951448,
+  "width": 4615,
+  "height": 1014
+ }
+}
