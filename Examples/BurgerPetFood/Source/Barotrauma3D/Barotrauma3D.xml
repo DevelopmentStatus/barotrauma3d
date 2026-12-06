@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Draws the vanilla pet food item (identifier "food", Content/Items/Pets/PetItems.xml) as a 3D burger.
+  The item is vanilla, so it can't carry b3d_* attributes: the manifest is the way to give it a model.
+
+  Barotrauma 3D stretches a model's bounds to the sprite's opaque area (32 x 51 px for pet food). Burger.glb is
+  built by Tools/fit_burger.py with its bounds padded to that shape, so the burger keeps its real proportions
+  (about 16 cm across, 12 cm tall) and sits on the sprite's bottom edge, on the floor when dropped.
+  scale and offset are left at their defaults on purpose: scale works about the sprite's centre and would lift
+  the burger off the floor.
+-->
+<Barotrauma3D version="1">
+  <Item identifier="food" model="Barotrauma3D/Models/Burger.glb" />
+</Barotrauma3D>

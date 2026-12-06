@@ -287,12 +287,14 @@ internal sealed class SandboxStartup
 
         // QuickStart chooses the first name match, then falls back to a random sub.
         // Check that its first match is the stock file before allowing it to choose.
-        string stockPath = Path.GetFullPath(Path.Combine("Content", "Submarines", stockSubmarine + ".sub"));
+        // Any stock file under Content (Submarines, or Map\Wrecks and Map\Outposts for testing those), not a mod's copy.
+        string stockRoot = Path.GetFullPath("Content") + Path.DirectorySeparatorChar;
         object? firstMatch = ((IEnumerable)savedSubmarines.GetValue(null)!).Cast<object>()
             .FirstOrDefault(sub => string.Equals((string?)submarineName.GetValue(sub), stockSubmarine, StringComparison.OrdinalIgnoreCase));
         if (firstMatch is null || submarinePath.GetValue(firstMatch) is not string actualPath ||
-            !string.Equals(Path.GetFullPath(actualPath), stockPath, StringComparison.OrdinalIgnoreCase) ||
-            !File.Exists(stockPath))
+            !Path.GetFullPath(actualPath).StartsWith(stockRoot, StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(Path.GetFileNameWithoutExtension(actualPath), stockSubmarine, StringComparison.OrdinalIgnoreCase) ||
+            !File.Exists(actualPath))
         {
             Cancel($"stock {stockSubmarine} is unavailable or shadowed by another package");
             return;

@@ -11,7 +11,13 @@ namespace Barotrauma3D.Relay;
 internal static class RelayProtocol
 {
     /// <summary>Bumped whenever a message below changes shape.</summary>
-    internal const int Version = 1;
+    internal const int Version = 2;
+
+    /// <summary><see cref="RelayView.HeadPitchMrad"/> for a player whose head keeps vanilla's angle.</summary>
+    internal const short NoHeadLook = short.MinValue;
+
+    /// <summary>Head turn and pitch limit (mrad): a quarter turn either way.</summary>
+    internal const short MaxHeadMrad = 1571;
 
     /// <summary>Id of the hidden setting the server uses to announce the relay.</summary>
     internal const string AnnounceSettingName = "RelayProtocol";
@@ -62,22 +68,31 @@ public readonly record struct RelayWelcome(
 
 /// <summary>
 /// One player's 3D view, as the renderer poses their body: depth across the hull (the body's Z in the submarine's
-/// local frame, millimetres), body yaw (camera convention, full turn = 65536) and the swim tilt.
-/// Purely visual: neither side ever applies it to the simulation.
+/// local frame, millimetres), body yaw (camera convention, full turn = 65536) and the swim tilt; and, when their head
+/// follows their look, the head's turn from the body and the look's elevation (mrad; the pitch is
+/// <see cref="RelayProtocol.NoHeadLook"/> otherwise).
+/// Purely visual: neither side ever applies it to the simulation (the receiving client only turns the head limb, as
+/// vanilla does while aiming).
 /// </summary>
 public readonly record struct RelayView(
     [property: NetworkSerialize] ushort CharacterId,
     [property: NetworkSerialize] short DepthMm,
     [property: NetworkSerialize] ushort Yaw,
     [property: NetworkSerialize] short SwimElevationMrad,
-    [property: NetworkSerialize] byte SwimBlend) : INetSerializableStruct
+    [property: NetworkSerialize] byte SwimBlend,
+    [property: NetworkSerialize] short HeadYawMrad,
+    [property: NetworkSerialize] short HeadPitchMrad) : INetSerializableStruct
 {
     internal float Depth => DepthMm / 1000f;
     internal float YawRadians => Yaw / 65536f * MathF.Tau;
     internal float SwimElevation => SwimElevationMrad / 1000f;
     internal float SwimBlendAmount => SwimBlend / 255f;
+    internal bool HasHeadLook => HeadPitchMrad != RelayProtocol.NoHeadLook;
+    internal float HeadYaw => HasHeadLook ? HeadYawMrad / 1000f : 0f;
+    internal float? HeadPitch => HasHeadLook ? HeadPitchMrad / 1000f : null;
 
-    internal static RelayView Encode(ushort characterId, float depth, float yaw, float swimElevation, float swimBlend)
+    internal static RelayView Encode(ushort characterId, float depth, float yaw, float swimElevation, float swimBlend,
+        float headYaw = 0f, float? headPitch = null)
     {
         float turns = yaw / MathF.Tau;
         turns -= MathF.Floor(turns);
@@ -85,8 +100,24 @@ public readonly record struct RelayView(
             (short)Math.Clamp(MathF.Round(depth * 1000f), -RelayProtocol.MaxDepthMm, RelayProtocol.MaxDepthMm),
             (ushort)((int)MathF.Round(turns * 65536f) & 0xFFFF),
             (short)Math.Clamp(MathF.Round(swimElevation * 1000f), -1571f, 1571f),
-            (byte)Math.Clamp(MathF.Round(swimBlend * 255f), 0f, 255f));
+            (byte)Math.Clamp(MathF.Round(swimBlend * 255f), 0f, 255f),
+            headPitch.HasValue ? Mrad(headYaw) : (short)0,
+            headPitch is float pitch ? Mrad(pitch) : RelayProtocol.NoHeadLook);
     }
+
+    private static short Mrad(float radians) => float.IsFinite(radians)
+        ? (short)Math.Clamp(MathF.Round(radians * 1000f), -RelayProtocol.MaxHeadMrad, RelayProtocol.MaxHeadMrad)
+        : (short)0;
+
+    /// <summary>This view with every field inside the protocol's limits (the server's check on what a client sent).</summary>
+    internal RelayView Sanitized() => this with
+    {
+        DepthMm = Math.Clamp(DepthMm, (short)-RelayProtocol.MaxDepthMm, RelayProtocol.MaxDepthMm),
+        HeadYawMrad = HasHeadLook ? Math.Clamp(HeadYawMrad, (short)-RelayProtocol.MaxHeadMrad, RelayProtocol.MaxHeadMrad) : (short)0,
+        HeadPitchMrad = HasHeadLook
+            ? Math.Clamp(HeadPitchMrad, (short)-RelayProtocol.MaxHeadMrad, RelayProtocol.MaxHeadMrad)
+            : RelayProtocol.NoHeadLook
+    };
 }
 
 /// <summary>Server → client: the latest view of every other 3D player the server has heard from recently.</summary>

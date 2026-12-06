@@ -267,8 +267,9 @@ internal sealed partial class CharacterModels
                     Vector4[] palette = palettes[draw.Palette];
                     int b = draw.Main * 4;
                     var bone = new Vector3(palette[b].W, palette[b + 1].W, palette[b + 2].W);
-                    var box = new BoundingBox(bone - new Vector3(LimbReach), bone + new Vector3(LimbReach));
-                    if (ItemLights.Reaches(lights, box)) { passDraws.Add(draw); }
+                    // Range, room and cone: a turret searchlight outside the hull reaches every limb inside by range
+                    // alone, and each pass redraws every limb it reaches.
+                    if (ItemLights.ReachesSphere(lights, bone, LimbReach)) { passDraws.Add(draw); }
                 }
                 if (passDraws.Count == 0) { continue; }
                 skinnedEffect.SetFrame(source, Vector3.One, referenceAlpha);

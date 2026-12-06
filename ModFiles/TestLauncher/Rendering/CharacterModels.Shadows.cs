@@ -34,6 +34,8 @@ internal sealed partial class CharacterModels : IShadowCaster
             var bone = new Vector3(palette[b].W, palette[b + 1].W, palette[b + 2].W);
             float distance = Vector3.Distance(bone, light.Position);
             if (distance > reach || distance < LensClearance) { continue; }
+            // Outside the light's cone a limb can't shadow anything the light reaches.
+            if (!ItemLights.ReachesSphere(light, bone, LimbReach)) { continue; }
             shadowDraws.Add((draw, new BoundingSphere(bone, LimbReach)));
         }
         return shadowDraws.Count > 0;

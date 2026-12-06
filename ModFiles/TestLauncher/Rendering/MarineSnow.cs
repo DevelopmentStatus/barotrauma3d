@@ -92,7 +92,7 @@ internal sealed class MarineSnow : IDisposable
             if (fade <= 0f || excluded(local)) { continue; }
 
             float glow = 0.11f;
-            foreach (ItemLights.Light lamp in lamps)
+            foreach (ItemLights.Light lamp in lamps.Each())
             {
                 Vector3 toLight = lamp.Position - local;
                 float d = toLight.Length();

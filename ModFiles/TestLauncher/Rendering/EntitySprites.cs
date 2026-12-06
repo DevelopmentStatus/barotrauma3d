@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
@@ -45,6 +45,11 @@ internal sealed partial class EntitySprites : IDisposable
     private readonly Func<object?, object?> owner, parentInventory, itemSprite, itemBody, itemPrefab, controlled, controller,
         limbBody, limbSprite, limbParams, limbType, wearableSprite, wearableComponent, wearableItem, characterInfo, characterHead;
     private readonly Func<object?, IEnumerable> items, characters, limbs, worn, attachments, held;
+    /// <summary>A limb's LimbType as its number, and each number's name: no boxed enum per limb per frame.</summary>
+    private readonly Func<object?, int> limbTypeValue;
+    private readonly Dictionary<int, string> limbTypeNames = [];
+
+    private string LimbTypeName(object limb) => limbTypeNames.TryGetValue(limbTypeValue(limb), out string? name) ? name : "";
     private readonly Func<object?, Vector2> entityDraw, subDraw, subHidden, bodyDraw, spriteOrigin, headSheetIndex;
     private readonly Func<object?, float> itemScale, itemRotation, itemDepth, bodyRotation, bodyDir, limbScale, limbTextureScale,
         limbAlpha, limbSeveredTime, limbSeveredLimit, spriteDepth, wearableScale, wearableRotation, invisibleTime;
@@ -55,7 +60,20 @@ internal sealed partial class EntitySprites : IDisposable
     private readonly Func<object?, Rectangle> sourceRect, itemRect;
     private readonly Func<object?, SpriteEffects> itemEffects, spriteEffects;
     private readonly Func<object?, Color> itemColor, skinColor, hairColor, facialHairColor;
-    private readonly Func<object?, object> prefabId;
+    /// <summary>
+    /// A prefab's identifier, cached per prefab: the game's Identifier is a struct, so reading it as object boxed it
+    /// for every item every frame (IsWire runs on all of them).
+    /// </summary>
+    private readonly Func<object?, string> prefabId;
+    private readonly Func<object?, object> prefabIdentifier;
+    private readonly Dictionary<object, string> prefabIds = new(ReferenceEqualityComparer.Instance);
+
+    private string PrefabIdOf(object? prefab)
+    {
+        if (prefab is null) { return ""; }
+        if (prefabIds.TryGetValue(prefab, out string? id)) { return id; }
+        return prefabIds[prefab] = prefabIdentifier(prefab).ToString() ?? "";
+    }
     private readonly Func<object?, int> itemBodyType, wearableType;
     private readonly Func<object?, Point?> wearableSheetIndex;
     private readonly int staticBodyType;
@@ -84,6 +102,7 @@ internal sealed partial class EntitySprites : IDisposable
         ["chargingdock"] = "ChargingDock", ["junctionbox"] = "JunctionBox", ["powerdistributor"] = "PowerDistributor",
         ["navterminal"] = "NavTerminal", ["shuttlenavterminal"] = "ShuttleNavTerminal", ["sonarmonitor"] = "SonarMonitor",
         ["statusmonitor"] = "StatusMonitor", ["surveillancecenter"] = "SurveillanceCenter", ["camera"] = "SecurityCamera",
+        ["surveillancecamera"] = "SecurityCamera",
         ["periscope"] = "Periscope", ["blankperiscope"] = "BlankPeriscope", ["sonartransducer"] = "SonarTransducer",
         ["pump"] = "Pump", ["smallpump"] = "SmallPump", ["oxygenerator"] = "OxygenGenerator",
         ["outpostoxygenerator"] = "OutpostOxygenGenerator",
@@ -132,6 +151,12 @@ internal sealed partial class EntitySprites : IDisposable
     /// Empty for now: every machine, the reactor included, stands on the back wall.
     /// </summary>
     private static readonly HashSet<string> CentredPieces = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Pieces hung from the ceiling of the room they are in, centred in its depth, wherever the 2D item sits on the
+    /// wall: the surveillance camera's dome. See <see cref="CeilingSpot"/>.
+    /// </summary>
+    private static readonly HashSet<string> CeilingPieces = new(StringComparer.Ordinal) { "SecurityCamera" };
 
     private const string FurniturePrefix = "Furniture_";
     private const string WreckedSuffix = "wrecked";
@@ -216,12 +241,66 @@ internal sealed partial class EntitySprites : IDisposable
     /// it fell, so it keeps this depth until it is reattached (a prosthetic) or removed.
     /// </summary>
     private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, System.Runtime.CompilerServices.StrongBox<float>> severedDepths = new();
+    private readonly Func<object?, object?>? spritePath;
+    private readonly Func<object?, string?>? contentPathValue;
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, System.Runtime.CompilerServices.StrongBox<bool>> vanillaArt = new();
+    private readonly HashSet<string> reportedModdedArt = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether a sprite's texture is one of the game's own files (under Content/). The baked character models carry
+    /// the vanilla textures, so a body, head, hair or outfit whose art a mod replaced is drawn from its sprite instead.
+    /// </summary>
+    private bool VanillaArt(object? sprite)
+    {
+        if (sprite is null || spritePath is null || contentPathValue is null) { return true; }
+        return vanillaArt.GetValue(sprite, art =>
+        {
+            string? path = null;
+            try { path = spritePath(art) is { } content ? contentPathValue(content) : null; }
+            catch (Exception) { }
+            if (string.IsNullOrEmpty(path)) { return new System.Runtime.CompilerServices.StrongBox<bool>(true); }
+            string clean = path.Replace('\\', '/');
+            bool stock = clean.StartsWith("Content/", StringComparison.OrdinalIgnoreCase);
+            if (!stock && reportedModdedArt.Add(clean)) { TestLog.Write($"Modded texture {clean}: drawn from its sprite instead of the 3D model."); }
+            return new System.Runtime.CompilerServices.StrongBox<bool>(stock);
+        }).Value;
+    }
+
+    /// <summary>Every limb's own art is the game's (see <see cref="VanillaArt"/>), so the baked body model matches it.</summary>
+    private bool VanillaLimbs(object animation)
+    {
+        foreach (object limb in limbs(animation))
+        {
+            if (!VanillaArt(limbSprite(limb))) { return false; }
+        }
+        return true;
+    }
     private CharacterModels? models;
 
     /// <summary>The skinned character and creature models, which also cast the 3D light shadows.</summary>
     internal CharacterModels? Models => models;
     private ItemModels? itemModels;
     private string? modelsMissing;
+    /// <summary>The models belong to another instance (<see cref="BorrowModels"/>): use them, never dispose them.</summary>
+    private bool borrowedModels;
+
+    /// <summary>
+    /// A nearby interior draws its people with the main view's character and item models, so no body or texture is
+    /// loaded twice. Called every frame, because the main view can drop and reload them.
+    /// Safe to share: each Draw clears, queues and draws its own characters before the next Draw starts.
+    /// </summary>
+    internal void BorrowModels(EntitySprites? owner)
+    {
+        models = owner?.models;
+        itemModels = owner?.itemModels;
+        borrowedModels = true;
+        if (owner is null) { return; }
+        // The same :3d model toggles as the main view.
+        ModelsEnabled = owner.ModelsEnabled;
+        CreatureModelsEnabled = owner.CreatureModelsEnabled;
+        SolidCreatures = owner.SolidCreatures;
+        HeldEnabled = owner.HeldEnabled;
+    }
 
     /// <summary>Local player in a camera view; the local 3D body turns with the view around its head.</summary>
     internal PlayerViewState? PlayerView { get; set; }
@@ -291,7 +370,8 @@ internal sealed partial class EntitySprites : IDisposable
         itemSprite = Bind<object?>(item, "Sprite");
         itemRect = Bind<Rectangle>(map, "Rect");
         itemPrefab = Bind<object?>(map, "Prefab");
-        prefabId = Bind<object>(prefab, "Identifier");
+        prefabIdentifier = Bind<object>(prefab, "Identifier");
+        prefabId = PrefabIdOf;
         itemBody = Bind<object?>(item, "body");
         PropertyInfo bodyType = AccessTools.Property(item, "BodyType");
         itemBodyType = Bind<int>(item, bodyType.Name);
@@ -322,6 +402,9 @@ internal sealed partial class EntitySprites : IDisposable
         limbSprite = Bind<object?>(limb, "ActiveSprite");
         limbParams = Bind<object?>(limb, "Params");
         limbType = Bind<object?>(limb, "type");
+        limbTypeValue = Bind<int>(limb, "type");
+        Type limbTypeEnum = AccessTools.Field(limb, "type").FieldType;
+        foreach (object value in Enum.GetValues(limbTypeEnum)) { limbTypeNames[Convert.ToInt32(value)] = value.ToString() ?? ""; }
         headType = Enum.Parse(AccessTools.Field(limb, "type").FieldType, "Head");
         mirrorX = Bind<bool>(parameters, "MirrorHorizontally");
         mirrorY = Bind<bool>(parameters, "MirrorVertically");
@@ -368,6 +451,14 @@ internal sealed partial class EntitySprites : IDisposable
         spriteOrigin = Bind<Vector2>(sprite, "Origin");
         spriteDepth = Bind<float>(sprite, "Depth");
         spriteEffects = Bind<SpriteEffects>(sprite, "effects");
+        try
+        {
+            // Optional: without it every texture counts as the game's own and the baked models are always used.
+            Type contentPath = AccessTools.Property(sprite, "FilePath").PropertyType;
+            spritePath = Bind<object?>(sprite, "FilePath");
+            contentPathValue = Bind<string?>(contentPath, "Value");
+        }
+        catch (Exception error) { TestLog.Write($"Sprite file paths unavailable; modded character textures use the 3D models. {error.GetBaseException().Message}"); }
         displayUnits = (float)AccessTools.Field(Get("Physics"), "DisplayToSimRation").GetRawConstantValue()!;
 
         // The stock item draw and sprite-state update, called directly so every layer and animation matches 2D.
@@ -404,8 +495,9 @@ internal sealed partial class EntitySprites : IDisposable
         sub is not null && (Layout?.Origins.ContainsKey(sub) ?? ReferenceEquals(sub, submarine));
 
     internal void Draw(GraphicsDevice graphics, AlphaTestEffect effect, DualTextureEffect lit, object submarine,
-        Vector3 camera, float deltaTime, Vector2? viewHalfSize, bool fixturesOnly = false)
+        Vector3 camera, float deltaTime, Vector2? viewHalfSize, bool fixturesOnly = false, bool nearbyCharacters = false)
     {
+        long drawStartBytes = GC.GetAllocatedBytesForCurrentThread();
         batch.Clear();
         wallProps.Clear();
         oreBillboards.Clear();
@@ -454,7 +546,7 @@ internal sealed partial class EntitySprites : IDisposable
                 TestLog.Write($"Ballast flora meshes off: {exception.Message}");
             }
         }
-        if (!fixturesOnly && ModelsEnabled && models is null && modelsMissing is null)
+        if (!fixturesOnly && !borrowedModels && ModelsEnabled && models is null && modelsMissing is null)
         {
             if (CharacterModels.FindRoot() is { } root)
             {
@@ -475,7 +567,9 @@ internal sealed partial class EntitySprites : IDisposable
         if (visible is not null) { foreach (object entry in visible) { visibleToVanilla.Add(entry); } }
         float step = Math.Clamp(deltaTime, 0f, 0.1f);
         Vector2 worldOrigin = subDraw(submarine) + subHidden(submarine);
-        Vector2 Local(Vector2 world) => (world - worldOrigin) / displayUnits;
+        // A delegate made once per frame: as a local function, every call that passed it on (once per wire, prop and
+        // recorded item) allocated a new delegate.
+        Func<Vector2, Vector2> Local = world => (world - worldOrigin) / displayUnits;
         if (!fixturesOnly)
         {
             SceneFrame.WorldOrigin = worldOrigin;
@@ -498,7 +592,7 @@ internal sealed partial class EntitySprites : IDisposable
             animatedHere++;
         }
 
-        if (!ReferenceEquals(decorLayout, Layout)) { BuildDecor(Local); }
+        if (!ReferenceEquals(decorLayout, Layout)) { BuildDecor(Local, submarine); }
         TextureAudit? audit = TextureAudit.Drawing3D;
         bool fullAudit = audit is not null && !fixturesOnly && Layout is not null;
         void AuditItem(object item)
@@ -511,10 +605,21 @@ internal sealed partial class EntitySprites : IDisposable
             audit!.UnsupportedStockDraws += SpriteRecorder.Unsupported - unsupported;
         }
         if (fullAudit) { AuditStockStructures(audit!, submarine); }
-        long scanStart = System.Diagnostics.Stopwatch.GetTimestamp();
+        FrameProfile.Add("  sprites: frame setup", 0, GC.GetAllocatedBytesForCurrentThread() - drawStartBytes);
+        long scanStart = System.Diagnostics.Stopwatch.GetTimestamp(), scanBytes = GC.GetAllocatedBytesForCurrentThread();
+        long animateBytes = 0, propBytes = 0, spriteBytes = 0, contentsBytes = 0;
         int scannedItems = 0;
+        // Profile split: ticks spent on items that pass every filter (their sprites, props and models).
+        long workTicks = 0, workStart = 0, animateTicks = 0, propTicks = 0, spriteTicks = 0, contentsTicks = 0;
+        int contentsCount = 0, workCount = 0;
+        bool working = false;
+        void EndWork()
+        {
+            if (working) { workTicks += System.Diagnostics.Stopwatch.GetTimestamp() - workStart; working = false; }
+        }
         foreach (object item in items(null))
         {
+            EndWork();
             scannedItems++;
             // The focused item's sprites and loose models pick up the hover glow (see ShipLighting.Focus).
             batch.Lighting?.Focus(item);
@@ -530,8 +635,17 @@ internal sealed partial class EntitySprites : IDisposable
                 if (fixturesOnly) { continue; }
                 Vector2 location = Local(entityDraw(item));
                 Vector3 orePivot = new(location, 0f);
-                if (Vector3.DistanceSquared(camera, orePivot) > UnderwaterLook.ViewDistance * UnderwaterLook.ViewDistance ||
-                    hasItemTag.Invoke(item, oreTag) is not true) { continue; }
+                if (Vector3.DistanceSquared(camera, orePivot) > UnderwaterLook.ViewDistance * UnderwaterLook.ViewDistance) { continue; }
+                if (hasItemTag.Invoke(item, oreTag) is not true)
+                {
+                    // Loose items dropped in open water (no submarine) sink and drift like any other loose item:
+                    // draw them through the loose path below. Static level items stay with their own renderers.
+                    if (itemBody(item) is { } looseBody && itemBodyType(item) != staticBodyType && bodyEnabled(looseBody))
+                    {
+                        goto OpenWaterLoose;
+                    }
+                    continue;
+                }
 
                 // Generated deposits and loose ore share the stock XY position and the cave's Z = 0 plane.
                 // The stock draw supplies the attached deposit sprite until mining changes it to the loose sprite.
@@ -542,6 +656,7 @@ internal sealed partial class EntitySprites : IDisposable
                 continue;
             }
             if (!InScene(itemSubmarine, submarine)) { continue; }
+            OpenWaterLoose:
             if (fullAudit) { AuditItem(item); }
             if (IsGeometryItem(item) || Ship?.HasWallDoorModel(item) == true) { continue; }
             Vector2 loc = Local(entityDraw(item));
@@ -560,10 +675,19 @@ internal sealed partial class EntitySprites : IDisposable
             {
                 continue;
             }
+            workStart = System.Diagnostics.Stopwatch.GetTimestamp();
+            working = true;
+            workCount++;
             Vector3 pivot = new(loc.X, loc.Y, fixedPlane ? -(ShipInterior.HalfDepth - 0.12f) + (0.5f - itemDepth(item)) * 0.12f : 0f);
             (Vector3 right, Vector3 toward) = fixedPlane ? (Vector3.UnitX, Vector3.UnitZ) : FaceCamera(camera, pivot);
             float angle = fixedPlane ? -itemRotation(item) : bodyRotation(body);
-            if (nearby) { Animate(item); }
+            if (nearby)
+            {
+                long animateStart = System.Diagnostics.Stopwatch.GetTimestamp(), animateAlloc = GC.GetAllocatedBytesForCurrentThread();
+                Animate(item);
+                animateTicks += System.Diagnostics.Stopwatch.GetTimestamp() - animateStart;
+                animateBytes += GC.GetAllocatedBytesForCurrentThread() - animateAlloc;
+            }
             string? identifier = itemPrefab(item) is { } prefab ? prefabId(prefab).ToString() : null;
             bool invisibleMount = fixedPlane && itemColor(item).A == 0;
             if (fixedPlane && identifier == "op_statue" &&
@@ -598,26 +722,40 @@ internal sealed partial class EntitySprites : IDisposable
                 right = -mount.Side * Vector3.UnitZ;
                 toward = mount.Side * Vector3.UnitX;
             }
-            if (fixedPlane && !backgroundFurniture && !invisibleMount && !isWire && AddProp(item, loc, Local, submarine, doorMount,
-                out bool contents, out bool frontWall, out float? contentsDepth))
+            long propStart = System.Diagnostics.Stopwatch.GetTimestamp(), propAlloc = GC.GetAllocatedBytesForCurrentThread();
+            bool contents = false, frontWall = false;
+            float? contentsDepth = null;
+            bool asProp = fixedPlane && !backgroundFurniture && !invisibleMount && !isWire && AddProp(item, loc, Local, submarine, doorMount,
+                out contents, out frontWall, out contentsDepth);
+            propTicks += System.Diagnostics.Stopwatch.GetTimestamp() - propStart;
+            propBytes += GC.GetAllocatedBytesForCurrentThread() - propAlloc;
+            if (asProp)
             {
                 // The rack's own layers come from the first recorded texture; the shells, tanks and crates in it don't.
                 // On the front wall the layout turns half a turn with the model, so the contents stay in its shelves.
                 if (contents)
                 {
+                    long contentsStart = System.Diagnostics.Stopwatch.GetTimestamp(), contentsAlloc = GC.GetAllocatedBytesForCurrentThread();
                     pivot.Z = contentsDepth ?? (frontWall ? -pivot.Z : pivot.Z);
                     AddRecorded(item, loc, pivot, frontWall ? -right : right, frontWall ? -toward : toward,
                         Local, fixedPlane, skipOwnTexture: true,
                         solidAmmo: PieceName(item) is { } rack && SolidAmmoContents.Contains(rack));
+                    contentsTicks += System.Diagnostics.Stopwatch.GetTimestamp() - contentsStart;
+                    contentsBytes += GC.GetAllocatedBytesForCurrentThread() - contentsAlloc;
+                    contentsCount++;
                 }
                 fixedCount++;
                 continue;
             }
             int firstPick = pickSurfaces.Count;
-            if ((!fixedPlane && AddLooseModel(item, body!, pivot, right, angle)) ||
+            long spriteStart = System.Diagnostics.Stopwatch.GetTimestamp(), spriteAlloc = GC.GetAllocatedBytesForCurrentThread();
+            bool added = (!fixedPlane && AddLooseModel(item, body!, pivot, right, angle)) ||
                 AddRecorded(item, loc, pivot, right, toward, Local, fixedPlane, pickable: !backgroundFurniture && !invisibleMount && !isWire,
                     wallDecor: backgroundFurniture) ||
-                AddItem(item, pivot, right, angle, fixedPlane, pickable: !backgroundFurniture))
+                AddItem(item, pivot, right, angle, fixedPlane, pickable: !backgroundFurniture);
+            spriteTicks += System.Diagnostics.Stopwatch.GetTimestamp() - spriteStart;
+            spriteBytes += GC.GetAllocatedBytesForCurrentThread() - spriteAlloc;
+            if (added)
             {
                 if (isButton && pickSurfaces.Count > firstPick)
                 {
@@ -627,41 +765,73 @@ internal sealed partial class EntitySprites : IDisposable
                 else { movingCount++; }
             }
         }
+        EndWork();
         ViewCull.NoteScene(System.Diagnostics.Stopwatch.GetTimestamp() - scanStart, scannedItems);
+        double scanMs = System.Diagnostics.Stopwatch.GetElapsedTime(scanStart).TotalMilliseconds;
+        double workMs = workTicks * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        long scanAllocated = GC.GetAllocatedBytesForCurrentThread() - scanBytes;
+        FrameProfile.Add("  sprites: item scan and queue", scanMs, scanAllocated);
+        FrameProfile.Add("    items: allocated outside the visible-item work", 0, scanAllocated - animateBytes - propBytes - spriteBytes - contentsBytes);
+        FrameProfile.Add("    items: filtering all items", scanMs - workMs);
+        FrameProfile.Add("    items: drawing the visible ones", workMs);
+        double TicksMs(long ticks) => ticks * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        FrameProfile.Add("      visible: sprite animation", TicksMs(animateTicks), animateBytes);
+        FrameProfile.Add("      visible: 3D props (AddProp)", TicksMs(propTicks), propBytes);
+        FrameProfile.Add("      visible: sprites and loose models", TicksMs(spriteTicks), spriteBytes);
+        FrameProfile.Add("      visible: rack and shelf contents", TicksMs(contentsTicks), contentsBytes);
+        FrameProfile.Add("      count: visible items", workCount);
+        FrameProfile.Add("      count: racks with contents", contentsCount);
         AddWireDebug(Local);
         batch.Lighting?.Focus(null);
 
         if (audit is not null) { audit.Entity = null; }
-        AddDecor(loc => fullAudit || Nearby(loc));
-        // Ballast flora grows on the hull's back wall, like the wires.
-        flora?.Add(sub => InScene(sub, submarine), Local, Nearby, WallPropWrap, displayUnits, quad => batch.Add(quad));
+        using (FrameProfile.Time("  sprites: wall decor and flora"))
+        {
+            AddDecor(loc => fullAudit || Nearby(loc));
+            // Ballast flora grows on the hull's back wall, like the wires.
+            flora?.Add(sub => InScene(sub, submarine), Local, Nearby, WallPropWrap, displayUnits, quad => batch.Add(quad));
+        }
         if (fullAudit) { audit!.CompleteStockInventory(); }
 
-        if (fixturesOnly)
+        if (fixturesOnly && !nearbyCharacters)
         {
             DrawBatches();
             return;
         }
 
         object? player = PlayerView?.Actor ?? controlled(null);
-        FarCharacterPhysics.Note(worldOrigin + new Vector2(camera.X, camera.Y) * displayUnits, displayUnits);
-        characterReport.Clear();
+        // A nearby interior: only the people aboard it. The main view draws the player and everyone in open water,
+        // and keeps the full-physics range centred on the real camera.
+        bool aboardOnly = fixturesOnly;
+        if (!aboardOnly) { FarCharacterPhysics.Note(worldOrigin + new Vector2(camera.X, camera.Y) * displayUnits, displayUnits); }
+        // The per-character debug report (:3d characters) is rebuilt every 30th frame, not every frame: formatting it
+        // was most of this pass's garbage.
+        bool reportCharacters = ++characterReportFrame % 30 == 1;
+        if (reportCharacters) { characterReport.Clear(); }
+        // Loose items and fixtures share the model renderer; only gate the character model paths here.
+        bool forceAllSprites = RenderSettings.Force2DCharacters;
+        bool useCharacterModels = !forceAllSprites && ModelsEnabled && models is not null;
+        bool gearFallback = useCharacterModels && RenderSettings.Fallback2DForUnsupportedGear;
+        long characterStart = System.Diagnostics.Stopwatch.GetTimestamp(), characterBytes = GC.GetAllocatedBytesForCurrentThread();
         foreach (object character in characters(null))
         {
             bool isPlayer = ReferenceEquals(player, character);
+            if (aboardOnly && (isPlayer || owner(character) is not { } aboard || !InScene(aboard, submarine))) { continue; }
             bool hidePlayerHead = isPlayer && (PlayerView?.HideHead ?? true);
-            string reportName = speciesName(character)?.ToString() ?? "?";
+            string reportName = reportCharacters ? speciesName(character)?.ToString() ?? "?" : "";
             if (entityRemoved(character) || !charEnabled(character) ||
                 (!isPlayer && invisibleTime(character) > 0f) || controller(character) is not { } animation)
             {
-                characterReport.Add($"{reportName}: skipped ({(entityRemoved(character) ? "removed" : !charEnabled(character) ? "disabled by the game" : !isPlayer && invisibleTime(character) > 0f ? FormattableString.Invariant($"InvisibleTimer {invisibleTime(character):F2} s") : "no animation controller")})");
+                if (reportCharacters) characterReport.Add($"{reportName}: skipped ({(entityRemoved(character) ? "removed" : !charEnabled(character) ? "disabled by the game" : !isPlayer && invisibleTime(character) > 0f ? FormattableString.Invariant($"InvisibleTimer {invisibleTime(character):F2} s") : "no animation controller")})");
                 continue;
             }
             bool human = isHuman(character);
             object? characterSub = owner(character);
-            if (!isPlayer && !InScene(characterSub, submarine) && (human || characterSub is not null))
+            // Skip only characters aboard a sub this scene doesn't draw. Anyone out in the water (no sub) is drawn,
+            // humans included, so other players swimming outside the hull stay visible.
+            if (!isPlayer && characterSub is not null && !InScene(characterSub, submarine))
             {
-                characterReport.Add($"{reportName}: skipped (not in this scene's submarine)");
+                if (reportCharacters) characterReport.Add($"{reportName}: skipped (not in this scene's submarine)");
                 continue;
             }
             PlayerViewState? playerView = isPlayer ? PlayerView : null;
@@ -678,18 +848,27 @@ internal sealed partial class EntitySprites : IDisposable
             float metres = Vector3.Distance(camera, new Vector3(centre, 0f));
             if (!CharacterNearby(centre))
             {
-                characterReport.Add(FormattableString.Invariant($"{reportName}{(isPlayer ? " (player)" : "")} at ({centre.X:F1}, {centre.Y:F1}), {metres:F1} m: skipped (past the character render distance)"));
+                if (reportCharacters) characterReport.Add(FormattableString.Invariant($"{reportName}{(isPlayer ? " (player)" : "")} at ({centre.X:F1}, {centre.Y:F1}), {metres:F1} m: skipped (past the character render distance)"));
                 continue;
             }
-            characterReport.Add(FormattableString.Invariant($"{reportName}{(isPlayer ? " (player)" : "")} at ({centre.X:F1}, {centre.Y:F1}), {metres:F1} m: queued"));
+            if (reportCharacters) characterReport.Add(FormattableString.Invariant($"{reportName}{(isPlayer ? " (player)" : "")} at ({centre.X:F1}, {centre.Y:F1}), {metres:F1} m: queued"));
             bool female = isFemale(character);
-            bool modelled = ModelsEnabled && models is not null && human && models.HasBody(female);
+            bool modelled = useCharacterModels && human && models!.HasBody(female) && VanillaLimbs(animation);
             string? species = human ? null : speciesName(character)?.ToString();
             // Creatures with a 3D model: every limb the model has is skinned from its ragdoll body; the rest keep sprites.
-            bool creatureModelled = !human && CreatureModelsEnabled && ModelsEnabled && models is not null &&
-                species is not null && models.HasCreature(species);
-            bool solidCreature = SolidCreatures && ModelsEnabled && models is not null && !human && !creatureModelled;
-            float? ladderX = modelled && !isPlayer && isClimbing(animation) && selectedSecondaryItem(character) is { } ladder
+            bool creatureModelled = useCharacterModels && CreatureModelsEnabled && species is not null &&
+                models!.HasCreature(species);
+            bool solidCreature = useCharacterModels && SolidCreatures && !human && !creatureModelled;
+            object? head = characterInfo(character) is { } info ? characterHead(info) : null;
+            bool forceSprites = forceAllSprites;
+            if (gearFallback && (modelled || creatureModelled || solidCreature) &&
+                UnsupportedGear(character, animation, head, human, female, modelled, centre, CharacterLocal, poseScale) is { } unsupported)
+            {
+                forceSprites = true;
+                modelled = creatureModelled = solidCreature = false;
+                if (reportCharacters) { characterReport[^1] += $", sprite fallback for {unsupported}"; }
+            }
+            float? ladderX = (modelled || forceSprites && human) && !isPlayer && isClimbing(animation) && selectedSecondaryItem(character) is { } ladder
                 ? Layout?.Traversal.FirstOrDefault(marker => marker.Ladder && ReferenceEquals(marker.Item, ladder))?.Bounds.MidX
                 : null;
             // The local body follows the first-person camera's sideways (depth) offset, so it stays under the view.
@@ -705,7 +884,7 @@ internal sealed partial class EntitySprites : IDisposable
             // A seated NPC borrows the furniture depth. Leaving the seat restores normal placement automatically.
             // Someone operating a periscope stands at its depth; deselecting it restores the normal depth.
             float depth = seat?.Depth ?? (human ? OperatedStationDepth(character, submarine) : null) ?? remote?.Depth ??
-                ((modelled && isPlayer || playerView?.FixedBodyPose == true)
+                ((isPlayer && (modelled || forceSprites && playerView.HasValue) || playerView?.FixedBodyPose == true)
                 ? playerView?.Head.Z ?? camera.Z : 0f);
             Vector3 anchor = new(centre.X, centre.Y, depth);
             Matrix ladderTurn = Matrix.Identity;
@@ -725,7 +904,6 @@ internal sealed partial class EntitySprites : IDisposable
                 float cos = MathF.Cos(angle), sin = MathF.Sin(angle);
                 (right, toward) = (right * cos + toward * sin, toward * cos - right * sin);
             }
-            object? head = characterInfo(character) is { } info ? characterHead(info) : null;
             Color skin = head is not null ? skinColor(head) : Color.White;
             int before = limbCount;
             characterLimbs.Clear();
@@ -753,13 +931,22 @@ internal sealed partial class EntitySprites : IDisposable
                 creatureRequest.Turn = ladderTurn;
             }
 
-            Vector3 Project(Vector2 loc, float layer) => ladderX.HasValue
+            Vector3 Project(Vector2 loc, float layer) => ladderX.HasValue && !forceSprites
                 ? Vector3.Transform(new Vector3(loc, depth), ladderTurn) + toward * layer
                 : anchor + right * (loc.X - centre.X) + Vector3.Up * (loc.Y - centre.Y) + toward * layer;
 
+            // The head limb and its centre, kept even when the first-person head isn't drawn: its helmet lamp still
+            // turns with the look (RenderSettings.HeadFollowsLook).
+            object? headLimb = null;
+            Vector2 headCentre = default;
             foreach (object limb in limbs(animation))
             {
                 bool isHead = Equals(limbType(limb), headType);
+                if (isHead && modelled && !limbRemoved(limb) && limbBody(limb) is { } headBody)
+                {
+                    headLimb = limb;
+                    headCentre = CharacterLocal(bodyDraw(headBody));
+                }
                 // A limb replaced by a prosthetic stays posed (the prosthetic is worn on it) but its own sprite or skin is hidden.
                 bool prosthesis = limbProsthesis(limb);
                 bool severed = limbSevered(limb);
@@ -817,7 +1004,7 @@ internal sealed partial class EntitySprites : IDisposable
                 // A severed limb (arms and legs can come off alive since 1.15) leaves the skinned body: posing its bone
                 // where it fell would stretch the mesh to it. It is drawn by a second model holding only the severed
                 // bones (see the end of this loop), so it lies on the floor in 3D with its sleeve or boot.
-                if (modelled && severed && CharacterModels.Bone(limbType(limb)?.ToString() ?? "") is var severedBone and >= 0)
+                if (modelled && severed && CharacterModels.Bone(LimbTypeName(limb)) is var severedBone and >= 0)
                 {
                     severedRequest.Limbs[severedBone] = new LimbPose { Valid = true, Position = loc, Rotation = rotation, Dir = direction };
                     if (severedRequest.MetresPerPixel <= 0f)
@@ -832,7 +1019,7 @@ internal sealed partial class EntitySprites : IDisposable
                 if (modelled && !severed)
                 {
                     severedDepths.Remove(limb);
-                    int bone = CharacterModels.Bone(limbType(limb)?.ToString() ?? "");
+                    int bone = CharacterModels.Bone(LimbTypeName(limb));
                     if (bone >= 0)
                     {
                         request.Limbs[bone] = new LimbPose { Valid = true, Position = loc, Rotation = rotation, Dir = direction };
@@ -848,7 +1035,8 @@ internal sealed partial class EntitySprites : IDisposable
                     foreach (object wearable in cosmetic)
                     {
                         string type = wearableTypeNames.GetValueOrDefault(wearableType(wearable), "");
-                        if (models!.HasCosmetic(type, female) && (wearableSheetIndex(wearable) ?? headTile) is Point sheet)
+                        if ((wearableSheetIndex(wearable) ?? headTile) is Point sheet && models!.HasCosmetic(type, female, sheet) &&
+                            VanillaArt(wearableSprite(wearable)))
                         {
                             request.Cosmetics.Add((type, sheet, WearableColor(wearable)));
                         }
@@ -857,7 +1045,7 @@ internal sealed partial class EntitySprites : IDisposable
                     foreach (object wearable in equipped)
                     {
                         string? id = WearableItemId(wearable);
-                        if (id is not null && models!.HasItem(id, female))
+                        if (id is not null && HasWearableModel(wearable, id, female))
                         {
                             if (!request.Items.Exists(entry => entry.Item == id)) { request.Items.Add((id, WearableColor(wearable))); }
                         }
@@ -887,15 +1075,7 @@ internal sealed partial class EntitySprites : IDisposable
                 void AddWearable(object wearable)
                 {
                     if (wearableSprite(wearable) is not { } extra) { return; }
-                    // Vanilla resolves inherited atlas tiles inside its draw call.
-                    // Resolve the same rectangle here even when vanilla culled this character.
-                    Rectangle? region = null;
-                    if (wearableInheritSource(wearable))
-                    {
-                        Point? sheet = wearableSheetIndex(wearable) ?? headTile;
-                        region = sheet is Point index ? AtlasTile(parentRect, index) : parentRect;
-                    }
-                    if (Sprite(extra, region) is not RoomSprite wornArt) { return; }
+                    if (WearableArt(wearable, extra, parentRect, headTile) is not RoomSprite wornArt) { return; }
                     float size = wearableScale(wearable) * (wearableInheritScale(wearable) ? scale : 1f);
                     bool inherited = wearableInheritOrigin(wearable);
                     Vector2 origin = inherited ? pivot : spriteOrigin(extra);
@@ -912,10 +1092,17 @@ internal sealed partial class EntitySprites : IDisposable
             int drawnBefore = models?.Characters ?? 0;
             if (modelled && request.MetresPerPixel > 0f)
             {
+                // RenderSettings.HeadFollowsLook: the head's turn from the body towards the look, the look's elevation,
+                // and the in-plane turn this pose gives the drawn ragdoll (undone by HeadLook in the 2D simulation).
+                float lookYaw = 0f, lookTilt = 0f;
+                float? lookPitch = null;
                 if (playerView is { FixedFurniture: false } view && request.Limbs[0].Valid)
                 {
+                    lookTilt = SwimTiltAngle(view, request.Limbs[0]);
                     request.Turn = SwimTilt(view, request.Limbs[0]) *
                         CharacterModels.TurnTo(view.Head.X, request.Depth, request.Limbs[0].Dir, view.Yaw);
+                    request.Turn.Translation += view.SwimBodyOffset;
+                    (lookYaw, lookPitch) = (view.HeadYaw, view.HeadPitch);
                 }
                 else if (!isPlayer && seat is null && !ladderX.HasValue && request.Limbs[0].Valid &&
                     NpcMachineTurn(character, submarine, request.Limbs[0].Position.X, request.Depth, request.Limbs[0].Dir, step) is { } machineTurn)
@@ -928,13 +1115,30 @@ internal sealed partial class EntitySprites : IDisposable
                     LimbPose torso = request.Limbs[0];
                     request.Turn = SwimTilt(other.SwimElevation, other.SwimBlend, torso.Position, torso) *
                         CharacterModels.TurnTo(torso.Position.X, request.Depth, torso.Dir, other.Yaw);
+                    lookTilt = other.SwimBlend > 0f ? SwimTiltAngle(other.SwimElevation, other.SwimBlend, torso.Rotation, torso.Dir) : 0f;
+                    (lookYaw, lookPitch) = (other.HeadYaw, other.HeadPitch);
+                }
+                if (headLimb is not null)
+                {
+                    if (lookPitch is float pitch) { HeadLook.Note(character, pitch, lookTilt); }
+                    if (lookYaw != 0f)
+                    {
+                        // Side to side about the vertical through the head centre; the head bone, the hair and headgear
+                        // skinned to it, and the helmet lamp (ItemLights.HeadTurns) all turn with it.
+                        Vector3 pivot = Vector3.Transform(new Vector3(headCentre, request.Depth), request.Turn);
+                        Matrix headTurn = Matrix.CreateTranslation(-pivot) * Matrix.CreateRotationY(-lookYaw) *
+                            Matrix.CreateTranslation(pivot);
+                        request.HeadTurn = headTurn;
+                        headTurns[headLimb] = headTurn;
+                    }
                 }
                 PoseHeld(character, isPlayer, centre, CharacterLocal, step);
+                if (isPlayer && VrIntegration.Active) { PoseVrHands(request); }
                 PoseSlung();
                 // The local player is never culled: its foreground arms and held item belong to the camera.
                 request.Cullable = !isPlayer;
                 bool added = models!.Add(request, batch.Lighting, camera);
-                characterReport[^1] += FormattableString.Invariant(
+                if (reportCharacters) characterReport[^1] += FormattableString.Invariant(
                     $", model {(models.Characters > drawnBefore ? "drawn" : added ? "culled" : "failed")} ({limbCount - before} limbs)");
                 // Lights on the body (a diving suit's helmet lamp) shine from the posed model, not the 2D ragdoll.
                 posedBodies[character] = (request.Turn, request.Depth);
@@ -952,7 +1156,7 @@ internal sealed partial class EntitySprites : IDisposable
             }
             if (human && !(modelled && request.MetresPerPixel > 0f))
             {
-                characterReport[^1] += FormattableString.Invariant($", no model (modelled {modelled}, {limbCount - before} limbs, scale {request.MetresPerPixel:F4})");
+                if (reportCharacters) characterReport[^1] += FormattableString.Invariant($", no model (modelled {modelled}, {limbCount - before} limbs, scale {request.MetresPerPixel:F4})");
             }
             if (creatureModelled && creatureRequest.MetresPerPixel > 0f)
             {
@@ -979,7 +1183,7 @@ internal sealed partial class EntitySprites : IDisposable
 
             foreach (object item in held(character))
             {
-                if (posedItems.Contains(item) || entityRemoved(item) || !itemVisible(item) || itemBody(item) is not { } body || !bodyEnabled(body)) { continue; }
+                if (posedItems.Contains(item) || VisibleHeldBody(item) is not { } body) { continue; }
                 Vector2 loc = CharacterLocal(bodyDraw(body));
                 if (Vector2.DistanceSquared(loc, centre) > 5f) { continue; }
                 Animate(item);
@@ -991,21 +1195,42 @@ internal sealed partial class EntitySprites : IDisposable
             }
         }
         dumpPending = false;
+        FrameProfile.Add("  sprites: characters (pose, skin, held items)", System.Diagnostics.Stopwatch.GetElapsedTime(characterStart).TotalMilliseconds,
+            GC.GetAllocatedBytesForCurrentThread() - characterBytes);
         DrawBatches();
 
         void DrawBatches()
         {
+            using var _ = FrameProfile.Time("  sprites: submit batches, models, props, wires");
             // After the characters, so a wire being laid can hang from this frame's hand.
-            AddWireMeshes(graphics, Local, camera);
-            AddAttachGhost(Local);
-            oreBillboards.Draw(graphics, effect);
-            batch.Draw(graphics, effect);
-            models?.Draw(effect, batch.Lighting?.Active == true, includeGlass: !DeferGlass);
-            Props?.Draw(effect, batch.Lighting?.Active == true, lit, batch.Lighting);
-            // Alpha-blended props go last so they blend over the opaque geometry already in the depth buffer.
-            props.Draw(graphics, effect, lit, batch.Lighting);
-            DrawWires(graphics, effect, frustum, camera);
-            DrawAttachGhost(graphics, effect);
+            using (FrameProfile.Time("    submit: wire meshes, attach ghost, ore"))
+            {
+                AddWireMeshes(graphics, Local, camera);
+                AddAttachGhost(Local);
+                oreBillboards.Draw(graphics, effect);
+            }
+            using (FrameProfile.Time("    submit: sprite batch"))
+            {
+                batch.Draw(graphics, effect);
+            }
+            using (FrameProfile.Time("    submit: character and item models"))
+            {
+                models?.Draw(effect, batch.Lighting?.Active == true, includeGlass: !DeferGlass);
+            }
+            using (FrameProfile.Time("    submit: prop models"))
+            {
+                Props?.Draw(effect, batch.Lighting?.Active == true, lit, batch.Lighting);
+            }
+            using (FrameProfile.Time("    submit: blended props"))
+            {
+                // Alpha-blended props go last so they blend over the opaque geometry already in the depth buffer.
+                props.Draw(graphics, effect, lit, batch.Lighting);
+            }
+            using (FrameProfile.Time("    submit: wires, attach ghost"))
+            {
+                DrawWires(graphics, effect, frustum, camera);
+                DrawAttachGhost(graphics, effect);
+            }
         }
     }
 
@@ -1054,6 +1279,20 @@ internal sealed partial class EntitySprites : IDisposable
         internal int Frame = -1, Stable;
     }
     private readonly Dictionary<object, RecordCache> recordCache = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>For <c>:3d memory</c>: the mod's caches reachable from the sprite pass.</summary>
+    internal string DescribeCaches()
+    {
+        var (meshes, meshBytes) = ItemMesh.CacheSize();
+        string models3d = "";
+        if (models is { } characterModels)
+        {
+            var (solids, solidBytes, primitives) = characterModels.CacheSize();
+            models3d = FormattableString.Invariant($", rack solids {solids} ({solidBytes / 1048576.0:F1} MB), character GPU primitives {primitives}");
+        }
+        return FormattableString.Invariant(
+            $"Mod caches: item meshes {meshes} ({meshBytes / 1048576.0:F1} MB), recorded stock draws {recordCache.Count} items ({recordCache.Values.Sum(c => c.Draws.Length)} layers){models3d}.");
+    }
     private int recordFrame;
     private int recordedCount, reusedCount;
     private long recordTicks;
@@ -1297,17 +1536,27 @@ internal sealed partial class EntitySprites : IDisposable
         showsContents = frontWall = false;
         contentsDepth = null;
         if (Props is not { } propModels || ResolveProp(item) is not (string name, PropModels.Piece piece)) { return false; }
+        ModelSources.PropEntry? placement = PropConfig(item);
+        ModelSources.PropMount mountMode = placement?.Mount ?? ModelSources.PropMount.Auto;
+        float zOffset = placement?.ZOffset ?? 0f;
+        bool automatic = mountMode == ModelSources.PropMount.Auto;
+        if (mountMode == ModelSources.PropMount.FrontWall) { doorMount = null; }
         showsContents = ShowsContents.Contains(name);
-        bool docking = name.StartsWith("Docking", StringComparison.Ordinal);
+        bool docking = automatic && name.StartsWith("Docking", StringComparison.Ordinal);
         float size = itemScale(item) / 0.5f;      // the models are built for the stock scale 0.5
         // Wall-plane models stick out along +Z by their depth (Max.Z); centred ones straddle z = 0.
-        bool centre = CentredPieces.Contains(name), hull = HullPieces.Contains(name);
-        bool furniture = IsFurniture(piece.Mesh.Name);
-        float? frontMount = FrontWallPieces.Contains(name) ? Layout?.Walls.FrontMount(owner(item), loc, 0.001f)
-            : PlanterPieces.Contains(name) ? Layout?.Walls.FrontMount(owner(item), loc, 0.001f + PlanterClearance(item, piece, loc, size))
+        bool centre = mountMode == ModelSources.PropMount.Center || automatic && CentredPieces.Contains(name);
+        bool hull = automatic && HullPieces.Contains(name);
+        bool ceiling = mountMode == ModelSources.PropMount.Ceiling || automatic && CeilingPieces.Contains(name);
+        bool ceilingFlip = false;
+        if (ceiling) { (loc, _, ceilingFlip) = CeilingSpot(item, piece, loc); }
+        bool furniture = automatic && IsFurniture(piece.Mesh.Name);
+        float? frontMount = UsesFrontWall(name, mountMode) ? Layout?.Walls.FrontMount(owner(item), loc, 0.001f)
+            : automatic && PlanterPieces.Contains(name) ? Layout?.Walls.FrontMount(owner(item), loc, 0.001f + PlanterClearance(item, piece, loc, size))
             : null;
+        if (mountMode == ModelSources.PropMount.FrontWall && !frontMount.HasValue) { return false; }
         frontWall = frontMount.HasValue;
-        float z = doorMount.HasValue || docking || furniture ? 0f : centre ? CentredPropDepth(piece, size)
+        float z = doorMount.HasValue || docking || furniture ? 0f : centre || ceiling ? CentredPropDepth(piece, size)
             : hull ? -Extra(piece, "depth_m", piece.Max.Z) * size / 2
             : frontMount ?? BackWallDepth(item, submarine, local);
         bool flip = (itemEffects(item) & SpriteEffects.FlipHorizontally) != 0;
@@ -1315,10 +1564,11 @@ internal sealed partial class EntitySprites : IDisposable
         {
             float left = flip ? -piece.Max.X : piece.Min.X, right = flip ? -piece.Min.X : piece.Max.X;
             centredNext.Add((loc.X + left * size, loc.X + right * size,
-                loc.Y + piece.Min.Y * size, loc.Y + piece.Max.Y * size, z + piece.Max.Z * size));
+                loc.Y + piece.Min.Y * size, loc.Y + piece.Max.Y * size, z + zOffset + piece.Max.Z * size));
         }
         Matrix world = doorMount is { } mount ? PropWorld(item, piece, Vector2.Zero, 0f, front: false) *
             Matrix.CreateRotationY(mount.Side * MathHelper.PiOver2) * Matrix.CreateTranslation(mount.Position)
+            : ceiling ? CeilingWorld(item, piece, loc, ceilingFlip)
             : PropWorld(item, piece, loc, z, frontWall);
         if (furniture)
         {
@@ -1329,6 +1579,8 @@ internal sealed partial class EntitySprites : IDisposable
             world = chair ? PlaceChair(item, piece, world, size) : PlaceFurniture(piece, world, size, frontWall);
             if (centredChairs.Contains(item)) { TextureAudit.Drawing3D?.Mark(item, "chair centred in front of table"); }
         }
+        world.Translation += new Vector3(0f, 0f, zOffset);
+        z += zOffset;
         if (showsContents)
         {
             float depth = Extra(piece, "contents_depth_m", 0f);
@@ -1343,7 +1595,7 @@ internal sealed partial class EntitySprites : IDisposable
         // A door button turned into the jamb reads the lightmap (and its hover highlight) at its 2D spot.
         Matrix? lightWorld = doorMount.HasValue ? PropWorld(item, piece, loc, 0f, front: false) : null;
         propModels.Add(piece, world, light, lit, Vector3.Zero, batch.Lighting, wear, lightWorld: lightWorld);
-        if (!frontWall && !doorMount.HasValue && !furniture && !hull && !docking && !centre) { NoteWallProp(piece, world); }
+        if (!frontWall && !doorMount.HasValue && !furniture && !hull && !docking && !centre && !ceiling) { NoteWallProp(piece, world); }
         TextureAudit.Drawing3D?.Mark(item, $"model {piece.Mesh.Name} at {world.Translation}");
         if (doorMount.HasValue)
         {
@@ -1352,15 +1604,16 @@ internal sealed partial class EntitySprites : IDisposable
             return true;
         }
         if (hull && propModels.Get(name + "Barrel") is { } barrel) { AddBarrel(item, barrel, size, z, local, light, lit); }
-        else if (!showsContents) { AddOverlays(item, piece, world, local, frontWall); }
+        // A ceiling piece has moved off its 2D spot, so the stock layers no longer line up with it.
+        else if (!showsContents && !ceiling) { AddOverlays(item, piece, world, local, frontWall); }
         if (name == "Button")
         {
             pickSurfaces.Add(piece.ButtonSurface(item, world));
         }
-        else if (UsesProjectedPlacement(piece))
+        else if (UsesProjectedPlacement(piece) || !automatic || zOffset != 0f)
         {
             Matrix pickWorld = world * Matrix.CreateTranslation(0f, 0f, frontWall ? -0.002f : 0.002f);
-            pickSurfaces.Add(new ItemSurface(item, piece.FrontSurface(pickWorld)));
+            pickSurfaces.Add(new ItemSurface(item, piece.FrontSurface(pickWorld), Hitbox: PropHitbox(piece, world)));
         }
         else
         {
@@ -1369,11 +1622,30 @@ internal sealed partial class EntitySprites : IDisposable
             float front = frontWall ? z - piece.Max.Z * size - 0.002f : z + piece.Max.Z * size + 0.002f;
             pickSurfaces.Add(new ItemSurface(item, new RaySurface(
                 new Vector3(loc.X + x0 * size, loc.Y + piece.Min.Y * size, front),
-                new Vector3((x1 - x0) * size, 0f, 0f), new Vector3(0f, (piece.Max.Y - piece.Min.Y) * size, 0f))));
+                new Vector3((x1 - x0) * size, 0f, 0f), new Vector3(0f, (piece.Max.Y - piece.Min.Y) * size, 0f)),
+                Hitbox: PropHitbox(piece, world)));
         }
         modelledProps++;
         return true;
     }
+
+    /// <summary>
+    /// The prop's whole model box as its click area: the front alone is a low strip on long props (beds, benches,
+    /// tables), which a player standing close and looking down at the top, or along it from an end, can't hit.
+    /// The front rectangle stays the item's surface for everything else that reads it.
+    /// </summary>
+    private static ButtonHitbox? PropHitbox(PropModels.Piece piece, Matrix world)
+    {
+        if (MathF.Abs(world.Determinant()) < 1e-9f) { return null; }
+        return new ButtonHitbox(new BoundingBox(piece.Min, piece.Max), Matrix.Invert(world));
+    }
+
+    private ModelSources.PropEntry? PropConfig(object item) =>
+        itemPrefab(item) is { } prefab && prefabId(prefab).ToString() is { } id ? ModelSources.Prop(id) : null;
+
+    /// <summary>The identifier has a stock prop piece mapping (used by the missing-model report).</summary>
+    internal static bool HasStockPropMapping(string id) => PropPieceNames.ContainsKey(id) ||
+        id.EndsWith(WreckedSuffix, StringComparison.OrdinalIgnoreCase) && PropPieceNames.ContainsKey(id[..^WreckedSuffix.Length]);
 
     /// <summary>The item's prop piece name, or null when it has none (cached per prefab).</summary>
     private string? PieceName(object item)
@@ -1384,13 +1656,20 @@ internal sealed partial class EntitySprites : IDisposable
             string id = prefabId(prefab).ToString() ?? "";
             // The signal logic modules (Logic.glb) are named after their identifier: andcomponent -> LogicAndcomponent.
             string furniture = FurniturePrefix + id;
-            name = PropPieceNames.GetValueOrDefault(id) ?? (Props.Get(furniture) is not null ? furniture : null) ??
+            // A mod's mapping (manifest, item XML or API) comes first, then the stock table and naming rules, then a
+            // piece from another mod named after the identifier itself.
+            name = ModelSources.PropPiece(id) ?? PropPieceNames.GetValueOrDefault(id) ?? (Props.Get(furniture) is not null ? furniture : null) ??
                 (id.Length > 0 && Props.Get("Logic" + char.ToUpperInvariant(id[0]) + id[1..]) is not null
                     ? "Logic" + char.ToUpperInvariant(id[0]) + id[1..] : null) ??
                 // Wreck variants (batterywrecked, supercapacitorwrecked, steelcabinetwrecked...) use the clean item's
                 // model; they spawn at condition 0, so the model draws scorched like their rusted sprites.
                 (id.EndsWith(WreckedSuffix, StringComparison.OrdinalIgnoreCase)
-                    ? PropPieceNames.GetValueOrDefault(id[..^WreckedSuffix.Length]) : null);
+                    ? PropPieceNames.GetValueOrDefault(id[..^WreckedSuffix.Length]) : null) ??
+                (Props.FromExtension(id) ? id : null);
+            if (name is not null && Props.Get(name) is null && ModelSources.PropPiece(id) is not null)
+            {
+                TestLog.Write($"Item {id} is mapped to prop piece {name}, which no loaded Props GLB has; it keeps its sprite.");
+            }
             propPieces.Add(prefab, name);
         }
         return name;
@@ -1403,7 +1682,11 @@ internal sealed partial class EntitySprites : IDisposable
         return name == "BunkProjected" && Props.Get("Bunk") is { } legacy ? ("Bunk", legacy) : null;
     }
 
-    private static bool UsesProjectedPlacement(PropModels.Piece piece) => IsFurniture(piece.Mesh.Name) || piece.Mesh.Name is
+    /// <summary>
+    /// Stands in the room (furniture, bunks, machines on the deck) rather than on the back wall. A mod's piece opts in
+    /// with the custom property <c>b3d_projected</c> = 1 on its Blender object.
+    /// </summary>
+    private static bool UsesProjectedPlacement(PropModels.Piece piece) => piece.Mesh.Flag("b3d_projected") || IsFurniture(piece.Mesh.Name) || piece.Mesh.Name is
         "BunkProjected" or "BunkWrecked" or "BunkMilitary" or "HospitalBed" or "OutpostBunks" or
         "VendingMachineDrinks" or "VendingMachineSnacks" or "OutpostTrashCan" or "OutpostOxygenGenerator";
 
@@ -1475,6 +1758,104 @@ internal sealed partial class EntitySprites : IDisposable
         Matrix world = PropWorld(item, piece, Local(entityDraw(item)), BackWallDepth(item, submarine, Local), front: false);
         return Vector3.Transform((piece.Min + piece.Max) * 0.5f, world).Z;
     }
+
+    /// <summary>How far above a room's top a ceiling piece may sit (in the deck slab) and still hang from that ceiling.</summary>
+    private const float CeilingSlabReach = 0.45f;
+
+    /// <summary>
+    /// A ceiling piece's position (scene metres): moved up or down so the model's top touches the ceiling of the room
+    /// it is in, or of the room just below it when the 2D item sits in the deck slab above. Outside the hull (the
+    /// R-29's cameras sit on top of and under the hull) it keeps its 2D spot, and <c>FlipY</c> says the dome points up.
+    /// </summary>
+    private (Vector2 At, RoomRect? Room, bool FlipY) CeilingSpot(object item, PropModels.Piece piece, Vector2 loc)
+    {
+        bool flipY = (itemEffects(item) & SpriteEffects.FlipVertically) != 0;
+        if (Layout is null || owner(item) is not { } sub) { return (loc, null, flipY); }
+        RoomRect? best = null;
+        float bestGap = float.MaxValue;
+        foreach (RoomRect region in Layout.Walls.VisibleRegions(sub))
+        {
+            if (loc.X < region.Left || loc.X > region.Right || loc.Y < region.Bottom) { continue; }
+            float gap = MathF.Max(0f, loc.Y - region.Top);
+            // Inside a room split into several regions, the highest one has the ceiling.
+            if (gap < bestGap - 0.001f || gap <= 0.001f && best is { } previous && region.Top > previous.Top)
+            {
+                bestGap = gap;
+                best = region;
+            }
+        }
+        if (best is not { } room || bestGap > CeilingSlabReach) { return (loc, null, flipY); }
+        Matrix world = PropWorld(item, piece, loc, 0f, front: false);
+        float top = float.MinValue;
+        for (int corner = 0; corner < 8; corner++)
+        {
+            var point = new Vector3((corner & 1) == 0 ? piece.Min.X : piece.Max.X, (corner & 2) == 0 ? piece.Min.Y : piece.Max.Y,
+                (corner & 4) == 0 ? piece.Min.Z : piece.Max.Z);
+            top = MathF.Max(top, Vector3.Transform(point, world).Y);
+        }
+        return (new Vector2(loc.X, loc.Y + room.Top - top), room, false);
+    }
+
+    /// <summary>A ceiling piece's transform at its <see cref="CeilingSpot"/>, centred in depth.</summary>
+    private Matrix CeilingWorld(object item, PropModels.Piece piece, Vector2 at, bool flipY)
+    {
+        Matrix world = PropWorld(item, piece, at, CentredPropDepth(piece, itemScale(item) / 0.5f), front: false);
+        return flipY ? Matrix.CreateScale(1f, -1f, 1f) * world : world;
+    }
+
+    private object[]? cameraTag;
+
+    /// <summary>
+    /// Surveillance view: where to look from when <paramref name="item"/> is the camera a surveillance center shows
+    /// (scene metres), and the heading to start with (degrees; 0 is +X): just under the ceiling dome's lens, looking
+    /// along the room towards its far end. A camera without a model looks from its 2D spot at mid-depth. Null when
+    /// the item is not a camera.
+    /// </summary>
+    internal (Vector3 Eye, float Yaw, float Pitch, bool FacesUp)? SurveillanceEye(object item, object submarine)
+    {
+        if (entityRemoved(item) || !InScene(owner(item), submarine)) { return null; }
+        Vector2 origin = subDraw(submarine) + subHidden(submarine);
+        Vector2 at = (entityDraw(item) - origin) / displayUnits;
+        RoomRect? room = null;
+        Vector3 eye;
+        float pitch = SurveillancePitch;
+        bool facesUp = false;
+        if (ResolveProp(item) is (string name, PropModels.Piece piece) && CeilingPieces.Contains(name))
+        {
+            bool up;
+            (at, room, up) = CeilingSpot(item, piece, at);
+            Matrix world = CeilingWorld(item, piece, at, up);
+            Vector3 centre = Vector3.Transform((piece.Min + piece.Max) * 0.5f, world);
+            float bottom = float.MaxValue, top = float.MinValue;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                var point = new Vector3((corner & 1) == 0 ? piece.Min.X : piece.Max.X, (corner & 2) == 0 ? piece.Min.Y : piece.Max.Y,
+                    (corner & 4) == 0 ? piece.Min.Z : piece.Max.Z);
+                float y = Vector3.Transform(point, world).Y;
+                bottom = MathF.Min(bottom, y);
+                top = MathF.Max(top, y);
+            }
+            // A dome turned up (on top of the hull) looks out level from its top instead.
+            eye = new Vector3(centre.X, up ? top + SurveillanceLensGap : bottom - SurveillanceLensGap, centre.Z);
+            if (up) { pitch = 0f; }
+            facesUp = up;
+        }
+        else
+        {
+            cameraTag ??= [Activator.CreateInstance(chairTag[0].GetType(), "camera")!];
+            if (hasItemTag.Invoke(item, cameraTag) is not true) { return null; }
+            room = Layout?.Walls.RegionAt(owner(item), at);
+            eye = new Vector3(at, 0f);
+        }
+        bool flip = (itemEffects(item) & SpriteEffects.FlipHorizontally) != 0;
+        float yaw = room is { } r && MathF.Abs(r.MidX - eye.X) > 0.5f ? (r.MidX > eye.X ? 0f : 180f) : flip ? 180f : 0f;
+        return (eye, yaw, pitch, facesUp);
+    }
+
+    /// <summary>Surveillance view: how far under the dome's lowest point the view starts (metres).</summary>
+    private const float SurveillanceLensGap = 0.04f;
+    /// <summary>Surveillance view: the starting tilt (degrees), down into the room.</summary>
+    private const float SurveillancePitch = -25f;
 
     private float BackWallDepth(object item, object submarine, Func<Vector2, Vector2> local) =>
         -ShipInterior.HalfDepth + WallLift(item, submarine, local);
@@ -1608,6 +1989,7 @@ internal sealed partial class EntitySprites : IDisposable
         holdStates.Clear();
         posedLights.Clear();
         posedBodies.Clear();
+        headTurns.Clear();
         centred.Clear();
         centredNext.Clear();
     }
@@ -1621,15 +2003,19 @@ internal sealed partial class EntitySprites : IDisposable
         wireMesh.Dispose();
         placedWires.Dispose();
         props.Dispose();
-        models?.Dispose();
+        if (!borrowedModels)
+        {
+            models?.Dispose();
+            itemModels?.Dispose();
+        }
         models = null;
-        itemModels?.Dispose();
         itemModels = null;
         ItemMesh.ClearCache();
         OreMesh.ClearCache();
         holdStates.Clear();
         posedLights.Clear();
         posedBodies.Clear();
+        headTurns.Clear();
         recorder?.Dispose();
         recorder = null;
         plants?.Dispose();
@@ -1711,7 +2097,8 @@ internal sealed partial class EntitySprites : IDisposable
         Matrix world = Pose(x, y, z, quad.Pivot + toward * front - z * mesh.Max.Z);
         Vector3 light = batch.Lighting?.Active == true
             ? batch.Lighting.Sample(new Vector2(quad.Pivot.X, quad.Pivot.Y)) : Vector3.One;
-        models.AddSolid(mesh, world, quad.Tint, light);
+        // Rack and shelf contents stand still: reuse their shaded vertices while nothing about them changes.
+        models.AddSolid(mesh, world, quad.Tint, light, cacheStatic: true);
         return true;
     }
 
@@ -1793,13 +2180,63 @@ internal sealed partial class EntitySprites : IDisposable
         wearableComponent(wearable) is { } component && wearableItem(component) is { } item && itemPrefab(item) is { } prefab
             ? prefabId(prefab).ToString()?.ToLowerInvariant() : null;
 
+    private bool HasWearableModel(object wearable, string id, bool female) =>
+        VanillaArt(wearableSprite(wearable)) && models!.HasItem(id, female);
+
+    private RoomSprite? WearableArt(object wearable, object sprite, Rectangle parentRect, Point? headTile)
+    {
+        if (!wearableInheritSource(wearable)) { return Sprite(sprite); }
+        // Vanilla resolves inherited atlas tiles during its own draw, which may be culled.
+        Point? sheet = wearableSheetIndex(wearable) ?? headTile;
+        return Sprite(sprite, sheet is Point index ? AtlasTile(parentRect, index) : parentRect);
+    }
+
+    /// <summary>Finds gear that needs the sprite path before any part of this character is queued.</summary>
+    private string? UnsupportedGear(object character, object animation, object? head, bool human, bool female, bool modelled,
+        Vector2 centre, Func<Vector2, Vector2> local, float poseScale)
+    {
+        foreach (object limb in limbs(animation))
+        {
+            if (limbRemoved(limb) || limbSevered(limb) || limbHidden(limb) && !limbProsthesis(limb) ||
+                limbBody(limb) is not { } body || !bodyEnabled(body) || limbAlpha(limb) <= 0.08f ||
+                limbSprite(limb) is not { } sprite) { continue; }
+
+            foreach (object wearable in worn(limb))
+            {
+                if (WearableItemId(wearable) is not { } id || wearableSprite(wearable) is not { } extra) { continue; }
+                if (modelled && (HasWearableModel(wearable, id, female) || LimbTypeName(limb) == "Torso" &&
+                    SlungMesh(wearable, limbScale(limb) * limbTextureScale(limb), poseScale) is not null)) { continue; }
+
+                Rectangle parentRect = sourceRect(sprite);
+                Point? headTile = head is not null && Equals(limbType(limb), headType) ? headSheetIndex(head).ToPoint() : null;
+                if (headTile is Point tile) { parentRect = AtlasTile(parentRect, tile); }
+                if (Sprite(sprite, parentRect, clipToTexture: !human) is not null &&
+                    WearableArt(wearable, extra, parentRect, headTile) is not null) { return id; }
+            }
+        }
+
+        foreach (object item in held(character))
+        {
+            if (VisibleHeldBody(item) is not { } body || Vector2.DistanceSquared(local(bodyDraw(body)), centre) > 5f) { continue; }
+            string? id = itemPrefab(item) is { } prefab ? prefabId(prefab).ToString() : null;
+            if (modelled && HeldEnabled && heldFailure is null && id is not null && HeldMesh(item, id) is not null) { continue; }
+            if ((itemSprite(item) is { } sprite && itemColor(item).A != 0 && Sprite(sprite) is not null) || Record(item) is not null)
+            {
+                return string.IsNullOrEmpty(id) ? "held gear" : id;
+            }
+        }
+        return null;
+    }
+
     private readonly List<string> characterReport = [];
+    private int characterReportFrame;
 
     /// <summary><c>:3d characters</c>: every character the last frame looked at, and why it was queued or skipped.</summary>
     internal string DescribeCharacters() => characterReport.Count == 0 ? "No characters scanned last frame."
         : $"{characterReport.Count} characters: " + string.Join("; ", characterReport);
 
-    internal string DescribeModels() => !ModelsEnabled ? "3D character models off; humans use limb sprites."
+    internal string DescribeModels() => RenderSettings.Force2DCharacters ? "Crew, creatures and equipped gear use 2D sprites."
+        : !ModelsEnabled ? "3D character models off; humans use limb sprites."
         : models?.Describe() ?? modelsMissing ?? "3D character models load with the first ship frame.";
 
     private bool HidesLimb(IEnumerable list)

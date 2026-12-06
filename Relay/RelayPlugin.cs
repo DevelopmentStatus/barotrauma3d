@@ -90,7 +90,7 @@ public sealed class RelayPlugin : IBarotraumaPlugin
             }
             return;
         }
-        RelayView clamped = view with { DepthMm = Math.Clamp(view.DepthMm, (short)-RelayProtocol.MaxDepthMm, RelayProtocol.MaxDepthMm) };
+        RelayView clamped = view.Sanitized();
         if (listener.View != clamped) { lastChange = now; }
         listener.View = clamped;
         listener.ReceivedAt = listener.LastAccepted = now;

@@ -38,7 +38,7 @@ python -I creature_geometry.py Crawler
 & 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --background --factory-startup --python-exit-code 1 --python creature_build.py -- Crawler 9000
 ```
 
-Levels of detail (`<Species>_LOD1..3.glb`, from the saved `.blend`; also run by `Build-Creature.ps1`):
+Shipped meshes (`<Species>.glb` at 20 % and `_LOD3.glb` at 8 % of the saved `.blend`; replaces the build's full-budget export; also run by `Build-Creature.ps1`):
 
 ```powershell
 & 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --background --factory-startup --python-exit-code 1 --python creature_lods.py -- Crawler

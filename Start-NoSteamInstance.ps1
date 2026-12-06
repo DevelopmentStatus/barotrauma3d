@@ -143,6 +143,27 @@ if ($refresh -and $PSCmdlet.ShouldProcess($mirrorPath, 'Refresh the no-Steam mir
         $config.DocumentElement.AppendChild($player) | Out-Null
     }
     $player.SetAttribute('name', $PlayerName)
+    # Barotrauma 3D is always enabled here, even when the real config has dropped it (leaving a server switches the
+    # client back to that server's package list, and the game saves it): the dedicated server only runs the 3D relay
+    # when the package is enabled.
+    $modPath = 'LocalMods/Barotrauma 3D/filelist.xml'
+    if (Test-Path -LiteralPath (Join-Path $game $modPath) -PathType Leaf) {
+        $packages = $config.SelectSingleNode('/config/contentpackages')
+        if ($null -eq $packages) {
+            $packages = $config.CreateElement('contentpackages')
+            $config.DocumentElement.AppendChild($packages) | Out-Null
+        }
+        $regular = $packages.SelectSingleNode('regularpackages')
+        if ($null -eq $regular) {
+            $regular = $config.CreateElement('regularpackages')
+            $packages.AppendChild($regular) | Out-Null
+        }
+        if ($null -eq $regular.SelectSingleNode("package[@path='$modPath']")) {
+            $package = $config.CreateElement('package')
+            $package.SetAttribute('path', $modPath)
+            $regular.AppendChild($package) | Out-Null
+        }
+    }
     $config.Save((Join-Path $mirrorPath 'config_player.xml'))
 
     # serversettings.xml: the player's own, with the Steam login check off for this mirror only.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Barotrauma 3D VR" corepackage="false">
+  <Dependency identifier="barotrauma3d" names="Barotrauma 3D" ids="3847199015" isoptional="false" order="Above" />
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <Other file="%ModDir%/bin/Client/Windows/Barotrauma3D.VR.dll" />
+</contentpackage>

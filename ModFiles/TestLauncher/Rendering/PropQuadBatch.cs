@@ -33,6 +33,35 @@ internal sealed class PropQuadBatch : IDisposable
 
     private readonly List<(SpriteQuad Quad, bool Translucent)> quads = [];
     private VertexPositionColorDualTexture[] staging = [];
+    private int[] order = [];
+    private readonly DepthOrder depthOrder = new();
+    // The run of quads being drawn. One delegate made once reads them: a local function capturing the loop's run
+    // allocated a closure per run, and another delegate each time it was handed to an item light pass.
+    private GraphicsDevice? runGraphics;
+    private int runStart, runEnd;
+    private readonly Action<Effect> drawRun;
+
+    internal PropQuadBatch() => drawRun = DrawRun;
+
+    private void DrawRun(Effect shader)
+    {
+        foreach (EffectPass pass in shader.CurrentTechnique.Passes)
+        {
+            pass.Apply();
+            runGraphics!.DrawIndexedPrimitives(PrimitiveType.TriangleList, 0, runStart * 6, (runEnd - runStart) * 2);
+        }
+    }
+
+    /// <summary>Farther first; equal depths in the order they were added.</summary>
+    private sealed class DepthOrder : IComparer<int>
+    {
+        internal float[] Keys = [];
+        public int Compare(int a, int b)
+        {
+            int byDepth = Keys[b].CompareTo(Keys[a]);
+            return byDepth != 0 ? byDepth : a.CompareTo(b);
+        }
+    }
     private DynamicVertexBuffer? vertices;
     private IndexBuffer? indices;
 
@@ -59,8 +88,22 @@ internal sealed class PropQuadBatch : IDisposable
         Texture2D? frontMap = lighting?.SoftTexture ?? lightmap;
         static bool OnFront(in SpriteQuad quad) => quad.Pivot.Z > 0f;
         // Back to front: the layers lie on the back and front walls, so farther from the camera in depth draws first.
+        // Sorted as indices into reused arrays (the quads are large; sorting copies of them allocated every frame), and
+        // stable like the LINQ sort it replaces: layers at the same depth keep the order they were added in.
         float eye = Matrix.Invert(cutout.View).Translation.Z;
-        var ordered = quads.OrderByDescending(entry => MathF.Abs(entry.Quad.Pivot.Z - eye)).ToArray();
+        ReadOnlySpan<(SpriteQuad Quad, bool Translucent)> all = CollectionsMarshal.AsSpan(quads);
+        int total = all.Length;
+        if (order.Length < total)
+        {
+            order = new int[Math.Max(total, order.Length * 2)];
+            depthOrder.Keys = new float[order.Length];
+        }
+        for (int i = 0; i < total; i++)
+        {
+            order[i] = i;
+            depthOrder.Keys[i] = MathF.Abs(all[i].Quad.Pivot.Z - eye);
+        }
+        Array.Sort(order, 0, total, depthOrder);
 
         int referenceAlpha = cutout.ReferenceAlpha;
         Effect effect;
@@ -89,11 +132,11 @@ internal sealed class PropQuadBatch : IDisposable
 
         try
         {
-            for (int first = 0; first < ordered.Length; first += MaxQuadsPerUpload)
+            for (int first = 0; first < total; first += MaxQuadsPerUpload)
             {
-                int count = Math.Min(MaxQuadsPerUpload, ordered.Length - first);
+                int count = Math.Min(MaxQuadsPerUpload, total - first);
                 EnsureCapacity(graphics, count);
-                for (int i = 0; i < count; i++) { Fill(ordered[first + i].Quad, i * 4, lighting); }
+                for (int i = 0; i < count; i++) { Fill(all[order[first + i]].Quad, i * 4, lighting); }
                 vertices!.SetData(staging, 0, count * 4, SetDataOptions.Discard);
                 graphics.SetVertexBuffer(vertices);
                 graphics.Indices = indices;
@@ -101,13 +144,14 @@ internal sealed class PropQuadBatch : IDisposable
                 // Draw runs of the same texture in back-to-front order.
                 for (int start = 0; start < count;)
                 {
-                    var (quad, translucent) = ordered[first + start];
-                    Texture2D texture = quad.Sprite.Texture;
-                    bool front = OnFront(quad);
+                    ref readonly var entry = ref all[order[first + start]];
+                    bool translucent = entry.Translucent;
+                    Texture2D texture = entry.Quad.Sprite.Texture;
+                    bool front = OnFront(entry.Quad);
                     int end = start + 1;
-                    while (end < count && ordered[first + end].Translucent == translucent &&
-                        ReferenceEquals(ordered[first + end].Quad.Sprite.Texture, texture) &&
-                        OnFront(ordered[first + end].Quad) == front) { end++; }
+                    while (end < count && all[order[first + end]].Translucent == translucent &&
+                        ReferenceEquals(all[order[first + end]].Quad.Sprite.Texture, texture) &&
+                        OnFront(all[order[first + end]].Quad) == front) { end++; }
                     graphics.BlendState = lightmap is not null || translucent ? BlendState.NonPremultiplied : BlendState.Opaque;
                     graphics.DepthStencilState = translucent ? DepthStencilState.DepthRead : DepthStencilState.Default;
                     if (effect is DualTextureEffect dual)
@@ -120,7 +164,10 @@ internal sealed class PropQuadBatch : IDisposable
                         cutout.Texture = texture;
                         cutout.ReferenceAlpha = translucent ? 0 : referenceAlpha;
                     }
-                    DrawRun(effect);
+                    runGraphics = graphics;
+                    runStart = start;
+                    runEnd = end;
+                    drawRun(effect);
                     if (itemPass is not null && !translucent)
                     {
                         Vector3 min = staging[start * 4].Position, max = min;
@@ -134,16 +181,7 @@ internal sealed class PropQuadBatch : IDisposable
                         {
                             if (!ItemLights.Reaches(lighting.ItemPassLights(index), bounds)) { continue; }
                             lighting.UseItemPass(itemPass, index);
-                            ShipLighting.DrawItemPass(graphics, itemPass, texture, Vector3.One, DrawRun, quad: true);
-                        }
-                    }
-
-                    void DrawRun(Effect shader)
-                    {
-                        foreach (EffectPass pass in shader.CurrentTechnique.Passes)
-                        {
-                            pass.Apply();
-                            graphics.DrawIndexedPrimitives(PrimitiveType.TriangleList, 0, start * 6, (end - start) * 2);
+                            ShipLighting.DrawItemPass(graphics, itemPass, texture, Vector3.One, drawRun, quad: true);
                         }
                     }
                     start = end;

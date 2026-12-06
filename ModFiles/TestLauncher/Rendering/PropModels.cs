@@ -47,8 +47,10 @@ internal sealed partial class PropModels : IDisposable
     }
 
     private readonly GraphicsDevice graphics;
-    private readonly List<GlbModel> models = [];
+    private readonly GlbModel.TextureCache textures = new();
     private readonly Dictionary<string, Piece> pieces = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Pieces that came from another mod's <c>Barotrauma3D/Models/Props</c>: they may be matched to items by name.</summary>
+    private readonly HashSet<string> extensionPieces = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<Texture2D, List<VertexPositionColorTexture>> opaque = [];
     private readonly List<(Texture2D Texture, VertexPositionColorTexture[] Triangles, float Distance)> glass = [];
     /// <summary>Lightmapped triangles by texture; Soft = faces not looking into the room (they read the blurred map).</summary>
@@ -77,14 +79,39 @@ internal sealed partial class PropModels : IDisposable
         Root = root;
         white = new Texture2D(graphics, 1, 1);
         white.SetData(new[] { Color.White });
+        // Use the individual pieces where available, then loose GLBs and extension mods in load order.
+        // A piece loaded later replaces an earlier piece with the same name.
+        var paths = new List<(string Path, string Label, bool Extension)>();
         foreach (string file in Files)
         {
-            string path = Path.Combine(root, file);
+            string group = Path.GetFileNameWithoutExtension(file);
+            string folder = Path.Combine(root, group);
+            string[] pieces = Directory.Exists(folder)
+                ? Directory.GetFiles(folder, "*.glb")
+                : [];
+            if (pieces.Length == 0) { paths.Add((Path.Combine(root, file), file, false)); }
+            foreach (string piece in pieces.Order(StringComparer.OrdinalIgnoreCase))
+            {
+                paths.Add((piece, Path.Combine(group, Path.GetFileName(piece)), false));
+            }
+        }
+        if (Directory.Exists(root))
+        {
+            foreach (string file in Directory.EnumerateFiles(root, "*.glb").Order(StringComparer.OrdinalIgnoreCase))
+            {
+                if (!Files.Contains(Path.GetFileName(file), StringComparer.OrdinalIgnoreCase)) { paths.Add((file, Path.GetFileName(file), false)); }
+            }
+        }
+        foreach ((string file, ModelSources.Source source) in ModelSources.ExtensionFiles("Props"))
+        {
+            paths.Add((file, $"{source.Name}: {Path.GetFileName(file)}", true));
+        }
+        foreach ((string path, string file, bool extension) in paths)
+        {
             if (!File.Exists(path)) { continue; }
             try
             {
-                GlbModel model = GlbModel.Load(graphics, path);
-                models.Add(model);
+                GlbModel model = GlbModel.Load(graphics, path, textures);
                 foreach (GlbModel.Mesh mesh in model.Meshes)
                 {
                     Vector3 min = new(float.MaxValue), max = new(float.MinValue);
@@ -96,7 +123,13 @@ internal sealed partial class PropModels : IDisposable
                             max = Vector3.Max(max, p);
                         }
                     }
-                    if (min.X <= max.X) { pieces[mesh.Name] = new Piece { Mesh = mesh, Min = min, Max = max }; }
+                    if (min.X <= max.X)
+                    {
+                        if (extension && pieces.ContainsKey(mesh.Name)) { TestLog.Write($"Prop piece {mesh.Name} replaced by {file}."); }
+                        pieces[mesh.Name] = new Piece { Mesh = mesh, Min = min, Max = max };
+                        if (extension) { extensionPieces.Add(mesh.Name); }
+                        else { extensionPieces.Remove(mesh.Name); }
+                    }
                 }
             }
             catch (Exception error)
@@ -121,7 +154,7 @@ internal sealed partial class PropModels : IDisposable
             props.Dispose();
             return null;
         }
-        TestLog.Write($"Prop models from {root}: {props.pieces.Count} pieces.");
+        TestLog.Write($"Prop models from {root}: {props.pieces.Count} pieces ({props.extensionPieces.Count} from other mods).");
         return props;
     }
 
@@ -135,13 +168,19 @@ internal sealed partial class PropModels : IDisposable
             for (DirectoryInfo? dir = start is null ? null : new DirectoryInfo(start); dir is not null; dir = dir.Parent)
             {
                 string candidate = Path.Combine(dir.FullName, "ModFiles", "Models", "Props");
-                if (File.Exists(Path.Combine(candidate, Files[0]))) { return candidate; }
+                if (File.Exists(Path.Combine(candidate, Files[0])) ||
+                    Directory.Exists(Path.Combine(candidate, Path.GetFileNameWithoutExtension(Files[0])))) { return candidate; }
             }
         }
         return null;
     }
 
     internal Piece? Get(string name) => pieces.TryGetValue(name, out Piece? piece) ? piece : null;
+
+    /// <summary>The piece came from another mod (see <see cref="extensionPieces"/>).</summary>
+    internal bool FromExtension(string name) => extensionPieces.Contains(name);
+
+    internal int ExtensionPieceCount => extensionPieces.Count;
 
     /// <summary>The hull-damage shader for damaged pieces (set by the ship each frame); null darkens them instead.</summary>
     internal HullDamageEffect? DamageEffect { get; set; }
@@ -680,12 +719,10 @@ internal sealed partial class PropModels : IDisposable
     }
 
     internal string Describe() =>
-        $"3D props: {Instances} instances, {Triangles} triangles last frame ({DamagedInstances} damaged, {DamagedTriangles} triangles through the damage shader{(DamageEffect is null ? ", shader not set" : "")}); {pieces.Count} pieces from {Root}." + DescribeInstancing();
+        $"3D props: {Instances} instances, {Triangles} triangles last frame ({DamagedInstances} damaged, {DamagedTriangles} triangles through the damage shader{(DamageEffect is null ? ", shader not set" : "")}); {pieces.Count} pieces from {Root} ({extensionPieces.Count} from other mods)." + DescribeInstancing();
 
     public void Dispose()
     {
-        foreach (GlbModel model in models) { model.Dispose(); }
-        models.Clear();
         pieces.Clear();
         buffer?.Dispose();
         buffer = null;
@@ -697,6 +734,7 @@ internal sealed partial class PropModels : IDisposable
         mappedBounds.Clear();
         damaged.Clear();
         fronts.Clear();
+        textures.Dispose();
         white.Dispose();
     }
 }

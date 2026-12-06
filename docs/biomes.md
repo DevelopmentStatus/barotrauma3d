@@ -122,12 +122,12 @@ Like stock's 2D light map, the water and everything in it are dark unless someth
 
 | Setting | Default | What it changes |
 |---|---|---|
-| `UnlitWaterLight` | 0.25 | Brightness of the open water where no lamp shines: the biome's haze, fog colour and particle layers. Lamps light the murk to full brightness regardless. |
+| `UnlitWaterLight` | 0.55 | Brightness of the open water where no lamp shines: the biome's haze, fog colour and particle layers. Lamps light the murk to full brightness regardless. |
 | `UnlitSurfaceLight` | 0.30 | How much of the biome's light from above and below reaches rock and background cards where no lamp shines. The water's haze and particle layers are unaffected. 1.00 is each biome at full brightness. Lamps, glowing plants and lava cracks are unaffected. |
 | `WaterLampScatter` | 1.00 | How strongly lamps light the suspended murk and particle layers, and how visible a searchlight beam is. |
 | `WaterLayerBrightness` | 1.00 | The biome's water particle layers, such as the Wastes' light shafts. 0 hides them. |
 | `WaterFogDensity` | 1.00 | How quickly things fade into the water. |
-| `UnderwaterBrightness` | 40% | Dims the unlit water haze, rock ambient, background cards and the particle layers' unlit base, on top of the two settings above. Lamps, carried lights and their beams stay at full strength, as in 2D. |
+| `UnderwaterBrightness` | 50% | Dims the unlit water haze, rock ambient, background cards and the particle layers' unlit base, on top of the two settings above. Lamps, carried lights and their beams stay at full strength, as in 2D. |
 
 Inside a beam the scene returns to the biome's full brightness. The particle layers also draw an untextured haze lift, the biome's full haze minus the dark unlit haze, scaled by the lamps' light. Searchlights use vanilla's cone like every spot light (half brightness at 14 degrees from the aim, gone by 30). Their aim has Z exactly 0, which tells the rock shader to test the cone in the simulation plane, so rock in front of and behind the plane is lit all along the beam. Searchlights also join the ship's item light passes, so they light the hull and docked outposts.
 

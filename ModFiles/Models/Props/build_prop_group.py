@@ -45,7 +45,10 @@ CONFIG = {
               "custom": {"ethanolpowergenerator": ("build_prop_power_ethanolgenerator.py", "build_ethanolgenerator")}},
     "command": {"out": "Command.glb", "hollow": set(), "recessed": set(),
                 "names": {"navterminal": "NavTerminal", "shuttlenavterminal": "ShuttleNavTerminal",
-                          "camera": "SecurityCamera"}},
+                          "camera": "SecurityCamera"},
+                # The periscope and its base are modelled from parts (build_prop_command_periscope.py), not rows.
+                "custom": {"periscope": ("build_prop_command_periscope.py", "build_periscope"),
+                           "blankperiscope": ("build_prop_command_periscope.py", "build_periscope")}},
     # The oxygen generator is modelled from parts (build_prop_machines_oxygenerator.py), not rows.
     "machines": {"out": "Machines.glb", "hollow": set(), "recessed": set(), "names": {},
                  "custom": {"oxygenerator": ("build_prop_machines_oxygenerator.py", "build_oxygenerator")}},

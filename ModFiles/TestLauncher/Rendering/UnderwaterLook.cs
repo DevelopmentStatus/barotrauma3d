@@ -11,6 +11,14 @@ internal static class UnderwaterLook
     /// </summary>
     internal static Color Haze => new(BiomeLook.Current.Haze.ToVector3() * RenderSettings.UnlitWaterLight * RenderSettings.UnderwaterBrightness);
 
+    /// <summary>
+    /// Set while the eye is under water inside a flooded hull: that water's fog colour. Everything outside the hull
+    /// (rock, creatures, other subs) fades to this colour instead of the open-water haze, so it matches the clear
+    /// colour and the lit room water around the opening. It keeps the open-water fog range, though: the room's own
+    /// short range would hide everything a few metres past the hatch or window.
+    /// </summary>
+    internal static Vector3? Veil { get; set; }
+
     /// <summary>Exponential-squared fog density (1/m) for the rock shader: about 10% at 10 m, 38% at 20 m, 95% at 50 m.</summary>
     internal const float FogDensity = 0.034f;
     internal const float PeriscopeFogDensity = 0.019f;

@@ -55,7 +55,12 @@ public sealed class WorkshopPlugin : IBarotraumaPlugin
             TestLog.Write($"Server relay handshake failed; relay support off for this session. {error}");
             RelayClient.Reset();
         }
-        if (Renderer is not null || triedInstall || GameScreen.GetValue(null) is null) { return; }
+        if (Renderer is not null)
+        {
+            WorkshopExtensions.RefreshEnabledPackages();
+            return;
+        }
+        if (triedInstall || GameScreen.GetValue(null) is null) { return; }
         triedInstall = true;
 
         try
@@ -63,6 +68,9 @@ public sealed class WorkshopPlugin : IBarotraumaPlugin
             var source = package ?? ContentPackageManager.EnabledPackages.Regular.First(p => p.Name == PackageName);
             PackagedModels.Root = Path.GetFullPath(Path.Combine(source.Dir, "ModFiles", "Models"));
             TestLog.Write($"Using Workshop models from {PackagedModels.Root}.");
+            // Other mods' Barotrauma3D folders and b3d_* attributes (docs/extending.md); failures only cost their models.
+            try { WorkshopExtensions.Install(source); }
+            catch (Exception error) { TestLog.Write($"Extension mod support unavailable. {error}"); }
             var networkMember = AccessTools.Property(GameMainType, "NetworkMember");
             var connectCommand = AccessTools.Field(GameMainType, "ConnectCommand");
             var isSome = AccessTools.DeclaredMethod(connectCommand.FieldType, "IsSome", Type.EmptyTypes);
@@ -93,6 +101,7 @@ public sealed class WorkshopPlugin : IBarotraumaPlugin
         package = null;
         Rendering.SpriteRecorder.Reset();
         ShipLighting.ResetPatches();
+        WorkshopExtensions.Reset();
         PackagedModels.Root = null;
         triedInstall = false;
     }

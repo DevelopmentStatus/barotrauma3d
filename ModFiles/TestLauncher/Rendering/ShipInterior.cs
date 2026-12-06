@@ -11,7 +11,13 @@ internal sealed class ShipInterior : IDisposable
     /// depth; <c>:3d roomdepth</c> changes it and rebuilds the ship. Wall-mounted props sit on the back wall.
     /// </summary>
     internal static float HalfDepth { get; set; } = 2.2f;
-    internal const float LadderDepth = -0.94f;
+    /// <summary>
+    /// Depth of the ladder rails' centre line: inside the hatch opening, flush against its back edge, so a ladder
+    /// climbs up through the hole instead of through the solid floor and ceiling beside it. The hatch's hole is
+    /// ±0.44 m (Hatch_Watertight, build_prop_hatch.py INNER); 0.44 less the rail radius (0.028) and a 1.2 cm gap.
+    /// The climbing view already moves to the hole's centre (depth 0), so the rungs are in arm's reach in front of it.
+    /// </summary>
+    internal const float LadderDepth = -0.40f;
     internal const float LadderYaw = -MathHelper.PiOver2;
     private const float PortalHalfDepth = 1.02f;
     private const float EdgeTolerance = 0.035f;
@@ -68,20 +74,28 @@ internal sealed class ShipInterior : IDisposable
     private Texture2D? endWindowTexture;
     private PropQuadBatch? endWindowBatch;
     private readonly HashSet<ShipEndWindow> endWindows = [];
+    private readonly List<Vector2[]> curvedPanes = [];
     private readonly float windowHalfDepth = HalfDepth * 0.68f;
 
     internal ShipInterior(GraphicsDevice graphics, ShipLayout layout, int screenWidth, int screenHeight)
     {
         this.layout = layout;
+        long timer = System.Diagnostics.Stopwatch.GetTimestamp();
         Grid = new LightGrid(layout, screenWidth, screenHeight);
+        double gridMs = System.Diagnostics.Stopwatch.GetElapsedTime(timer).TotalMilliseconds;
+        timer = System.Diagnostics.Stopwatch.GetTimestamp();
         // 3D door/hatch frames fill the wall or deck cut, so the cut narrows to the frame's width.
         props = PropModels.TryCreate(graphics);
+        TestLog.Write(FormattableString.Invariant(
+            $"Build timing: light grid {gridMs:F0} ms, prop models {System.Diagnostics.Stopwatch.GetElapsedTime(timer).TotalMilliseconds:F0} ms."));
         if (props?.Get("Door_Frame") is { } doorFrame) { doorHalfDepth = doorFrame.Max.X; }
         if (props?.Get("Hatch_Frame") is { } hatchFrame) { hatchHalfDepth = hatchFrame.Max.Z; }
         var geometry = new Dictionary<Material, SurfaceMesh>();
         var grime = new Dictionary<(ShipCell Cell, Texture2D Texture), SurfaceMesh>();
         var boundaries = new Dictionary<Plane, List<Span>>();
 
+        // Where rooms poke out past rounded glass, their back and front walls and trim are cut away (see Flat).
+        RoomRect[] cutAway = layout.CurvedGlass.SelectMany(glass => glass.Outside).ToArray();
         foreach (ShipCell cell in layout.Cells)
         {
             RoomRect r = cell.Bounds;
@@ -97,21 +111,17 @@ internal sealed class ShipInterior : IDisposable
             foreach (WallSurface section in layout.Walls.Surfaces(cell, front: false))
             {
                 RoomRect wall = section.Bounds;
-                Surface(section.Sprite, new Vector3(0.86f, 0.82f, 0.75f), new(wall.Left, wall.Bottom, -HalfDepth),
-                    new(wall.Width, 0, 0), new(0, wall.Height, 0), 1.9f, 2.5f, lit, solid: !hasOpening);
-                Surface(section.Sprite, new Vector3(0.86f, 0.82f, 0.75f) * ShellShade,
-                    new(wall.Left, wall.Bottom, -HalfDepth - ShellThickness),
-                    new(wall.Width, 0, 0), new(0, wall.Height, 0), 1.9f, 2.5f, lit, solid: false);
+                Flat(section.Sprite, new Vector3(0.86f, 0.82f, 0.75f), wall, -HalfDepth, 1.9f, 2.5f, lit, solid: !hasOpening);
+                Flat(section.Sprite, new Vector3(0.86f, 0.82f, 0.75f) * ShellShade, wall, -HalfDepth - ShellThickness,
+                    1.9f, 2.5f, lit, solid: false);
             }
             // The wall facing the props reads a blurred lightmap; see ShipLighting.SoftTexture.
             foreach (WallSurface section in layout.Walls.Surfaces(cell, front: true))
             {
                 RoomRect wall = section.Bounds;
-                Surface(section.Sprite, new Vector3(0.80f, 0.77f, 0.71f), new(wall.Left, wall.Bottom, HalfDepth),
-                    new(wall.Width, 0, 0), new(0, wall.Height, 0), 1.9f, 2.5f, lit, mirror: true, soft: true);
-                Surface(section.Sprite, new Vector3(0.86f, 0.82f, 0.75f) * ShellShade,
-                    new(wall.Left, wall.Bottom, HalfDepth + ShellThickness),
-                    new(wall.Width, 0, 0), new(0, wall.Height, 0), 1.9f, 2.5f, lit, mirror: true, solid: false);
+                Flat(section.Sprite, new Vector3(0.80f, 0.77f, 0.71f), wall, HalfDepth, 1.9f, 2.5f, lit, mirror: true, soft: true);
+                Flat(section.Sprite, new Vector3(0.86f, 0.82f, 0.75f) * ShellShade, wall, HalfDepth + ShellThickness,
+                    1.9f, 2.5f, lit, mirror: true, solid: false);
                 // The back wall carries the designer's own decals; the front wall gets the scattered stains.
                 Scatter(cell, new Vector3(0, 0, HalfDepth - FrontGrimeLift), Vector3.UnitX, Vector3.UnitY,
                     wall.Left, wall.Right, wall.Bottom, wall.Top,
@@ -122,10 +132,11 @@ internal sealed class ShipInterior : IDisposable
             foreach (int sign in new[] { -1, 1 })
             {
                 float z = sign * (HalfDepth - 0.005f);
-                Surface(layout.Trim, new Vector3(0.88f, 0.82f, 0.70f), new(r.Left, r.Bottom, z),
-                    length, new(0, trimHeight, 0), 1.65f, trimHeight, lit, mirror: sign > 0, soft: sign > 0);
-                Surface(layout.Trim, new Vector3(0.74f, 0.75f, 0.76f), new(r.Left, r.Top - trimHeight, z),
-                    length, new(0, trimHeight, 0), 1.65f, trimHeight, lit, mirror: sign > 0, soft: sign > 0);
+                // A trim edges its floor or ceiling: where that edge is open behind rounded glass, the trim goes too.
+                Flat(layout.Trim, new Vector3(0.88f, 0.82f, 0.70f), new RoomRect(r.Left, r.Bottom + trimHeight, r.Width, trimHeight), z,
+                    1.65f, trimHeight, lit, mirror: sign > 0, soft: sign > 0, holes: OpenAlong(cell, r.Bottom, r.Bottom + trimHeight).Concat(CoveredAlong(cell, r.Bottom, r.Bottom + trimHeight)));
+                Flat(layout.Trim, new Vector3(0.74f, 0.75f, 0.76f), new RoomRect(r.Left, r.Top, r.Width, trimHeight), z,
+                    1.65f, trimHeight, lit, mirror: sign > 0, soft: sign > 0, holes: OpenAlong(cell, r.Top, r.Top).Concat(CoveredAlong(cell, r.Top - trimHeight, r.Top)));
             }
 
             AddBoundary(new Plane(true, Tick(r.Left)), new Span(cell, r.Bottom, r.Top));
@@ -136,9 +147,10 @@ internal sealed class ShipInterior : IDisposable
 
         foreach ((Plane plane, List<Span> spans) in boundaries)
         {
-            ShipEndWindow[] windows = plane.Vertical
-                ? layout.EndWindows.Where(window => Tick(window.X) == plane.Coordinate).ToArray()
-                : [];
+            ShipEndWindow[] windows = layout.EndWindows
+                .Where(window => window.Vertical == plane.Vertical && Tick(window.Position) == plane.Coordinate).ToArray();
+            OpenEdge[] opened = layout.OpenEdges
+                .Where(open => open.Vertical == plane.Vertical && Tick(open.Position) == plane.Coordinate).ToArray();
             var cuts = layout.Portals
                 .Where(portal => portal.WallGap == plane.Vertical && TouchesPlane(portal.Bounds, plane))
                 .SelectMany(portal => spans.Where(span => portal.Cells.Contains(span.Cell))
@@ -156,7 +168,8 @@ internal sealed class ShipInterior : IDisposable
                 .ToArray();
             var edges = spans.SelectMany(span => new[] { Tick(span.From), Tick(span.To) })
                 .Concat(cuts.SelectMany(cut => new[] { Tick(cut.From), Tick(cut.To) }))
-                .Concat(windows.SelectMany(window => new[] { Tick(window.Bottom), Tick(window.Top) }))
+                .Concat(windows.SelectMany(window => new[] { Tick(window.From), Tick(window.To) }))
+                .Concat(opened.SelectMany(open => new[] { Tick(open.From), Tick(open.To) }))
                 .Concat(deckSupports.SelectMany(deck => new[] { Tick(deck.Left), Tick(deck.Right) }))
                 .Concat(landings.SelectMany(deck => new[] { Tick(deck.Bounds.Left), Tick(deck.Bounds.Right) }))
                 .Distinct().Order().ToArray();
@@ -173,6 +186,27 @@ internal sealed class ShipInterior : IDisposable
                     middle > candidate.From && middle < candidate.To)
                     ?? Array.Find(cuts, candidate => middle > candidate.From && middle < candidate.To);
                 Vector3 tint = plane.Vertical ? new(0.84f, 0.79f, 0.72f) : new(0.73f, 0.74f, 0.73f);
+                // A strip of shared wall between a doorway and an edge left open for rounded glass (the lintel over a
+                // door between two of the stepped rooms behind the glass) would hang in front of the glass: drop it.
+                bool lintelToGlass = cut is null && owners.Length == 2 && layout.OpenEdges.Length > 0 &&
+                    ((cuts.Any(c => MathF.Abs(c.To - from) <= EdgeTolerance) && OnOpenEdge(plane, to)) ||
+                     (cuts.Any(c => MathF.Abs(c.From - to) <= EdgeTolerance) && OnOpenEdge(plane, from)));
+                // Under rounded glass, the stepped rooms' surfaces lose their texture but keep their collision, so the
+                // glass reads as one open window. Both faces of a shared wall go, and the plates beside an opening.
+                Vector2 at = plane.Vertical ? new(plane.Position, middle) : new(middle, plane.Position);
+                if (owners.Any(o => layout.CurvedGlass.Any(glass => glass.Covers(o.Cell, at))))
+                {
+                    if (cut is null) { solidSurfaces.Add(InvisiblePlate(plane, from, to)); }
+                    else if (cut.Portal.OpenFraction is not null)
+                    {
+                        float side = CutHalfDepth(plane.Vertical);
+                        solidSurfaces.Add(InvisiblePlate(plane, from, to, -HalfDepth, -side));
+                        solidSurfaces.Add(InvisiblePlate(plane, from, to, side, HalfDepth));
+                    }
+                    if (cut is not null) { RecordOpening(plane, cut.Portal, from, to); }
+                    else { seams.Add(new HullSeam(plane.Vertical, plane.Position, from, to, owners.Select(o => o.Cell).ToArray())); }
+                    continue;
+                }
                 // A wall or deck shared by two hulls gets one face per side, a centimetre into each
                 // hull, so each face reads its own room's light. A single face stays on the plane.
                 foreach (Span owner in owners)
@@ -183,6 +217,12 @@ internal sealed class ShipInterior : IDisposable
                     var lit = new LightAnchor(Grid, owner.Cell.Bounds);
                     if (cut is null)
                     {
+                        // Stripped of its plate but not its collision: an invisible surface still stops the camera.
+                        if (lintelToGlass)
+                        {
+                            if (owner.Equals(owners[0])) { solidSurfaces.Add(InvisiblePlate(plane, from, to)); }
+                            continue;
+                        }
                         if (landings.Any(deck => ReferenceEquals(deck.Cell.Owner, owner.Cell.Owner) &&
                             middle > deck.Bounds.Left && middle < deck.Bounds.Right))
                         {
@@ -196,9 +236,16 @@ internal sealed class ShipInterior : IDisposable
                         {
                             continue;
                         }
+                        // Facing the gap behind rounded glass: no plate; the glass ribbon closes the hull instead.
+                        if (owners.Length == 1 && opened.Any(open => ReferenceEquals(open.Cell, owner.Cell) &&
+                            middle > open.From && middle < open.To))
+                        {
+                            solidSurfaces.Add(InvisiblePlate(plane, from, to));
+                            continue;
+                        }
                         RoomSprite sprite = plane.Vertical || owner.Cell.DirtyDecks ? owner.Cell.Wall : layout.Trim;
                         ShipEndWindow window = Array.Find(windows, pane => ReferenceEquals(pane.Cell, owner.Cell) &&
-                            middle > pane.Bottom && middle < pane.Top);
+                            middle > pane.From && middle < pane.To);
                         if (owners.Length == 1 && window.Cell is not null)
                         {
                             endWindows.Add(window);
@@ -210,8 +257,9 @@ internal sealed class ShipInterior : IDisposable
                             ShellSurface(sprite, tint, plane, owner, from, to, -HalfDepth - ShellThickness, -windowHalfDepth, lit);
                             ShellSurface(sprite, tint, plane, owner, from, to, windowHalfDepth, HalfDepth + ShellThickness, lit);
                             // Glazing still stops camera collision and interaction rays.
-                            solidSurfaces.Add(new RaySurface(new(plane.Position, from, -windowHalfDepth),
-                                new(0, 0, 2 * windowHalfDepth), new(0, to - from, 0)));
+                            solidSurfaces.Add(plane.Vertical
+                                ? new RaySurface(new(plane.Position, from, -windowHalfDepth), new(0, 0, 2 * windowHalfDepth), new(0, to - from, 0))
+                                : new RaySurface(new(from, plane.Position, -windowHalfDepth), new(to - from, 0, 0), new(0, 0, 2 * windowHalfDepth)));
                             continue;
                         }
                         faces++;
@@ -306,9 +354,42 @@ internal sealed class ShipInterior : IDisposable
             }
         }
 
+        // Rounded glass: the gap between the rooms and the glass gets back and front walls like a room, and the glass
+        // itself is a ribbon through the hull's depth: plated at both ends, glazed across the middle like an end window.
+        foreach (CurvedGlass piece in layout.CurvedGlass)
+        {
+            var lit = new LightAnchor(Grid, piece.Near.Bounds);
+            Vector3 backTint = new(0.86f, 0.82f, 0.75f), frontTint = new(0.80f, 0.77f, 0.71f);
+            foreach (RoomRect cap in piece.Gap)
+            {
+                Vector3 across = new(cap.Width, 0, 0), up = new(0, cap.Height, 0);
+                Surface(piece.Near.Wall, backTint, new(cap.Left, cap.Bottom, -HalfDepth), across, up, 1.9f, 2.5f, lit);
+                Surface(piece.Near.Wall, backTint * ShellShade, new(cap.Left, cap.Bottom, -HalfDepth - ShellThickness),
+                    across, up, 1.9f, 2.5f, lit, solid: false);
+                Surface(piece.Near.Wall, frontTint, new(cap.Left, cap.Bottom, HalfDepth), across, up, 1.9f, 2.5f, lit,
+                    mirror: true, soft: true);
+                Surface(piece.Near.Wall, backTint * ShellShade, new(cap.Left, cap.Bottom, HalfDepth + ShellThickness),
+                    across, up, 1.9f, 2.5f, lit, mirror: true, solid: false);
+            }
+            Vector2[] line = piece.Line;
+            Vector3 tint = new(0.84f, 0.79f, 0.72f);
+            float reach = HalfDepth + ShellThickness;
+            for (int i = 1; i < line.Length; i++)
+            {
+                Vector2 a = line[i - 1], b = line[i];
+                if (Vector2.DistanceSquared(a, b) < 1e-6f) { continue; }
+                Vector3 run = new(b - a, 0);
+                Surface(piece.Near.Wall, tint, new(a, -reach), new(0, 0, reach - windowHalfDepth), run, 1.45f, 2.5f, lit, face: HullFace.Wall);
+                Surface(piece.Near.Wall, tint, new(a, windowHalfDepth), new(0, 0, reach - windowHalfDepth), run, 1.45f, 2.5f, lit, face: HullFace.Wall);
+                // Glazing still stops camera collision and interaction rays.
+                solidSurfaces.Add(new RaySurface(new(a, -windowHalfDepth), new(0, 0, 2 * windowHalfDepth), run));
+            }
+            curvedPanes.Add(line);
+        }
+
         try
         {
-            if (endWindows.Count > 0)
+            if (endWindows.Count > 0 || curvedPanes.Count > 0)
             {
                 using Stream png = typeof(ShipInterior).Assembly.GetManifestResourceStream("r29-captain-window.png")!;
                 endWindowTexture = Texture2D.FromStream(graphics, png);
@@ -317,11 +398,17 @@ internal sealed class ShipInterior : IDisposable
                 foreach (ShipEndWindow window in endWindows)
                 {
                     var scale = new Vector2(2 * windowHalfDepth / sprite.Source.Width,
-                        (window.Top - window.Bottom) / sprite.Source.Height);
-                    endWindowBatch.Add(new SpriteQuad(sprite, new(0, sprite.Source.Height), scale,
-                        new(window.X, window.Bottom, -windowHalfDepth), Vector3.UnitZ,
-                        0f, SpriteEffects.None, Color.White), translucent: true);
+                        (window.To - window.From) / sprite.Source.Height);
+                    // A floor or ceiling pane lies flat: the texture's height runs along x.
+                    Vector3 pivot = window.Vertical
+                        ? new(window.Position, window.From, -windowHalfDepth)
+                        : new(window.From, window.Position, -windowHalfDepth);
+                    endWindowBatch.Add(new SpriteQuad(sprite, new(0, sprite.Source.Height), scale, pivot, Vector3.UnitZ,
+                        0f, SpriteEffects.None, Color.White, window.Vertical ? null : Vector3.UnitX), translucent: true);
                 }
+                // A ribbon is one pane along the whole curve, 9-sliced: the texture's width spans the glazed depth, its
+                // frame keeps its true size at both ends of the curve, and only the glass between them stretches.
+                foreach (Vector2[] line in curvedPanes) { AddNineSlicedPane(line); }
             }
             foreach ((Material material, SurfaceMesh mesh) in geometry)
             {
@@ -519,41 +606,126 @@ internal sealed class ShipInterior : IDisposable
         // The outer skin of a hull-outline wall or deck, ShellThickness outside its room, reaching past the back and
         // front walls so the hull's corners close. It doesn't stop the camera: the room face behind it does.
         void ShellSurface(RoomSprite sprite, Vector3 tint, Plane plane, Span owner, float from, float to,
-            float zFrom, float zTo, LightAnchor lit)
+            float zFrom, float zTo, LightAnchor lit, [System.Runtime.CompilerServices.CallerLineNumber] int line = 0)
         {
             RoomRect room = owner.Cell.Bounds;
             float side = MathF.Sign(plane.Vertical ? room.MidX - plane.Position : (room.Top + room.Bottom) / 2 - plane.Position);
             if (side == 0f) { return; }
-            PlaneSurface(sprite, tint * ShellShade, plane, -side * ShellThickness, from, to, zFrom, zTo, lit, solid: false);
+            PlaneSurface(sprite, tint * ShellShade, plane, -side * ShellThickness, from, to, zFrom, zTo, lit, solid: false, line: line);
+        }
+
+        // A back or front wall (or its trim) at depth z, minus the parts past rounded glass. The pieces keep the whole
+        // area's tiling so the texture lines up across the cuts.
+        void Flat(RoomSprite sprite, Vector3 tint, RoomRect area, float z, float tileWidth, float tileHeight, LightAnchor lit,
+            bool mirror = false, bool soft = false, bool solid = true, IEnumerable<RoomRect>? holes = null)
+        {
+            var pieces = new List<RoomRect> { area };
+            // Stripped trim keeps its collision: an invisible surface still stops the camera and interaction rays.
+            foreach (RoomRect hole in holes ?? [])
+            {
+                if (solid && ShipWallMap.Intersect(area, hole) is { } kept)
+                {
+                    solidSurfaces.Add(new RaySurface(new(kept.Left, kept.Bottom, z), new(kept.Width, 0, 0), new(0, kept.Height, 0)));
+                }
+            }
+            foreach (RoomRect hole in holes is null ? cutAway : cutAway.Concat(holes))
+            {
+                if (ShipWallMap.Intersect(area, hole) is null) { continue; }
+                pieces = pieces.SelectMany(piece => Subtract(piece, hole)).ToList();
+            }
+            foreach (RoomRect piece in pieces)
+            {
+                if (piece.Width < 1e-3f || piece.Height < 1e-3f) { continue; }
+                var offset = new Vector2((piece.Left - area.Left) / tileWidth, (piece.Bottom - area.Bottom) / tileHeight);
+                Surface(sprite, tint, new(piece.Left, piece.Bottom, z), new(piece.Width, 0, 0), new(0, piece.Height, 0),
+                    tileWidth, tileHeight, lit, mirror: mirror, soft: soft, solid: solid, tileOffset: offset);
+            }
+
+            static IEnumerable<RoomRect> Subtract(RoomRect a, RoomRect b)
+            {
+                float bottom = MathF.Max(a.Bottom, b.Bottom), top = MathF.Min(a.Top, b.Top);
+                float left = MathF.Max(a.Left, b.Left), right = MathF.Min(a.Right, b.Right);
+                if (top <= bottom || right <= left) { yield return a; yield break; }
+                if (a.Top > top) { yield return new RoomRect(a.Left, a.Top, a.Width, a.Top - top); }
+                if (bottom > a.Bottom) { yield return new RoomRect(a.Left, bottom, a.Width, bottom - a.Bottom); }
+                if (left > a.Left) { yield return new RoomRect(a.Left, top, left - a.Left, top - bottom); }
+                if (a.Right > right) { yield return new RoomRect(right, top, a.Right - right, top - bottom); }
+            }
+        }
+
+        // A hull plate's collision without its mesh: the full depth of the plane between from and to.
+        RaySurface InvisiblePlate(Plane plane, float from, float to, float? zFrom = null, float? zTo = null)
+        {
+            float back = zFrom ?? -HalfDepth, front = zTo ?? HalfDepth;
+            return plane.Vertical
+                ? new RaySurface(new(plane.Position, from, back), new(0, 0, front - back), new(0, to - from, 0))
+                : new RaySurface(new(from, plane.Position, back), new(to - from, 0, 0), new(0, 0, front - back));
+        }
+
+        // The stretches of a room's trim strip (from `bottom` to `top`) that lie under rounded glass, as holes.
+        IEnumerable<RoomRect> CoveredAlong(ShipCell cell, float bottom, float top)
+        {
+            const float sample = 0.05f;
+            RoomRect r = cell.Bounds;
+            float y = (bottom + top) / 2f, runFrom = float.NaN;
+            for (float x = r.Left; x <= r.Right + sample; x += sample)
+            {
+                bool covered = x <= r.Right && layout.CurvedGlass.Any(glass => glass.Covers(cell, new Vector2(x, y)));
+                if (covered && float.IsNaN(runFrom)) { runFrom = x - sample / 2f; }
+                if (!covered && !float.IsNaN(runFrom))
+                {
+                    yield return new RoomRect(runFrom, top + 0.01f, x - sample / 2f - runFrom, top - bottom + 0.02f);
+                    runFrom = float.NaN;
+                }
+            }
+        }
+
+        // The stretches of a room's floor or ceiling (at height `edge`) left open behind rounded glass, as holes over
+        // its trim strip, whose top is at `top`.
+        IEnumerable<RoomRect> OpenAlong(ShipCell cell, float edge, float top) => layout.OpenEdges
+            .Where(open => !open.Vertical && ReferenceEquals(open.Cell, cell) && MathF.Abs(open.Position - edge) <= EdgeTolerance)
+            .Select(open => new RoomRect(open.From, top + 0.01f, open.To - open.From, MathF.Min(0.23f, cell.Bounds.Height / 5) + 0.02f));
+
+        // Whether the point at `along` on the plane lies on a hull edge left open behind rounded glass.
+        bool OnOpenEdge(Plane plane, float along)
+        {
+            Vector2 p = plane.Vertical ? new(plane.Position, along) : new(along, plane.Position);
+            return layout.OpenEdges.Any(open =>
+            {
+                Vector2 q = open.Vertical ? new(open.Position, Math.Clamp(p.Y, open.From, open.To))
+                    : new(Math.Clamp(p.X, open.From, open.To), open.Position);
+                return Vector2.DistanceSquared(p, q) <= EdgeTolerance * EdgeTolerance;
+            });
         }
 
         void PlaneSurface(RoomSprite sprite, Vector3 tint, Plane plane, float offset, float from, float to,
-            float zFrom, float zTo, LightAnchor lit, bool solid = true)
+            float zFrom, float zTo, LightAnchor lit, bool solid = true, [System.Runtime.CompilerServices.CallerLineNumber] int line = 0)
         {
             if (plane.Vertical)
             {
                 Surface(sprite, tint, new(plane.Position + offset, from, zFrom),
                     new(0, 0, zTo - zFrom), new(0, to - from, 0), MathF.Min(zTo - zFrom, 1.45f), MathF.Min(to - from, 2.5f), lit,
-                    face: HullFace.Wall, solid: solid);
+                    face: HullFace.Wall, solid: solid, line: line);
             }
             else
             {
                 Surface(sprite, tint, new(from, plane.Position + offset, zFrom),
-                    new(to - from, 0, 0), new(0, 0, zTo - zFrom), 1.65f, 0.73f, lit, face: HullFace.Deck, solid: solid);
+                    new(to - from, 0, 0), new(0, 0, zTo - zFrom), 1.65f, 0.73f, lit, face: HullFace.Deck, solid: solid, line: line);
             }
         }
 
         void Surface(RoomSprite sprite, Vector3 tint, Vector3 start, Vector3 across, Vector3 up,
             float tileWidth, float tileHeight, LightAnchor lit, bool mirror = false, bool soft = false, HullFace face = HullFace.Back,
-            bool solid = true)
+            bool solid = true, Vector2 tileOffset = default, [System.Runtime.CompilerServices.CallerLineNumber] int line = 0)
         {
+            builtSurfaces.Add(new BuiltSurface(sprite.Texture.Name ?? "?", start, across, up, line));
             var material = new Material(sprite.Texture, tint, soft, face);
             if (!geometry.TryGetValue(material, out SurfaceMesh? mesh))
             {
                 mesh = new SurfaceMesh();
                 geometry.Add(material, mesh);
             }
-            mesh.Add(sprite, start, across, up, tileWidth, tileHeight, mirror, lit);
+            mesh.Add(sprite, start, across, up, tileWidth, tileHeight, mirror, lit, tileOffset);
             if (solid) { solidSurfaces.Add(new RaySurface(start, across, up)); }
             // Every plate that runs through the ship's depth (walls, decks, ledges, shells, the outer skin) stops the
             // volumetric beams; the back and front walls don't (see BeamHullOcclusion).
@@ -588,13 +760,68 @@ internal sealed class ShipInterior : IDisposable
         return hash;
     }
 
+    /// <summary>Margin (metres) around each pane's box, so it overlaps the room it glazes for the portal test.</summary>
+    private const float WindowBoxPadding = 0.1f;
+    private BoundingBox[]? windowBoxes;
+
+    /// <summary>
+    /// Whether any glazing (end windows, rounded glass, see-through back walls) is on screen: inside
+    /// <paramref name="frustum"/> and, when portal traversal ran from the eye's room, in a room seen from the eye.
+    /// Conservative like the culling it reuses; a pane behind a shut door or the far side of the hull doesn't count.
+    /// </summary>
+    internal bool SeesWindow(BoundingFrustum frustum, PortalView? portals)
+    {
+        windowBoxes ??= WindowBoxes();
+        foreach (BoundingBox box in windowBoxes)
+        {
+            if (frustum.Contains(box) == ContainmentType.Disjoint) { continue; }
+            if (portals is null || portals.Visible(box)) { return true; }
+        }
+        return false;
+    }
+
+    private BoundingBox[] WindowBoxes()
+    {
+        var boxes = new List<BoundingBox>();
+        foreach (ShipEndWindow pane in endWindows)
+        {
+            boxes.Add(pane.Vertical
+                ? Padded(new(pane.Position, pane.From, -windowHalfDepth), new(pane.Position, pane.To, windowHalfDepth))
+                : Padded(new(pane.From, pane.Position, -windowHalfDepth), new(pane.To, pane.Position, windowHalfDepth)));
+        }
+        foreach (Vector2[] line in curvedPanes)
+        {
+            for (int i = 1; i < line.Length; i++)
+            {
+                boxes.Add(Padded(new Vector3(line[i - 1], -windowHalfDepth), new Vector3(line[i], windowHalfDepth)));
+            }
+        }
+        foreach (RoomRect pane in layout.Walls.ExteriorOpenings())
+        {
+            boxes.Add(Padded(new(pane.Left, pane.Bottom, -HalfDepth), new(pane.Right, pane.Top, -HalfDepth)));
+        }
+        return boxes.ToArray();
+
+        static BoundingBox Padded(Vector3 a, Vector3 b) =>
+            new(Vector3.Min(a, b) - new Vector3(WindowBoxPadding), Vector3.Max(a, b) + new Vector3(WindowBoxPadding));
+    }
+
     internal bool HasNearbyWindow(Vector3 eye, float range)
     {
         foreach (ShipEndWindow pane in endWindows)
         {
-            float y = Math.Clamp(eye.Y, pane.Bottom, pane.Top);
+            float along = Math.Clamp(pane.Vertical ? eye.Y : eye.X, pane.From, pane.To);
             float z = Math.Clamp(eye.Z, -windowHalfDepth, windowHalfDepth);
-            if (Vector3.DistanceSquared(eye, new Vector3(pane.X, y, z)) <= range * range) { return true; }
+            Vector3 nearest = pane.Vertical ? new(pane.Position, along, z) : new(along, pane.Position, z);
+            if (Vector3.DistanceSquared(eye, nearest) <= range * range) { return true; }
+        }
+        foreach (Vector2[] line in curvedPanes)
+        {
+            foreach (Vector2 point in line)
+            {
+                float z = Math.Clamp(eye.Z, -windowHalfDepth, windowHalfDepth);
+                if (Vector3.DistanceSquared(eye, new Vector3(point, z)) <= range * range) { return true; }
+            }
         }
         foreach (RoomRect pane in layout.Walls.ExteriorOpenings())
         {
@@ -603,6 +830,49 @@ internal sealed class ShipInterior : IDisposable
             if (Vector3.DistanceSquared(eye, new Vector3(x, y, -HalfDepth)) <= range * range) { return true; }
         }
         return false;
+    }
+
+    /// <summary>The window pane texture's frame, in texels; it is the same on all four sides.</summary>
+    private const int PaneFrame = 64;
+
+    /// <summary>
+    /// Lays the window pane along a curve through the glazed depth. The texture's width spans the depth; along the
+    /// curve the bottom and top frame rows keep the texture's own proportions and only the glass between them stretches.
+    /// </summary>
+    private void AddNineSlicedPane(Vector2[] line)
+    {
+        if (endWindowTexture is null || endWindowBatch is null || line.Length < 2) { return; }
+        var walked = new float[line.Length];
+        for (int i = 1; i < line.Length; i++) { walked[i] = walked[i - 1] + Vector2.Distance(line[i - 1], line[i]); }
+        float total = walked[^1];
+        if (total <= 1e-3f) { return; }
+        int texW = endWindowTexture.Width, texH = endWindowTexture.Height;
+        float frame = MathF.Min(PaneFrame * 2 * windowHalfDepth / texW, total / 2f);
+        float middle = MathF.Max(total - 2 * frame, 1e-4f);
+        // Texture row, counted up from the bottom, at distance s along the curve.
+        float Row(float s) => s <= frame ? s / frame * PaneFrame
+            : s >= total - frame ? texH - (total - s) / frame * PaneFrame
+            : PaneFrame + (s - frame) / middle * (texH - 2 * PaneFrame);
+        Vector2 At(float s)
+        {
+            int i = Math.Clamp(Array.FindIndex(walked, d => d >= s), 1, line.Length - 1);
+            float span = walked[i] - walked[i - 1];
+            return span <= 0f ? line[i] : Vector2.Lerp(line[i - 1], line[i], (s - walked[i - 1]) / span);
+        }
+        float[] cuts = walked.Concat([frame, total - frame]).Where(s => s >= 0f && s <= total).Distinct().Order().ToArray();
+        for (int k = 1; k < cuts.Length; k++)
+        {
+            float s0 = cuts[k - 1], s1 = cuts[k];
+            if (s1 - s0 < 1e-3f) { continue; }
+            Vector2 a = At(s0), b = At(s1);
+            // Texture rows run top to bottom while the quad runs a → b: walk the texture up from its bottom.
+            int bottom = texH - (int)MathF.Round(Row(s0)), top = texH - (int)MathF.Round(Row(s1));
+            if (bottom - top < 1) { top = Math.Max(0, bottom - 1); bottom = top + 1; }
+            var slice = new RoomSprite(endWindowTexture, new Rectangle(0, top, texW, bottom - top));
+            var scale = new Vector2(2 * windowHalfDepth / texW, Vector2.Distance(a, b) / slice.Source.Height);
+            endWindowBatch.Add(new SpriteQuad(slice, new(0, slice.Source.Height), scale, new(a, -windowHalfDepth),
+                Vector3.UnitZ, 0f, SpriteEffects.None, Color.White, new Vector3(Vector2.Normalize(b - a), 0)), translucent: true);
+        }
     }
 
     internal void DrawEndWindows(GraphicsDevice graphics, Matrix view, AlphaTestEffect cutout,
@@ -772,6 +1042,59 @@ internal sealed class ShipInterior : IDisposable
 
     internal bool IsLadder(object item) => layout.Traversal.Any(marker => marker.Ladder && ReferenceEquals(marker.Item, item));
 
+    internal Vector3? NearestVrRung(Vector3 hand)
+    {
+        Vector3? nearest = null;
+        float limit = 0.18f * 0.18f;
+        foreach (ShipTraversal marker in layout.Traversal)
+        {
+            if (!marker.Ladder) { continue; }
+            RoomRect bounds = marker.Bounds;
+            bool model = modelLadders.Contains(marker);
+            float start = bounds.Bottom + (model ? 0.125f : 0.1835f);
+            float spacing = model ? 0.25f : 0.26f;
+            int last = (int)MathF.Floor((bounds.Top - 0.05f - start) / spacing);
+            if (last < 0) { continue; }
+            float height = start + Math.Clamp(MathF.Round((hand.Y - start) / spacing), 0, last) * spacing;
+            Vector3 position = new(Math.Clamp(hand.X, bounds.MidX - 0.18f, bounds.MidX + 0.18f), height, LadderDepth + 0.025f);
+            float distance = Vector3.DistanceSquared(position, hand);
+            if (distance >= limit) { continue; }
+            limit = distance;
+            nearest = position;
+        }
+        return nearest;
+    }
+
+    /// <summary>A built hull quad, kept for the glass diagnostics: its texture, corner, edges and the line that built it.</summary>
+    private readonly record struct BuiltSurface(string Texture, Vector3 Start, Vector3 Across, Vector3 Up, int Line);
+    private readonly List<BuiltSurface> builtSurfaces = [];
+
+    /// <summary>
+    /// Test helper (<c>:3d glass surfaces</c>): the hull quads near each rounded glass piece that run most of the way
+    /// through the hull's depth, i.e. everything that can show as a strip across the glass.
+    /// </summary>
+    internal string DescribeGlassSurfaces()
+    {
+        if (layout.CurvedGlass.Length == 0) { return "No rounded glass on this ship."; }
+        var lines = new List<string>();
+        foreach (CurvedGlass glass in layout.CurvedGlass)
+        {
+            RoomRect b = glass.Bounds;
+            lines.Add(FormattableString.Invariant(
+                $"Glass x {b.Left:F2}..{b.Right:F2}, y {b.Top - b.Height:F2}..{b.Top:F2}; line {glass.Line[0].X:F2},{glass.Line[0].Y:F2} → {glass.Line[^1].X:F2},{glass.Line[^1].Y:F2}; behind: {string.Join(", ", glass.Behind.Select(c => c.Name))}"));
+            foreach (BuiltSurface s in builtSurfaces)
+            {
+                Vector3 min = Vector3.Min(Vector3.Min(s.Start, s.Start + s.Across), Vector3.Min(s.Start + s.Up, s.Start + s.Across + s.Up));
+                Vector3 max = Vector3.Max(Vector3.Max(s.Start, s.Start + s.Across), Vector3.Max(s.Start + s.Up, s.Start + s.Across + s.Up));
+                if (max.Z - min.Z < HalfDepth * 0.5f || max.X < b.Left - 0.1f || min.X > b.Right + 0.1f ||
+                    max.Y < b.Top - b.Height - 0.1f || min.Y > b.Top + 0.1f) { continue; }
+                lines.Add(FormattableString.Invariant(
+                    $"  line {s.Line}: x {min.X:F2}..{max.X:F2}, y {min.Y:F2}..{max.Y:F2}, z {min.Z:F2}..{max.Z:F2} [{s.Texture}]"));
+            }
+        }
+        return string.Join(Environment.NewLine, lines);
+    }
+
     internal string Describe(string name)
     {
         int walls = openings.Values.Count(opening => opening.Plane.Vertical);
@@ -843,10 +1166,19 @@ internal sealed class ShipInterior : IDisposable
         return FormattableString.Invariant($"{kind} {nearest.Portal.Id} at {nearest.Plane.Position:F2} m: {fraction:P0} open.");
     }
 
+    /// <summary>How far (metres) the interaction ray reaches.</summary>
+    private const float MaxPickDistance = 3.5f;
+    /// <summary>Margin (metres) added around each limb's sprite cutout for the character pick.</summary>
+    private const float CharacterPadding = 0.1f;
+    /// <summary>A character counts as aimed at when a limb centre passes within this distance (metres) of the ray.</summary>
+    private const float CharacterAimRadius = 0.3f;
+    /// <summary>A near miss may lie this far (metres) past the surface the ray stopped at, if nothing hides it.</summary>
+    private const float CharacterFloorSlack = 0.6f;
+
     internal (object? Item, CharacterSurface? Character, bool Wall, float Distance, bool DirectFocus) Pick(Vector3 origin, Vector3 direction,
         IReadOnlyList<ItemSurface>? items, IReadOnlyList<CharacterSurface>? characters)
     {
-        float distance = 3.5f;
+        float distance = MaxPickDistance;
         bool wall = false;
         bool directFocus = false;
         object? target = null;
@@ -899,16 +1231,64 @@ internal sealed class ShipInterior : IDisposable
         CharacterSurface? character = null;
         if (characters is not null)
         {
+            // The limbs are flat sprite cutouts through the middle of the body, so the 3D model reaches past them and
+            // thin limbs are easy to miss. Each cutout is padded, and when the ray hits none, the limb whose centre
+            // passes nearest the ray (within CharacterAimRadius) is taken if nothing solid stands between the eye and
+            // it. That also catches a body lying on the floor, whose cutout the ray would otherwise meet below the floor.
+            float closest = CharacterAimRadius;
+            // An item the ray hit keeps priority over a near miss behind it; only a wall or floor gets the slack.
+            float reach = target is null ? distance + CharacterFloorSlack : distance;
+            CharacterSurface? nearMiss = null;
+            Vector3 nearPoint = default;
             foreach (CharacterSurface candidate in characters)
             {
-                if (!candidate.Surface.Intersect(origin, direction, out float hit) || hit >= distance) { continue; }
-                distance = hit;
-                character = candidate;
+                RaySurface limb = candidate.Surface;
+                if (limb.Intersect(origin, direction, out float hit, CharacterPadding) && hit < distance)
+                {
+                    distance = hit;
+                    character = candidate;
+                    continue;
+                }
+                if (character is not null) { continue; }
+                Vector3 centre = limb.Start + (limb.Across + limb.Up) * 0.5f;
+                float along = Vector3.Dot(centre - origin, direction);
+                if (along < FirstPersonCamera.NearClip || along > reach || along > MaxPickDistance) { continue; }
+                float miss = Vector3.Distance(origin + direction * along, centre);
+                if (miss >= closest) { continue; }
+                closest = miss;
+                nearMiss = candidate;
+                nearPoint = centre;
+            }
+            if (character is null && nearMiss is { } near && Clear(nearPoint))
+            {
+                character = near;
+                distance = Vector3.Distance(origin, nearPoint);
             }
         }
         return character.HasValue
             ? (null, character, false, distance, false)
             : (target, null, wall && target is null, distance, directFocus);
+
+        // Nothing solid (hull or a closed door or hatch) lies between the eye and the point.
+        bool Clear(Vector3 point)
+        {
+            Vector3 toward = point - origin;
+            float length = toward.Length();
+            if (length < 0.001f) { return true; }
+            toward /= length;
+            float limit = length - 0.02f;
+            foreach (RaySurface solid in solidSurfaces)
+            {
+                if (solid.Intersect(origin, toward, out float hit) && hit < limit) { return false; }
+            }
+            foreach (Panel panel in panels)
+            {
+                float remaining = RemainingPanel(panel.Opening);
+                if (remaining > 0.008f && PanelSurface(panel.Opening, remaining).Intersect(origin, toward, out float hit) &&
+                    hit < limit) { return false; }
+            }
+            return true;
+        }
 
         void TryItem(ItemSurface candidate, float edgeTolerance = 0f, bool allowDirectFocus = false)
         {
@@ -1203,14 +1583,17 @@ internal sealed class ShipInterior : IDisposable
     private void DrawTraversals(GraphicsDevice graphics, AlphaTestEffect cutout, ShipLighting? lighting, HullDamageEffect? shader)
     {
         if (traversalBatches.Count == 0) { return; }
+        SamplerState sampler = graphics.SamplerStates[0];
         if (shader is null || lighting?.RoomTexture is not { } map)
         {
             foreach (Traversal marker in traversalBatches)
             {
+                graphics.SamplerStates[0] = ReferenceEquals(marker.Texture, grate) ? SamplerState.AnisotropicClamp : sampler;
                 cutout.Texture = marker.Texture;
                 cutout.DiffuseColor = lighting?.Shade(marker.LightPoint) ?? Vector3.One;
                 marker.Mesh.Draw(graphics, cutout);
             }
+            graphics.SamplerStates[0] = sampler;
             return;
         }
         float reference = cutout.ReferenceAlpha / 255f;
@@ -1225,11 +1608,13 @@ internal sealed class ShipInterior : IDisposable
                 shader.SetSurface(marker.Texture, Vector4.One, map, 2f, White(graphics), Vector4.Zero,
                     Vector3.UnitX, Vector3.UnitY, 0f, false, reference);
                 HullDamageEffect.PrepareSamplers(graphics);
+                if (ReferenceEquals(marker.Texture, grate)) { graphics.SamplerStates[0] = SamplerState.AnisotropicClamp; }
                 marker.Mesh.Draw(graphics, shader.Effect);
             }
         }
         shader.SetLights([]);
         Draw(shader.Surface);
+        graphics.SamplerStates[0] = SamplerState.LinearClamp;
         if (lighting.ItemPassCount == 0) { return; }
         BlendState blend = graphics.BlendState;
         DepthStencilState depth = graphics.DepthStencilState;

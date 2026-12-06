@@ -31,7 +31,7 @@ internal sealed class WorldMarkers
     private readonly object emptyBrokenItems;
     private readonly MethodInfo itemInteractable, guiColorConversion;
     private readonly MethodInfo drawIndicator, drawOrderIndicator, drawObjectiveIndicator;
-    private readonly PropertyInfo rangeStart, rangeEnd, orderTarget, controllerItem;
+    private readonly PropertyInfo rangeStart, rangeEnd, orderTarget, controllerItem, indicatorArrow;
     private readonly FieldInfo orderController, objectiveEntity;
     private bool indicatorsEnabled = true;
     private readonly MethodInfo drawSpeechBubbles, screenToWorld;
@@ -130,6 +130,7 @@ internal sealed class WorldMarkers
         Type rangeType = drawIndicator.GetParameters()[3].ParameterType.GetElementType()!;
         rangeStart = AccessTools.Property(rangeType, "Start");
         rangeEnd = AccessTools.Property(rangeType, "End");
+        indicatorArrow = AccessTools.Property(gui, "Arrow");
         drawOrderIndicator = AccessTools.DeclaredMethod(hud, "DrawOrderIndicator");
         drawObjectiveIndicator = AccessTools.DeclaredMethod(hud, "DrawObjectiveIndicator");
         orderTarget = AccessTools.Property(order, "TargetSpatialEntity");
@@ -420,7 +421,7 @@ internal sealed class WorldMarkers
         try
         {
             markers.DrawIndicator(batch, (Vector2)__args[1], __args[3], sprite, (Color)__args[5],
-                (float)__args[7], (float?)__args[8], currentFrame);
+                (bool)__args[6] && indicatorTarget is not null, (float)__args[7], (float?)__args[8], currentFrame);
             return false;
         }
         catch (Exception error)
@@ -432,7 +433,7 @@ internal sealed class WorldMarkers
     }
 
     private void DrawIndicator(SpriteBatch batch, Vector2 position, object range, object sprite, Color color,
-        float scaleMultiplier, float? overrideAlpha, Frame currentFrame)
+        bool showDirection, float scaleMultiplier, float? overrideAlpha, Frame currentFrame)
     {
         object? target = indicatorTarget ?? FindItemAt(position, currentFrame);
         Vector3 anchor;
@@ -440,7 +441,9 @@ internal sealed class WorldMarkers
         if (target is not null && drawPosition.DeclaringType!.IsInstanceOfType(target) && removed.GetValue(target) is not true)
         {
             // Keep the stock side-by-side offset when several orders share one target.
-            Vector2 offset = (position - (Vector2)drawPosition.GetValue(target)!) / displayUnitsPerMetre;
+            // Objectives pass WorldPosition. Orders pass DrawPosition with an optional side-by-side offset.
+            Vector2 offset = position == (Vector2)worldPosition.GetValue(target)!
+                ? Vector2.Zero : (position - (Vector2)drawPosition.GetValue(target)!) / displayUnitsPerMetre;
             float lift = character.IsInstanceOfType(target) ? IconHeightAboveAnchor : 0f;
             anchor = (SurfaceAnchor(target, currentFrame) ?? TargetAnchor(target, lift, currentFrame)) + new Vector3(offset, 0f);
         }
@@ -466,7 +469,7 @@ internal sealed class WorldMarkers
             alpha = Math.Min(Math.Min((distance - start) / fade, 1f - (distance - end + fade) / fade), 1f);
         }
         if (alpha <= 0f) { return; }
-        DrawMarker(batch, anchor, sprite, color * alpha, null, alpha, currentFrame, scaleMultiplier);
+        DrawMarker(batch, anchor, sprite, color * alpha, null, alpha, currentFrame, scaleMultiplier, showDirection);
     }
 
     private object? FindItemAt(Vector2 position, Frame currentFrame)
@@ -530,20 +533,30 @@ internal sealed class WorldMarkers
         ReplaceCheck(markers.displayMissionIcons.GetMethod!, nameof(DrawMissionOrUseVanilla));
         ReplaceCheck(markers.itemIconStyle.GetMethod!, nameof(DrawInspectItemOrUseVanilla), markers.itemIconStyle.PropertyType);
         int brokenList = code.FindIndex(instruction => instruction.LoadsField(markers.brokenItems));
-        if (brokenList < 0) { throw new InvalidOperationException("Missing HUD repair marker list."); }
-        ReplaceWithDraw(brokenList, nameof(DrawRepairsOrUseVanilla), markers.brokenItems.FieldType);
+        if (brokenList >= 0)
+        {
+            ReplaceWithDraw(brokenList, nameof(DrawRepairsOrUseVanilla), markers.brokenItems.FieldType);
+        }
+        else
+        {
+            TestLog.Write("3D HUD repair markers: stock item list not found.");
+        }
         return code;
 
         void ReplaceCheck(MethodInfo getter, string replacementName, Type? returnType = null)
         {
             // Replace the eligibility check before the stock 2D projection and line-of-sight checks.
-            int index = code.FindIndex(instruction => instruction.Calls(getter));
-            if (index < 0 || index + 1 >= code.Count ||
-                (code[index + 1].opcode != OpCodes.Brfalse && code[index + 1].opcode != OpCodes.Brfalse_S))
+            for (int index = 0; index + 1 < code.Count; index++)
             {
-                throw new InvalidOperationException($"Missing HUD marker eligibility check for {getter.Name}.");
+                if (code[index].Calls(getter) &&
+                    (code[index + 1].opcode == OpCodes.Brfalse || code[index + 1].opcode == OpCodes.Brfalse_S))
+                {
+                    ReplaceWithDraw(index, replacementName, returnType);
+                    return;
+                }
             }
-            ReplaceWithDraw(index, replacementName, returnType);
+            // Keep the other HUD patches installable when a game update changes an optional marker check.
+            TestLog.Write($"3D HUD marker eligibility check not found for {getter.Name}.");
         }
 
         void ReplaceWithDraw(int index, string replacementName, Type? returnType)
@@ -721,9 +734,15 @@ internal sealed class WorldMarkers
     }
 
     private void DrawMarker(SpriteBatch batch, Vector3 anchor, object sprite, Color color,
-        float? distance, float alpha, Frame currentFrame, float scaleMultiplier = 1f)
+        float? distance, float alpha, Frame currentFrame, float scaleMultiplier = 1f, bool showDirection = false)
     {
-        if (Project(anchor, currentFrame) is not { } position || spriteTexture.GetValue(sprite) is not Texture2D texture) { return; }
+        Vector2 direction = Vector2.Zero;
+        Vector2? projected = Project(anchor, currentFrame);
+        if (projected is null && showDirection)
+        {
+            projected = ProjectIndicatorEdge(anchor, currentFrame, out direction);
+        }
+        if (projected is not { } position || spriteTexture.GetValue(sprite) is not Texture2D texture) { return; }
 
         Rectangle source = (Rectangle)spriteRectangle.GetValue(sprite)!;
         float scale = Math.Min(64f / source.Width, 1f) * scaleMultiplier * (float)guiScale.GetValue(null)!;
@@ -732,6 +751,16 @@ internal sealed class WorldMarkers
         batch.Draw(texture, position, source, color, 0f,
             new Vector2(source.Width, source.Height) / 2f, scale, SpriteEffects.None, 0f);
 
+        if (direction != Vector2.Zero && indicatorArrow.GetValue(null) is { } arrow &&
+            spriteTexture.GetValue(arrow) is Texture2D arrowTexture)
+        {
+            Rectangle arrowSource = (Rectangle)spriteRectangle.GetValue(arrow)!;
+            Vector2 arrowPosition = position + direction * source.Width * scale * 0.7f;
+            float rotation = MathF.Atan2(direction.Y, direction.X) + MathHelper.PiOver2;
+            batch.Draw(arrowTexture, arrowPosition, arrowSource, color, rotation,
+                new Vector2(arrowSource.Width, arrowSource.Height) / 2f, 0.5f, SpriteEffects.None, 0f);
+        }
+
         if (distance is not { } metres) { return; }
         string label = metres.ToString("0", CultureInfo.CurrentCulture) + " m";
         var labelSize = (Vector2)measure.Invoke(smallFont, [localize.Invoke(null, [label]), false])!;
@@ -739,5 +768,17 @@ internal sealed class WorldMarkers
             MathF.Round(position.Y + source.Height * scale / 2f + 3f));
         drawText.Invoke(null, [batch, labelPosition, label, Color.White * alpha,
             Color.Black * (0.75f * alpha), 2, smallFont, preserveCase]);
+    }
+
+    private static Vector2 ProjectIndicatorEdge(Vector3 anchor, Frame currentFrame, out Vector2 direction)
+    {
+        Rectangle area = currentFrame.Area;
+        Vector4 clip = Vector4.Transform(new Vector4(anchor, 1f), currentFrame.ViewProjection);
+        // Keep the camera-space direction for targets behind the player, where dividing by W would flip it.
+        direction = new Vector2(clip.X * area.Width, -clip.Y * area.Height);
+        direction = direction.LengthSquared() > 0.0001f ? Vector2.Normalize(direction) : Vector2.UnitY;
+        Vector2 inset = new(area.Width * 0.4f, area.Height * 0.4f);
+        float edgeScale = 1f / Math.Max(MathF.Abs(direction.X) / inset.X, MathF.Abs(direction.Y) / inset.Y);
+        return area.Center.ToVector2() + direction * edgeScale;
     }
 }

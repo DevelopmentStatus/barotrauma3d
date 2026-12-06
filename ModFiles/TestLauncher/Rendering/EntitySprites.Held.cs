@@ -14,9 +14,12 @@ namespace Barotrauma3D.Rendering;
 /// <param name="Eye">Camera position.</param>
 /// <param name="Forward">View direction.</param>
 /// <param name="Right">Level right-hand direction of the view.</param>
+/// <param name="HeadYaw">Head turn from the body towards the view (radians, camera convention), within the look clamp.</param>
+/// <param name="HeadPitch">View elevation the head follows (radians); null keeps vanilla's head (see <see cref="HeadLook"/>).</param>
 internal readonly record struct PlayerViewState(object Actor, Vector3 Head, float Yaw, bool HideHead, Vector3 Eye,
     Vector3 Forward, Vector3 Right, bool FixedFurniture, bool FixedBodyPose, float LadderCenterOffset,
-    FirstPersonCamera.BunkPlacement? Bunk, float SwimElevation = 0f, float SwimBlend = 0f);
+    FirstPersonCamera.BunkPlacement? Bunk, float SwimElevation = 0f, float SwimBlend = 0f,
+    float SwimPitchAdjustment = 0f, Vector3 SwimBodyOffset = default, float HeadYaw = 0f, float? HeadPitch = null);
 
 /// <summary>
 /// Held items of modelled humans: each becomes a solid <see cref="ItemMesh"/>, posed by a hold profile, and the
@@ -138,6 +141,15 @@ internal sealed partial class EntitySprites
         posedBodies.TryGetValue(character, out var body) ? body : null;
 
     private readonly Dictionary<object, (Matrix Turn, float Depth)> posedBodies = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>
+    /// The scene turn about the vertical through the head given to a head limb in the last drawn frame, when its player's
+    /// head follows their look side to side (<see cref="RenderSettings.HeadFollowsLook"/>); null otherwise. Applied after
+    /// the body's own turn (<see cref="PosedBody"/>).
+    /// </summary>
+    internal Matrix? HeadTurn(object limb) => headTurns.TryGetValue(limb, out Matrix turn) ? turn : null;
+
+    private readonly Dictionary<object, Matrix> headTurns = new(ReferenceEqualityComparer.Instance);
 
     /// <summary>
     /// The game's 2D muzzle of each posed held item with a barrel (guns, welders, cutters) this frame, and how a
@@ -280,6 +292,7 @@ internal sealed partial class EntitySprites
     {
         posedLights.Clear();
         posedBodies.Clear();
+        headTurns.Clear();
         posedMuzzles.Clear();
         posedItems.Clear();
         posedGrips.Clear();
@@ -294,6 +307,19 @@ internal sealed partial class EntitySprites
             }
         }
     }
+
+    private object? VisibleHeldBody(object item) =>
+        !entityRemoved(item) && itemVisible(item) && itemBody(item) is { } body && bodyEnabled(body) ? body : null;
+
+    private ItemMesh? HeldMesh(object item, string id)
+    {
+        if (itemSprite(item) is not { } sprite || Sprite(sprite) is not RoomSprite art) { return null; }
+        return GearMesh(id, art, spriteOrigin(sprite), itemScale(item) / displayUnits);
+    }
+
+    private ItemMesh? GearMesh(string id, RoomSprite art, Vector2 origin, float metresPerPixel) =>
+        itemModels?.Get(id, art.Texture, art.Source, origin, metresPerPixel)
+        ?? ItemMesh.Get(art.Texture, art.Source, origin, metresPerPixel);
 
     /// <summary>
     /// Poses the held items of one modelled human into <see cref="request"/> (hand targets and item meshes).
@@ -380,19 +406,13 @@ internal sealed partial class EntitySprites
         foreach (object item in held(character)) { heldList.Add(item); }
         foreach (object item in heldList)
         {
-            if (entityRemoved(item) || !itemVisible(item) || itemBody(item) is not { } body || !bodyEnabled(body) ||
-                itemPrefab(item) is not { } prefab || itemSprite(item) is not { } sprite || Sprite(sprite) is not RoomSprite art)
-            {
-                continue;
-            }
+            if (VisibleHeldBody(item) is not { } body || itemPrefab(item) is not { } prefab) { continue; }
             Vector2 loc = local(bodyDraw(body));
             if (Vector2.DistanceSquared(loc, centre) > 5f) { continue; }
+            if (HeldMesh(item, prefabId(prefab).ToString() ?? "") is not { } mesh) { continue; }
             HoldInfo info = InfoOf(item, prefab);
             float metresPerPixel = itemScale(item) / displayUnits;
             float visualScale = info.Id is "plasmacutter" or "weldingtool" ? CompactToolScale : 1f;
-            Vector2 spritePivot = spriteOrigin(sprite);
-            if ((itemModels?.Get(info.Id, art.Texture, art.Source, spritePivot, metresPerPixel) ??
-                ItemMesh.Get(art.Texture, art.Source, spritePivot, metresPerPixel)) is not { } mesh) { continue; }
             if (!holdStates.TryGetValue(item, out HoldState? state)) { holdStates[item] = state = new HoldState(); }
             state.Seen = holdFrame;
 
@@ -447,7 +467,17 @@ internal sealed partial class EntitySprites
             Matrix world;
             Vector3 itemForward, itemUp, itemRight;
             string mode;
-            if (crate && !procedural)
+            Matrix? tracked = isPlayer && VrIntegration.Active ? (inRight ? VrIntegration.State.RightHand : VrIntegration.State.LeftHand) : null;
+            if (tracked is { } gripPose && !usePhysicsPose)
+            {
+                itemForward = gripPose.Forward;
+                itemUp = gripPose.Up;
+                itemRight = gripPose.Right;
+                world = Matrix.CreateScale(visualScale) * Pose(itemForward, itemUp, itemRight, gripPose.Translation);
+                world.Translation -= Vector3.TransformNormal(inRight ? grip1 : grip2, world);
+                mode = "VR grip";
+            }
+            else if (crate && !procedural)
             {
                 // Carried in front of the chest at the game's height, long side across the body.
                 Vector3 chest = Vector3.Transform(new Vector3(centre, request.Depth), turn);
@@ -457,9 +487,11 @@ internal sealed partial class EntitySprites
             }
             else if (procedural)
             {
+                // Something else in the other hand (dual-wielded revolvers): aiming must not pull both onto one sight line.
+                bool paired = !bothHands && HoldsOther(heldList, item, character, inRight ? 0 : 1);
                 (world, itemForward, itemUp, itemRight) = ViewModel(info, state, mesh, grip1, grip2, eye + bob, forward, right, up,
-                    side, firstPerson, bothHands, visualScale);
-                mode = firstPerson ? "view model" : "third person";
+                    side, firstPerson, bothHands, paired, visualScale);
+                mode = (firstPerson ? "view model" : "third person") + (paired ? " (paired)" : "");
             }
             else
             {
@@ -477,7 +509,7 @@ internal sealed partial class EntitySprites
             }
 
             // Hands onto the handles: the right (main) hand on handle 1, the left on handle 2.
-            if (!climbing && !usePhysicsPose)
+            if (tracked is null && !climbing && !usePhysicsPose)
             {
                 Vector3 fingers = CharacterModels.SafeNormal(itemForward * 0.85f - itemUp * 0.25f, itemForward);
                 void Grip(int hand, Vector3 point)
@@ -521,7 +553,7 @@ internal sealed partial class EntitySprites
             }
 
             Vector3 light = batch.Lighting?.Active == true ? batch.Lighting.Sample(new Vector2(world.Translation.X, world.Translation.Y)) : Vector3.One;
-            request.HeldItems.Add(new HeldItemDraw(mesh, world, itemColor(item), light, firstPerson));
+            request.HeldItems.Add(new HeldItemDraw(mesh, world, itemColor(item), light, firstPerson && !VrIntegration.Active));
             Vector3 lens = info.Barrel is Vector2 barrel
                 ? new Vector3(barrel * metresPerPixel, 0f)
                 : new Vector3(mesh.Max.X, Math.Clamp(0f, mesh.Min.Y, mesh.Max.Y), 0f);
@@ -549,7 +581,7 @@ internal sealed partial class EntitySprites
             heldReport.Add(FormattableString.Invariant(
                 $"{info.Id} ({info.Kind}{(info.TwoHanded ? ", two-handed" : "")}) {mode}, hands {(inLeft ? "L" : "")}{(inRight ? "R" : "")}, aim {state.Aim:F2}, recoil {state.Recoil:F2}, {meshSource} {mesh.Triangles.Length / 3} tris"));
         }
-        request.ForegroundArms = firstPerson && LocalHolding;
+        request.ForegroundArms = firstPerson && LocalHolding && !VrIntegration.Active;
         if (isPlayer)
         {
             testFire = false;
@@ -573,7 +605,7 @@ internal sealed partial class EntitySprites
     /// </summary>
     private static (Matrix World, Vector3 Forward, Vector3 Up, Vector3 Right) ViewModel(HoldInfo info, HoldState state, ItemMesh mesh,
         Vector3 grip1, Vector3 grip2, Vector3 eye, Vector3 forward, Vector3 right, Vector3 up, float side, bool firstPerson, bool bothHands,
-        float visualScale)
+        bool paired, float visualScale)
     {
         float reach = firstPerson ? 0f : ThirdPersonReach;
         Vector3 anchor = side < 0f ? grip2 : grip1;
@@ -584,11 +616,12 @@ internal sealed partial class EntitySprites
         {
             case HoldKind.Pistol:
                 hip = new(new Vector3(0.15f, -0.19f, 0.36f), 0f);
-                aim = new(new Vector3(0f, sightDrop, 0.30f), 0f);
+                // Dual-wielded: each gun stays on its own side, a little below the eye, instead of both on the sight line.
+                aim = new(paired ? new Vector3(0.10f, sightDrop - 0.03f, 0.32f) : new Vector3(0f, sightDrop, 0.30f), 0f);
                 break;
             case HoldKind.Rifle:
                 hip = new(new Vector3(0.16f, -0.23f, 0.36f), 0f);
-                aim = new(new Vector3(0f, sightDrop, 0.22f), 0f);
+                aim = new(paired ? new Vector3(0.12f, sightDrop - 0.04f, 0.26f) : new Vector3(0f, sightDrop, 0.22f), 0f);
                 break;
             case HoldKind.Tool:
                 hip = new(new Vector3(bothHands ? 0.10f : 0.15f, -0.23f, 0.32f), -4f);

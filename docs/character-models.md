@@ -2,6 +2,8 @@
 
 Humans in the 3D ship view are drawn with the low-poly per-limb models from `ModFiles/Models/Characters`. If a model is missing, the human falls back to the limb sprites described in [ship-sprites.md](ship-sprites.md).
 
+The [Character Builder](https://developmentstatus.github.io/barotrauma3d-docs/builder/characters.html) provides untextured bounds, an editable Blender armature, and companion ZIPs for humans, wearables, cosmetics, and creatures. Run `Tools/Build-ModelReferences.py <game-directory> site/builder/references.json` to regenerate the numeric vanilla catalog from an installed game and the local model exports.
+
 ```powershell
 .\Send-Barotrauma3DDebugCommand.ps1 ':3d models'
 .\Send-Barotrauma3DDebugCommand.ps1 ':3d models off'
@@ -132,7 +134,7 @@ Non-human creatures with a model in `ModFiles/Models/Characters/Creatures/<Speci
 - **Pose formula** is the human one. `k` comes from the live limb scale, so scaled variants work.
 - **Severing**: a blended vertex ignores any bone whose `IsSevered` state differs from its own limb's, so a severed limb never drags its old neighbour along.
 - Hidden limbs (attack helpers) have no mesh.
-- **Levels of detail**: `<Species>_LOD1..3.glb` (50 %, 20 % and 8 % of the triangles, same rig, no images) are loaded with the model and drawn with its atlas. A level is picked from the creature's projected radius on screen (160 / 70 / 30 px, with hysteresis), so zooming the periscope picks finer levels. `:3d lod on|off` switches it; `:3d lod` reports how many creatures used each level. Culled creatures are skipped entirely (`:3d cull`).
+- **Levels of detail**: `creature_lods.py` decimates the saved `.blend` (the full build-budget mesh, which is not shipped) into the shipped `<Species>.glb` (20 % of the triangles, with the atlas) and `<Species>_LOD3.glb` (8 %, same rig, no images, drawn with the base atlas). Non-manifold fin edges are split first so the collapse can reach its target. A level is picked from the creature's projected radius on screen (LOD1 below 160 px, LOD2 below 70, LOD3 below 30, with hysteresis); a level without a file is covered by the next finer one, so the built-in creatures draw the base model down to 30 px and LOD3 below that. A mod may still ship `_LOD1.glb` / `_LOD2.glb`. `:3d lod on|off` switches it; `:3d lod` reports how many creatures used each level. Culled creatures are skipped entirely (`:3d cull`).
 
 ### Pipeline
 

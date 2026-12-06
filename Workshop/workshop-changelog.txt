@@ -1,3 +1,105 @@
+v0.1.5 - VR support(Not available yet), model viewer, Start in 3D, 2D periscopes and faster windows
+
+New settings (off by default):
+- Camera > Start in 3D: each round opens in the 3D view, as if you had pressed the 3D toggle key. You can still switch back to 2D for the rest of the round.
+- Camera > Periscopes in 2D: using a periscope to aim a ship gun switches to the normal 2D view, and leaving it goes back to 3D. With it off you keep the 3D periscope view.
+- Camera > Head follows look in third person: also turns your character's head toward the camera in the third-person view. Only available while Head follows where you look is on.
+
+New setting (on by default):
+- Camera > Head follows where you look: in first person, your character's head turns toward where the camera looks, so a diving suit's helmet lamp shines there. It turns as far as the first-person look limit and the neck allow. Turn it off to keep the normal head angle.
+
+Changed defaults:
+- Volumetric beams are softer again: beam strength 0.55 to 0.25 and water density 0.30 to 0.25. The sliders' ranges are narrower too, so they no longer go into the washed-out values (beam strength up to 1, beam samples up to 20, air density up to 0.25, water density up to 1).
+- Already have the mod installed? Saved settings keep their old values, so reset the Barotrauma 3D settings to default in Mod Settings (or set beam strength and water density to 0.25 by hand) to get the new look.
+
+Multiplayer:
+- With the server relay, other 3D players see your head turn when Head follows where you look is on (in third person only if Head follows look in third person is also on). This works while swimming too, within the same look and neck limits.
+- The relay protocol changed in this update. Servers running the relay need this version too; until they update, 3D players simply don't use the relay (the game still works, as without it).
+
+Performance:
+- Inside the sub, the sea and level outside are now drawn only while a window or see-through wall is actually on screen and in a room you can see. Before, they were drawn whenever any window was nearby, even behind a closed door or the other side of the hull. Rooms with glass in them should run faster when you look away from it.
+- 3D model textures are now stored compressed on the graphics card, using about a quarter to an eighth of the video memory they took before.
+- Less per-frame work and garbage in the lights, props, wiring, water particles, marine snow and fish, for fewer stutters.
+
+Smaller download:
+- The mod is about 60 MB smaller (172 MB). Ship props now ship only as separate pieces, without the combined files they were cut from, and creatures drop their unused middle level of detail. The game loads the same props and creatures as before.
+
+Fixes:
+- Camera > Swimming camera follows head tilt is now Free 360° swimming look. It no longer just tilts the view: looking turns around your head's own up direction with no up/down limit, so you can loop a full 360° while swimming, and swim up/down follow the top of your view. It was renamed, so turn it on again if you used it.
+- Ladders now stand inside the hatch opening, so they climb up through the hole instead of through the solid floor and ceiling beside it.
+- Movement > Go down stairs by looking down now works on every staircase. Moving forward while looking down does the same as the climb down key, whatever it is bound to: it drops through stairs and platforms. Unlike that key, it never grabs a nearby ladder you aren't looking at.
+- Items dropped in open water outside a sub now show in the 3D view. Before, most of them were skipped and only existed in 2D.
+
+Model viewer (single-player):
+- New console command b3d viewer opens a full-screen 3D model viewer over the round, which pauses while it is open. It lists every model the mod can load (crew, creatures, outfits, headgear, hair, items and ship props, including those from model mods) and every item in the game. Items without a 3D model show the extruded-sprite stand-in the 3D view uses for them.
+- Models stand in their rest pose on a grid at a three-quarter angle. Drag with the right mouse button to orbit, the middle button to pan, and scroll to zoom. Click a model in the list or search by name. Up and Down step through the list, F resets the view and Esc closes it.
+- Buttons switch the lighting between unlit, studio and the 3D view's own lamps, and toggle spin, wireframe and bounds. Prop files with several pieces can be viewed one piece at a time.
+- Creatures use their levels of detail as in game: Auto picks the level by size on screen, so zooming out shows where it switches, or you can pin one level.
+- b3d viewer <name> opens a model directly, for example b3d viewer crawler.
+
+Console:
+- :3d memory shows where memory goes (game heap, graphics card, largest textures), and :3d profile shows how long each part of the frame takes. Useful to include with performance bug reports.
+
+VR: NOT PUBLICLY AVAILABLE YET (Heavy WIP)
+- Barotrauma 3D now works with the separate Barotrauma 3D VR add-on (Windows PC VR through OpenXR, such as a Quest over Link). 
+The add-on draws the 3D view in the headset. 
+In VR, you aim and use items with your controllers, your hands move the character's arms, you can grab ladder rungs, and tools clip to your belt. 
+VR needs this update and the add-on installed together. Without the add-on, nothing changes.
+No public release of the VR mod anywhere, but it's in the works. :)
+
+Join the Barotrauma 3D Discord for sneak peaks, discussion, help, bug reports, and modding: https://discord.gg/SDC79eKfQ
+
+v0.1.4 - Surveillance cameras, hull glass, modding guide and movement options
+
+Join the Barotrauma 3D Discord for sneak peaks, discussion, help, bug reports, and modding: https://discord.gg/SDC79eKfQ
+
+New in 3D:
+- Surveillance cameras: using a surveillance center shows the selected camera's view in 3D. Move the mouse to look around. With the pointer freed for the camera buttons, drag with the right mouse button to look. New setting: Camera > Surveillance camera field of view.
+- Hull glass: rounded shuttle glass and hull windows are now real see-through glass that follows the hull's curve, with the sea visible through it.
+- Underwater inside a flooded room, rock and creatures outside now fade into that room's water instead of standing out dark.
+- Cables to devices on the front wall (ammo racks, the surveillance center) run up the back wall, across the ceiling and down to the device instead of cutting through the room.
+
+Modding:
+- New modding guide with a step-by-step walkthrough, load-order rules, prop placement and a "check your mod" section: https://developmentstatus.github.io/barotrauma3d-docs/
+- Model mod builder in the browser: pick an item, attach a GLB and download a ready-to-publish companion mod. It includes a metre-scale reference box for modelling in Blender. A character builder is also included.
+- Blender add-on (Barotrauma 3D Tools, Blender 4.2+): browse every item, structure and creature in your game, add its sprite as a reference at in-game size, import the current 3D model to edit, build creature armatures from the ragdoll, and export straight into LocalMods with filelist.xml and Barotrauma3D.xml kept up to date. Download it from the modding guide.
+- C# API for code mods to register models at runtime, alongside the folder convention, b3d_* item attributes and the Barotrauma3D.xml manifest.
+- Example mods: an extension template, a model starter and a complete example item (burger pet food).
+- Mods can set default values for this mod's render settings. A player's own choice still wins.
+- New b3d console command: list the mods supplying models and any problems with them, reload models without restarting, and report items that have no 3D model.
+
+New settings (off by default unless noted):
+- Movement > Ladder auto-grab: move forward while aiming at a ladder to grab it. On a ladder, forward climbs the way you look and backward always climbs down.
+- Movement > 2D-style keys: Space ragdolls and Ctrl crouches, as in 2D. C climbs down, swims down and drops through stairs and platforms. Ladders use forward and backward.
+- Movement > Hold to crouch: crouch only while the key is held.
+- Movement > Take stairs by looking up: move forward while looking up to walk up stairs. Otherwise you pass underneath.
+- Movement > Go down stairs by looking down: at the top of a staircase, move forward while looking down to walk down.
+- Camera > Aim-point marker: a small sphere or glow where your aim actually lands, seen only by you. Its size, colour and opacity can be changed. It changes colour by target: usable item, ladder, character, or out of reach.
+- Camera > Swimming camera follows head tilt: the first-person view rolls with the swimmer's head. Aim and controls still follow your look.
+- Camera > Swimming body drift (on by default): the swimmer's torso eases out of view during steep looks and backstrokes.
+
+Changed defaults:
+- Underwater brightness raised from 40% to 50%, and unlit open water from 0.25 to 0.55, so dives are less murky.
+- Volumetric beams are softer: beam strength 1.00 to 0.55 and water density 0.60 to 0.30.
+- Already have the mod installed? Saved settings keep their old values, so reset the Barotrauma 3D settings to default in Mod Settings to get the fixed volumetric lighting (or set beam strength to 0.55 and water density to 0.30 by hand). The same goes for underwater brightness (50%) and unlit open water (0.55).
+
+Fixes:
+- Healing and grabbing other characters is easier to aim: limbs and heads count, and so do bodies lying on the floor. Vanilla's reach still applies (1.6 m to heal, 2 m to grab).
+- Beds, tables and other long props can be used from any side, including from above when standing close.
+- Signs and labels placed over cabinets and boxes now show on the front of the cabinet instead of being hidden behind it.
+- Background walls made see-through in the sub editor now act as windows to the sea.
+- Characters, hair and clothes changed by texture mods now show the mod's art (as sprites) instead of vanishing or showing the default look.
+
+Companion mods:
+- Companion prop mappings can select a back-wall, front-wall, room-center or ceiling mount and add a Z offset in metres.
+- A prop can keep the original sprite where foreground wall decor covers its sprite bounds.
+
+v0.1.3 - Companion model mods
+
+- Enabled Workshop companion mods can add or replace GLB models through their own content package.
+- Individually exported prop pieces and cosmetics are included and can be replaced independently.
+- Companion mods can supply item and creature models, outfits, headgear, and prop mappings. See https://developmentstatus.github.io/barotrauma3d-docs/ for the publishing guide.
+
 v0.1.2 - Multiplayer
 
 - Multiplayer support: the 3D view and controls now work on servers, including servers hosted from the menu. Only players who want 3D need the mod.

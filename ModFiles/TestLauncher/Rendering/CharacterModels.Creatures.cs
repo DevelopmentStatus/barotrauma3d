@@ -67,15 +67,21 @@ internal sealed partial class CharacterModels
         internal List<Level> Levels = [];
     }
 
-    /// <summary>One level of detail. <see cref="MeshTexture"/> is the atlas for meshes exported without images.</summary>
-    private sealed record Level(GlbModel Model, int[] MeshJoint, Texture2D?[] MeshTexture, int Triangles);
+    /// <summary>
+    /// One level of detail. <see cref="MeshTexture"/> is the atlas for meshes exported without images;
+    /// <see cref="Number"/> is the n of its <c>_LOD&lt;n&gt;.glb</c> file (0 for the model itself).
+    /// </summary>
+    private sealed record Level(GlbModel Model, int[] MeshJoint, Texture2D?[] MeshTexture, int Triangles, int Number);
 
     /// <summary>Pick creature levels of detail by projected size (<c>:3d lod on|off</c>).</summary>
     internal static bool LodEnabled { get; set; } = true;
-    /// <summary>Projected radius in pixels below which level 1, 2 and 3 are used.</summary>
-    private static readonly float[] LodPixels = [160f, 70f, 30f];
+    /// <summary>
+    /// Projected radius in pixels below which level 1, 2 and 3 are used. A level without a file is covered by the
+    /// next finer one: the built-in creatures ship the base model and LOD3 only, so LOD3 takes over below 30 px.
+    /// </summary>
+    internal static readonly float[] LodPixels = [160f, 70f, 30f];
     /// <summary>A level only gets finer once the size is this much past its threshold, so levels do not flicker.</summary>
-    private const float LodHysteresis = 1.15f;
+    internal const float LodHysteresis = 1.15f;
     private readonly Dictionary<object, (int Level, int Frame)> lodHistory = new(ReferenceEqualityComparer.Instance);
     private readonly int[] lodDrawn = new int[4], lastLodDrawn = new int[4];
     private int lodFrame, lodEpoch;
@@ -86,15 +92,25 @@ internal sealed partial class CharacterModels
     private static int[] MeshJoints(GlbModel model) =>
         model.Meshes.Select(mesh => Array.IndexOf(model.JointNames, mesh.Limb)).ToArray();
 
-    private void LoadLevels(Creature creature, string species)
+    /// <summary>
+    /// A creature's level-0 model: a mod's (character XML or manifest), else <c>Creatures/&lt;Species&gt;/&lt;Species&gt;.glb</c>
+    /// from the mods, then from this mod. Its levels of detail sit beside it.
+    /// </summary>
+    private string CreaturePath(string species) =>
+        ModelSources.CreaturePath(species) ??
+        ModelSources.Find("Characters", Path.Combine("Creatures", species, species + ".glb")) ??
+        Path.Combine(root, "Creatures", species, species + ".glb");
+
+    private void LoadLevels(Creature creature, string species, string main)
     {
         GlbModel lod0 = creature.Model;
-        creature.Levels.Add(new Level(lod0, creature.MeshJoint, new Texture2D?[lod0.Meshes.Count], Count(lod0)));
+        creature.Levels.Add(new Level(lod0, creature.MeshJoint, new Texture2D?[lod0.Meshes.Count], Count(lod0), 0));
         for (int n = 1; n <= 3; n++)
         {
-            string relative = Path.Combine("Creatures", species, $"{species}_LOD{n}.glb");
-            string path = Path.Combine(root, relative);
-            if (!File.Exists(path)) { break; }
+            string relative = $"{Path.GetFileNameWithoutExtension(main)}_LOD{n}.glb";
+            string path = Path.Combine(Path.GetDirectoryName(main) ?? "", relative);
+            // Levels are optional one by one (the built-in creatures ship only LOD3).
+            if (!File.Exists(path)) { continue; }
             try
             {
                 GlbModel model = GlbModel.Load(graphics, path);
@@ -107,7 +123,7 @@ internal sealed partial class CharacterModels
                 // Same limb, same atlas as level 0.
                 var texture = model.Meshes.Select(mesh => lod0.Meshes.FirstOrDefault(m => m.Limb == mesh.Limb)?
                     .Primitives.Select(p => p.Texture).FirstOrDefault(t => t is not null)).ToArray();
-                creature.Levels.Add(new Level(model, MeshJoints(model), texture, Count(model)));
+                creature.Levels.Add(new Level(model, MeshJoints(model), texture, Count(model), n));
             }
             catch (Exception error)
             {
@@ -115,12 +131,12 @@ internal sealed partial class CharacterModels
                 break;
             }
         }
-        TestLog.Write($"Creature {species}: {creature.Levels.Count} levels of detail ({string.Join(", ", creature.Levels.Select(l => l.Triangles))} triangles).");
+        TestLog.Write($"Creature {species}: {creature.Levels.Count} levels of detail ({string.Join(", ", creature.Levels.Select(l => $"LOD{l.Number} {l.Triangles}"))} triangles).");
 
         static int Count(GlbModel model) => model.Meshes.Sum(m => m.Primitives.Sum(p => p.Indices.Length / 3));
     }
 
-    /// <summary>The level for a creature whose bounding sphere is <paramref name="sphere"/>.</summary>
+    /// <summary>Index in <see cref="Creature.Levels"/> for a creature whose bounding sphere is <paramref name="sphere"/>.</summary>
     private int LevelFor(Creature creature, BoundingSphere sphere, object? key)
     {
         if (!LodEnabled || creature.Levels.Count < 2 || LodCamera is not { } camera) { return 0; }
@@ -136,7 +152,9 @@ internal sealed partial class CharacterModels
             level = held;
         }
         if (key is not null) { lodHistory[key] = (level, lodFrame); }
-        return Math.Min(level, creature.Levels.Count - 1);
+        // The coarsest loaded level that is no coarser than this one (level 0 is always loaded).
+        int index = creature.Levels.FindLastIndex(l => l.Number <= level);
+        return Math.Max(index, 0);
     }
 
     private void ClearLods()
@@ -178,8 +196,8 @@ internal sealed partial class CharacterModels
         if (string.IsNullOrEmpty(species)) { return null; }
         if (creatures.TryGetValue(species, out Creature? creature)) { return creature; }
         creature = null;
-        string relative = Path.Combine("Creatures", species, species + ".glb");
-        string path = Path.Combine(root, relative);
+        string path = CreaturePath(species);
+        string relative = path;
         if (File.Exists(path))
         {
             try
@@ -217,7 +235,7 @@ internal sealed partial class CharacterModels
                     LimbIds = limb.Where(id => id >= 0).ToHashSet(), PixelsToModel = pxToM, Reach = reach,
                 };
                 TestLog.Write($"Creature model {relative}: {joints} limbs, {model.Meshes.Count} meshes.");
-                LoadLevels(creature, species);
+                LoadLevels(creature, species, path);
             }
             catch (Exception error)
             {
@@ -312,7 +330,7 @@ internal sealed partial class CharacterModels
         if (Frustum is not null && !ViewCull.Visible(Frustum, sphere, ViewCull.Kind.Creature, occlusionKey)) { return true; }
         int lod = LevelFor(creature, sphere, request.Key);
         Level level = creature.Levels[lod];
-        lodDrawn[lod]++;
+        lodDrawn[level.Number]++;
 
         Vector4 tint = request.Tint.ToVector4();
         // The last palette slot is reserved, so rigs with more limbs than that stay on the CPU.

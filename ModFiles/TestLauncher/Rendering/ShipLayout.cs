@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
@@ -59,13 +60,67 @@ internal readonly record struct StairLandings(RaisedDeck? Lower, RaisedDeck? Upp
 /// left standing away from any hull), in sub-local metres. It is extruded through the room depth (ShipInterior).
 /// </summary>
 internal sealed record ShellPiece(Vector2[] Polygon, RoomSprite Plate, ShipCell Near, object Entity);
-internal readonly record struct ShipEndWindow(ShipCell Cell, float X, float Bottom, float Top);
+/// <summary>
+/// A glazed stretch of a hull's outline: a side wall at x = <c>Position</c> (<c>Vertical</c>) or a floor or ceiling at
+/// y = <c>Position</c>, from <c>From</c> to <c>To</c> along it, in sub-local metres. It comes from a wall structure
+/// tagged "glass" (shuttle shell glass, the legacy windows, modded glass walls) lying on that edge.
+/// </summary>
+internal readonly record struct ShipEndWindow(ShipCell Cell, bool Vertical, float Position, float From, float To);
+
+/// <summary>
+/// A rounded glass wall piece (the curved shuttle shell glass) that bulges out past the rectangular rooms. <c>Line</c>
+/// is the glass's inner edge traced from its sprite, in sub-local metres; <c>Gap</c> the space between the rooms and the
+/// glass, as rectangles to cap front and back. The room edges facing the gap are left open (<see cref="ShipLayout.OpenEdges"/>).
+/// </summary>
+internal sealed record CurvedGlass(ShipCell Near, Vector2[] Line, RoomRect[] Gap)
+{
+    /// <summary>The parts of the rooms' rectangles past the glass, where their back and front walls are cut away.</summary>
+    internal RoomRect[] Outside { get; init; } = [];
+
+    /// <summary>The glass piece's rectangle, in sub-local metres.</summary>
+    internal RoomRect Bounds { get; init; }
+
+    /// <summary>
+    /// The stepped rooms behind the glass: each fits inside <see cref="Bounds"/> across one way. Their hull surfaces
+    /// under the curve are drawn without texture (they keep their collision), so the glass reads as one open window.
+    /// </summary>
+    internal ShipCell[] Behind { get; init; } = [];
+
+    /// <summary>
+    /// Whether a point of one of the <see cref="Behind"/> rooms lies under the glass: inside its rectangle, on the
+    /// rooms' side of the curve, and not past either end of it.
+    /// </summary>
+    internal bool Covers(ShipCell cell, Vector2 point)
+    {
+        if (!Behind.Contains(cell) || point.X < Bounds.Left || point.X > Bounds.Right ||
+            point.Y > Bounds.Top || point.Y < Bounds.Top - Bounds.Height || Line.Length < 2) { return false; }
+        float best = float.PositiveInfinity;
+        bool interior = false;
+        for (int n = 1; n < Line.Length; n++)
+        {
+            Vector2 a = Line[n - 1], ab = Line[n] - a;
+            float length = ab.LengthSquared();
+            if (length < 1e-8f) { continue; }
+            float raw = Vector2.Dot(point - a, ab) / length, t = Math.Clamp(raw, 0f, 1f);
+            float distance = Vector2.DistanceSquared(point, a + ab * t);
+            if (distance >= best) { continue; }
+            best = distance;
+            interior = !(n == 1 && raw < 0f) && !(n == Line.Length - 1 && raw > 1f);
+        }
+        return interior;
+    }
+}
+
+/// <summary>A stretch of hull edge with no plate: it faces the gap behind a <see cref="CurvedGlass"/>.</summary>
+internal readonly record struct OpenEdge(ShipCell Cell, bool Vertical, float Position, float From, float To);
 
 internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTraversal[] Traversal, RoomSprite Trim,
     IReadOnlyDictionary<object, Vector2> Origins, HullDamage? Damage, ShipWallMap Walls)
 {
     internal RaisedDeck[] RaisedDecks { get; init; } = [];
     internal ShipEndWindow[] EndWindows { get; init; } = [];
+    internal CurvedGlass[] CurvedGlass { get; init; } = [];
+    internal OpenEdge[] OpenEdges { get; init; } = [];
     internal ShellPiece[] Shells { get; init; } = [];
     internal IReadOnlyDictionary<ShipTraversal, StairLandings> StairDecks { get; init; } =
         new Dictionary<ShipTraversal, StairLandings>(ReferenceEqualityComparer.Instance);
@@ -84,7 +139,136 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
     internal static bool CanWear(object sub) =>
         AccessTools.Property(sub.GetType(), "Info")?.GetValue(sub) is { } info &&
         AccessTools.Property(info.GetType(), "Type")?.GetValue(info)?.ToString() is "Wreck" or "BeaconStation";
-    private static readonly string[] WearDecalPrefixes = ["crackedwall", "rustdecal", "rustwalldecal", "wreckdecal", "monsterscums"];
+    private static readonly (int X, int Y)[] Neighbours = [(1, 0), (-1, 0), (0, 1), (0, -1)];
+
+    /// <summary>A background wall whose colour alpha is below this (of 255) is a tinted window (<see cref="WallLayerKind.TintedGlass"/>).</summary>
+    private const byte TintedGlassAlpha = 250;
+
+    /// <summary>
+    /// Points along the middle of each rounded glass sprite, end to end, in the sprite's own pixels (unflipped). A
+    /// Catmull-Rom spline through them is the 3D glass ribbon. Add an entry to give a modded rounded glass piece one.
+    /// </summary>
+    internal static readonly Dictionary<string, Vector2[]> GlassSplines = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["sshellaglassa"] = [new(28, 45), new(227, 118), new(314, 242), new(320, 475)],
+        ["sshellaglassb"] = [new(28, 48), new(333, 169), new(501, 422)],
+        ["sshellaglassc"] = [new(14, 68), new(261, 202), new(388, 414)],
+        ["sshellaglassd"] = [new(19, 47), new(246, 121), new(312, 268)],
+    };
+
+    /// <summary>
+    /// Source-rectangle size (pixels) of the sprite each <see cref="GlassSplines"/> entry was placed on. A variant drawn
+    /// from other art of the same shape (the shipwreck copies, at half size or redrawn) scales the points to its own
+    /// sprite. Entries missing here are used unscaled.
+    /// </summary>
+    private static readonly Dictionary<string, Vector2> GlassSplineSizes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["sshellaglassa"] = new(362, 498),
+        ["sshellaglassb"] = new(536, 436),
+        ["sshellaglassc"] = new(442, 436),
+        ["sshellaglassd"] = new(362, 286),
+    };
+
+    /// <summary>
+    /// The spline for a glass structure: its own entry, else that of the piece it is a shipwreck copy of
+    /// (<c>sshellaglassbwrecked</c>, <c>sshellaglassbwrecked2</c> → <c>sshellaglassb</c>).
+    /// </summary>
+    internal static bool TryGlassSpline(string? key, out string baseKey, [NotNullWhen(true)] out Vector2[]? points)
+    {
+        baseKey = key ?? "";
+        if (GlassSplines.TryGetValue(baseKey, out points)) { return true; }
+        foreach (string suffix in new[] { "wrecked2", "wrecked" })
+        {
+            if (baseKey.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) &&
+                GlassSplines.TryGetValue(baseKey[..^suffix.Length], out points))
+            {
+                baseKey = baseKey[..^suffix.Length];
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>A Catmull-Rom spline through <paramref name="points"/>, sampled about every <paramref name="spacing"/>.</summary>
+    internal static Vector2[] CatmullRom(Vector2[] points, float spacing)
+    {
+        if (points.Length < 2) { return points; }
+        var line = new List<Vector2> { points[0] };
+        for (int i = 0; i + 1 < points.Length; i++)
+        {
+            Vector2 p0 = points[Math.Max(i - 1, 0)], p1 = points[i], p2 = points[i + 1], p3 = points[Math.Min(i + 2, points.Length - 1)];
+            int steps = Math.Max(2, (int)MathF.Ceiling(Vector2.Distance(p1, p2) / spacing));
+            for (int s = 1; s <= steps; s++) { line.Add(Vector2.CatmullRom(p0, p1, p2, p3, s / (float)steps)); }
+        }
+        return line.ToArray();
+    }
+
+    /// <summary>
+    /// Moves each end of <paramref name="line"/> that lies within 0.6 m of an end of a flat pane onto that pane end,
+    /// blending the move smoothly over the last stretch of the curve (half of it, at most a metre).
+    /// </summary>
+    private static Vector2[] BendOnto(Vector2[] line, IReadOnlyList<ShipEndWindow> flat, IReadOnlyList<ShipCell> rooms)
+    {
+        const float inside = 0.3f;
+        const float reach = 0.6f;
+        var walked = new float[line.Length];
+        for (int i = 1; i < line.Length; i++) { walked[i] = walked[i - 1] + Vector2.Distance(line[i - 1], line[i]); }
+        float total = walked[^1], blend = MathF.Min(total * 0.5f, 1f);
+        if (blend <= 0f) { return line; }
+        var bent = (Vector2[])line.Clone();
+        foreach (bool atEnd in new[] { false, true })
+        {
+            Vector2 tip = atEnd ? line[^1] : line[0];
+            Vector2? target = null;
+            float best = reach;
+            foreach (ShipEndWindow pane in flat)
+            {
+                foreach (float along in new[] { pane.From, pane.To })
+                {
+                    Vector2 end = pane.Vertical ? new(pane.Position, along) : new(along, pane.Position);
+                    float distance = Vector2.Distance(tip, end);
+                    if (distance < best) { best = distance; target = end; }
+                }
+            }
+            // An end just inside a room (the Hemulen's glass starts a little under its room's ceiling) bends out onto
+            // the nearest side of that room, so the ceiling or wall can run on to meet it.
+            if (target is null && rooms.FirstOrDefault(room => tip.X > room.Bounds.Left && tip.X < room.Bounds.Right &&
+                tip.Y > room.Bounds.Bottom && tip.Y < room.Bounds.Top) is { } holder)
+            {
+                RoomRect r = holder.Bounds;
+                (float distance, Vector2 point)[] sides =
+                [
+                    (tip.X - r.Left, new(r.Left, tip.Y)), (r.Right - tip.X, new(r.Right, tip.Y)),
+                    (tip.Y - r.Bottom, new(tip.X, r.Bottom)), (r.Top - tip.Y, new(tip.X, r.Top)),
+                ];
+                var nearest = sides.MinBy(side => side.distance);
+                if (nearest.distance <= inside) { target = nearest.point; }
+            }
+            if (target is not { } goal) { continue; }
+            Vector2 offset = goal - tip;
+            for (int i = 0; i < line.Length; i++)
+            {
+                float s = atEnd ? total - walked[i] : walked[i];
+                if (s >= blend) { continue; }
+                float t = 1f - s / blend;
+                bent[i] += offset * (t * t * (3f - 2f * t));
+            }
+        }
+        return bent;
+    }
+
+    private static float DistanceToLine(Vector2 point, IReadOnlyList<Vector2> line)
+    {
+        float best = float.PositiveInfinity;
+        for (int i = 1; i < line.Count; i++)
+        {
+            Vector2 a = line[i - 1], ab = line[i] - a;
+            float t = ab.LengthSquared() < 1e-8f ? 0f : Math.Clamp(Vector2.Dot(point - a, ab) / ab.LengthSquared(), 0f, 1f);
+            best = MathF.Min(best, Vector2.Distance(point, a + ab * t));
+        }
+        return best;
+    }
+    private static readonly string[] WearDecalPrefixes =["crackedwall", "rustdecal", "rustwalldecal", "wreckdecal", "monsterscums"];
 
     internal static ShipLayout Read(Assembly game, object submarine, object? dockedOutpost)
     {
@@ -130,6 +314,7 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
         FieldInfo structureEffects = AccessTools.Field(structureType, "SpriteEffects");
         PropertyInfo hasBody = AccessTools.Property(structureType, "HasBody");
         PropertyInfo bodyRotation = AccessTools.Property(structureType, "BodyRotation");
+        PropertyInfo? structureBodies = AccessTools.Property(structureType, "Bodies");
         Type doorType = TypeOf("Items.Components.Door");
         PropertyInfo roomName = AccessTools.Property(hullType, "RoomName");
         FieldInfo linkedTo = AccessTools.Field(map, "linkedTo");
@@ -223,6 +408,11 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
                 _ => null,
             };
             if (kind is null) { continue; }
+            // A background wall made see-through in the sub editor (its colour's alpha) is a window, as it is in 2D.
+            if (kind == WallLayerKind.Panel && structureColor.GetValue(structure.Value) is Color wallTint && wallTint.A < TintedGlassAlpha)
+            {
+                kind = WallLayerKind.TintedGlass;
+            }
             object sub = owner.GetValue(structure.Value)!;
             object? visual = mapSprite.GetValue(structure.Value);
             RoomSprite? sprite = aligned ? ReadSprite(visual) : null;
@@ -440,25 +630,10 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
         catch (Exception error) { TestLog.Write($"Hull damage unavailable; walls draw undamaged. {error}"); }
         ShipCell[] cells = byHull.Values.ToArray();
         var endWindows = new List<ShipEndWindow>();
-        foreach (var structure in structures)
-        {
-            if (!string.Equals(structure.Key, "sshellaglasse", StringComparison.OrdinalIgnoreCase) ||
-                hiddenInGame.GetValue(structure.Value) is true ||
-                MathF.Abs((float)structureRotation.GetValue(structure.Value)!) > 0.1f) { continue; }
-
-            RoomRect glass = structure.Bounds;
-            object? sub = owner.GetValue(structure.Value);
-            foreach (ShipCell cell in cells.Where(cell => ReferenceEquals(cell.Owner, sub)))
-            {
-                float bottom = MathF.Max(glass.Bottom, cell.Bounds.Bottom + 0.08f);
-                float top = MathF.Min(glass.Top, cell.Bounds.Top - 0.08f);
-                if (top - bottom < 0.25f) { continue; }
-                foreach (float x in new[] { cell.Bounds.Left, cell.Bounds.Right })
-                {
-                    if (x >= glass.Left && x <= glass.Right) { endWindows.Add(new(cell, x, bottom, top)); }
-                }
-            }
-        }
+        var curvedGlass = new List<CurvedGlass>();
+        var openEdges = new List<OpenEdge>();
+        try { ReadGlass(); }
+        catch (Exception error) { TestLog.Write($"Hull glass unavailable; glass walls draw solid. {error.GetBaseException().Message}"); }
         var shells = new List<ShellPiece>();
         if (wreck)
         {
@@ -471,6 +646,8 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
             Shells = shells.ToArray(),
             RaisedDecks = raisedDecks.ToArray(),
             EndWindows = endWindows.ToArray(),
+            CurvedGlass = curvedGlass.ToArray(),
+            OpenEdges = openEdges.ToArray(),
             StairDecks = stairDecks,
             SolidDecks = solidDecks.ToLookup(deck => deck.Owner, deck => deck.Bounds, ReferenceEqualityComparer.Instance),
         };
@@ -478,38 +655,435 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
         // A wreck's wall structures from their physics bodies, the shapes the 2D game collides with. A straight wall on a
         // room's edge is already that room's side wall or deck; everything else (bent shells, torn-off plates, walls
         // left standing where the hull around them is gone) becomes a ShellPiece.
+        // A wall structure's enabled collision polygons, in sub-local metres (each Farseer fixture is convex).
+        IEnumerable<(Vector2[] Polygon, float Rotation)> BodyPolygons(object structure, Vector2 origin)
+        {
+            if (structureBodies?.GetValue(structure) is not IEnumerable list) { yield break; }
+            foreach (object body in list)
+            {
+                if (body is null || AccessTools.Property(body.GetType(), "Enabled")?.GetValue(body) is false) { continue; }
+                Vector2 position = (Vector2)AccessTools.Property(body.GetType(), "Position").GetValue(body)!;
+                float rotation = (float)AccessTools.Property(body.GetType(), "Rotation").GetValue(body)!;
+                object? fixtures = AccessTools.Property(body.GetType(), "FixtureList")?.GetValue(body)
+                    ?? AccessTools.Field(body.GetType(), "FixtureList")?.GetValue(body);
+                if (fixtures is not IEnumerable fixtureList) { continue; }
+                Matrix turn = Matrix.CreateRotationZ(rotation);
+                foreach (object fixture in fixtureList)
+                {
+                    object? shape = AccessTools.Property(fixture.GetType(), "Shape")?.GetValue(fixture);
+                    if (shape is null || AccessTools.Property(shape.GetType(), "Vertices")?.GetValue(shape) is not IEnumerable vertices) { continue; }
+                    Vector2[] polygon = vertices.Cast<Vector2>()
+                        .Select(v => Vector2.Transform(v, turn) + position - origin).ToArray();
+                    if (polygon.Length >= 3) { yield return (polygon, rotation); }
+                }
+            }
+        }
+
+        // Glass in the hull wall: every wall structure tagged "glass" (the shuttle shell glass, the legacy windows,
+        // modded glass walls). The 3D walls follow the hull outlines, so wherever a glass body lies on a hull's edge
+        // (within Reach of it, either side) that stretch of the edge is glazed instead of plated. Back-wall glass
+        // (background structures without a body) is handled by the wall map instead.
+        void ReadGlass()
+        {
+            const float reach = 0.5f, inset = 0.08f, shortest = 0.25f, join = 0.05f;
+            var found = new Dictionary<(ShipCell Cell, bool Vertical, float Position), List<(float From, float To)>>();
+            int pieces = 0, curved = 0;
+            var rounded = new List<(object Value, RoomRect Bounds, ShipCell[] Rooms, Vector2[] Spline, object Sub, string Key, string SplineKey)>();
+            bool IsGlass(object prefab) =>
+                Entries(tags.GetValue(prefab)).Any(tag => string.Equals(tag.ToString(), "glass", StringComparison.OrdinalIgnoreCase));
+            // The straight glass pieces' rectangles: where rounded glass runs down onto one (the Venture's nose), that pane
+            // closes the gap behind the curve as much as a room wall does.
+            var straightPanes = structures.Where(s => hasBody.GetValue(s.Value) is true && hiddenInGame.GetValue(s.Value) is not true &&
+                    IsGlass(s.Prefab) && !TryGlassSpline(s.Key, out _, out _))
+                .Select(s => (Owner: owner.GetValue(s.Value), s.Bounds)).ToArray();
+            foreach (var structure in structures)
+            {
+                if (hasBody.GetValue(structure.Value) is not true || hiddenInGame.GetValue(structure.Value) is true ||
+                    IsPlatform(structure.Prefab, structure.Key) ||
+                    !Entries(tags.GetValue(structure.Prefab)).Any(tag => string.Equals(tag.ToString(), "glass", StringComparison.OrdinalIgnoreCase)))
+                {
+                    continue;
+                }
+                object sub = owner.GetValue(structure.Value)!;
+                ShipCell[] rooms = cells.Where(cell => ReferenceEquals(cell.Owner, sub)).ToArray();
+                if (rooms.Length == 0) { continue; }
+                var bodyShapes = BodyPolygons(structure.Value, origins[sub] / units).ToArray();
+                Vector2[][] polygons = bodyShapes.Select(body => body.Polygon).ToArray();
+                // Rounded pieces follow a spline through hand-placed points on their sprite (GlassSplines). A slanted
+                // piece without one stays solid: glazing the room edges near a diagonal bar stacks panes on every step.
+                // The slant may sit in the body's rotation or be baked into the fixture's vertices: test the edges.
+                string key = structure.Key?.ToLowerInvariant() ?? "";
+                bool slanted = polygons.Any(polygon => polygon.Select((p, n) => polygon[(n + 1) % polygon.Length] - p)
+                    .Any(e => e.LengthSquared() > 1e-4f && MathF.Abs(e.X) > 0.05f * e.Length() && MathF.Abs(e.Y) > 0.05f * e.Length()));
+                if (TryGlassSpline(key, out string splineKey, out Vector2[]? spline))
+                {
+                    // Traced once the straight panes are placed, so a curve can end on one.
+                    rounded.Add((structure.Value, structure.Bounds, rooms, spline, sub, key, splineKey));
+                    continue;
+                }
+                if (slanted)
+                {
+                    TestLog.Write($"Rounded glass {key} has no spline (ShipLayout.GlassSplines); left solid.");
+                    continue;
+                }
+                if (polygons.Length == 0 && MathF.Abs((float)structureRotation.GetValue(structure.Value)!) < 0.1f)
+                {
+                    RoomRect r = structure.Bounds;
+                    polygons = [[new(r.Left, r.Bottom), new(r.Right, r.Bottom), new(r.Right, r.Top), new(r.Left, r.Top)]];
+                }
+                if (polygons.Length == 0) { continue; }
+                pieces++;
+                foreach (ShipCell cell in rooms)
+                {
+                    RoomRect b = cell.Bounds;
+                    foreach (Vector2[] polygon in polygons)
+                    {
+                        foreach (float x in new[] { b.Left, b.Right })
+                        {
+                            Glaze(cell, true, x, Slab(polygon, x, true), b.Bottom + inset, b.Top - inset);
+                        }
+                        foreach (float y in new[] { b.Bottom, b.Top })
+                        {
+                            Glaze(cell, false, y, Slab(polygon, y, false), b.Left + inset, b.Right - inset);
+                        }
+                    }
+                }
+            }
+            foreach (((ShipCell cell, bool vertical, float position), List<(float From, float To)> ranges) in found)
+            {
+                ranges.Sort((a, b) => a.From.CompareTo(b.From));
+                (float From, float To)? open = null;
+                foreach ((float from, float to) in ranges.Append((float.PositiveInfinity, float.PositiveInfinity)))
+                {
+                    if (open is { } run && from <= run.To + join) { open = (run.From, MathF.Max(run.To, to)); continue; }
+                    if (open is { } done && done.To - done.From >= shortest)
+                    {
+                        endWindows.Add(new(cell, vertical, position, done.From, done.To));
+                    }
+                    open = (from, to);
+                }
+            }
+            foreach ((object value, RoomRect bounds, ShipCell[] rooms, Vector2[] spline, object sub, string key, string splineKey) in rounded)
+            {
+                RoomRect[] panes = straightPanes.Where(p => ReferenceEquals(p.Owner, sub)).Select(p => p.Bounds).ToArray();
+                ShipEndWindow[] flat = endWindows.Where(pane => rooms.Contains(pane.Cell)).ToArray();
+                string? why = Trace(value, bounds, rooms, spline, GlassSplineSizes.GetValueOrDefault(splineKey), panes, flat);
+                if (why is null) { pieces++; curved++; }
+                else { TestLog.Write($"Rounded glass {key} at ({bounds.Left:F2}, {bounds.Top:F2}) left solid: {why}."); }
+            }
+            TestLog.Write($"Hull glass: {pieces} glass wall pieces glaze {endWindows.Count} stretches of hull edge; " +
+                $"{curved} rounded pieces traced, opening {openEdges.Count} room edges.");
+
+            // Rounded glass: a spline through the piece's points, mapped onto its rectangle, is the glass. On a fine grid
+            // over the rectangle, the free cells between the rooms and the spline (on its concave side) are the gap it
+            // encloses: they get back and front walls, and the room edges facing them open onto the glass.
+            string? Trace(object structure, RoomRect bounds, ShipCell[] rooms, Vector2[] points, Vector2 placedOn,
+                RoomRect[] panes, ShipEndWindow[] flat)
+            {
+                const float step = 0.05f;
+                if (MathF.Abs((float)structureRotation.GetValue(structure)!) > 0.1f) { return "the structure is rotated"; }
+                object? visual = mapSprite.GetValue(structure);
+                if (ReadSprite(visual) is not { } sprite) { return "no sprite"; }
+                var effects = (SpriteEffects)spriteEffects.GetValue(visual)! ^ (SpriteEffects)structureEffects.GetValue(structure)!;
+                bool flipX = (effects & SpriteEffects.FlipHorizontally) != 0, flipY = (effects & SpriteEffects.FlipVertically) != 0;
+                int sw = sprite.Source.Width, sh = sprite.Source.Height;
+                // Points placed on other art of the same piece (a shipwreck copy's sprite) scale to this sprite.
+                if (placedOn.X > 0f && placedOn.Y > 0f && (sw != (int)placedOn.X || sh != (int)placedOn.Y))
+                {
+                    var scale = new Vector2(sw / placedOn.X, sh / placedOn.Y);
+                    points = points.Select(p => p * scale).ToArray();
+                }
+                // Sprite pixels to sub-local metres: the sprite fills the structure's rectangle.
+                Vector2 ToLocal(Vector2 p)
+                {
+                    float u = flipX ? sw - p.X : p.X, v = flipY ? sh - p.Y : p.Y;
+                    return new(bounds.Left + u / sw * bounds.Width, bounds.Top - v / sh * bounds.Height);
+                }
+                Vector2[] line = CatmullRom(points.Select(ToLocal).ToArray(), 0.08f);
+                if (line.Length < 2) { return "its spline has fewer than two points"; }
+                // Where an end of the curve runs down onto a straight pane (the Venture's nose), bend that end onto the
+                // pane's own end so the two glass pieces meet.
+                line = BendOnto(line, flat, rooms);
+
+                int w = (int)MathF.Ceiling(bounds.Width / step), h = (int)MathF.Ceiling(bounds.Height / step);
+                if (w < 4 || h < 4 || w * h > 250_000) { return $"a {w}x{h} grid is out of range"; }
+                const byte free = 0, glass = 1, hull = 2, pane = 3;
+                var grid = new byte[w * h];
+                Vector2 Centre(int i, int j) => new(bounds.Left + (i + 0.5f) * step, bounds.Top - (j + 0.5f) * step);
+                ShipCell? RoomAt(Vector2 p) => Array.Find(rooms, room => p.X > room.Bounds.Left && p.X < room.Bounds.Right &&
+                    p.Y > room.Bounds.Bottom && p.Y < room.Bounds.Top);
+                // The barrier runs half a metre past both ends of the spline so the flood can't slip round them.
+                var barrier = new List<Vector2> { line[0] + Vector2.Normalize(line[0] - line[1]) * 0.5f };
+                barrier.AddRange(line);
+                barrier.Add(line[^1] + Vector2.Normalize(line[^1] - line[^2]) * 0.5f);
+                for (int j = 0; j < h; j++)
+                for (int i = 0; i < w; i++)
+                {
+                    Vector2 c = Centre(i, j);
+                    grid[j * w + i] = RoomAt(c) is not null ? hull
+                        : Array.Exists(panes, p => c.X >= p.Left - step / 2f && c.X <= p.Right + step / 2f && c.Y <= p.Top + step / 2f && c.Y >= p.Top - p.Height - step / 2f) ? pane
+                        : DistanceToLine(c, barrier) <= step * 0.75f ? glass : free;
+                }
+
+                // The bulge points away from the rooms: the rectangle corner the glass leans towards is open sea.
+                Vector2 glassMean = line.Aggregate(Vector2.Zero, (sum, p) => sum + p) / line.Length;
+                Vector2 middle = new(bounds.MidX, bounds.Top - bounds.Height / 2f);
+                int outerI = glassMean.X > middle.X ? w - 1 : 0, outerJ = glassMean.Y > middle.Y ? 0 : h - 1;
+
+                // Free cells in reach of the rooms without crossing the glass, minus the region holding the outer corner.
+                var component = new int[w * h];
+                Array.Fill(component, -1);
+                var touchesRoom = new List<bool>();
+                var touchesEdge = new List<bool>();
+                var queue = new Queue<int>();
+                for (int start = 0; start < grid.Length; start++)
+                {
+                    if (grid[start] != free || component[start] >= 0) { continue; }
+                    int id = touchesRoom.Count;
+                    touchesRoom.Add(false);
+                    touchesEdge.Add(false);
+                    component[start] = id;
+                    queue.Enqueue(start);
+                    while (queue.TryDequeue(out int k))
+                    {
+                        int i = k % w, j = k / w;
+                        foreach ((int di, int dj) in Neighbours)
+                        {
+                            int x = i + di, y = j + dj;
+                            if (x < 0 || y < 0 || x >= w || y >= h) { touchesEdge[id] = true; continue; }
+                            int n = y * w + x;
+                            if (grid[n] == hull) { touchesRoom[id] = true; }
+                            if (grid[n] == free && component[n] < 0) { component[n] = id; queue.Enqueue(n); }
+                        }
+                    }
+                }
+                int outer = component[outerJ * w + outerI];
+                // A gap reaching the edge of the glass's rectangle isn't enclosed by it (say, between a room's ceiling
+                // and the glass's raised end): leave it out, so the room's plate runs on to where it meets the glass.
+                bool IsGap(int k) => component[k] >= 0 && component[k] != outer && touchesRoom[component[k]] && !touchesEdge[component[k]];
+                bool NextToGap(int k)
+                {
+                    int i = k % w, j = k / w;
+                    foreach ((int di, int dj) in Neighbours)
+                    {
+                        int x = i + di, y = j + dj;
+                        if (x >= 0 && y >= 0 && x < w && y < h && IsGap(y * w + x)) { return true; }
+                    }
+                    return false;
+                }
+
+                // Caps: the gap plus the barrier cells beside it (so they reach under the ribbon), as runs along each
+                // row, stacked where consecutive rows share a run.
+                bool IsCap(int k) => IsGap(k) || (grid[k] == glass && NextToGap(k));
+                List<RoomRect> caps = Rectangles(IsCap);
+
+                // The cells of a set as rectangles: runs along each row, stacked where consecutive rows share a run.
+                List<RoomRect> Rectangles(Func<int, bool> member)
+                {
+                    var found = new List<RoomRect>();
+                    var openRuns = new Dictionary<(int From, int To), (int Top, int Rows)>();
+                    for (int j = 0; j <= h; j++)
+                    {
+                        var runs = new HashSet<(int From, int To)>();
+                        for (int i = 0; j < h && i < w; i++)
+                        {
+                            if (!member(j * w + i)) { continue; }
+                            int from = i;
+                            while (i + 1 < w && member(j * w + i + 1)) { i++; }
+                            runs.Add((from, i + 1));
+                        }
+                        foreach (var run in openRuns.Keys.ToArray())
+                        {
+                            if (runs.Contains(run)) { continue; }
+                            (int top, int rows) = openRuns[run];
+                            found.Add(new RoomRect(bounds.Left + run.From * step, bounds.Top - top * step,
+                                (run.To - run.From) * step, rows * step));
+                            openRuns.Remove(run);
+                        }
+                        foreach (var run in runs)
+                        {
+                            openRuns[run] = openRuns.TryGetValue(run, out var open) ? (open.Top, open.Rows + 1) : (j, 1);
+                        }
+                    }
+                    return found;
+                }
+
+                // The room edges that face the gap.
+                var faces = new Dictionary<(ShipCell Cell, bool Vertical, float Position), List<(float From, float To)>>();
+                for (int k = 0; k < grid.Length; k++)
+                {
+                    if (!IsGap(k)) { continue; }
+                    int i = k % w, j = k / w;
+                    Vector2 here = Centre(i, j);
+                    foreach ((int di, int dj) in Neighbours)
+                    {
+                        int x = i + di, y = j + dj;
+                        if (x < 0 || y < 0 || x >= w || y >= h) { continue; }
+                        if (grid[y * w + x] != hull || RoomAt(Centre(x, y)) is not { } room) { continue; }
+                        // The gap cell lies past one side of the room: that side opens over the cell's width.
+                        bool vertical = di != 0;
+                        float position = di > 0 ? room.Bounds.Left : di < 0 ? room.Bounds.Right : dj > 0 ? room.Bounds.Top : room.Bounds.Bottom;
+                        float along = vertical ? here.Y : here.X;
+                        var key = (room, vertical, position);
+                        if (!faces.TryGetValue(key, out var list)) { faces[key] = list = []; }
+                        list.Add((along - step / 2f, along + step / 2f));
+                    }
+                }
+                // Room edges past the glass: the rooms' rectangles only approximate the hull, and where a corner pokes out
+                // through the curve its ceiling and wall would stand in front of the glass. They get no plate either.
+                float Side(Vector2 p)
+                {
+                    float best = float.PositiveInfinity, sign = 0f;
+                    for (int n = 1; n < line.Length; n++)
+                    {
+                        Vector2 a = line[n - 1], ab = line[n] - a;
+                        float t = ab.LengthSquared() < 1e-8f ? 0f : Math.Clamp(Vector2.Dot(p - a, ab) / ab.LengthSquared(), 0f, 1f);
+                        Vector2 q = a + ab * t;
+                        float distance = Vector2.DistanceSquared(p, q);
+                        if (distance < best) { best = distance; sign = ab.X * (p.Y - q.Y) - ab.Y * (p.X - q.X); }
+                    }
+                    return sign;
+                }
+                float outerSide = MathF.Sign(Side(new Vector2(outerI == 0 ? bounds.Left : bounds.Right, outerJ == 0 ? bounds.Top : bounds.Top - bounds.Height)));
+                bool Within(Vector2 p) => p.X >= bounds.Left && p.X <= bounds.Right && p.Y <= bounds.Top && p.Y >= bounds.Top - bounds.Height;
+                foreach (ShipCell room in rooms)
+                {
+                    RoomRect r = room.Bounds;
+                    foreach ((bool vertical, float position, float from, float to) in new[]
+                    {
+                        (true, r.Left, r.Bottom, r.Top), (true, r.Right, r.Bottom, r.Top),
+                        (false, r.Bottom, r.Left, r.Right), (false, r.Top, r.Left, r.Right),
+                    })
+                    {
+                        for (float along = from + step / 2f; along < to; along += step)
+                        {
+                            Vector2 p = vertical ? new(position, along) : new(along, position);
+                            if (!Within(p) || Side(p) * outerSide <= 0f) { continue; }
+                            var key = (room, vertical, position);
+                            if (!faces.TryGetValue(key, out var list)) { faces[key] = list = []; }
+                            list.Add((MathF.Max(from, along - step / 2f), MathF.Min(to, along + step / 2f)));
+                        }
+                    }
+                }
+                if (faces.Count == 0) { return "the gap doesn't reach a room edge"; }
+
+                ShipCell near = rooms.MinBy(room => Vector2.DistanceSquared(glassMean, Vector2.Clamp(glassMean,
+                    new Vector2(room.Bounds.Left, room.Bounds.Bottom), new Vector2(room.Bounds.Right, room.Bounds.Top))))!;
+                // The glass runs only where something lies just inside it (a room or an enclosed gap): an end that
+                // overhangs a room's ceiling or wall is trimmed back to where it crosses that plate.
+                bool Backed(Vector2 p, Vector2 tangent)
+                {
+                    Vector2 probe = p - outerSide * 0.02f * Vector2.Normalize(new Vector2(-tangent.Y, tangent.X));
+                    if (RoomAt(probe) is not null) { return true; }
+                    int i = (int)((probe.X - bounds.Left) / step), j = (int)((bounds.Top - probe.Y) / step);
+                    return i >= 0 && j >= 0 && i < w && j < h && (IsGap(j * w + i) || grid[j * w + i] == pane);
+                }
+                Vector2 Tangent(int n) => line[Math.Min(n + 1, line.Length - 1)] - line[Math.Max(n - 1, 0)];
+                bool[] backed = line.Select((p, n) => Backed(p, Tangent(n))).ToArray();
+                int first = Array.IndexOf(backed, true), last = Array.LastIndexOf(backed, true);
+                if (first < 0 || last - first < 1) { return "no part of the glass borders a room"; }
+                // Find the crossing between the last overhanging point and the first backed one.
+                Vector2 Crossing(int outside, int inside)
+                {
+                    Vector2 a = line[outside], b = line[inside], tangent = Tangent(inside);
+                    for (int n = 0; n < 12; n++)
+                    {
+                        Vector2 m = (a + b) / 2f;
+                        if (Backed(m, tangent)) { b = m; } else { a = m; }
+                    }
+                    return b;
+                }
+                var trimmed = line[first..(last + 1)].ToList();
+                if (first > 0) { trimmed.Insert(0, Crossing(first - 1, first)); }
+                if (last < line.Length - 1) { trimmed.Add(Crossing(last + 1, last)); }
+                // The parts of the rooms past the glass: their back and front walls and trim are cut away there.
+                List<RoomRect> outside = Rectangles(k => grid[k] == hull && Side(Centre(k % w, k / w)) * outerSide > 0f);
+                // The stepped rooms fit the glass's rectangle across one way (their whole width, or their whole height);
+                // the main room the glass starts from runs on past it.
+                const float fit = 0.05f;
+                ShipCell[] behind = rooms.Where(room => ShipWallMap.Intersect(room.Bounds, bounds) is not null &&
+                    ((room.Bounds.Left >= bounds.Left - fit && room.Bounds.Right <= bounds.Right + fit) ||
+                     (room.Bounds.Bottom >= bounds.Top - bounds.Height - fit && room.Bounds.Top <= bounds.Top + fit))).ToArray();
+                curvedGlass.Add(new CurvedGlass(near, trimmed.ToArray(), caps.ToArray())
+                {
+                    Outside = outside.ToArray(),
+                    Bounds = bounds,
+                    Behind = behind,
+                });
+                // The grid doesn't line up with the room corners: join stretches a little apart, and carry an end out to
+                // a room corner close by, so no centimetre-wide sliver of plate (and its skin) is left standing.
+                const float snap = 0.15f;
+                foreach (((ShipCell cell, bool vertical, float position), var ranges) in faces)
+                {
+                    // Room corners, and the ends of flat panes on this edge (where a straight pane leads into the curve).
+                    float[] corners = rooms.SelectMany(room => vertical
+                            ? new[] { room.Bounds.Bottom, room.Bounds.Top }
+                            : new[] { room.Bounds.Left, room.Bounds.Right })
+                        .Concat(flat.Where(pane => pane.Vertical == vertical && MathF.Abs(pane.Position - position) < 0.01f)
+                            .SelectMany(pane => new[] { pane.From, pane.To }))
+                        .ToArray();
+                    float edgeFrom = vertical ? cell.Bounds.Bottom : cell.Bounds.Left, edgeTo = vertical ? cell.Bounds.Top : cell.Bounds.Right;
+                    ranges.Sort((a, b) => a.From.CompareTo(b.From));
+                    (float From, float To) run = ranges[0];
+                    foreach ((float From, float To) next in ranges.Skip(1).Append((float.PositiveInfinity, float.PositiveInfinity)))
+                    {
+                        if (next.From <= run.To + snap) { run = (run.From, MathF.Max(run.To, next.To)); continue; }
+                        float from = corners.Where(c => c <= run.From && run.From - c <= snap).DefaultIfEmpty(run.From).Max();
+                        float to = corners.Where(c => c >= run.To && c - run.To <= snap).DefaultIfEmpty(run.To).Min();
+                        openEdges.Add(new OpenEdge(cell, vertical, position, MathF.Max(from, edgeFrom), MathF.Min(to, edgeTo)));
+                        run = next;
+                    }
+                }
+                return null;
+            }
+
+            void Glaze(ShipCell cell, bool vertical, float position, (float From, float To)? range, float min, float max)
+            {
+                if (range is not { } r) { return; }
+                float from = MathF.Max(r.From, min), to = MathF.Min(r.To, max);
+                if (to - from <= 0f) { return; }
+                if (!found.TryGetValue((cell, vertical, position), out var list)) { found[(cell, vertical, position)] = list = []; }
+                list.Add((from, to));
+            }
+
+            // The stretch along a hull edge (x = c when vertical, else y = c) of the part of a convex polygon within
+            // Reach of that edge line.
+            static (float From, float To)? Slab(Vector2[] polygon, float c, bool vertical)
+            {
+                float lo = float.PositiveInfinity, hi = float.NegativeInfinity;
+                void Take(float along) { lo = MathF.Min(lo, along); hi = MathF.Max(hi, along); }
+                for (int i = 0; i < polygon.Length; i++)
+                {
+                    Vector2 p = polygon[i], q = polygon[(i + 1) % polygon.Length];
+                    float pa = vertical ? p.X : p.Y, qa = vertical ? q.X : q.Y;
+                    float pl = vertical ? p.Y : p.X, ql = vertical ? q.Y : q.X;
+                    if (MathF.Abs(pa - c) <= reach) { Take(pl); }
+                    foreach (float bound in new[] { c - reach, c + reach })
+                    {
+                        if ((pa - bound) * (qa - bound) < 0f) { Take(pl + (ql - pl) * (bound - pa) / (qa - pa)); }
+                    }
+                }
+                return hi > lo ? (lo, hi) : null;
+            }
+        }
+
         void ReadShells()
         {
-            PropertyInfo bodies = AccessTools.Property(structureType, "Bodies")
-                ?? throw new MissingMemberException(structureType.FullName, "Bodies");
+            if (structureBodies is null) { throw new MissingMemberException(structureType.FullName, "Bodies"); }
             const float edgeReach = 0.35f;
             int read = 0, kept = 0, misplaced = 0;
             foreach (var structure in structures)
             {
                 if (hasBody.GetValue(structure.Value) is not true || hiddenInGame.GetValue(structure.Value) is true ||
                     IsPlatform(structure.Prefab, structure.Key) ||
-                    structure.Key?.StartsWith("stairs", StringComparison.OrdinalIgnoreCase) == true ||
-                    bodies.GetValue(structure.Value) is not IEnumerable list) { continue; }
+                    structure.Key?.StartsWith("stairs", StringComparison.OrdinalIgnoreCase) == true) { continue; }
                 object sub = owner.GetValue(structure.Value)!;
                 Vector2 origin = origins[sub] / units;
                 ShipCell[] rooms = cells.Where(cell => ReferenceEquals(cell.Owner, sub)).ToArray();
                 if (rooms.Length == 0) { continue; }
-                foreach (object body in list)
+                foreach ((Vector2[] polygon, float rotation) in BodyPolygons(structure.Value, origin))
                 {
-                    if (body is null || AccessTools.Property(body.GetType(), "Enabled")?.GetValue(body) is false) { continue; }
-                    Vector2 position = (Vector2)AccessTools.Property(body.GetType(), "Position").GetValue(body)!;
-                    float rotation = (float)AccessTools.Property(body.GetType(), "Rotation").GetValue(body)!;
-                    object? fixtures = AccessTools.Property(body.GetType(), "FixtureList")?.GetValue(body)
-                        ?? AccessTools.Field(body.GetType(), "FixtureList")?.GetValue(body);
-                    if (fixtures is not IEnumerable fixtureList) { continue; }
-                    foreach (object fixture in fixtureList)
                     {
-                        object? shape = AccessTools.Property(fixture.GetType(), "Shape")?.GetValue(fixture);
-                        if (shape is null || AccessTools.Property(shape.GetType(), "Vertices")?.GetValue(shape) is not IEnumerable vertices) { continue; }
-                        Matrix turn = Matrix.CreateRotationZ(rotation);
-                        Vector2[] polygon = vertices.Cast<Vector2>()
-                            .Select(v => Vector2.Transform(v, turn) + position - origin).ToArray();
-                        if (polygon.Length < 3) { continue; }
                         read++;
                         Vector2 min = polygon.Aggregate(Vector2.Min), max = polygon.Aggregate(Vector2.Max);
                         // Sanity: a body should lie within its structure's rectangle (give or take its body offset).

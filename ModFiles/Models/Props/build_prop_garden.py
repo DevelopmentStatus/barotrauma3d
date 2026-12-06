@@ -310,6 +310,10 @@ def main():
                         [round(v, 3) for v in obj.dimensions])
     bpy.ops.export_scene.gltf(filepath=str(HERE / "Garden.glb"), use_selection=True,
                               export_extras=True, export_yup=True)
+    # One GLB per item in Garden/ (what the game loads); the combined file is removed.
+    sys.path.insert(0, str(HERE.parents[2] / "Tools"))
+    from split_model_batches import split_prop_glb
+    split_prop_glb(HERE / "Garden.glb")
     for name, (faces, tris, dims) in report.items():
         print(f"GARDEN {name}: {tris} tris, {dims} m")
 

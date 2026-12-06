@@ -7,6 +7,9 @@ param(
     [switch] $Beacon,
     # Testing only: a generated 60 m corridor (ModFiles\TestSubs\TestCorridor.sub) with lamps, ladders, props, items and crew.
     [switch] $Corridor,
+    # Sandbox on any installed submarine by name (for example Orca or Azimuth); overrides -R29, -Mule and -Corridor.
+    [ValidatePattern('^[A-Za-z0-9 _-]{1,64}$')]
+    [string] $Submarine,
     # Force the sandbox level into one biome. Difficulty follows the biome unless -Difficulty is given.
     [ValidateSet('Random', 'ColdCaverns', 'EuropanRidge', 'TheAphoticPlateau', 'TheGreatSea', 'HydrothermalWastes', 'EndZone')]
     [string] $Biome = 'Random',
@@ -126,6 +129,7 @@ if ($R29) { $start.Arguments += ' --barotrauma3d-r29' }
 if ($Mule) { $start.Arguments += ' --barotrauma3d-mule' }
 if ($Beacon) { $start.Arguments += ' --barotrauma3d-beacon' }
 if ($Corridor) { $start.Arguments += ' --barotrauma3d-corridor' }
+if ($Submarine) { $start.Arguments += " `"--barotrauma3d-sub=$Submarine`"" }
 if ($Biome -ne 'Random') { $start.Arguments += " --barotrauma3d-biome=$($Biome.ToLowerInvariant())" }
 if ($Seed -ne 'abcd') { $start.Arguments += " --barotrauma3d-seed=$Seed" }
 if ($null -ne $Difficulty) { $start.Arguments += " --barotrauma3d-difficulty=$([string]::Format([Globalization.CultureInfo]::InvariantCulture, '{0}', $Difficulty))" }

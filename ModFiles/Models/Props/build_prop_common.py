@@ -211,6 +211,16 @@ def fresh_collection(name):
     return coll
 
 
+def split_pieces(out):
+    """Turn the exported combined GLB into one GLB per item in its folder (Props/<Group>/), which the game loads."""
+    import sys
+    tools = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(out)), "..", "..", "..", "Tools"))
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    from split_model_batches import split_prop_glb
+    return split_prop_glb(out)
+
+
 def export(coll, out, active):
     bpy.ops.object.select_all(action="DESELECT")
     for ob in coll.objects:
@@ -219,5 +229,6 @@ def export(coll, out, active):
     bpy.ops.export_scene.gltf(filepath=out, use_selection=True, export_extras=True,
                               export_apply=True, export_yup=True, export_image_format="AUTO")
     tris = {ob.name: sum(len(p.vertices) - 2 for p in ob.data.polygons) for ob in coll.objects}
+    split_pieces(out)
     return {"out": out, "tris": tris,
             "dims": {ob.name: [round(v, 3) for v in ob.dimensions] for ob in coll.objects}}

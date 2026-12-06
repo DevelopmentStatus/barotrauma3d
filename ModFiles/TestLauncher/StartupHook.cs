@@ -18,9 +18,9 @@ internal static class StartupHook
             AssemblyLoadContext.Default.Resolving += ResolveHarmonyDependency;
             Assembly game = AssemblyLoadContext.Default.LoadFromAssemblyPath(
                 Path.Combine(AppContext.BaseDirectory, "Barotrauma.dll"));
-            string submarine = args.Contains("--barotrauma3d-corridor", StringComparer.Ordinal) ? "TestCorridor"
+            string submarine = Option(args, "sub") ?? (args.Contains("--barotrauma3d-corridor", StringComparer.Ordinal) ? "TestCorridor"
                 : args.Contains("--barotrauma3d-mule", StringComparer.Ordinal) ? "Mule"
-                : args.Contains("--barotrauma3d-r29", StringComparer.Ordinal) ? "R-29" : "Humpback";
+                : args.Contains("--barotrauma3d-r29", StringComparer.Ordinal) ? "R-29" : "Humpback");
             float? difficulty = float.TryParse(Option(args, "difficulty"), System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out float parsed) ? parsed : null;
             SandboxStartup.Install(game, args.Contains("--barotrauma3d-campaign", StringComparer.Ordinal), submarine,

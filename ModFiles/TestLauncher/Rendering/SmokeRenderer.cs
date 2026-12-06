@@ -64,6 +64,8 @@ internal sealed class SmokeRenderer
     private ShipInterior? ship;
     private readonly Dictionary<object, NearbyInterior> nearbyInteriors = new(ReferenceEqualityComparer.Instance);
     private readonly List<(object Submarine, NearbyInterior Scene, Vector3 Offset)> visibleInteriors = [];
+    /// <summary>Debug (<c>:3d nearby on|off</c>): draw other subs, stations and wrecks near this one.</summary>
+    private bool nearbyEnabled = true;
     private readonly List<(ShipInterior Ship, Vector3 Offset, IReadOnlyList<ItemSurface>? Items)> nearbyPicks = [];
     private ExteriorLevel? exteriorLevel;
     private ExteriorRenderer? exterior;
@@ -94,9 +96,42 @@ internal sealed class SmokeRenderer
     private ViewMode mode;
     private ViewMode lastMode;
     private bool toggle3DWasDown;
+    /// <summary>The current round has had its <see cref="RenderSettings.StartIn3D"/> check; cleared on a new level or off the game screen.</summary>
+    private bool roundEntered;
     private TextureAudit? textureAudit;
     private bool mapFrameReady;
+    /// <summary><c>:3d viewer</c>: the model viewer, made on first use.</summary>
+    private ModelViewer? viewer;
+    private Matrix vrCameraView;
+    private ViewMode? modeBeforeVr;
+
+    internal static bool VrLadderAvailable => active?.gameplay?.LadderAvailable == true;
+    internal static Vector3? FindVrRung(Vector3 hand) => active?.ship?.NearestVrRung(hand);
+    internal static (string Label, Vector3 Position, bool Reachable)? VrPrompt => active?.gameplay?.VrPrompt;
+
+    internal static (Vector3 Position, float Remaining)? FindVrRepairTarget(Matrix aim)
+    {
+        if (active?.ship is not { Layout.Damage: { } damage } interior) { return null; }
+        const float reach = 2f;
+        float distance = interior.Cast(aim.Translation, aim.Forward, reach);
+        if (distance >= reach) { return null; }
+        Vector3 point = aim.Translation + aim.Forward * distance;
+        if (damage.Nearest(new Vector2(point.X, point.Y)) is not { Distance: <= 0.18f, Ratio: > 0.002f } section) { return null; }
+        return (point, Math.Clamp(section.Ratio, 0f, 1f));
+    }
+
+    internal static Vector3 ClampVrReach(Vector3 origin, Vector3 target)
+    {
+        Vector3 displacement = target - origin;
+        float distance = displacement.Length();
+        if (active?.ship is not { } interior || distance < 0.001f) { return target; }
+        Vector3 direction = displacement / distance;
+        float reach = interior.Cast(origin, direction, distance);
+        return reach < distance ? origin + direction * MathF.Max(0f, reach - 0.035f) : target;
+    }
     private bool capturePending;
+    /// <summary>Set when <see cref="ModelSources"/> reloads; the next 3D frame drops every loaded model.</summary>
+    private volatile bool modelsChanged;
     private bool worldCapturePending;
     private double angle;
     private int frames;
@@ -143,6 +178,18 @@ internal sealed class SmokeRenderer
         vertexBuffers = AccessTools.Field(graphics, "_vertexBuffers") ?? throw new MissingMemberException("GraphicsDevice._vertexBuffers");
         getVertexBindings = AccessTools.Method(vertexBuffers.FieldType, "Get", Type.EmptyTypes)
             ?? throw new MissingMethodException(vertexBuffers.FieldType.FullName, "Get");
+        ModelSources.Changed += OnModelsChanged;
+    }
+
+    private void OnModelsChanged() => modelsChanged = true;
+
+    /// <summary>Drops the loaded character, item and prop models; they load again from <see cref="ModelSources"/>.</summary>
+    private void ReloadModels()
+    {
+        entitySprites?.Dispose();
+        entitySprites = null;
+        ReleaseInteriorResources();
+        TestLog.Write("3D models dropped after a model source reload; they load again as they are drawn.");
     }
 
     internal static SmokeRenderer? TryInstall(Assembly game, Func<bool> hasConnection)
@@ -167,12 +214,18 @@ internal sealed class SmokeRenderer
             harmony.Patch(map, prefix: Patch(nameof(BeforeMap)), postfix: Patch(nameof(AfterMap)),
                 transpiler: Patch(nameof(InsertBeforeGrain)));
             harmony.Patch(draw, postfix: Patch(nameof(AfterFrame)));
+            try { FrameProfile.Install(game, harmony); }
+            catch (Exception error) { TestLog.Write($"Frame profiling unavailable (:3d profile). {error.GetBaseException().Message}"); }
             try { FarCharacterPhysics.Install(game, harmony); }
             catch (Exception error) { TestLog.Write($"Far characters keep vanilla's simple physics. {error.GetBaseException().Message}"); }
+            try { HeadLook.Install(game, harmony); }
+            catch (Exception error) { TestLog.Write($"Head follows look unavailable; heads keep vanilla's angle. {error.GetBaseException().Message}"); }
             try { TextureAudit.Install(game, harmony); }
             catch (Exception error) { TestLog.Write($"Could not hook stock texture draws for auditing. {error.GetBaseException().Message}"); }
             try { ItemParticleSource.Install(game, harmony); }
             catch (Exception error) { TestLog.Write($"Loose item particles keep the room spread. {error.GetBaseException().Message}"); }
+            try { ModelViewer.Install(game, harmony, gameScreen.FieldType); }
+            catch (Exception error) { TestLog.Write($"Model viewer could not pause the round (:3d viewer still draws). {error.GetBaseException().Message}"); }
             if (renderer.camera is { } camera)
             {
                 renderer.gameplay = GameplayAdapter.Install(game, camera, () => renderer.IsPlaying);
@@ -204,6 +257,9 @@ internal sealed class SmokeRenderer
         TextureAudit.DrawingStock = null;
         SetMode(ViewMode.Vanilla);
         if (device is not null) { device.DeviceResetting -= OnDeviceResetting; }
+        ModelSources.Changed -= OnModelsChanged;
+        viewer?.Dispose();
+        viewer = null;
         ReleaseResources();
     }
 
@@ -246,6 +302,7 @@ internal sealed class SmokeRenderer
                 SetMode(ViewMode.Ship);
                 break;
             case "shipinfo": return ship?.Describe(interiorName) ?? "Select :3d ship first to load the interior geometry.";
+            case "glass surfaces": return ship?.DescribeGlassSurfaces() ?? "Select :3d ship first to load the interior geometry.";
             case "exterior": return exterior?.Describe() ?? exteriorFailure ?? "Select :3d ship to stream the exterior.";
             case "exterior hazards": return exterior?.DescribeHazards() ?? exteriorFailure ?? "Select :3d ship to stream the exterior.";
             case "exterior snow":
@@ -291,7 +348,32 @@ internal sealed class SmokeRenderer
                 entitySprites.QueueDump(new Vector2(camera.Position.X, camera.Position.Y));
                 return "Logging recorded layers of items within 3 m on the next frame.";
             case "models": return entitySprites?.DescribeModels() ?? "Select :3d ship first.";
+            case "extensions": return ModelSources.Describe();
+            case "textures": return ModelSources.DescribeTextures(null);
+            case var textures when textures.StartsWith("textures ", StringComparison.Ordinal):
+                return ModelSources.DescribeTextures(textures["textures ".Length..].Trim());
+            case "extensions list":
+                {
+                    int count = 0;
+                    foreach (string line in ModelSources.DescribeEntries()) { TestLog.Write(line); count++; }
+                    foreach (ModelSources.Source source in ModelSources.Sources) { TestLog.Write($"source {source.Name}: {source.Models}"); }
+                    return $"Wrote {count} mod entries and {ModelSources.Sources.Count} model sources to the log. " + ModelSources.Describe();
+                }
+            case "extensions problems":
+                return ModelSources.Problems is { Count: > 0 } problems ? string.Join(" | ", problems) : "No problems reading the mods' 3D files.";
+            case "reload":
+            case "models reload":
+            case "extensions reload":
+                ModelSources.Reload();
+                return "Model sources reloaded; models load again on the next 3D frame. " + ModelSources.Describe();
             case "characters": return FarCharacterPhysics.Describe() + " " + (entitySprites?.DescribeCharacters() ?? "Select :3d ship first.");
+            case "nearby on":
+            case "nearby off":
+                nearbyEnabled = command == "nearby on";
+                return $"Nearby subs, stations and wrecks {(nearbyEnabled ? "drawn" : "hidden")}.";
+            case "nearby":
+                return $"Nearby subs, stations and wrecks {(nearbyEnabled ? "drawn" : "hidden")}; {visibleInteriors.Count} drawn last frame" +
+                    (visibleInteriors.Count > 0 ? $": {string.Join(", ", visibleInteriors.Select(v => subName.GetValue(subInfo.GetValue(v.Submarine))))}." : ".");
             case "characters physics on":
             case "characters physics off":
                 FarCharacterPhysics.Enabled = command == "characters physics on";
@@ -319,6 +401,10 @@ internal sealed class SmokeRenderer
             case "recordcache off":
                 EntitySprites.RecordCacheEnabled = command == "recordcache on";
                 return EntitySprites.RecordCacheEnabled ? "Static item draw cache on." : "Static item draw cache off; every item is recorded every frame.";
+            case "solidcache on":
+            case "solidcache off":
+                CharacterModels.SolidCacheEnabled = command == "solidcache on";
+                return CharacterModels.SolidCacheEnabled ? "Rack contents reuse their shaded models." : "Rack contents are transformed and shaded every frame.";
             case "occlusion on":
             case "occlusion off":
                 OcclusionCull.Enabled = command == "occlusion on";
@@ -387,15 +473,41 @@ internal sealed class SmokeRenderer
                 textureAudit = new TextureAudit(assembly) { View = $"View: {mode}" };
                 SpriteRecorder.Install();
                 return "Queued a texture audit of the next complete frame.";
+            case "profile": return FrameProfile.Describe();
+            case "profile reset":
+                FrameProfile.Reset();
+                return "Frame profile reset; :3d profile reports the averages from here.";
+            case "memory":
+                if (device is null) { return "No graphics device yet."; }
+                return MemoryReport.Describe(device, entitySprites?.DescribeCaches());
+            case "memory gc":
+                if (device is null) { return "No graphics device yet."; }
+                return MemoryReport.Describe(device, entitySprites?.DescribeCaches(), collect: true);
             case "status": break;
             default:
                 string[] words = command.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (words.FirstOrDefault() == "viewer")
+                {
+                    // It pauses the round (GameScreen.Update), which a client on a server must not do.
+                    if (hasConnection()) { return "The model viewer is single-player only: it pauses the round while open."; }
+                    if (!IsPlaying) { return "Start a round first; the model viewer opens over it."; }
+                    viewer ??= new ModelViewer(assembly, displayUnitsPerMetre);
+                    return viewer.Command(words[1..]);
+                }
                 if (words.FirstOrDefault() == "door") { return DoorCommand(words); }
                 if (words.FirstOrDefault() == "lighting") { return LightingCommand(words); }
                 if (words.FirstOrDefault() == "water") { return WaterCommand(words); }
                 if (words.FirstOrDefault() == "vfx") { return VfxCommand(words); }
                 if (words.FirstOrDefault() == "damage") { return DamageCommand(words); }
                 if (words.FirstOrDefault() == "pad") { return GamepadInput.Command(words); }
+                if (words is ["head"])
+                {
+                    // RenderSettings.HeadFollowsLook; in the test launcher turn it off with :3d lighting set HeadFollowsLook 0.
+                    string local = entitySprites?.PlayerView is { } view
+                        ? FormattableString.Invariant($" View: head turn {MathHelper.ToDegrees(view.HeadYaw):F1}°, pitch {(view.HeadPitch is float p ? MathHelper.ToDegrees(p).ToString("F1", CultureInfo.InvariantCulture) + "°" : "not followed")}.")
+                        : " No 3D player view.";
+                    return HeadLook.Describe(entitySprites?.PlayerView?.Actor) + local;
+                }
                 if (words is ["garden"])
                 {
                     return entitySprites?.GardenCommand() ?? "Select :3d ship first.";
@@ -436,7 +548,7 @@ internal sealed class SmokeRenderer
                         ? camera.Command(words)
                         : "Enable :3d ship, :3d room, or :3d camera first.";
                 }
-                return "Use :3d ship, shipinfo, exterior (hazards, reload, snow on/off, fish on/off), portal, sprites, models, hold, props, roomdepth, lighting, water, target, aim, controls on/off, pad, garden, room, camera, cube, off, toggle, status, capture, audit, pose, look, depth, mouse, view, boom, shoulder, bodyturn, turret, or vfx.";
+                return "Use :3d viewer [model], ship, shipinfo, exterior (hazards, reload, snow on/off, fish on/off), portal, sprites, models, hold, props, roomdepth, lighting, water, target, aim, controls on/off, pad, garden, room, camera, cube, off, toggle, status, capture, audit, pose, look, depth, mouse, view, boom, shoulder, bodyturn, turret, or vfx.";
         }
 
         return $"View: {mode}. 3D frames: {frames}." +
@@ -455,10 +567,28 @@ internal sealed class SmokeRenderer
     private bool IsPlaying =>ReferenceEquals(selectedScreen.GetValue(null), gameScreen) &&
         gameSession.GetValue(null) is not null && (!hasConnection() || RenderSettings.AllowMultiplayer);
 
+    private bool periscopeIn2D;
+
+    /// <summary>
+    /// <see cref="RenderSettings.Periscopes2D"/>: the viewer is on a periscope, so this frame stays stock 2D (as with the
+    /// 3D toggle key) and the 3D view resumes when they leave it. The ship stays built in the meantime.
+    /// </summary>
+    private bool PeriscopeIn2D()
+    {
+        bool now = RenderSettings.Periscopes2D && IsCameraMode(mode) && camera?.ViewerUsesTurret() == true;
+        if (now != periscopeIn2D)
+        {
+            periscopeIn2D = now;
+            TestLog.Write(now ? "Periscope in 2D: switched to the stock view." : "Periscope in 2D: back to 3D.");
+        }
+        return now;
+    }
+
     private void TrackLevel(object? level)
     {
         if (ReferenceEquals(roundLevel, level)) { return; }
         roundLevel = level;
+        roundEntered = false;
         ChangeInterior(null);
         room?.Dispose();
         room = null;
@@ -543,16 +673,54 @@ internal sealed class SmokeRenderer
         try
         {
             renderer.TrackLevel(renderer.loadedLevel.GetValue(null));
+            if (!renderer.roundEntered)
+            {
+                renderer.roundEntered = true;
+                if (RenderSettings.StartIn3D && renderer.mode == ViewMode.Vanilla)
+                {
+                    TestLog.Write("Start in 3D: opening the round in the 3D view.");
+                    renderer.SetMode(renderer.lastMode);
+                }
+            }
             KeyboardState keys = Keyboard.GetState();
             bool shortcutsAvailable = renderer.camera?.ShortcutsAvailable ?? true;
             bool toggle3D = ControlSettings.Down(Control.Toggle3D, keys);
             if (shortcutsAvailable && toggle3D && !renderer.toggle3DWasDown) { renderer.Toggle(); }
             renderer.toggle3DWasDown = toggle3D;
-            if (renderer.mode != ViewMode.Vanilla)
+            if (VrIntegration.Active && renderer.modeBeforeVr is null)
+            {
+                renderer.modeBeforeVr = renderer.mode;
+                renderer.SetMode(ViewMode.Ship);
+                renderer.camera?.UseVrFirstPerson();
+            }
+            else if (!VrIntegration.Active && renderer.modeBeforeVr is { } previous)
+            {
+                renderer.modeBeforeVr = null;
+                renderer.SetMode(previous);
+            }
+            else if (VrIntegration.Active && renderer.mode != ViewMode.Ship)
+            {
+                renderer.SetMode(ViewMode.Ship);
+            }
+            if (renderer.mode != ViewMode.Vanilla && !ModelViewer.IsOpen && (VrIntegration.Active || !renderer.PeriscopeIn2D()))
             {
                 TextureAudit.Drawing3D = renderer.textureAudit;
                 try { renderer.mapFrameReady = renderer.Draw3D(__0, __2); }
                 finally { TextureAudit.Drawing3D = null; }
+            }
+            if (renderer.mapFrameReady && renderer.mode == ViewMode.Ship && VrIntegration.Frame is { } xrFrame)
+            {
+                Matrix desktopProjection = renderer.shipViewProjection;
+                using var timing = FrameProfile.Time("VR: OpenXR frame (wait and both eyes)");
+                try
+                {
+                    xrFrame(__0, renderer.vrCameraView, (view, projection, target) =>
+                    {
+                        using var eyeTiming = FrameProfile.Time("VR: draw each eye");
+                        renderer.Draw3DFrame(__0, 0d, view, projection, target);
+                    });
+                }
+                finally { renderer.shipViewProjection = desktopProjection; }
             }
             if (!renderer.mapFrameReady)
             {
@@ -632,11 +800,22 @@ internal sealed class SmokeRenderer
         if (!renderer.IsPlaying)
         {
             renderer.TrackLevel(null);
+            renderer.roundEntered = false;
             renderer.camera?.Suspend();
             renderer.gameplay?.Suspend();
+            renderer.viewer?.Close();
             return;
         }
-        renderer.DrawGameplayHud(__instance.GraphicsDevice);
+        if (renderer.viewer is { } viewer && ModelViewer.IsOpen)
+        {
+            try { viewer.Draw(__instance); }
+            catch (Exception error)
+            {
+                TestLog.Write($"Model viewer failed and closed. {error}");
+                viewer.Close();
+            }
+        }
+        else { renderer.DrawGameplayHud(__instance.GraphicsDevice); }
         if (renderer.textureAudit is { } audit)
         {
             renderer.textureAudit = null;
@@ -654,7 +833,7 @@ internal sealed class SmokeRenderer
             graphics.GetBackBufferData(pixels);
             using var image = new Texture2D(graphics, width, height);
             image.SetData(pixels);
-            string name = renderer.mode switch
+            string name = ModelViewer.IsOpen ? "model-viewer.png" : renderer.mode switch
             {
                 ViewMode.Cube => "smoke-3d.png",
                 ViewMode.FirstPerson => "camera-first-person.png",
@@ -697,9 +876,34 @@ internal sealed class SmokeRenderer
         catch (Exception error) { TestLog.Write($"Could not show the audit path in the console. {error.GetBaseException().Message}"); }
     }
 
+    /// <summary>Timing logs (<c>Build timing:</c>): a step slower than this is a visible hitch.</summary>
+    private const double SpikeMs = 30;
+    private static double Elapsed(long since) => System.Diagnostics.Stopwatch.GetElapsedTime(since).TotalMilliseconds;
+
     private bool Draw3D(GraphicsDevice graphics, double delta)
     {
+        long frameTimer = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return Draw3DFrame(graphics, delta); }
+        finally
+        {
+            double total = Elapsed(frameTimer);
+            FrameProfile.Add("3D frame (all of it)", total);
+            if (total is var frameMs and > 100)
+            {
+                TestLog.Write(FormattableString.Invariant($"Build timing: slow 3D frame {frameMs:F0} ms ({(camera?.TurretView == true ? "gun view" : mode.ToString())})."));
+            }
+        }
+    }
+
+    private bool Draw3DFrame(GraphicsDevice graphics, double delta, Matrix? eyeView = null,
+        Matrix? eyeProjection = null, RenderTarget2D? eyeTarget = null)
+    {
         if (graphics.GetRenderTargets().Length != 0) { return false; }
+        if (modelsChanged)
+        {
+            modelsChanged = false;
+            ReloadModels();
+        }
         Viewport viewport = graphics.Viewport;
         bool engineRoom = mode == ViewMode.EngineRoom;
         bool fullShip = mode == ViewMode.Ship;
@@ -720,6 +924,11 @@ internal sealed class SmokeRenderer
         try
         {
             EnsureResources(graphics, width, height);
+            if (eyeTarget is not null)
+            {
+                width = eyeTarget.Width;
+                height = eyeTarget.Height;
+            }
             if (engineRoom && room is null)
             {
                 roomAssets ??= EngineRoomAssets.Read(assembly);
@@ -734,26 +943,49 @@ internal sealed class SmokeRenderer
             }
             if (fullShip && ship is null)
             {
-                ship = new ShipInterior(graphics, ShipLayout.Read(assembly, interior!, dockedOutpost), screen.BackBufferWidth, screen.BackBufferHeight);
+                long timer = System.Diagnostics.Stopwatch.GetTimestamp();
+                ShipLayout read = ShipLayout.Read(assembly, interior!, dockedOutpost);
+                double readMs = Elapsed(timer);
+                timer = System.Diagnostics.Stopwatch.GetTimestamp();
+                ship = new ShipInterior(graphics, read, screen.BackBufferWidth, screen.BackBufferHeight);
+                TestLog.Write(FormattableString.Invariant($"Build timing, {interiorName}: layout read {readMs:F0} ms, interior {Elapsed(timer):F0} ms."));
                 TestLog.Write(ship.Describe(interiorName));
             }
             if (fullShip) { PrepareEntitySprites(); }
             if (fullShip) { PrepareExterior(graphics); }
             Matrix view = Matrix.CreateLookAt(new Vector3(0f, 0.7f, 5f), Vector3.Zero, Vector3.Up);
-            if (firstPerson && !SampleCamera(out view, delta))
+            if (eyeView is { } stereoView) { view = stereoView; }
+            else if (firstPerson && !SampleCamera(out view, delta))
             {
                 gameplay?.Suspend();
                 return false;
             }
+            bool station = fullShip && (camera!.TurretView || camera.SurveillanceView);
+            if (eyeTarget is null)
+            {
+                vrCameraView = view;
+                if (VrIntegration.Active)
+                {
+                    VrIntegration.StationFeed = station ? target : null;
+                    if (station)
+                    {
+                        Vector3 forward = new(MathF.Cos(camera!.YawRadians), 0f, MathF.Sin(camera.YawRadians));
+                        Vector3 origin = camera.RenderHead + Vector3.Up * 0.04f;
+                        vrCameraView = Matrix.CreateLookAt(origin, origin + forward, Vector3.Up);
+                    }
+                }
+            }
             Vector3 eye = Matrix.Invert(view).Translation;
             var hatch = fullShip ? ship!.ExteriorHatch(eye) : null;
             // Outside the hull rooms, or swum clear of the ship's depth in front of or behind it.
+            // Watching a camera on the outside of the hull counts too.
             bool eva = fullShip && (!ship!.Contains(new Vector2(camera!.Head.X, camera.Head.Y)) ||
-                MathF.Abs(camera.Head.Z) > ShipInterior.HalfDepth);
+                MathF.Abs(camera.Head.Z) > ShipInterior.HalfDepth ||
+                eyeTarget is null && camera.SurveillanceView && !ship.Contains(new Vector2(eye.X, eye.Y)));
             // The turret cam looks out from the hull, so the exterior is drawn and the fog reaches further.
-            bool turretView = fullShip && camera!.TurretView;
+            bool turretView = fullShip && eyeTarget is null && camera!.TurretView;
             // The periscope lamp (the manned gun's own searchlight) is found once the ship's lights are collected.
-            beamLamp = null;
+            if (eyeTarget is null) { beamLamp = null; }
             periscopeView = turretView;
             eva |= turretView;
             if (fullShip) { UpdateExterior(graphics, eye, eva, hatch, turretView); }
@@ -761,9 +993,33 @@ internal sealed class SmokeRenderer
             visibleInteriors.Clear();
             nearbyPicks.Clear();
             float farClip = turretView ? 250f : 100f;
-            bool drawExterior = eva || hatch.HasValue || (fullShip && ship!.HasNearbyWindow(eye, farClip));
-            if (eva || hatch.HasValue) { PrepareNearbyInteriors(graphics, eye, screen, farClip); }
-            ShipLighting? shipLights = fullShip ? UpdateLighting(graphics, ship!, interior!, ref lighting) : null;
+            // The periscope view frames the plane like the vanilla 2D view; its cursor mapping assumes this field of view.
+            float fov = turretView ? FirstPersonCamera.TurretFovDegrees
+                : fullShip && camera!.SurveillanceView ? RenderSettings.SurveillanceFov
+                : firstPerson ? camera!.FovDegrees : 45f;
+            Matrix projection = eyeProjection ?? Matrix.CreatePerspectiveFieldOfView(MathHelper.ToRadians(fov),
+                (float)width / height, FirstPersonCamera.NearClip, firstPerson ? farClip : 25f);
+            // Portal traversal from the eye's room (EVA and the periscope look at the hull from outside). Made once
+            // here: it decides whether any glazing is in view, and culls the interior below.
+            PortalView? portals = fullShip && !eva && ViewCull.Enabled && ViewCull.PortalsEnabled
+                ? PortalView.From(ship!.Rooms, eye, view, projection) : null;
+            // Inside, the sea is drawn only while some window is actually on screen; with culling off, any pane in range.
+            bool drawExterior = eva || hatch.HasValue || (fullShip && (ViewCull.Enabled
+                ? ship!.SeesWindow(new BoundingFrustum(view * projection), portals)
+                : ship!.HasNearbyWindow(eye, farClip)));
+            if ((eva || hatch.HasValue) && nearbyEnabled)
+            {
+                using var _ = FrameProfile.Time("3D: nearby interiors (prepare)");
+                PrepareNearbyInteriors(graphics, eye, screen, farClip);
+            }
+            ShipLighting? shipLights;
+            using (FrameProfile.Time("3D: lighting (lightmap, carried lights, shadows)"))
+            {
+                // The desktop pass prepared scene-space lights and shadows for this frame. Each eye still sets
+                // its own view when drawing the surfaces and beams.
+                shipLights = !fullShip || !lightingEnabled ? null : eyeTarget is not null ? lighting
+                    : UpdateLighting(graphics, ship!, interior!, ref lighting, retainMap: VrIntegration.Active);
+            }
             ItemLights.Light? turretLamp = beamLamp;
             waterTime += (float)Math.Clamp(delta, 0d, 0.1d);
             underwaterFrame = (fullShip && UpdateWater(eye)) || eva;
@@ -776,17 +1032,19 @@ internal sealed class SmokeRenderer
                     : UnderwaterLook.FogRange(0.3f, 7f);
                 fog = (true, eva ? UnderwaterLook.Haze.ToVector3() : WaterRenderer3D.FogColour(shipLights, eye), start, end);
             }
+            // Under water inside a flooded hull, everything outside it is seen through this room's water.
+            UnderwaterLook.Veil = fullShip && underwaterFrame && !eva ? fog.Colour : null;
 
-            // The periscope view frames the plane like the vanilla 2D view; its cursor mapping assumes this field of view.
-            float fov = turretView ? FirstPersonCamera.TurretFovDegrees : firstPerson ? camera!.FovDegrees : 45f;
-            Matrix projection = Matrix.CreatePerspectiveFieldOfView(MathHelper.ToRadians(fov),
-                (float)width / height, FirstPersonCamera.NearClip, firstPerson ? farClip : 25f);
             // Volumetric beams render at half resolution before the scene target is bound, and are added after the water.
-            bool beamsReady = fullShip && !engineRoom && shipLights is { Active: true } &&
-                RenderBeams(graphics, shipLights, view, projection, eye, width, height, firstPerson ? farClip : 25f,
-                    (fog.On, fog.Start, fog.End), turretLamp);
+            bool beamsReady;
+            using (FrameProfile.Time("3D: volumetric beams"))
+            {
+                beamsReady = fullShip && !engineRoom && shipLights is { Active: true } &&
+                    RenderBeams(graphics, shipLights, view, projection, eye, width, height, firstPerson ? farClip : 25f,
+                        (fog.On, fog.Start, fog.End), turretLamp);
+            }
 
-            graphics.SetRenderTarget(target);
+            graphics.SetRenderTarget(eyeTarget ?? target);
             boundTarget = true;
             var clear = fullShip && (eva || !underwaterFrame) ? UnderwaterLook.Haze
                 : underwaterFrame ? new Color(fog.Colour) : firstPerson ? new Color(12, 19, 29) : Color.Transparent;
@@ -818,15 +1076,17 @@ internal sealed class SmokeRenderer
                 ViewCull.SetCamera(turretView ? ViewCull.CameraMode.Cutaway : eva ? ViewCull.CameraMode.Exterior : ViewCull.CameraMode.Interior, view);
                 ViewCull.FogEnd = fog.On && fog.End > fog.Start ? fog.End : null;
                 // Queries test against the depth of this view; through a hatch the nearby interior's depth is mixed in.
-                OcclusionCull.BeginFrame(view, effect.Projection, ViewCull.Enabled && !hatch.HasValue);
-                // Portal traversal from the eye's room; EVA and the periscope look at the hull from outside.
-                ViewCull.SetPortals(view, effect.Projection, ViewCull.Enabled && ViewCull.PortalsEnabled && ViewCull.Mode == ViewCull.CameraMode.Interior
-                    ? PortalView.From(ship!.Rooms, Matrix.Invert(view).Translation, view, effect.Projection) : null);
+                OcclusionCull.BeginFrame(view, effect.Projection, eyeTarget is null && ViewCull.Enabled && !hatch.HasValue);
+                ViewCull.SetPortals(view, effect.Projection, portals);
                 if (drawExterior)
                 {
-                    DrawExterior(graphics, view, effect.Projection, hatch, shipLights, turretLamp);
+                    using (FrameProfile.Time("3D: exterior (rock, level)")) { DrawExterior(graphics, view, effect.Projection, hatch, shipLights, turretLamp); }
                     // Seen only through closed glazing, the creatures belong to the backdrop drawn before the depth clear.
-                    if (!eva && !hatch.HasValue) { DrawCreatures(graphics, view, effect.Projection, shipLights, turretView, fog.Start, fog.End); }
+                    if (!eva && !hatch.HasValue)
+                    {
+                        using var _ = FrameProfile.Time("3D: ambient creatures");
+                        DrawCreatures(graphics, view, effect.Projection, shipLights, turretView, fog.Start, fog.End);
+                    }
                     // Through closed glazing, terrain is a backdrop. The cave mesh extends through
                     // the outpost's 2D footprint and must not write depth in front of its wall art.
                     if (!eva && !hatch.HasValue)
@@ -834,19 +1094,31 @@ internal sealed class SmokeRenderer
                         graphics.Clear(ClearOptions.DepthBuffer, Color.Transparent, 1f, 0);
                     }
                 }
-                if (eva || hatch.HasValue) { DrawNearbyInteriors(graphics, view, eye, (float)delta, farClip); }
-                ship!.Draw(graphics, effect, cutout, lit, shipLights);
+                // Out through an open hatch from flooded water, they are in open water too, not in this room's short fog.
+                using (FrameProfile.Time("3D: nearby interiors (draw)"))
+                {
+                    if (!eva && hatch.HasValue && UnderwaterLook.Veil.HasValue) { DrawNearbyInteriorsInHaze(graphics, view, eye, (float)delta, farClip, fog, pickable: true); }
+                    else if (eva || hatch.HasValue) { DrawNearbyInteriors(graphics, view, eye, (float)delta, farClip); }
+                }
+                using (FrameProfile.Time("3D: ship (walls, decks, props, doors)")) { ship!.Draw(graphics, effect, cutout, lit, shipLights); }
                 if (entitySprites is not null) { entitySprites.DeferGlass = true; }
-                DrawEntitySprites(graphics, shipLights, (float)delta);
-                ship.DrawEndWindows(graphics, view, cutout, lit, shipLights);
-                DrawCharacterGlass(view, effect.Projection);
+                using (FrameProfile.Time("3D: items and characters")) { DrawEntitySprites(graphics, shipLights, (float)delta, eyeTarget is null ? null : eye); }
+                using (FrameProfile.Time("3D: windows and glass"))
+                {
+                    ship.DrawEndWindows(graphics, view, cutout, lit, shipLights);
+                    DrawCharacterGlass(view, effect.Projection);
+                }
                 // Outside, the hull is depth-tested against them, so they draw after it.
-                if (drawExterior && (eva || hatch.HasValue)) { DrawCreatures(graphics, view, effect.Projection, shipLights, turretView, fog.Start, fog.End); }
+                if (drawExterior && (eva || hatch.HasValue))
+                {
+                    using var _ = FrameProfile.Time("3D: ambient creatures");
+                    DrawCreatures(graphics, view, effect.Projection, shipLights, turretView, fog.Start, fog.End);
+                }
                 try { TextureAudit.Drawing3D?.Describe(ship, interiorName, eye); }
                 catch (Exception error) { TestLog.Write($"Could not describe the 3D audit geometry. {error.GetBaseException().Message}"); }
                 // Everything opaque has written depth; translucent passes below never hide anything.
-                OcclusionCull.Issue(graphics, view, effect.Projection);
-                DrawWater(graphics, view, effect.Projection, shipLights, fog);
+                using (FrameProfile.Time("3D: occlusion queries")) { OcclusionCull.Issue(graphics, view, effect.Projection); }
+                using (FrameProfile.Time("3D: water")) { DrawWater(graphics, view, effect.Projection, shipLights, fog); }
                 if (beamsReady) { volumetricBeams!.Composite(graphics, compositor!); }
                 foreach (ItemLights.Light beam in ExteriorLamps(shipLights))
                 {
@@ -855,12 +1127,15 @@ internal sealed class SmokeRenderer
                 }
                 if (drawExterior && (eva || turretView || hatch.HasValue)) { DrawWaterLayers(graphics, view, effect.Projection, fog); }
                 if (eva && !turretView) { DrawSnow(graphics, view, effect.Projection, shipLights); }
-                DrawParticles(graphics, view, effect.Projection, shipLights, fog);
+                using (FrameProfile.Time("3D: particles")) { DrawParticles(graphics, view, effect.Projection, shipLights, fog); }
+                if (eyeTarget is null) { DrawAimMarker(graphics, view, effect.Projection, eye, turretView, (float)delta); }
                 DrawForeground(graphics, view, effect.Projection);
+                if (eyeTarget is not null) { VrIntegration.Overlay?.Invoke(graphics, view, projection); }
                 ship!.Props?.EndFrame();
                 shipViewProjection = view * effect.Projection;
-                if (camera!.SpectatorTarget is null)
+                if (eyeTarget is null && camera!.SpectatorTarget is null)
                 {
+                    using var _ = FrameProfile.Time("3D: gameplay picking");
                     gameplay?.Sample(ship, spritesEnabled ? entitySprites?.PickSurfaces : null,
                         spritesEnabled ? entitySprites?.CharacterSurfaces : null, shipViewProjection, nearbyPicks,
                         spritesEnabled ? entitySprites?.WireSurfaces : null);
@@ -951,8 +1226,13 @@ internal sealed class SmokeRenderer
             {
                 try
                 {
-                    nearby = new NearbyInterior(new ShipInterior(graphics, ShipLayout.Read(assembly, submarine, dockedOutpost: null),
-                        screen.BackBufferWidth, screen.BackBufferHeight));
+                    long timer = System.Diagnostics.Stopwatch.GetTimestamp();
+                    ShipLayout read = ShipLayout.Read(assembly, submarine, dockedOutpost: null);
+                    double readMs = Elapsed(timer);
+                    timer = System.Diagnostics.Stopwatch.GetTimestamp();
+                    nearby = new NearbyInterior(new ShipInterior(graphics, read, screen.BackBufferWidth, screen.BackBufferHeight));
+                    TestLog.Write(FormattableString.Invariant(
+                        $"Build timing, nearby {subName.GetValue(subInfo.GetValue(submarine))}: layout read {readMs:F0} ms, interior {Elapsed(timer):F0} ms."));
                 }
                 catch (Exception error)
                 {
@@ -969,7 +1249,32 @@ internal sealed class SmokeRenderer
         }
     }
 
-    private void DrawNearbyInteriors(GraphicsDevice graphics, Matrix view, Vector3 eye, float delta, float farClip)
+    /// <summary>
+    /// Nearby interiors seen from inside this hull (through glass or an open hatch): fogged at the open-water range,
+    /// in this room's water colour when it is flooded (see <see cref="UnderwaterLook.Veil"/>), and culled at that range
+    /// rather than the room's.
+    /// </summary>
+    private void DrawNearbyInteriorsInHaze(GraphicsDevice graphics, Matrix view, Vector3 eye, float delta, float farClip,
+        (bool On, Vector3 Colour, float Start, float End) fog, bool pickable)
+    {
+        var (hazeStart, hazeEnd) = UnderwaterLook.FogRange(UnderwaterLook.LinearFogStart, UnderwaterLook.LinearFogEnd);
+        var haze = (true, UnderwaterLook.Veil ?? UnderwaterLook.Haze.ToVector3(), hazeStart, hazeEnd);
+        float? fogEnd = ViewCull.FogEnd;
+        ApplyFog(effect!, haze);
+        ApplyFog(cutout!, haze);
+        ApplyFog(lit!, haze);
+        ViewCull.FogEnd = hazeEnd;
+        try { DrawNearbyInteriors(graphics, view, eye, delta, farClip, pickable); }
+        finally
+        {
+            ViewCull.FogEnd = fogEnd;
+            ApplyFog(effect!, fog);
+            ApplyFog(cutout!, fog);
+            ApplyFog(lit!, fog);
+        }
+    }
+
+    private void DrawNearbyInteriors(GraphicsDevice graphics, Matrix view, Vector3 eye, float delta, float farClip, bool pickable = true)
     {
         foreach (var (submarine, nearby, offset) in visibleInteriors)
         {
@@ -984,8 +1289,12 @@ internal sealed class SmokeRenderer
                 {
                     nearby.Sprites ??= new EntitySprites(assembly) { Ship = nearby.Ship };
                     nearby.Sprites.Lighting = nearbyLights;
+                    // The crew and creatures aboard are drawn here too, so players in another sub stay visible.
+                    nearby.Sprites.BorrowModels(entitySprites);
+                    long timer = System.Diagnostics.Stopwatch.GetTimestamp();
                     nearby.Sprites.Draw(graphics, cutout!, lit!, submarine, eye - offset, delta,
-                        new Vector2(farClip), fixturesOnly: true);
+                        new Vector2(farClip), fixturesOnly: true, nearbyCharacters: true);
+                    if (Elapsed(timer) is var spritesMs and > SpikeMs) { TestLog.Write(FormattableString.Invariant($"Build timing: nearby items and characters pass {spritesMs:F0} ms.")); }
                     items = nearby.Sprites.PickSurfaces;
                 }
                 nearby.Ship.DrawEndWindows(graphics, effect.View, cutout!, lit!, nearbyLights);
@@ -996,7 +1305,7 @@ internal sealed class SmokeRenderer
                 effect.View = view;
             }
             // Only interiors within interaction range can win a pick.
-            nearbyPicks.Add((nearby.Ship, offset, items));
+            if (pickable) { nearbyPicks.Add((nearby.Ship, offset, items)); }
         }
     }
 
@@ -1047,25 +1356,31 @@ internal sealed class SmokeRenderer
     }
 
     private ShipLighting? UpdateLighting(GraphicsDevice graphics, ShipInterior scene, object submarine,
-        ref ShipLighting? sceneLighting, Vector3? offset = null)
+        ref ShipLighting? sceneLighting, Vector3? offset = null, bool retainMap = false)
     {
         if (!lightingEnabled) { return null; }
         try
         {
-            sceneLighting ??= new ShipLighting(assembly, scene.Grid, submarine, scene.Layout);
+            if (sceneLighting is null)
+            {
+                long timer = System.Diagnostics.Stopwatch.GetTimestamp();
+                sceneLighting = new ShipLighting(assembly, scene.Grid, submarine, scene.Layout);
+                TestLog.Write(FormattableString.Invariant($"Build timing: lighting setup {Elapsed(timer):F0} ms."));
+            }
             sceneLighting.Items.Enabled = itemLightsEnabled;
             sceneLighting.Items.Viewer = camera is { Ready: true } ? (camera.Head - (offset ?? Vector3.Zero), camera.Forward) : null;
             sceneLighting.Items.Posed = !offset.HasValue && entitySprites is { } sprites && spritesEnabled ? sprites.PosedLight : null;
             sceneLighting.Items.Bodies = !offset.HasValue && entitySprites is { } bodies && spritesEnabled ? bodies.PosedBody : null;
+            sceneLighting.Items.HeadTurns = !offset.HasValue && entitySprites is { } heads && spritesEnabled ? heads.HeadTurn : null;
             // The glow of a weld flame or muzzle flash from the last frame's particles, lit in 3D at the muzzle.
             sceneLighting.Items.Flash = !offset.HasValue && vfxEnabled ? particles3d?.Flash : null;
-            sceneLighting.Update(graphics, compositor!, retainMap: offset.HasValue);
+            using (FrameProfile.Time("  lighting: lightmap and item lights")) { sceneLighting.Update(graphics, compositor!, retainMap: retainMap || offset.HasValue); }
             if (!offset.HasValue) { beamLamp = PeriscopeLamp(sceneLighting); }
             // Rock casts into the beam depth view and the beam lights' shadow maps (beams stop at it, rock cuts shafts).
             sceneLighting.Rock = !offset.HasValue ? exterior : null;
             sceneLighting.BeamLamp = !offset.HasValue ? beamLamp : null;
             // Characters cast only in the interior they walk in, from the last frame's pose.
-            sceneLighting.PrepareShadows(graphics, scene, !offset.HasValue && spritesEnabled ? entitySprites?.Models : null);
+            using (FrameProfile.Time("  lighting: shadow maps")) { sceneLighting.PrepareShadows(graphics, scene, !offset.HasValue && spritesEnabled ? entitySprites?.Models : null); }
             return sceneLighting;
         }
         catch (Exception error)
@@ -1088,6 +1403,14 @@ internal sealed class SmokeRenderer
                 if (lightingFailure is not null) { return $"Lighting disabled after an error: {lightingFailure}"; }
                 if (!lightingEnabled) { return "Lighting off. The ship view uses flat tints."; }
                 return lighting?.Describe() ?? "Select :3d ship first to build the ship lightmap.";
+            case ["lighting", "scene"]:
+                // The first- and third-person view's own lighting (posed bodies, held items), not the ship overview's.
+                // Ship lighting only updates while the interior is drawn (mode Ship); in other modes it is stale.
+                return lighting is null
+                    ? "No ship lighting yet."
+                    : $"Mode {mode}. " + lighting.Items.Describe() + (camera is { Ready: true }
+                        ? FormattableString.Invariant($" Camera head ({camera.Head.X:F2}, {camera.Head.Y:F2}, {camera.Head.Z:F2}) forward ({camera.Forward.X:F2}, {camera.Forward.Y:F2}, {camera.Forward.Z:F2}).")
+                        : "");
             case ["lighting", "on"]:
                 lightingEnabled = true;
                 lightingFailure = null;
@@ -1533,7 +1856,29 @@ internal sealed class SmokeRenderer
         }
     }
 
-    private void DrawEntitySprites(GraphicsDevice graphics, ShipLighting? shipLights, float delta)
+    /// <summary>
+    /// <see cref="RenderSettings.HeadFollowsLook"/> for the local body: the head's turn from the body towards the view
+    /// (within the look clamp) and the view's elevation. None while the camera isn't the character's own eyes (periscope,
+    /// surveillance, spectating, VR), while the body lies or sits in a fixed pose, or in third person unless
+    /// <see cref="RenderSettings.HeadFollowsLookThirdPerson"/> is on.
+    /// </summary>
+    private (float Yaw, float? Pitch) LocalHeadLook(float bodyYaw, bool vr)
+    {
+        if (!RenderSettings.HeadFollowsLook || camera is null || vr || VrIntegration.Active || camera.FixedBodyPose ||
+            camera.TurretView || camera.SurveillanceView || camera.Spectating ||
+            camera.ThirdPerson && !RenderSettings.HeadFollowsLookThirdPerson)
+        {
+            return (0f, null);
+        }
+        Vector3 forward = camera.Forward;
+        float pitch = MathF.Asin(Math.Clamp(forward.Y, -1f, 1f));
+        float yaw = forward.X * forward.X + forward.Z * forward.Z > 1e-6f
+            ? BodyYaw.WrapPi(MathF.Atan2(forward.Z, forward.X) - bodyYaw) : 0f;
+        float limit = MathHelper.ToRadians(camera.HeadYawLimitDegrees);
+        return (Math.Clamp(yaw, -limit, limit), pitch);
+    }
+
+    private void DrawEntitySprites(GraphicsDevice graphics, ShipLighting? shipLights, float delta, Vector3? vrEye = null)
     {
         if (!spritesEnabled || entitySprites is null)
         {
@@ -1543,22 +1888,34 @@ internal sealed class SmokeRenderer
         try
         {
             entitySprites.Lighting = shipLights;
-            entitySprites.PlayerView = IsCameraMode(mode) && camera!.Ready
-                ? new PlayerViewState(camera.Actor!, camera.RenderHead, camera.BodyYawRadians, !camera.ThirdPerson && !camera.TurretView,
-                    camera.Position, camera.Forward, camera.Right, camera.FixedFurniture, camera.FixedBodyPose,
-                    camera.LadderCenterOffset, camera.Bunk, camera.SwimElevation, camera.SwimPoseBlend) : null;
+            if (IsCameraMode(mode) && camera!.Ready)
+            {
+                float bodyYaw = !camera.FixedBodyPose && !camera.OnLadder ? VrIntegration.BodyYaw ?? camera.BodyYawRadians : camera.BodyYawRadians;
+                (float headYaw, float? headPitch) = LocalHeadLook(bodyYaw, vrEye.HasValue);
+                entitySprites.PlayerView = new PlayerViewState(camera.Actor!, camera.RenderHead, bodyYaw,
+                    !camera.ThirdPerson && (vrEye.HasValue || !camera.TurretView && !camera.SurveillanceView),
+                    vrEye ?? camera.Position, camera.Forward, camera.Right, camera.FixedFurniture, camera.FixedBodyPose,
+                    camera.LadderCenterOffset, camera.Bunk, camera.SwimElevation, camera.SwimPoseBlend,
+                    camera.SwimPitchAdjustment, camera.SwimBodyOffset, headYaw, headPitch);
+            }
+            else { entitySprites.PlayerView = null; }
             if (entitySprites.PlayerView is not null) { playerViewAt = Environment.TickCount64; }
             Vector2? viewHalfSize = null;
-            if (camera!.TurretView)
+            if (!vrEye.HasValue && camera!.TurretView)
             {
                 Matrix projection = effect!.Projection;
                 // Cull against the far hull face, with room for parts whose pivots are just offscreen.
                 float depth = camera.TurretDistance + ShipInterior.HalfDepth;
                 viewHalfSize = new Vector2(depth / projection.M11, depth / projection.M22) + new Vector2(3f);
             }
-            entitySprites.Draw(graphics, cutout!, lit!, interior!, camera.Position, delta, viewHalfSize);
-            camera.HoldingItem = entitySprites.LocalHolding;
-            camera.MachineYaw = entitySprites.LocalMachineYaw;
+            long timer = System.Diagnostics.Stopwatch.GetTimestamp();
+            entitySprites.Draw(graphics, cutout!, lit!, interior!, vrEye ?? camera!.Position, delta, viewHalfSize);
+            if (Elapsed(timer) is var spritesMs and > SpikeMs) { TestLog.Write(FormattableString.Invariant($"Build timing: items and characters pass {spritesMs:F0} ms.")); }
+            if (!vrEye.HasValue)
+            {
+                camera!.HoldingItem = entitySprites.LocalHolding;
+                camera.MachineYaw = entitySprites.LocalMachineYaw;
+            }
         }
         catch (Exception error)
         {
@@ -1589,6 +1946,33 @@ internal sealed class SmokeRenderer
             TestLog.Write($"Entity sprites disabled after an error. {error}");
         }
         finally { entitySprites.DeferGlass = false; }
+    }
+
+    private AimMarker? aimMarker;
+    private bool aimMarkerFailed;
+
+    /// <summary>The optional aim-point marker at last frame's interaction hit (see <see cref="AimMarker"/>).</summary>
+    private void DrawAimMarker(GraphicsDevice graphics, Matrix view, Matrix projection, Vector3 eye, bool turretView, float elapsed)
+    {
+        if (aimMarkerFailed || turretView || !RenderSettings.AimMarker || gameplay is not { ShowHud: true } play ||
+            play.AimHitDistance is not float distance || camera is null)
+        {
+            aimMarker?.Hide();
+            return;
+        }
+        try
+        {
+            aimMarker ??= new AimMarker(graphics);
+            aimMarker.Draw(graphics, view, projection, camera.PickOrigin, camera.Forward, distance,
+                (AimTarget)(int)play.AimTarget, eye, elapsed);
+        }
+        catch (Exception error)
+        {
+            aimMarkerFailed = true;
+            aimMarker?.Dispose();
+            aimMarker = null;
+            TestLog.Write($"Aim marker disabled after an error. {error}");
+        }
     }
 
     /// <summary>First person: the local arms and held items over the finished scene, water included.</summary>
@@ -1742,7 +2126,10 @@ internal sealed class SmokeRenderer
                 TestLog.Write(creatures.Describe());
             }
             IReadOnlyList<ItemLights.Light> lamps = shipLights is { Active: true } ? shipLights.Items.Active : [];
-            if (!turretView) { (fogStart, fogEnd) = UnderwaterLook.FogRange(UnderwaterLook.LinearFogStart, UnderwaterLook.LinearFogEnd); }
+            if (!turretView)
+            {
+                (fogStart, fogEnd) = UnderwaterLook.FogRange(UnderwaterLook.LinearFogStart, UnderwaterLook.LinearFogEnd);
+            }
             creatures.Draw(graphics, view, projection, camera.ShipWorldOrigin, waterTime, lamps, terrain.WaterClearance,
                 exteriorLevel.WaterCurrent(level), fogStart, fogEnd);
         }
@@ -1775,9 +2162,13 @@ internal sealed class SmokeRenderer
         ViewMode.EngineRoom => camera!.Sample(interior!, out view, room!.Origin, room.Contains, elapsed),
         ViewMode.Ship => camera!.Sample(interior!, out view, Vector2.Zero, elapsed: elapsed, depthRange: ShipDepth, cast: ship!.Cast,
             turretView: true, furniturePose: PlayerFurniturePose, caveDepthRange: CaveDepth, caveCast: CastCave,
-            terrainSweep: SweepTerrain),
+            terrainSweep: SweepTerrain, surveillance: SurveillanceEye),
         _ => camera!.Sample(interior!, out view, elapsed: elapsed),
     };
+
+    /// <summary>Surveillance view: where to look from when the player watches this camera item (see <see cref="EntitySprites.SurveillanceEye"/>).</summary>
+    private (Vector3 Eye, float Yaw, float Pitch, bool FacesUp)? SurveillanceEye(object item) =>
+        entitySprites is not null && interior is not null ? entitySprites.SurveillanceEye(item, interior) : null;
 
     private (float Min, float Max)? CaveDepth(Vector2 from, Vector2 to, float maxDepth) =>
         exterior?.CaveDepthRange(from, to, maxDepth);
@@ -1980,6 +2371,8 @@ internal sealed class SmokeRenderer
         particles3d = null;
         snow?.Dispose();
         snow = null;
+        aimMarker?.Dispose();
+        aimMarker = null;
         waterLayers?.Dispose();
         waterLayers = null;
         ReleaseCreatures();

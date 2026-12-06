@@ -16,11 +16,17 @@ internal sealed partial class EntitySprites
 {
     private ShipLayout? Layout => Ship?.Layout;
 
-    /// <summary>Ammo storage stands on the front wall, facing the loaders on the back wall.</summary>
+    /// <summary>Ammo storage stands on the front wall, facing the loaders on the back wall; so does the surveillance center.</summary>
     private static readonly HashSet<string> FrontWallPieces = new(StringComparer.Ordinal)
     {
         "RailgunShellRack", "CoilgunAmmoShelf",
+        // Kept clear of the machines that share its back wall (the oxygen generator on the R-29).
+        "SurveillanceCenter",
     };
+
+    private static bool UsesFrontWall(string piece, ModelSources.PropMount mount) =>
+        mount == ModelSources.PropMount.FrontWall ||
+        mount == ModelSources.PropMount.Auto && FrontWallPieces.Contains(piece);
 
     /// <summary>Planters (Garden.glb) stand on the front wall, clear of the front-wall props they overlap.</summary>
     private static readonly HashSet<string> PlanterPieces = new(StringComparer.Ordinal)
@@ -54,8 +60,11 @@ internal sealed partial class EntitySprites
     private Action<object, SpriteBatch, bool>? drawStructure;
 
     private readonly Dictionary<object, float> wallLift = new(ReferenceEqualityComparer.Instance);
+    /// <summary>The back-wall props in placement order (back to front), with their lift; see <see cref="LiftOver"/>.</summary>
+    private readonly List<(PropModels.Piece Piece, Matrix World, Matrix Inverse, Vector2 Min, Vector2 Max, float Depth, float Lift, bool Support)> backWallProps = [];
     private ShipLayout? liftLayout;
     private int liftedProps;
+    private int liftedDecor;
 
     private static float CentredPropDepth(PropModels.Piece piece, float scale) =>
         -(piece.Min.Z + piece.Max.Z) * scale / 2;
@@ -82,9 +91,10 @@ internal sealed partial class EntitySprites
     /// Records every bodiless structure of the ship once (both stock passes, so low-depth caps are included), clips
     /// each tile to the hulls it lies in, and orders the layers like vanilla: higher sprite depth nearer the wall.
     /// </summary>
-    private void BuildDecor(Func<Vector2, Vector2> local)
+    private void BuildDecor(Func<Vector2, Vector2> local, object submarine)
     {
         decor.Clear();
+        liftedDecor = 0;
         decorDepths = [];
         structureFurniture.Clear();
         centredChairs.Clear();
@@ -126,7 +136,9 @@ internal sealed partial class EntitySprites
         }
         var chairsByOwner = chairs.ToLookup(chair => chair.Owner, chair => chair.Placement, ReferenceEqualityComparer.Instance);
 
-        var layers = new List<(SpriteQuad Quad, float Depth, int Structure, bool Front, bool Window, bool WallArtwork, object Entity)>();
+        // Signs and labels a designer placed over a cabinet or box stand on that prop's front, not hidden behind it.
+        if (!ReferenceEquals(liftLayout, Layout)) { BuildWallLift(submarine, local); }
+        var layers = new List<(SpriteQuad Quad, float Depth, int Structure, bool Front, bool Window, bool WallArtwork, object Entity, float PropLift)>();
         int index = 0;
         foreach (object entity in (IEnumerable)AccessTools.Field(map, "MapEntityList").GetValue(null)!)
         {
@@ -163,14 +175,16 @@ internal sealed partial class EntitySprites
                 bool inside = false;
                 foreach (SpriteQuad piece in ClipToHulls(quad, rooms))
                 {
-                    layers.Add((piece, draw.Depth, index, front, window, wallLayer is not null, entity));
+                    float propLift = front || window || backing ? 0f : LiftOver(piece, draw.Depth);
+                    if (propLift > 0f) { liftedDecor++; }
+                    layers.Add((piece, draw.Depth, index, front, window, wallLayer is not null, entity, propLift));
                     added = inside = true;
                 }
                 // Scaffolding, trusses and other dressing that lies wholly outside the rooms (beacon masts, outpost
                 // supports, wreck debris) stays whole on the hull's back plane, where vanilla draws it behind the hull.
                 if (!inside && !window && OutsideHulls(quad, rooms))
                 {
-                    layers.Add((quad, draw.Depth, index, false, false, false, entity));
+                    layers.Add((quad, draw.Depth, index, false, false, false, entity, 0f));
                     added = true;
                 }
             }
@@ -188,11 +202,11 @@ internal sealed partial class EntitySprites
             float lift = DecorLift(rank);
             foreach (var layer in ordered[rank])
             {
-                decor.Add(new DecorLayer(layer.Quad, lift, false, layer.Window, layer.WallArtwork, layer.Entity));
+                decor.Add(new DecorLayer(layer.Quad, lift + layer.PropLift, false, layer.Window, layer.WallArtwork, layer.Entity));
                 if (layer.Front) { decor.Add(new DecorLayer(layer.Quad, lift, true, false, layer.WallArtwork, layer.Entity)); }
             }
         }
-        TestLog.Write($"Wall decor: {decorStructures} structures as {decor.Count} layers.");
+        TestLog.Write($"Wall decor: {decorStructures} structures as {decor.Count} layers; {liftedDecor} pieces stand in front of props behind them.");
     }
 
     private List<RecordedDraw>? RecordStructure(object entity, string identifier)
@@ -273,8 +287,11 @@ internal sealed partial class EntitySprites
 
     private bool IsBackgroundFurniture(object item, Vector2 position)
     {
-        if (Layout is not { } layout || owner(item) is not { } sub || !itemNonInteractable(item)) { return false; }
-        WallLayer? pane = layout.Walls.FurnitureOverlay(sub, ItemSpriteBounds(item, position), itemDepth(item), glassOnly: true);
+        if (Layout is not { } layout || owner(item) is not { } sub) { return false; }
+        bool spriteBehindOverlay = PropConfig(item)?.SpriteBehindOverlay == true;
+        if (!spriteBehindOverlay && !itemNonInteractable(item)) { return false; }
+        WallLayer? pane = layout.Walls.FurnitureOverlay(sub, ItemSpriteBounds(item, position), itemDepth(item), glassOnly: !spriteBehindOverlay);
+        if (spriteBehindOverlay) { return pane is not null; }
         return pane?.Kind == WallLayerKind.InteriorGlass ||
             (pane is not null && PieceName(item) is { } piece && IsFurniture(piece));
     }
@@ -492,6 +509,7 @@ internal sealed partial class EntitySprites
     private void BuildWallLift(object submarine, Func<Vector2, Vector2> local)
     {
         wallLift.Clear();
+        backWallProps.Clear();
         planterClearance.Clear();
         liftedProps = 0;
         liftLayout = Layout;
@@ -516,35 +534,54 @@ internal sealed partial class EntitySprites
         }
         // Back to front, so a prop's own lift is known before anything in front of it reads its surface.
         entries.Sort((a, b) => b.Depth.CompareTo(a.Depth));
-        var placed = new List<(PropModels.Piece Piece, Matrix World, Matrix Inverse, Vector2 Min, Vector2 Max, float Depth, float Lift, bool Support)>();
         foreach (var entry in entries)
         {
-            float lift = 0f;
             // Overlapping bunks share the wall plane, including layouts with vertically stacked bunks.
-            bool staysAtWall = IsBunk(entry.Piece.Mesh.Name);
-            Vector2 size = entry.Max - entry.Min;
-            foreach (var behind in placed)
-            {
-                if (staysAtWall || !behind.Support || behind.Depth <= entry.Depth + 0.0001f) { continue; }
-                Vector2 low = Vector2.Max(entry.Min, behind.Min), high = Vector2.Min(entry.Max, behind.Max);
-                // Grazing contact (a label just touching a loader's top) leaves the prop on the wall.
-                if (high.X - low.X < 0.2f * size.X || high.Y - low.Y < 0.2f * size.Y) { continue; }
-                for (int i = 0; i < 5; i++)
-                {
-                    for (int j = 0; j < 5; j++)
-                    {
-                        var point = new Vector3(low.X + (high.X - low.X) * (i + 0.5f) / 5f, low.Y + (high.Y - low.Y) * (j + 0.5f) / 5f, 0f);
-                        Vector3 model = Vector3.Transform(point, behind.Inverse);
-                        if (Props.FrontAt(behind.Piece, new Vector2(model.X, model.Y)) is not float front) { continue; }
-                        float z = Vector3.Transform(new Vector3(model.X, model.Y, front), behind.World).Z + behind.Lift;
-                        lift = MathF.Max(lift, z + 0.01f);
-                    }
-                }
-            }
+            float lift = IsBunk(entry.Piece.Mesh.Name) ? 0f : LiftOver(entry.Min, entry.Max, entry.Depth);
             if (lift > 0f) { liftedProps++; }
             wallLift[entry.Item] = lift;
-            placed.Add((entry.Piece, entry.World, Matrix.Invert(entry.World), entry.Min, entry.Max, entry.Depth, lift, entry.Support));
+            backWallProps.Add((entry.Piece, entry.World, Matrix.Invert(entry.World), entry.Min, entry.Max, entry.Depth, lift, entry.Support));
         }
+    }
+
+    /// <summary>
+    /// How far off the back wall something covering <paramref name="min"/>–<paramref name="max"/> (ship-local metres)
+    /// at sprite depth <paramref name="depth"/> must stand to be in front of the back-wall props vanilla draws behind
+    /// it (a higher sprite depth): their front surface where they overlap, plus 1 cm. 0 when it overlaps none.
+    /// </summary>
+    private float LiftOver(SpriteQuad quad, float depth)
+    {
+        RaySurface s = quad.Surface();
+        Vector3 a = s.Start, b = s.Start + s.Across, c = s.Start + s.Up, d = s.Start + s.Across + s.Up;
+        var min = new Vector2(MathF.Min(MathF.Min(a.X, b.X), MathF.Min(c.X, d.X)), MathF.Min(MathF.Min(a.Y, b.Y), MathF.Min(c.Y, d.Y)));
+        var max = new Vector2(MathF.Max(MathF.Max(a.X, b.X), MathF.Max(c.X, d.X)), MathF.Max(MathF.Max(a.Y, b.Y), MathF.Max(c.Y, d.Y)));
+        return LiftOver(min, max, depth);
+    }
+
+    private float LiftOver(Vector2 min, Vector2 max, float depth)
+    {
+        if (Props is not { } props) { return 0f; }
+        float lift = 0f;
+        Vector2 size = max - min;
+        foreach (var behind in backWallProps)
+        {
+            if (!behind.Support || behind.Depth <= depth + 0.0001f) { continue; }
+            Vector2 low = Vector2.Max(min, behind.Min), high = Vector2.Min(max, behind.Max);
+            // Grazing contact (a label just touching a loader's top) leaves the prop on the wall.
+            if (high.X - low.X < 0.2f * size.X || high.Y - low.Y < 0.2f * size.Y) { continue; }
+            for (int i = 0; i < 5; i++)
+            {
+                for (int j = 0; j < 5; j++)
+                {
+                    var point = new Vector3(low.X + (high.X - low.X) * (i + 0.5f) / 5f, low.Y + (high.Y - low.Y) * (j + 0.5f) / 5f, 0f);
+                    Vector3 model = Vector3.Transform(point, behind.Inverse);
+                    if (props.FrontAt(behind.Piece, new Vector2(model.X, model.Y)) is not float front) { continue; }
+                    float z = Vector3.Transform(new Vector3(model.X, model.Y, front), behind.World).Z + behind.Lift;
+                    lift = MathF.Max(lift, z + 0.01f);
+                }
+            }
+        }
+        return lift;
     }
 
     private readonly Dictionary<object, (Vector2 At, ShipLayout? Layout, float Clearance)> planterClearance =
@@ -583,19 +620,22 @@ internal sealed partial class EntitySprites
             {
                 continue;
             }
-            bool frontProp = FrontWallPieces.Contains(name) ||
-                (IsFurniture(name) && !IsSittableChair(name) &&
+            ModelSources.PropEntry? placement = PropConfig(other);
+            ModelSources.PropMount mount = placement?.Mount ?? ModelSources.PropMount.Auto;
+            bool overlappingPlanter = mount == ModelSources.PropMount.Auto && PlanterPieces.Contains(name) &&
+                (itemDepth(other) > depth + 0.0001f || (before && MathF.Abs(itemDepth(other) - depth) <= 0.0001f));
+            bool frontProp = UsesFrontWall(name, mount) ||
+                (mount == ModelSources.PropMount.Auto && IsFurniture(name) && !IsSittableChair(name) &&
                     !string.Equals(name, FurniturePrefix + "op_cafeteriatable", StringComparison.OrdinalIgnoreCase)) ||
-                (PlanterPieces.Contains(name) && (itemDepth(other) > depth + 0.0001f ||
-                    (before && MathF.Abs(itemDepth(other) - depth) <= 0.0001f)));
+                overlappingPlanter;
             if (!frontProp) { continue; }
             float scale = itemScale(other) / 0.5f;
             var (otherMin, otherMax) = Outline(other, model, (entityDraw(other) - origin) / displayUnits, scale);
             Vector2 low = Vector2.Max(min, otherMin), high = Vector2.Min(max, otherMax);
             // Grazing contact leaves the pot at the wall, as on the back wall.
             if (high.X - low.X < 0.2f * extent.X || high.Y - low.Y < 0.2f * extent.Y) { continue; }
-            float otherDepth = (model.Max.Z - model.Min.Z) * scale;
-            if (PlanterPieces.Contains(name)) { otherDepth += PlanterClearance(other, model, (entityDraw(other) - origin) / displayUnits, scale); }
+            float otherDepth = (model.Max.Z - model.Min.Z) * scale - (placement?.ZOffset ?? 0f);
+            if (overlappingPlanter) { otherDepth += PlanterClearance(other, model, (entityDraw(other) - origin) / displayUnits, scale); }
             clearance = MathF.Max(clearance, otherDepth + 0.01f);
         }
         planterClearance[item] = (loc, Layout, clearance);
@@ -606,7 +646,13 @@ internal sealed partial class EntitySprites
     private (string Name, PropModels.Piece Piece)? WallPiece(object item)
     {
         if (ResolveProp(item) is not (string name, PropModels.Piece piece)) { return null; }
-        if (name.StartsWith("Docking", StringComparison.Ordinal) || CentredPieces.Contains(name) || IsFurniture(name) || HullPieces.Contains(name) ||
+        ModelSources.PropMount mount = PropConfig(item)?.Mount ?? ModelSources.PropMount.Auto;
+        if (mount != ModelSources.PropMount.Auto)
+        {
+            return mount == ModelSources.PropMount.BackWall ? (name, piece) : null;
+        }
+        if (name.StartsWith("Docking", StringComparison.Ordinal) || CentredPieces.Contains(name) || CeilingPieces.Contains(name) ||
+            IsFurniture(name) || HullPieces.Contains(name) ||
             FrontWallPieces.Contains(name) || PlanterPieces.Contains(name))
         {
             return null;

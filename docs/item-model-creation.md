@@ -40,7 +40,7 @@ python ModFiles/Models/Items/tools3d/build_tools.py weldingtool plasmacutter
 | Welding Tool (`weldingtool`) | none | 1.0 | 1,476 | 0.40 × 0.23 × 0.12 |
 | Plasma Cutter (`plasmacutter`) | 0.877 | 0.4 | 3,836 | 0.40 × 0.22 × 0.05 |
 
-The earlier Hunyuan3D models are kept in `<id>/archive_hunyuan`. Both identifiers are out of `ItemModels.SpriteTools`, so the game uses the GLB when the tool is held or dropped, still at `CompactToolScale`.
+The earlier Hunyuan3D models are kept in `<id>/archive_hunyuan` (the .blend files; their GLBs are in `SourceAssets/Models/Items/<id>/archive_hunyuan`). Both identifiers are out of `ItemModels.SpriteTools`, so the game uses the GLB when the tool is held or dropped, still at `CompactToolScale`.
 
 The visual hull can't carve concave detail that every view hides, such as the gap behind the Welding Tool's side pipe.
 
@@ -105,7 +105,7 @@ The pilot used Blender MCP for mesh preparation, material setup, and GLB export.
 
 - Inspect the textured mesh from both sides and inspect its depth from the top. The pilot finished at 3,000 triangles with zero non-manifold edges.
 - Reopen the [Blender file](../ModFiles/Models/Items/HullRepairTool/hull_repair_tool.blend) and check for one mesh, one packed base-color image, and no linked libraries.
-- Check that the [GLB](../ModFiles/Models/Items/HullRepairTool/hull_repair_tool.glb) includes one mesh, 9,000 triangle indices, UV coordinates, and an embedded image.
+- Check that the [GLB](../SourceAssets/Models/Items/HullRepairTool/hull_repair_tool.glb) (moved out of ModFiles: it doesn't follow the `Items/<id>/<id>.glb` name, so it doesn't ship) includes one mesh, 9,000 triangle indices, UV coordinates, and an embedded image.
 
 ## Use the models in the ship view
 

@@ -48,8 +48,14 @@ internal sealed partial class EntitySprites
     private readonly List<Vector3> hanging = [];
     private FieldInfo? wireNextNode, wireCanPlace;
     private PropertyInfo? wireConnections;
-    private PropertyInfo? debugWiring, itemComponents, itemColorProperty, itemHighlighted, wireWidth, spriteSource;
-    private FieldInfo? wireNodeList, wireSpriteField, wireHidden;
+    private PropertyInfo? debugWiring, itemComponents, spriteSource;
+    // Read for every wire every frame: compiled, so the bools, colour and width aren't boxed (see Accessor).
+    private Accessor<Color>? itemColorProperty;
+    private Accessor<bool>? itemHighlighted, wireHidden;
+    private Accessor<float>? wireWidth;
+    private FieldInfo? wireNodeList, wireSpriteField;
+    /// <summary>Each wire item's Wire component (an item's components never change), so it isn't looked up every frame.</summary>
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, System.Runtime.CompilerServices.StrongBox<object?>> wireComponents = new();
     private MethodInfo? wireDebugDraw;
     private Type? wireType;
     private bool wireDebugFailed;
@@ -79,11 +85,11 @@ internal sealed partial class EntitySprites
             wireDebugDraw = AccessTools.DeclaredMethod(wireType, "DebugDraw", [typeof(SpriteBatch), typeof(float)])
                 ?? throw new MissingMethodException(wireType.FullName, "DebugDraw");
             itemComponents = AccessTools.Property(item, "Components") ?? throw new MissingMemberException(item.FullName, "Components");
-            itemColorProperty = AccessTools.Property(item, "Color") ?? throw new MissingMemberException(item.FullName, "Color");
-            itemHighlighted = AccessTools.Property(item, "IsHighlighted") ?? throw new MissingMemberException(item.FullName, "IsHighlighted");
+            itemColorProperty = new(AccessTools.Property(item, "Color") ?? throw new MissingMemberException(item.FullName, "Color"));
+            itemHighlighted = new(AccessTools.Property(item, "IsHighlighted") ?? throw new MissingMemberException(item.FullName, "IsHighlighted"));
             wireNodeList = AccessTools.Field(wireType, "nodes") ?? throw new MissingMemberException(wireType.FullName, "nodes");
-            wireWidth = AccessTools.Property(wireType, "Width") ?? throw new MissingMemberException(wireType.FullName, "Width");
-            wireHidden = AccessTools.Field(wireType, "Hidden");
+            wireWidth = new(AccessTools.Property(wireType, "Width") ?? throw new MissingMemberException(wireType.FullName, "Width"));
+            wireHidden = AccessTools.Field(wireType, "Hidden") is { } hidden ? new(hidden) : null;
             wireNextNode = AccessTools.Field(wireType, "newNodePos") ?? throw new MissingMemberException(wireType.FullName, "newNodePos");
             wireCanPlace = AccessTools.Field(wireType, "canPlaceNode") ?? throw new MissingMemberException(wireType.FullName, "canPlaceNode");
             wireConnections = AccessTools.Property(wireType, "Connections") ?? throw new MissingMemberException(wireType.FullName, "Connections");
@@ -154,7 +160,7 @@ internal sealed partial class EntitySprites
             if (WireComponent(wire.Item) is not { } component || wireHidden?.GetValue(component) is true ||
                 wireNodeList!.GetValue(component) is not List<Vector2> nodes || nodes.Count == 0) { continue; }
             float radius = WireRadius(component);
-            Color tint = itemColorProperty!.GetValue(wire.Item) is Color stock ? stock : Color.White;
+            Color tint = itemColorProperty!.GetValue(wire.Item);
             if (nodes.Count >= 2)
             {
                 bool highlighted = itemHighlighted!.GetValue(wire.Item) is true;
@@ -167,6 +173,7 @@ internal sealed partial class EntitySprites
                     foreach (Vector2 node in nodes) { wireNodes.Add(wire.Origin + node / displayUnits); }
                     wireMesh.Add(wireNodes, wire.Z, meshRadius, meshTint, camera, light);
                 }
+                AddFrontWallRuns(wire, component, nodes, meshRadius, meshTint, light, local);
             }
             if (Gameplay.WireLayingState.Fresh && ReferenceEquals(Gameplay.WireLayingState.Wire, wire.Item))
             {
@@ -175,10 +182,52 @@ internal sealed partial class EntitySprites
         }
     }
 
+    /// <summary>How far under the ceiling a cable to a front-wall device runs across the room, in metres.</summary>
+    private const float CeilingRunDrop = 0.04f;
+
+    /// <summary>
+    /// A wire stays on the back wall, but a device it plugs into may stand on the front wall (see
+    /// <see cref="FrontWallPieces"/>). For each such end the cable carries on from its last node on the back wall: up to
+    /// the ceiling, across it to the front wall, and down to the device's connector, mirrored like the device itself.
+    /// </summary>
+    private void AddFrontWallRuns(WireSurface wire, object component, List<Vector2> nodes, float radius, Color tint,
+        Func<Vector3, Vector3, Vector3>? light, Func<Vector2, Vector2> local)
+    {
+        if (Layout is null || wireConnections!.GetValue(component) is not Array ends) { return; }
+        foreach (object? end in ends)
+        {
+            if (end is null || connectionItem(end) is not { } device || ResolveProp(device) is not (string name, _))
+            {
+                continue;
+            }
+            ModelSources.PropEntry? placement = PropConfig(device);
+            if (!UsesFrontWall(name, placement?.Mount ?? ModelSources.PropMount.Auto)) { continue; }
+            Vector2 at = local(entityDraw(device));
+            if (Layout.Walls.RegionAt(owner(device), at) is not { } room) { continue; }
+            Vector2 first = wire.Origin + nodes[0] / displayUnits, last = wire.Origin + nodes[^1] / displayUnits;
+            Vector2 node = Vector2.DistanceSquared(first, at) <= Vector2.DistanceSquared(last, at) ? first : last;
+            float ceiling = MathF.Max(node.Y, room.Top - CeilingRunDrop - radius);
+            float front = ShipInterior.HalfDepth - WireWallLift;
+            // The front-wall model is turned half a turn about its centre, so its connector is mirrored across it.
+            float plug = 2f * at.X - node.X;
+            hanging.Clear();
+            hanging.Add(new Vector3(node, wire.Z));
+            hanging.Add(new Vector3(node.X, ceiling, wire.Z));
+            hanging.Add(new Vector3(node.X, ceiling, front));
+            hanging.Add(new Vector3(plug, ceiling, front));
+            hanging.Add(new Vector3(plug, node.Y, front));
+            if (placement?.ZOffset is float zOffset && zOffset != 0f)
+            {
+                hanging.Add(new Vector3(plug, node.Y, front + zOffset));
+            }
+            wireMesh.AddFree(hanging, radius, tint, light);
+        }
+    }
+
     /// <summary>Half-width of the ribbon, based on the wire sprite's height and stock width multiplier.</summary>
     private float WireRadius(object component)
     {
-        float width = wireWidth!.GetValue(component) is float w ? w : 0.3f;
+        float width = wireWidth!.GetValue(component);
         float sourceHeight = wireSpriteField!.GetValue(component) is { } sprite && spriteSource!.GetValue(sprite) is Rectangle source
             ? source.Height : 16f;
         return MathF.Max(0.006f, width * sourceHeight / displayUnits * 0.5f);
@@ -281,11 +330,14 @@ internal sealed partial class EntitySprites
 
     private object? WireComponent(object item)
     {
+        if (wireComponents.TryGetValue(item, out var known)) { return known.Value; }
+        object? found = null;
         foreach (object component in (IEnumerable)itemComponents!.GetValue(item)!)
         {
-            if (wireType!.IsInstanceOfType(component)) { return component; }
+            if (wireType!.IsInstanceOfType(component)) { found = component; break; }
         }
-        return null;
+        wireComponents.AddOrUpdate(item, new System.Runtime.CompilerServices.StrongBox<object?>(found));
+        return found;
     }
 
     private void DrawWires(GraphicsDevice graphics, AlphaTestEffect effect, BoundingFrustum? frustum, Vector3 camera)

@@ -87,7 +87,8 @@ internal static class ViewCull
         portalViewProjection = portalView is null ? null : view * projection;
     }
     // A few distinct cameras per frame at most (the ship, nearby interiors, the exterior).
-    private static readonly List<(Matrix ViewProjection, bool Fog, BoundingFrustum Frustum)> cache = [];
+    // Keyed on the far plane too: FogEnd changes mid-frame for what is seen outside a flooded hull.
+    private static readonly List<(Matrix ViewProjection, float? Far, BoundingFrustum Frustum)> cache = [];
 
     /// <summary>
     /// The frustum for this view and projection, or null when culling is off. With <paramref name="fog"/>, its far
@@ -97,17 +98,18 @@ internal static class ViewCull
     {
         if (!Enabled) { return null; }
         Matrix viewProjection = view * projection;
-        foreach ((Matrix key, bool keyFog, BoundingFrustum frustum) in cache)
+        float? far = fog ? FogEnd : null;
+        foreach ((Matrix key, float? keyFar, BoundingFrustum frustum) in cache)
         {
-            if (key == viewProjection && keyFog == fog) { return frustum; }
+            if (key == viewProjection && keyFar == far) { return frustum; }
         }
-        Matrix culling = fog && FogEnd is { } end ? view * WithFar(projection, end) : viewProjection;
+        Matrix culling = far is { } end ? view * WithFar(projection, end) : viewProjection;
         // A new instance each time: a holder of an earlier frustum must not see it change.
         var created = new BoundingFrustum(culling);
         if (portalView is not null && portalViewProjection == viewProjection) { portalByFrustum[created] = portalView; }
         if (OcclusionCull.AppliesTo(viewProjection)) { occlusionFrustums.Add(created); }
         if (cache.Count >= 8) { cache.RemoveAt(0); }
-        cache.Add((viewProjection, fog, created));
+        cache.Add((viewProjection, far, created));
         return created;
     }
 

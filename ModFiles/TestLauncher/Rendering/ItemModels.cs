@@ -14,12 +14,15 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
         // weldingtool and plasmacutter use their GLBs, built from orthographic sheets (Items/tools3d/build_tools.py).
     };
 
-    internal static bool UsesToolSprite(string id) => SpriteTools.Contains(id);
+    /// <summary>The item keeps its sprite: one of the tools above, unless a mod says otherwise (<c>sprite</c>, see <see cref="ModelSources"/>).</summary>
+    internal static bool UsesToolSprite(string id) => ModelSources.Item(id)?.Sprite ?? SpriteTools.Contains(id);
 
     /// <summary>Texels below this alpha make their triangle see-through (the riot shield's panel).</summary>
     private const byte GlassAlpha = 250;
 
-    private sealed class Asset(GlbModel model, GlbModel.Primitive primitive)
+    /// <param name="tuning">A mod's size multiplier, about the sprite's centre, after the model is fitted to the sprite.</param>
+    /// <param name="shift">A mod's offset in metres (x right, y up, z toward the viewer), after fitting.</param>
+    private sealed class Asset(GlbModel model, GlbModel.Primitive primitive, float tuning = 1f, Vector3 shift = default)
     {
         private readonly Vector3 min = primitive.Positions.Aggregate(Vector3.Min);
         private readonly Vector3 max = primitive.Positions.Aggregate(Vector3.Max);
@@ -34,9 +37,7 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
             int count = primitive.Indices.Length / 3;
             int[] all = Enumerable.Range(0, count).ToArray();
             Texture2D texture = primitive.Texture!;
-            if (texture.Format != SurfaceFormat.Color) { return (all, count); }
-            var texels = new Color[texture.Width * texture.Height];
-            texture.GetData(texels);
+            if (TextureCompression.ReadColors(texture) is not { } texels) { return (all, count); }
             bool Glass(int t)
             {
                 Vector2 uv = (primitive.Uvs[primitive.Indices[3 * t]] + primitive.Uvs[primitive.Indices[3 * t + 1]] +
@@ -60,6 +61,13 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
             // Preserve thickness relative to the smaller of the two in-plane scales.
             Vector3 scale = new(x, y, Math.Min(x, y));
             Vector3 offset = (sprite.Min + sprite.Max - (min + max) * scale) * 0.5f;
+            if (tuning != 1f || shift != Vector3.Zero)
+            {
+                // Scale about the sprite's centre, then move: p' = (p*scale + offset - c)*k + c + shift.
+                Vector3 centre = (sprite.Min + sprite.Max) * 0.5f;
+                offset = (offset - centre) * tuning + centre + shift;
+                scale *= tuning;
+            }
             Vector3 inverse = Vector3.One / scale;
             var triangles = new ItemMesh.Vertex[primitive.Indices.Length];
             for (int i = 0; i < triangles.Length; i++)
@@ -114,12 +122,17 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
 
     private Asset? GetAsset(string id)
     {
-        if (root is null || id.Length == 0) { return null; }
+        if (id.Length == 0) { return null; }
         if (assets.TryGetValue(id, out Asset? asset)) { return asset; }
-        if (id.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not '_' and not '-')) { return null; }
-
-        string path = Path.Combine(root, id, id + ".glb");
-        if (File.Exists(path))
+        // A mod's model (manifest, item XML or API), else Items/<id>/<id>.glb from the mods, then from this mod.
+        ModelSources.ItemEntry? entry = ModelSources.Item(id);
+        string? path = entry?.Path;
+        if (path is null && ModelSources.IsPlainName(id))
+        {
+            string relative = Path.Combine(id, id + ".glb");
+            path = ModelSources.Find("Items", relative) ?? (root is null ? null : Path.Combine(root, relative));
+        }
+        if (path is not null && File.Exists(path))
         {
             GlbModel? model = null;
             try
@@ -140,9 +153,9 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
                 {
                     throw new InvalidDataException("Expected textured triangles with a valid side profile.");
                 }
-                asset = new Asset(model, primitive);
+                asset = new Asset(model, primitive, entry?.Scale ?? 1f, entry?.Offset ?? Vector3.Zero);
                 model = null;
-                TestLog.Write($"Item model {id}: {primitive.Indices.Length / 3} triangles from {path}.");
+                TestLog.Write($"Item model {id}: {primitive.Indices.Length / 3} triangles from {path}{(entry is null ? "" : $" ({entry.Origin})")}.");
             }
             catch (Exception error)
             {

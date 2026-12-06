@@ -5,7 +5,7 @@ Run inside Blender AFTER build_human_headgear.py (it replaces those items'
     exec(open(r"<this file>").read(), {"__name__": "headgear_ref"})
 
 For each item in REF_ITEMS there is a detailed reference mesh,
-HeadgearRef/<id>_3d.glb, generated from the item's game sprite with
+SourceAssets/Models/Characters/HeadgearRef/<id>_3d.glb (outside ModFiles), generated from the item's game sprite with
 resources/Hunyuan3D-2.1-main/gen_shape.py from a clean three-quarter concept
 image (HeadgearRef/clean/<id>.png, made from the sprite). The reference is kept
 hidden in the .blend (collection Headgear_References, never exported). From it:
@@ -36,6 +36,9 @@ from mathutils.bvhtree import BVHTree
 
 HERE = r"A:\gameassets\barotrauma3d\ModFiles\Models\Characters"
 REF_DIR = os.path.join(HERE, "HeadgearRef")
+# The reference GLBs never ship, so they live outside ModFiles (same layout under SourceAssets/Models).
+REF_GLB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))),
+                           "SourceAssets", "Models", "Characters", "HeadgearRef")
 hg = {"RUN_BUILD": False, "__name__": "human_headgear"}
 exec(open(os.path.join(HERE, "build_human_headgear.py"), encoding="utf-8").read(), hg)
 base = hg["base"]
@@ -55,7 +58,7 @@ SNAP = 0.35                        # display px: cut vertices snapped onto Y=0
 
 
 def import_reference(ident):
-    path = os.path.join(REF_DIR, f"{ident}_ref.glb")       # 100k-face copy of <id>_3d.glb
+    path = os.path.join(REF_GLB_DIR, f"{ident}_ref.glb")       # 100k-face copy of <id>_3d.glb
     col = base["get_collection"]("Headgear_References")
     name = f"REF_{ident}"
     old = bpy.data.objects.get(name)
@@ -253,7 +256,7 @@ def build_all():
     items = {it["id"]: it for it in hg["collect_headgear"]() if it["id"] in REF_ITEMS}
     out = {}
     for ident, target in REF_ITEMS.items():
-        if not os.path.exists(os.path.join(REF_DIR, f"{ident}_ref.glb")):
+        if not os.path.exists(os.path.join(REF_GLB_DIR, f"{ident}_ref.glb")):
             out[ident] = "no reference"
             continue
         it = items[ident]

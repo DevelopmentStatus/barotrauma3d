@@ -163,7 +163,7 @@ internal sealed class WaterParticleLayers : IDisposable
     private static Vector3 Lit(Vector3 point, IReadOnlyList<ItemLights.Light> lamps)
     {
         Vector3 sum = Vector3.Zero;
-        foreach (ItemLights.Light lamp in lamps)
+        foreach (ItemLights.Light lamp in lamps.Each())
         {
             Vector3 toLight = new(lamp.Position.X - point.X, lamp.Position.Y - point.Y, 0f);
             float d = toLight.Length();

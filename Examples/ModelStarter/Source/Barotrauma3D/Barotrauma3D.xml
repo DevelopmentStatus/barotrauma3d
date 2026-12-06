@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Barotrauma3D version="1">
+  <!-- Match the prop's exported GLB node name to the vanilla item identifier. -->
+  <Prop item="oxygenerator" piece="StarterOxygenGenerator" />
+
+  <!-- Point to an explicit GLB and opt into the model for the crowbar. -->
+  <Item identifier="crowbar" model="Barotrauma3D/Models/StarterCrowbar.glb" sprite="false" />
+
+  <!-- The welding tool uses the Items/weldingtool/weldingtool.glb path. Scale is optional. -->
+  <Item identifier="weldingtool" scale="1.15" />
+
+  <!-- The hair uses Characters/Hair_Female/0_0.glb and its node's sheet_index of [0,0]. -->
+</Barotrauma3D>

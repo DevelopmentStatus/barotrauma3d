@@ -72,6 +72,19 @@ internal sealed class TurretLink
             (float)rotation.GetValue(turret)!, (float)minRotation.GetValue(turret)!, (float)maxRotation.GetValue(turret)!, ready);
     }
 
+    /// <summary>
+    /// The item this character looks through when it is not a turret (a surveillance center's camera), or null.
+    /// </summary>
+    internal object? ViewTargetItem(object character)
+    {
+        if (viewTarget.GetValue(character) is not { } target || !itemType.IsInstanceOfType(target)) { return null; }
+        foreach (object component in (IEnumerable)components.GetValue(target)!)
+        {
+            if (turretType.IsInstanceOfType(component)) { return null; }
+        }
+        return target;
+    }
+
     internal string Describe(object character) =>
         $"stock view target: {viewTarget.GetValue(character)?.ToString() ?? "none"}";
 

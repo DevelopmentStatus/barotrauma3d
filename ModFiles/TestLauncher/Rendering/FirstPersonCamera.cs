@@ -43,6 +43,10 @@ internal sealed class FirstPersonCamera
     private const float EyeLagFade = 8f;
     /// <summary>Swimming in first person: how far the body may turn from the view towards the stroke.</summary>
     private const float SwimTurnDegrees = 60f;
+    private const float SwimBodyPitchSoftLimit = MathHelper.Pi / 4f;
+    private const float SwimBodyPitchHardLimit = MathHelper.Pi / 3f;
+    private const float SwimBodyDriftRate = 8f;
+    private const float SwimTorsoClearance = 0.28f;
     /// <summary>Swimming: how fast the body pose eases into a stroke, out of it while gliding, and out after leaving the water (per second).</summary>
     private const float SwimPoseIn = 4f, SwimPoseOut = 1.8f, SwimPoseExit = 3f;
     private const float SwimElevationRate = 5f;
@@ -95,6 +99,7 @@ internal sealed class FirstPersonCamera
     private readonly FieldInfo limbBody;
     private readonly PropertyInfo limbDrawPosition;
     private readonly PropertyInfo limbDrawRotation;
+    private readonly PropertyInfo limbDirection;
     private readonly PropertyInfo submarineWorldPosition;
     private readonly PropertyInfo submarineDrawPosition;
     private readonly PropertyInfo submarineHiddenPosition;
@@ -126,6 +131,13 @@ internal sealed class FirstPersonCamera
     private (float Yaw, float Pitch)? pendingLook;
     private float pitch;
     private float swimRoll;
+    /// <summary>
+    /// Free swim look (setting <c>SwimFreeLook</c>): the view's own forward and up. Mouse look turns round the view's
+    /// up and right axes instead of world yaw/pitch, so there is no pitch limit and the swimmer can loop a full 360°.
+    /// Null when off; yaw and pitch are kept in step for the systems that read them.
+    /// </summary>
+    private Vector3? freeLookForward;
+    private Vector3 freeLookUp = Vector3.Up;
     private float depthOffset;
     private float depthVelocity;
     private bool outside;
@@ -170,6 +182,25 @@ internal sealed class FirstPersonCamera
     /// <summary>The periscope's turret this frame, when the view looks through it.</summary>
     internal TurretLink.Mount? Turret { get; private set; }
     internal bool TurretView => Ready && Turret.HasValue;
+    /// <summary>Surveillance view: the camera the player watches from a surveillance center this frame, and where it looks from.</summary>
+    internal Vector3? SurveillanceEye { get; private set; }
+    internal bool SurveillanceView => Ready && SurveillanceEye.HasValue;
+    private object? surveillanceItem;
+    /// <summary>Surveillance view: heading and tilt (degrees), turned by dragging with the right mouse button.</summary>
+    private float surveillanceYaw, surveillancePitch;
+    private Point? surveillanceDrag;
+    private bool surveillanceFailed;
+    /// <summary>
+    /// Surveillance view: the view turns freely round the dome's axis and tilts within a cone around it, up to this far
+    /// past level on the open side (degrees); straight along the axis (down from a ceiling dome) is allowed, the
+    /// mount's side is not. Just short of 90° keeps the view's up vector defined.
+    /// </summary>
+    private const float SurveillancePastLevel = 10f, SurveillanceAxisLimit = 89.5f;
+    private bool surveillanceFacesUp;
+    private float SurveillanceMinPitch => surveillanceFacesUp ? -SurveillancePastLevel : -SurveillanceAxisLimit;
+    private float SurveillanceMaxPitch => surveillanceFacesUp ? SurveillanceAxisLimit : SurveillancePastLevel;
+    /// <summary>Surveillance view: drag sensitivity relative to <see cref="MouseSensitivity"/> (pointer pixels, not raw counts).</summary>
+    private const float SurveillanceDragScale = 1.5f;
     /// <summary>Periscope view: the camera's distance from the simulation plane, eased; NaN until the view first solves.</summary>
     private float turretDistance = float.NaN;
     /// <summary>Periscope view: the closest rock in front of the hull lets the camera come out this frame (metres), if it limits it.</summary>
@@ -192,8 +223,11 @@ internal sealed class FirstPersonCamera
     private float TurretVisibleHeight => 2f * TurretDistance * TurretTanHalfFov;
     internal bool Ready { get; private set; }
     internal bool ThirdPerson => cameraView == CameraView.Third;
+    internal void UseVrFirstPerson() => SetView(CameraView.First);
     /// <summary>Visual yaw of the local body (radians, camera convention). See <see cref="BodyYaw"/>.</summary>
     internal float BodyYawRadians => bodyYaw.Shown;
+    /// <summary>How far (degrees) the head turns from the body towards the view (<see cref="RenderSettings.HeadFollowsLook"/>): the look clamp's cone.</summary>
+    internal float HeadYawLimitDegrees => bodyYaw.LimitDegrees;
     /// <summary>Set by the renderer while the local player holds a posed item: the body then stays close to the view.</summary>
     internal bool HoldingItem { get; set; }
     /// <summary>Set by the renderer while the body operates a machine: the body turns to face it (radians, camera convention).</summary>
@@ -265,6 +299,8 @@ internal sealed class FirstPersonCamera
     internal Vector3 Forward { get; private set; } = Vector3.UnitX;
     /// <summary>Right-hand direction of the view (scene metres; X along the ship, Z is depth).</summary>
     internal Vector3 Right { get; private set; } = Vector3.UnitZ;
+    /// <summary>Which way the swim rise key goes: the view's up in free swim look, world up otherwise.</summary>
+    internal Vector3 SwimUp => freeLookForward is null ? Vector3.Up : freeLookUp;
     internal object? Actor => actor;
     /// <summary>Set by the gameplay adapter: this frame's free-swimming stroke (scene axes, length up to 1), zero otherwise.</summary>
     internal Vector3 SwimStroke { get; set; }
@@ -274,6 +310,8 @@ internal sealed class FirstPersonCamera
     internal float SwimPoseBlend { get; private set; }
     /// <summary>Swimming: the stroke's angle above the body's horizontal heading (radians), eased.</summary>
     internal float SwimElevation => swimElevation;
+    internal float SwimPitchAdjustment { get; private set; }
+    internal Vector3 SwimBodyOffset { get; private set; }
     /// <summary>Vertical field of view (degrees) for the first- or third-person camera, widened while swimming fast.</summary>
     internal float FovDegrees => Math.Clamp((ThirdPerson ? RenderSettings.ThirdPersonFov : RenderSettings.FirstPersonFov) + fovKick, 30f, 120f);
 
@@ -310,6 +348,7 @@ internal sealed class FirstPersonCamera
         limbBody = AccessTools.Field(limb, "body");
         limbDrawPosition = AccessTools.Property(limbBody.FieldType, "DrawPosition");
         limbDrawRotation = AccessTools.Property(limbBody.FieldType, "DrawRotation");
+        limbDirection = AccessTools.Property(limbBody.FieldType, "Dir");
         submarineWorldPosition = AccessTools.Property(submarine, "WorldPosition");
         submarineDrawPosition = AccessTools.Property(submarine, "DrawPosition");
         submarineHiddenPosition = AccessTools.Property(submarine, "HiddenSubPosition");
@@ -354,11 +393,13 @@ internal sealed class FirstPersonCamera
         double elapsed = 0d, Func<Vector2, (float Min, float Max)?>? depthRange = null, Func<Vector3, Vector3, float, float>? cast = null,
         bool turretView = false, Func<object, FurniturePose?>? furniturePose = null,
         Func<Vector2, Vector2, float, (float Min, float Max)?>? caveDepthRange = null, Func<Vector3, Vector3, float, float>? caveCast = null,
-        Func<Vector3, Vector3, float, float, float>? terrainSweep = null)
+        Func<Vector3, Vector3, float, float, float>? terrainSweep = null,
+        Func<object, (Vector3 Eye, float Yaw, float Pitch, bool FacesUp)?>? surveillance = null)
     {
         view = Matrix.Identity;
         Ready = false;
         Turret = null;
+        SurveillanceEye = null;
         OnLadder = false;
         LadderCenterOffset = 0f;
         bool spectating = viewBeforeSpectating.HasValue;
@@ -389,11 +430,11 @@ internal sealed class FirstPersonCamera
         KeyboardState keyboard = Keyboard.GetState();
         bool toggleDown = ControlSettings.Down(Control.ToggleMouse, keyboard) ||
             ControlSettings.Down(Control.ToggleMouseAlternate, keyboard);
-        if (ShortcutsAvailable && toggleDown && !toggleWasDown) { lockRequested = !lockRequested; }
+        if (!VrIntegration.Active && ShortcutsAvailable && toggleDown && !toggleWasDown) { lockRequested = !lockRequested; }
         toggleWasDown = toggleDown;
         bool viewDown = ControlSettings.Down(Control.ToggleView, keyboard) || GamepadInput.Down(Buttons.RightStick);
         // F7 switches first and third person, also while spectating a crewmate.
-        if (ShortcutsAvailable && viewDown && !viewToggleWasDown)
+        if (!VrIntegration.Active && ShortcutsAvailable && viewDown && !viewToggleWasDown)
         {
             SetView(cameraView == CameraView.First ? CameraView.Third : CameraView.First);
         }
@@ -406,6 +447,7 @@ internal sealed class FirstPersonCamera
             yaw = (float)direction.GetValue(controller)! < 0f ? 180f : 0f;
             pitch = 0f;
             swimRoll = 0f;
+            freeLookForward = null;
             depthOffset = 0f;
             depthVelocity = 0f;
             visualDepth = DefaultDepth;
@@ -415,6 +457,8 @@ internal sealed class FirstPersonCamera
             ladderShown = 0f;
             fovKick = 0f;
             SwimPoseBlend = 0f;
+            SwimPitchAdjustment = 0f;
+            SwimBodyOffset = Vector3.Zero;
             bodyYaw.Reset(MathHelper.ToRadians(yaw));
             lastHead = null;
             speed = 0f;
@@ -450,7 +494,8 @@ internal sealed class FirstPersonCamera
         if (MathF.Abs(ladderShown - ladderTarget) < 0.001f) { ladderShown = ladderTarget; }
         LadderCenterOffset = ladderShown;
         coordinates.X += ladderShown;
-        float kick = freeSwimming ? (RenderSettings.SwimmingFov - RenderSettings.FirstPersonFov) * Math.Clamp(SwimEffort, 0f, 1f) : 0f;
+        float kick = freeSwimming && !VrIntegration.Active
+            ? (RenderSettings.SwimmingFov - RenderSettings.FirstPersonFov) * Math.Clamp(SwimEffort, 0f, 1f) : 0f;
         fovKick = MathHelper.Lerp(fovKick, kick, 1f - MathF.Exp(-FovKickRate * step));
         outside = characterHull.GetValue(character) is null;
         if (bodyPose == BodyPose.Active)
@@ -470,7 +515,10 @@ internal sealed class FirstPersonCamera
         }
         if (FixedYaw.HasValue) { SetLook(yaw, pitch); }
         Vector2 drawCoordinates = coordinates;
-        if (limbBody.GetValue(head) is { } headBody)
+        object? headBody = limbBody.GetValue(head);
+        object? torsoBody = null;
+        Vector2 torsoOffset = Vector2.Zero;
+        if (headBody is not null)
         {
             // Match the interpolated limb positions and ship origin used by EntitySprites.
             Vector2 Draw(object body) => ((Vector2)limbDrawPosition.GetValue(body)! - ShipDrawOrigin) / displayUnitsPerMetre
@@ -480,7 +528,7 @@ internal sealed class FirstPersonCamera
             // Swimming: the stock head kicks and swings with every stroke. Keep the eye on the torso's path and let
             // its offset to the head follow slowly; out of the water the leftover lag fades and the eye is the head again.
             if (getLimb.Invoke(controller!, torsoArguments) is { } torso && !ReferenceEquals(torso, head) &&
-                limbBody.GetValue(torso) is { } torsoBody)
+                (torsoBody = limbBody.GetValue(torso)) is not null)
             {
                 Vector2 offset = (Vector2)limbDrawPosition.GetValue(headBody)! - (Vector2)limbDrawPosition.GetValue(torsoBody)!;
                 offset /= displayUnitsPerMetre;
@@ -494,6 +542,7 @@ internal sealed class FirstPersonCamera
                 if (eyeLag.LengthSquared() > 0.25f) { eyeLag = Vector2.Zero; }
                 lastEyeOffset = offset;
                 drawCoordinates += eyeLag;
+                torsoOffset = -offset - eyeLag;
             }
         }
         (float Min, float Max)? swimRange = null;
@@ -578,13 +627,48 @@ internal sealed class FirstPersonCamera
             TestLog.Write(FormattableString.Invariant($"Periscope view on {entered.Name}: stock arc {MathHelper.ToDegrees(entered.MinRotation):F0}° to {MathHelper.ToDegrees(entered.MaxRotation):F0}°."));
         }
         Turret = mount;
-        UpdateMouseLook(step);
+        object? watched = null;
+        (Vector3 Eye, float Yaw, float Pitch, bool FacesUp)? watching = null;
+        if (mount is null && turretView && bodyPose == BodyPose.Active)
+        {
+            watching = ResolveSurveillance(character!, surveillance, out watched);
+        }
+        if (!ReferenceEquals(watched, surveillanceItem))
+        {
+            surveillanceItem = watched;
+            surveillanceDrag = null;
+            if (watching is { } entered)
+            {
+                surveillanceYaw = entered.Yaw;
+                surveillanceFacesUp = entered.FacesUp;
+                surveillancePitch = Math.Clamp(entered.Pitch, SurveillanceMinPitch, SurveillanceMaxPitch);
+                TestLog.Write(FormattableString.Invariant($"Surveillance view on {watched} from ({entered.Eye.X:F2}, {entered.Eye.Y:F2}, {entered.Eye.Z:F2}) m."));
+            }
+            else { TestLog.Write("Surveillance view off."); }
+        }
+        SurveillanceEye = watching?.Eye;
+        bool firstPersonBody = !ThirdPerson && !spectating && !FixedYaw.HasValue && !climbing &&
+            MachineYaw is null && mount is null && watching is null;
+        bool firstPersonSwim = freeSwimming && firstPersonBody;
+        bool freeLook = firstPersonSwim && !OnLadder && !VrIntegration.Active && RenderSettings.SwimFreeLook;
+        if (freeLook && freeLookForward is null) { BeginFreeLook(); }
+        else if (!freeLook && freeLookForward is not null) { EndFreeLook(); }
+        if (VrIntegration.Active) { ReleaseMouse(); }
+        else { UpdateMouseLook(step); }
         float yawRadians = MathHelper.ToRadians(yaw);
         float pitchRadians = MathHelper.ToRadians(pitch);
-        float horizontal = MathF.Cos(pitchRadians);
-        Forward = new Vector3(horizontal * MathF.Cos(yawRadians), MathF.Sin(pitchRadians),
-            horizontal * MathF.Sin(yawRadians));
-        Right = new Vector3(-MathF.Sin(yawRadians), 0f, MathF.Cos(yawRadians));
+        if (freeLookForward is { } freeForward)
+        {
+            Forward = freeForward;
+            Right = Vector3.Cross(freeForward, freeLookUp);
+        }
+        else
+        {
+            float horizontal = MathF.Cos(pitchRadians);
+            Forward = new Vector3(horizontal * MathF.Cos(yawRadians), MathF.Sin(pitchRadians),
+                horizontal * MathF.Sin(yawRadians));
+            Right = new Vector3(-MathF.Sin(yawRadians), 0f, MathF.Cos(yawRadians));
+        }
         if (MachineYaw is null || FixedYaw.HasValue || OnLadder) { bodyYaw.EndFacing(); }
         if (FixedYaw is float fixedYaw) { bodyYaw.Reset(MathHelper.ToRadians(fixedYaw)); }
         // Ease round to the rungs rather than snapping, e.g. when grabbing a ladder from a swim stroke.
@@ -601,8 +685,15 @@ internal sealed class FirstPersonCamera
             float turnLimit = FirstPersonTurnLimit;
             if (freeSwimming && SwimHeading(yawRadians, turnLimit) is float heading) { bodyYaw.UpdateThirdPerson(heading, step); }
             else { bodyYaw.UpdateFirstPerson(yawRadians, MoveHeld || speed > StandingSpeed, turnLimit, step); }
+            if (firstPersonSwim) { bodyYaw.LimitShown(yawRadians, MathF.Min(turnLimit, SwimTurnDegrees)); }
         }
-        UpdateSwimPose(freeSwimming && !FixedYaw.HasValue && !spectating && MachineYaw is null, step);
+        UpdateSwimPose(freeSwimming && !FixedYaw.HasValue && !spectating && MachineYaw is null, firstPersonSwim, step);
+        bool driftEnabled = firstPersonBody && !freeLook && RenderSettings.SwimBodyDrift;
+        float driftRetained = driftEnabled ? MathF.Exp(-SwimBodyDriftRate * step) : 0f;
+        SwimPitchAdjustment *= driftRetained;
+        SwimBodyOffset *= driftRetained;
+        if (MathF.Abs(SwimPitchAdjustment) < 0.001f) { SwimPitchAdjustment = 0f; }
+        if (SwimBodyOffset.LengthSquared() < 0.000001f) { SwimBodyOffset = Vector3.Zero; }
         // First and third person are separate solvers so first-person-only offsets never leak into the orbit.
         if (ThirdPerson)
         {
@@ -628,15 +719,69 @@ internal sealed class FirstPersonCamera
         }
         else
         {
-            Vector3 levelUp = Vector3.Cross(Right, Forward);
-            // A gentle bank into a sideways stroke.
-            float target = freeSwimming ? Math.Clamp(Vector3.Dot(SwimStroke, Right), -1f, 1f) * MaxSwimBank : 0f;
-            swimRoll = MathHelper.Lerp(swimRoll, target, 1f - MathF.Exp(-SwimRollRate * step));
-            Vector3 up = levelUp * MathF.Cos(swimRoll) + Right * MathF.Sin(swimRoll);
+            Vector3 up;
+            if (freeLookForward is not null) { up = freeLookUp; }
+            else
+            {
+                Vector3 levelUp = Vector3.Cross(Right, Forward);
+                // A gentle bank into a sideways stroke.
+                float target = freeSwimming ? Math.Clamp(Vector3.Dot(SwimStroke, Right), -1f, 1f) * MaxSwimBank : 0f;
+                swimRoll = BodyYaw.WrapPi(swimRoll + BodyYaw.WrapPi(target - swimRoll) * (1f - MathF.Exp(-SwimRollRate * step)));
+                up = levelUp * MathF.Cos(swimRoll) + Right * MathF.Sin(swimRoll);
+            }
             view = SolveFirstPerson(OnLadder ? ShipInterior.LadderYaw : yawRadians, pitchRadians, up, outside ? caveCast : null);
+            if (firstPersonSwim && driftEnabled && torsoBody is not null)
+            {
+                KeepTorsoClear(torsoBody, torsoOffset, 1f - driftRetained);
+            }
         }
         if (mount is { } turret) { view = SolveTurret(turret, viewOrigin ?? sceneAnchor.Value, step, terrainSweep); }
+        else if (watching is { } lens) { view = SolveSurveillance(lens.Eye -new Vector3(viewOrigin ?? sceneAnchor.Value, 0f)); }
         return true;
+    }
+
+    /// <summary>The camera item a surveillance center shows this character, and where to look from; null otherwise.</summary>
+    private (Vector3 Eye, float Yaw, float Pitch, bool FacesUp)? ResolveSurveillance(object character, Func<object, (Vector3 Eye, float Yaw, float Pitch, bool FacesUp)?>? surveillance,
+        out object? watched)
+    {
+        watched = null;
+        if (turrets is null || surveillance is null || surveillanceFailed) { return null; }
+        try
+        {
+            if (turrets.ViewTargetItem(character) is not { } target || surveillance(target) is not { } eye) { return null; }
+            watched = target;
+            return eye;
+        }
+        catch (Exception error)
+        {
+            surveillanceFailed = true;
+            TestLog.Write($"Surveillance view disabled after an error. {error}");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Surveillance view: looks out from the watched camera's lens. The device interface keeps the pointer free, so
+    /// holding the right mouse button and dragging turns the view; it starts looking along the room, tilted down.
+    /// </summary>
+    private Matrix SolveSurveillance(Vector3 eye)
+    {
+        MouseState mouse = Mouse.GetState();
+        // With the pointer freed (mouse toggle), dragging with the right button still turns the view.
+        bool dragging = !mouseCaptured && game.IsActive && InputAvailable && mouse.RightButton == ButtonState.Pressed;
+        if (dragging && surveillanceDrag is { } from)
+        {
+            float sensitivity = MouseSensitivity * SurveillanceDragScale;
+            surveillanceYaw = (surveillanceYaw + (mouse.X - from.X) * sensitivity) % 360f;
+            surveillancePitch = Math.Clamp(surveillancePitch - (mouse.Y - from.Y) * sensitivity, SurveillanceMinPitch, SurveillanceMaxPitch);
+        }
+        surveillanceDrag = dragging ? mouse.Position : null;
+        float yawRadians = MathHelper.ToRadians(surveillanceYaw), pitchRadians = MathHelper.ToRadians(surveillancePitch);
+        float horizontal = MathF.Cos(pitchRadians);
+        Forward = new Vector3(horizontal * MathF.Cos(yawRadians), MathF.Sin(pitchRadians), horizontal * MathF.Sin(yawRadians));
+        Right = new Vector3(-MathF.Sin(yawRadians), 0f, MathF.Cos(yawRadians));
+        position = eye;
+        return Matrix.CreateLookAt(eye, eye + Forward, Vector3.Up);
     }
 
     private BodyPose ReadBodyPose(object? character)
@@ -648,6 +793,14 @@ internal sealed class FirstPersonCamera
         // The stock humanoid animation uses CanMove to enter its falling and ragdoll branch.
         return characterCanMove.GetValue(character) is false ? BodyPose.KnockedDown : BodyPose.Active;
     }
+
+    /// <summary>
+    /// Whether the character this camera follows (the player, or the crewmate being spectated) is looking through a
+    /// periscope at a turret. Read before a frame is sampled, so <see cref="RenderSettings.Periscopes2D"/> can keep it in 2D.
+    /// </summary>
+    internal bool ViewerUsesTurret() =>
+        (viewBeforeSpectating.HasValue ? SpectatorTarget : controlled.GetValue(null)) is { } character &&
+        ResolveTurret(character) is not null;
 
     private TurretLink.Mount? ResolveTurret(object character)
     {
@@ -792,6 +945,11 @@ internal sealed class FirstPersonCamera
     {
         Rectangle bounds = game.Window.ClientBounds;
         if (bounds.Width <= 0 || bounds.Height <= 0) { return null; }
+        if (VrIntegration.Active && VrIntegration.PanelPointer is { } pointer)
+        {
+            return turretCentre + new Vector2((pointer.X - 0.5f) * bounds.Width / bounds.Height, 0.5f - pointer.Y) * TurretVisibleHeight;
+        }
+        if (VrIntegration.Active) { return null; }
         Point mouse = Mouse.GetState().Position;
         float half = TurretVisibleHeight / 2f, pixels = bounds.Height / 2f;
         return turretCentre + new Vector2((mouse.X - bounds.Width / 2f) / pixels * half, -(mouse.Y - pixels) / pixels * half);
@@ -810,7 +968,9 @@ internal sealed class FirstPersonCamera
         Rectangle bounds = game.Window.ClientBounds;
         if (bounds.Width <= 0 || bounds.Height <= 0) { return false; }
         Point mouse = Mouse.GetState().Position;
-        float x = mouse.X / (float)bounds.Width * 2f - 1f, y = 1f - mouse.Y / (float)bounds.Height * 2f;
+        if (VrIntegration.Active && VrIntegration.PanelPointer is null) { return false; }
+        Vector2 pointer = VrIntegration.PanelPointer ?? new Vector2(mouse.X / (float)bounds.Width, mouse.Y / (float)bounds.Height);
+        float x = pointer.X * 2f - 1f, y = 1f - pointer.Y * 2f;
         Matrix inverse = Matrix.Invert(viewProjection);
         Vector4 near = Vector4.Transform(new Vector4(x, y, 0f, 1f), inverse);
         Vector4 far = Vector4.Transform(new Vector4(x, y, 1f, 1f), inverse);
@@ -863,20 +1023,108 @@ internal sealed class FirstPersonCamera
     /// upright and a gentle climb along depth points it straight up. This tracks the stroke's real 3D elevation
     /// above the body's heading; the renderer turns the drawn body to it (see <c>EntitySprites.SwimTilt</c>).
     /// </summary>
-    private void UpdateSwimPose(bool swimming, float step)
+    private void UpdateSwimPose(bool swimming, bool firstPerson, float step)
     {
         bool stroking = swimming && SwimStroke.LengthSquared() > 0.01f;
         if (stroking)
         {
             var heading = new Vector2(MathF.Cos(bodyYaw.Shown), MathF.Sin(bodyYaw.Shown));
             float along = MathF.Max(MathF.Abs(Vector2.Dot(new Vector2(SwimStroke.X, SwimStroke.Z), heading)), 0.25f);
-            float target = MathF.Atan2(SwimStroke.Y, along);
+            float vertical = SwimStroke.Y;
+            // Backpedalling along a pitched view reverses the stroke while the swimmer keeps facing the view.
+            if (firstPerson && Vector3.Dot(SwimStroke, Forward) < -0.12f) { vertical = -vertical; }
+            float target = MathF.Atan2(vertical, along);
             swimElevation = SwimPoseBlend < 0.01f ? target
                 : MathHelper.Lerp(swimElevation, target, 1f - MathF.Exp(-SwimElevationRate * step));
         }
         float rate = stroking ? SwimPoseIn : swimming ? SwimPoseOut : SwimPoseExit;
         SwimPoseBlend = MathHelper.Lerp(SwimPoseBlend, stroking ? 1f : 0f, 1f - MathF.Exp(-rate * step));
         if (SwimPoseBlend < 0.002f) { SwimPoseBlend = 0f; }
+    }
+
+    /// <summary>Starts the free swim look from the current yaw, pitch and swim bank.</summary>
+    private void BeginFreeLook()
+    {
+        float yawRadians = MathHelper.ToRadians(yaw), pitchRadians = MathHelper.ToRadians(pitch);
+        float horizontal = MathF.Cos(pitchRadians);
+        var forward = new Vector3(horizontal * MathF.Cos(yawRadians), MathF.Sin(pitchRadians), horizontal * MathF.Sin(yawRadians));
+        var right = new Vector3(-MathF.Sin(yawRadians), 0f, MathF.Cos(yawRadians));
+        Vector3 levelUp = Vector3.Cross(right, forward);
+        freeLookForward = forward;
+        freeLookUp = Vector3.Normalize(levelUp * MathF.Cos(swimRoll) + right * MathF.Sin(swimRoll));
+    }
+
+    /// <summary>Back to world yaw/pitch: keeps the look direction and eases the leftover roll level.</summary>
+    private void EndFreeLook()
+    {
+        if (freeLookForward is not { } forward) { return; }
+        freeLookForward = null;
+        SyncLookAngles(forward);
+        float yawRadians = MathHelper.ToRadians(yaw), pitchRadians = MathHelper.ToRadians(pitch);
+        var right = new Vector3(-MathF.Sin(yawRadians), 0f, MathF.Cos(yawRadians));
+        float horizontal = MathF.Cos(pitchRadians);
+        var levelForward = new Vector3(horizontal * MathF.Cos(yawRadians), MathF.Sin(pitchRadians), horizontal * MathF.Sin(yawRadians));
+        Vector3 levelUp = Vector3.Cross(right, levelForward);
+        swimRoll = MathF.Atan2(Vector3.Dot(freeLookUp, right), Vector3.Dot(freeLookUp, levelUp));
+    }
+
+    /// <summary>Turns the free look round its own up (right) and right (up) axes. No pitch limit.</summary>
+    private void TurnFreeLook(Vector3 forward, float rightDegrees, float upDegrees)
+    {
+        Vector3 up = freeLookUp;
+        Vector3 right = Vector3.Cross(forward, up);
+        float turn = MathHelper.ToRadians(rightDegrees);
+        forward = forward * MathF.Cos(turn) + right * MathF.Sin(turn);
+        float lift = MathHelper.ToRadians(upDegrees);
+        Vector3 lifted = forward * MathF.Cos(lift) + up * MathF.Sin(lift);
+        up = up * MathF.Cos(lift) - forward * MathF.Sin(lift);
+        forward = Vector3.Normalize(lifted);
+        // Re-orthonormalise so rounding never skews the frame.
+        up = Vector3.Normalize(up - forward * Vector3.Dot(up, forward));
+        freeLookForward = forward;
+        freeLookUp = up;
+        SyncLookAngles(forward);
+    }
+
+    /// <summary>Keeps yaw and pitch pointing along <paramref name="forward"/> for the body heading, aim and HUD.</summary>
+    private void SyncLookAngles(Vector3 forward)
+    {
+        if (forward.X * forward.X + forward.Z * forward.Z > 1e-6f)
+        {
+            yaw = (MathHelper.ToDegrees(MathF.Atan2(forward.Z, forward.X)) + 360f) % 360f;
+        }
+        pitch = Math.Clamp(MathHelper.ToDegrees(MathF.Asin(Math.Clamp(forward.Y, -1f, 1f))), -MaxPitchDegrees, MaxPitchDegrees);
+    }
+
+    private void KeepTorsoClear(object torsoBody, Vector2 torsoOffset, float driftStep)
+    {
+        float dir = (float)limbDirection.GetValue(torsoBody)!;
+        float facing = dir < 0f ? -1f : 1f;
+        float rotation = (float)limbDrawRotation.GetValue(torsoBody)!;
+        float tilt = EntitySprites.SwimTiltAngle(swimElevation, SwimPoseBlend, rotation, dir);
+        // Measure the head-to-torso line in the body's plane, including the interpolated swim pose.
+        float axisPitch = torsoOffset.LengthSquared() > 0.0001f
+            ? MathF.Atan2(-torsoOffset.Y, -torsoOffset.X * facing)
+            : MathF.Atan2(MathF.Cos(rotation), -MathF.Sin(rotation) * facing);
+        float bodyPitch = axisPitch + tilt * facing;
+        var heading = new Vector3(MathF.Cos(bodyYaw.Shown), 0f, MathF.Sin(bodyYaw.Shown));
+        float viewPitch = MathF.Atan2(Forward.Y, Vector3.Dot(Forward, heading));
+        float difference = BodyYaw.WrapPi(bodyPitch - viewPitch);
+        float soft = Math.Clamp(difference, -SwimBodyPitchSoftLimit, SwimBodyPitchSoftLimit) - difference;
+        float adjustment = SwimPitchAdjustment + soft * driftStep;
+        // Apply the outer limit immediately, even if the aim or stock pose changes abruptly.
+        SwimPitchAdjustment = Math.Clamp(difference + adjustment, -SwimBodyPitchHardLimit, SwimBodyPitchHardLimit) - difference;
+
+        float adjusted = bodyPitch + SwimPitchAdjustment;
+        Vector3 torsoDirection = heading * -MathF.Cos(adjusted) - Vector3.Up * MathF.Sin(adjusted);
+        Vector3 fromEye = RenderHead + torsoDirection * torsoOffset.Length() + SwimBodyOffset - position;
+        // Protect the eye when smoothing has shortened the neck offset or rock has pushed the eye back.
+        float distance = fromEye.Length();
+        if (distance < SwimTorsoClearance)
+        {
+            Vector3 away = distance > 0.001f ? fromEye / distance : torsoDirection;
+            SwimBodyOffset += away * (SwimTorsoClearance - distance);
+        }
     }
 
     private Matrix SolveFirstPerson(float yawRadians, float pitchRadians, Vector3 up, Func<Vector3, Vector3, float, float>? caveCast)
@@ -1104,10 +1352,27 @@ internal sealed class FirstPersonCamera
             case ["turret", "select"]:
             case ["turret", "select", _]:
                 return SelectPeriscope(words.Length == 3 ? words[2] : "0");
+            case ["turret", "select", _, _]:
+                return SelectPeriscope(words[2], words[3]);
+            case ["turret", "controller"]:
+                return DescribeController();
+            case ["turret", "surveillance"]:
+                return SurveillanceEye is { } eye
+                    ? FormattableString.Invariant($"Surveillance view on {surveillanceItem} from ({eye.X:F2}, {eye.Y:F2}, {eye.Z:F2}) m, heading {surveillanceYaw:F0}°, tilt {surveillancePitch:F0}°, field of view {RenderSettings.SurveillanceFov:F0}°.")
+                    : "Surveillance view: off.";
+            case ["turret", "surveillance", _, _]:
+                if (!float.TryParse(words[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float heading) ||
+                    !float.TryParse(words[3], NumberStyles.Float, CultureInfo.InvariantCulture, out float tilt))
+                {
+                    return "Use :3d turret surveillance <heading degrees> <tilt degrees>.";
+                }
+                surveillanceYaw = heading;
+                surveillancePitch = Math.Clamp(tilt, SurveillanceMinPitch, SurveillanceMaxPitch);
+                return FormattableString.Invariant($"Surveillance heading {surveillanceYaw:F0}°, tilt {surveillancePitch:F0}°.");
             case ["turret"]:
                 break;
             default:
-                return "Use :3d turret or turret select [index].";
+                return "Use :3d turret, turret select [index] [identifier], or turret surveillance [heading tilt].";
         }
         string source = StockTurretFrame() is not null ? "stock camera frame" : stockCamera is null ? "own frame, stock camera not found" : "own frame, stock camera not following a turret";
         string terrain = (turretTerrainLimit is float limit ? FormattableString.Invariant($"rock in front holds it to {limit:F1} m") : "no rock in the way") +
@@ -1125,10 +1390,58 @@ internal sealed class FirstPersonCamera
     }
 
     /// <summary>
+    /// Test helper: why the selected device's <c>Controller</c> does or doesn't hand the player a view target (its user,
+    /// power, and the item its <c>position_out</c> focuses on).
+    /// </summary>
+    private string DescribeController()
+    {
+        if (actor is null || selectedItem.GetValue(actor) is not { } device) { return "Nothing selected."; }
+        var parts = new List<string> { $"Selected {device}" };
+        foreach (object component in (System.Collections.IEnumerable)AccessTools.Property(device.GetType(), "Components").GetValue(device)!)
+        {
+            Type type = component.GetType();
+            if (type.Name == "Controller")
+            {
+                object? user = AccessTools.Property(type, "User")?.GetValue(component);
+                object? outOfPower = AccessTools.Method(type, "IsOutOfPower")?.Invoke(component, null);
+                object? requirePower = AccessTools.Property(type, "RequirePower")?.GetValue(component);
+                object? focus = AccessTools.Method(type, "GetFocusTarget")?.Invoke(component, null);
+                parts.Add($"controller user {user?.ToString() ?? "none"} (player: {ReferenceEquals(user, actor)}), requires power {requirePower}, out of power {outOfPower}, focus target {focus?.ToString() ?? "none"}");
+            }
+            for (Type? baseType = type; baseType is not null; baseType = baseType.BaseType)
+            {
+                if (baseType.Name != "Powered") { continue; }
+                parts.Add($"{type.Name} voltage {AccessTools.Property(type, "Voltage")?.GetValue(component)}, min {AccessTools.Property(type, "MinVoltage")?.GetValue(component)}");
+                break;
+            }
+        }
+        if (AccessTools.Property(device.GetType(), "Connections")?.GetValue(device) is System.Collections.IEnumerable connections)
+        {
+            foreach (object connection in connections)
+            {
+                Type type = connection.GetType();
+                var ends = new List<string>();
+                if (AccessTools.Property(type, "Wires")?.GetValue(connection) is System.Collections.IEnumerable wires)
+                {
+                    foreach (object wire in wires)
+                    {
+                        object? other = AccessTools.Method(wire.GetType(), "OtherConnection")?.Invoke(wire, [connection]);
+                        ends.Add(other is null ? "loose wire"
+                            : $"{AccessTools.Property(other.GetType(), "Item")?.GetValue(other)}.{AccessTools.Property(other.GetType(), "Name")?.GetValue(other)}");
+                    }
+                }
+                if (ends.Count > 0) { parts.Add($"{AccessTools.Property(type, "Name")?.GetValue(connection)} -> {string.Join(", ", ends)}"); }
+            }
+        }
+        if (turrets is not null) { parts.Add(turrets.Describe(actor)); }
+        return string.Join("; ", parts) + ".";
+    }
+
+    /// <summary>
     /// Test helper: moves the controlled character to the periscope at this index (ordered along the ship) and selects it
     /// through the stock interaction, as the Select key would.
     /// </summary>
-    private string SelectPeriscope(string indexText)
+    private string SelectPeriscope(string indexText, string identifier = "periscope")
     {
         if (actor is null) { return "No controlled character."; }
         if (!int.TryParse(indexText, NumberStyles.Integer, CultureInfo.InvariantCulture, out int index) || index < 0)
@@ -1149,15 +1462,15 @@ internal sealed class FirstPersonCamera
             string id = itemPrefab is null ? "" :
                 (identifierProperty?.GetValue(itemPrefab) ?? identifierField?.GetValue(itemPrefab))?.ToString() ?? "";
             // Wrecks carry their own periscopes; only the working kind can drive a turret.
-            if (id.Equals("periscope", StringComparison.OrdinalIgnoreCase))
+            if (id.Equals(identifier, StringComparison.OrdinalIgnoreCase))
             {
                 periscopes.Add((entry, (Vector2)world.GetValue(entry)!, id));
             }
         }
-        if (periscopes.Count == 0) { return "No periscopes found."; }
+        if (periscopes.Count == 0) { return $"No {identifier} items found."; }
         // A fixed order (along the ship), so an index names the same periscope every time.
         periscopes.Sort((a, b) => a.At.X != b.At.X ? a.At.X.CompareTo(b.At.X) : a.At.Y.CompareTo(b.At.Y));
-        if (index >= periscopes.Count) { return $"Only {periscopes.Count} periscopes."; }
+        if (index >= periscopes.Count) { return $"Only {periscopes.Count} {identifier} items."; }
         var (target, at, name) = periscopes[index];
         Type character = assembly.GetType("Barotrauma.Character", throwOnError: true)!;
         AccessTools.Method(character, "TeleportTo", [typeof(Vector2)])!.Invoke(actor, [at]);
@@ -1237,7 +1550,9 @@ internal sealed class FirstPersonCamera
 
     private void UpdateMouseLook(float elapsed)
     {
-        if (!InputAvailable || HudNeedsPointer)
+        // The surveillance center's interface would free the pointer; its camera view keeps mouse look instead, and
+        // the mouse toggle frees the pointer for the camera buttons.
+        if (!InputAvailable || HudNeedsPointer && !SurveillanceView)
         {
             // Leave the pointer at the center, where menus and device interfaces open.
             ReleaseMouse(restorePosition: false);
@@ -1312,11 +1627,25 @@ internal sealed class FirstPersonCamera
 
     private void Look(float rightDegrees, float upDegrees)
     {
+        // Watching a camera: the mouse and stick turn the camera, not the player.
+        if (SurveillanceEye.HasValue)
+        {
+            surveillanceYaw = (surveillanceYaw + rightDegrees) % 360f;
+            surveillancePitch = Math.Clamp(surveillancePitch + upDegrees, SurveillanceMinPitch, SurveillanceMaxPitch);
+            return;
+        }
+        if (freeLookForward is { } forward)
+        {
+            TurnFreeLook(forward, rightDegrees, upDegrees);
+            return;
+        }
         SetLook(yaw + rightDegrees, pitch + upDegrees);
     }
 
     private void SetLook(float heading, float elevation)
     {
+        // An explicit look (bunk, view switch, command) restarts the free swim look from it next frame.
+        freeLookForward = null;
         if (!ThirdPerson && FixedYaw is float fixedYaw)
         {
             float relative = (heading - fixedYaw) % 360f;

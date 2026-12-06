@@ -34,7 +34,9 @@ internal readonly record struct ButtonHitbox(BoundingBox Bounds, Matrix ModelFro
         // Preserve the ray parameter in scene metres even when the model is scaled.
         float? hit = ray.Intersects(Bounds);
         distance = hit.GetValueOrDefault() + near;
-        return hit.HasValue;
+        // A ray that starts inside the box (a third-person camera or the eye inside a large prop's bounds) doesn't
+        // hit it, or that prop would take every click.
+        return hit is > 0f;
     }
 }
 

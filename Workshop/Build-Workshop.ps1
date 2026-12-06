@@ -3,11 +3,12 @@
 param(
     [string] $BarotraumaDirectory = 'A:\SteamLibrary\steamapps\common\Barotrauma',
     [ValidateNotNullOrEmpty()]
-    [string] $ModVersion = '0.1.2',
+    [string] $ModVersion = '0.1.5',
     # The published Workshop item. Without this ID in filelist.xml the game treats the local copy as a new,
     # unpublished mod and offers to publish it as a separate item.
     [ValidatePattern('^\d+$')]
-    [string] $SteamWorkshopId = '3847199015'
+    [string] $SteamWorkshopId = '3847199015',
+    [string] $OutputDirectory
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,7 +30,12 @@ $publicized = & (Join-Path $workspace 'Tools\Publicize-GameAssemblies.ps1') -Bar
 $project = Join-Path $workspace 'ModFiles\TestLauncher\Barotrauma3D.TestLauncher.csproj'
 $models = Join-Path $workspace 'ModFiles\Models'
 $packageName = 'Barotrauma 3D'
-$output = Join-Path $PSScriptRoot $packageName
+$output = if ($OutputDirectory) {
+    $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+} else {
+    Join-Path $PSScriptRoot $packageName
+}
+[IO.Directory]::CreateDirectory((Split-Path -Parent $output)) | Out-Null
 $stage = Join-Path $PSScriptRoot ('.build-' + [guid]::NewGuid().ToString('N'))
 $package = Join-Path $stage $packageName
 $previous = Join-Path $stage 'previous'
@@ -84,8 +90,35 @@ try {
     # Ship the exported model locations used by the renderer. The GLBs contain their textures.
     foreach ($folder in @('Characters', 'Characters/Outfits', 'Characters/Headgear', 'Props')) {
         $exports = @(Get-ChildItem -LiteralPath (Join-Path $models $folder) -File -Filter '*.glb')
-        if ($exports.Count -eq 0) { throw "No exported models found in $folder." }
-        foreach ($model in $exports) { Add-Model $model }
+        # The prop builders write only the per-item folders (Props/<Group>/<Item>.glb), no batch GLB.
+        $propGroups = @()
+        if ($folder -eq 'Props') {
+            $propGroups = @(Get-ChildItem -LiteralPath (Join-Path $models $folder) -Directory |
+                Where-Object { $_.Name -ne 'Refs' -and @(Get-ChildItem -LiteralPath $_.FullName -File -Filter '*.glb').Count -gt 0 })
+        }
+        if ($exports.Count -eq 0 -and $propGroups.Count -eq 0) { throw "No exported models found in $folder." }
+        foreach ($model in $exports) {
+            # PropModels loads a group's pieces instead of its batch GLB, so the batch is dead weight once
+            # pieces exist. Characters keep theirs: cosmetics fall back to the batch for a missing sheet.
+            $pieces = Join-Path $model.DirectoryName $model.BaseName
+            if ($folder -eq 'Props' -and (Test-Path -LiteralPath $pieces -PathType Container) -and
+                @(Get-ChildItem -LiteralPath $pieces -File -Filter '*.glb').Count -gt 0) { continue }
+            Add-Model $model
+        }
+
+        # Split exports live in a directory with the same name as the original batch.
+        if ($folder -eq 'Props') {
+            foreach ($group in $propGroups) {
+                foreach ($model in (Get-ChildItem -LiteralPath $group.FullName -File -Filter '*.glb')) { Add-Model $model }
+            }
+        } elseif ($folder -eq 'Characters') {
+            foreach ($batch in $exports) {
+                $pieces = Join-Path $batch.DirectoryName $batch.BaseName
+                if (Test-Path -LiteralPath $pieces -PathType Container) {
+                    foreach ($model in (Get-ChildItem -LiteralPath $pieces -File -Filter '*.glb')) { Add-Model $model }
+                }
+            }
+        }
     }
     # The renderer looks up items and creatures by the name of their model directory.
     foreach ($folder in @('Items', 'Characters/Creatures')) {

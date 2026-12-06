@@ -132,7 +132,7 @@ internal sealed class PlacedWires : IDisposable
 
     private void Gather(IReadOnlyList<ItemLights.Light> sources, BoundingBox bounds)
     {
-        foreach (ItemLights.Light light in sources)
+        foreach (ItemLights.Light light in sources.Each())
         {
             if (ItemLights.Reaches(light, bounds, MathF.Max(light.Range, 0.01f))) { lights.Add(light); }
         }

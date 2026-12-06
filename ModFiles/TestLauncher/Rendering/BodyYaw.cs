@@ -69,6 +69,12 @@ internal sealed class BodyYaw
         EaseToTarget(elapsed);
     }
 
+    internal void LimitShown(float viewYaw, float limitDegrees)
+    {
+        float limit = MathHelper.ToRadians(limitDegrees);
+        shown = WrapPi(viewYaw + Math.Clamp(WrapPi(shown - viewYaw), -limit, limit));
+    }
+
     private void EaseToTarget(float elapsed)
     {
         float step = MathF.Min(1f, Math.Clamp(elapsed, 0f, 0.1f) * TurnRate);

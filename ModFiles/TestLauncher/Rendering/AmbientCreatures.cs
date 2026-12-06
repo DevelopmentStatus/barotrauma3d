@@ -130,7 +130,7 @@ internal sealed class AmbientCreatures : IDisposable
         graphics.Indices = indices;
         effect.View = view;
         effect.Projection = projection;
-        effect.FogColor = UnderwaterLook.Haze.ToVector3();
+        effect.FogColor = UnderwaterLook.Veil ??UnderwaterLook.Haze.ToVector3();
         effect.FogStart = fogStart;
         effect.FogEnd = fogEnd;
         try
@@ -245,7 +245,7 @@ internal sealed class AmbientCreatures : IDisposable
     private static float Lamplight(Vector3 local, IReadOnlyList<ItemLights.Light> lamps)
     {
         float glow = 0f;
-        foreach (ItemLights.Light lamp in lamps)
+        foreach (ItemLights.Light lamp in lamps.Each())
         {
             Vector3 toLight = lamp.Position - local;
             float d = toLight.Length();

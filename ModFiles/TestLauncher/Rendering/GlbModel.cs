@@ -1,3 +1,4 @@
+﻿using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -59,13 +60,60 @@ internal sealed class GlbModel : IDisposable
     internal List<Mesh> Meshes { get; } = [];
     private readonly List<Texture2D> textures = [];
 
+    /// <summary>Owns identical embedded textures shared by models loaded for the same renderer.</summary>
+    internal sealed class TextureCache : IDisposable
+    {
+        private readonly Dictionary<string, Texture2D> byHash = [];
+
+        internal Texture2D Get(GraphicsDevice graphics, ReadOnlySpan<byte> data)
+        {
+            string hash = Convert.ToHexString(SHA256.HashData(data));
+            if (byHash.TryGetValue(hash, out Texture2D? texture)) { return texture; }
+            texture = TextureCompression.Load(graphics, data.ToArray());
+            byHash.Add(hash, texture);
+            return texture;
+        }
+
+        private readonly Dictionary<(Texture2D, Vector3), Texture2D> tinted = [];
+
+        /// <summary>A copy of <paramref name="source"/> multiplied by a mod's tint, shared like the images.</summary>
+        internal Texture2D Tinted(GraphicsDevice graphics, Texture2D source, Vector3 tint)
+        {
+            if (tinted.TryGetValue((source, tint), out Texture2D? texture)) { return texture; }
+            return tinted[(source, tint)] = TintCopy(graphics, source, tint);
+        }
+
+        public void Dispose()
+        {
+            foreach (Texture2D texture in byHash.Values) { texture.Dispose(); }
+            foreach (Texture2D texture in tinted.Values) { texture.Dispose(); }
+            byHash.Clear();
+            tinted.Clear();
+        }
+    }
+
+    /// <summary>A new texture with each pixel's colour multiplied by <paramref name="tint"/> (alpha kept).</summary>
+    private static Texture2D TintCopy(GraphicsDevice graphics, Texture2D source, Vector3 tint)
+    {
+        Color[] pixels = TextureCompression.ReadColors(source) ?? throw new NotSupportedException($"Can't tint a {source.Format} texture.");
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            Color p = pixels[i];
+            pixels[i] = new Color((byte)Math.Clamp(p.R * tint.X, 0f, 255f), (byte)Math.Clamp(p.G * tint.Y, 0f, 255f),
+                (byte)Math.Clamp(p.B * tint.Z, 0f, 255f), p.A);
+        }
+        var copy = new Texture2D(graphics, source.Width, source.Height, false, SurfaceFormat.Color);
+        copy.SetData(pixels);
+        return TextureCompression.Enabled ? TextureCompression.Compress(graphics, copy) : copy;
+    }
+
     public void Dispose()
     {
         foreach (Texture2D texture in textures) { texture.Dispose(); }
         textures.Clear();
     }
 
-    internal static GlbModel Load(GraphicsDevice graphics, string path)
+    internal static GlbModel Load(GraphicsDevice graphics, string path, TextureCache? sharedTextures = null)
     {
         byte[] file = File.ReadAllBytes(path);
         if (file.Length < 20 || BitConverter.ToUInt32(file, 0) != 0x46546C67) { throw new InvalidDataException($"{path} is not a GLB file."); }
@@ -131,8 +179,13 @@ internal sealed class GlbModel : IDisposable
             if (images.TryGetValue(source, out Texture2D? cached)) { return cached; }
             JsonElement image = root.GetProperty("images")[source];
             if (!image.TryGetProperty("bufferView", out JsonElement bv)) { return null; }
-            using var stream = new MemoryStream(View(bv.GetInt32(), out _).ToArray());
-            Texture2D texture = Texture2D.FromStream(graphics, stream);
+            ReadOnlySpan<byte> data = View(bv.GetInt32(), out _);
+            Texture2D texture;
+            if (sharedTextures is not null) { texture = sharedTextures.Get(graphics, data); }
+            else
+            {
+                texture = TextureCompression.Load(graphics, data.ToArray());
+            }
             images[source] = texture;
             return texture;
         }
@@ -163,6 +216,50 @@ internal sealed class GlbModel : IDisposable
         var model = new GlbModel { JointNames = jointNames, JointHeads = heads };
         JsonElement meshes = root.GetProperty("meshes");
         JsonElement materials = root.TryGetProperty("materials", out JsonElement mats) ? mats : default;
+
+        // Texture overrides from mods (docs/extending.md, "Textures"): one lookup per material.
+        string modelKey = ModelSources.ModelKey(path);
+        var overrides = new Dictionary<int, (Texture2D? Texture, Vector3? Tint)>();
+        var overrideImages = new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
+        (Texture2D? Texture, Vector3? Tint) Override(int index, JsonElement material)
+        {
+            if (overrides.TryGetValue(index, out var known)) { return known; }
+            string name = material.TryGetProperty("name", out JsonElement mn) && mn.GetString() is { Length: > 0 } n ? n : $"material{index}";
+            Texture2D? replaced = null;
+            Vector3? tint = null;
+            if (ModelSources.Texture(modelKey, name) is { } found)
+            {
+                tint = found.Tint;
+                if (found.Path is { } file && !overrideImages.TryGetValue(file, out replaced))
+                {
+                    try
+                    {
+                        byte[] data = File.ReadAllBytes(file);
+                        if (sharedTextures is not null) { replaced = sharedTextures.Get(graphics, data); }
+                        else
+                        {
+                            replaced = TextureCompression.Load(graphics, data);
+                            model.textures.Add(replaced);
+                        }
+                        overrideImages[file] = replaced;
+                    }
+                    catch (Exception error)
+                    {
+                        ModelSources.ReportProblem($"{found.Origin}: texture {file} for {modelKey} material {name} could not be read. {error.GetBaseException().Message}");
+                        replaced = null;
+                    }
+                }
+            }
+            return overrides[index] = (replaced, tint);
+        }
+        var tinted = new Dictionary<(Texture2D, Vector3), Texture2D>();
+        Texture2D Tinted(Texture2D source, Vector3 tint)
+        {
+            if (tinted.TryGetValue((source, tint), out Texture2D? done)) { return done; }
+            Texture2D result = sharedTextures?.Tinted(graphics, source, tint) ?? TintCopy(graphics, source, tint);
+            if (sharedTextures is null) { model.textures.Add(result); }
+            return tinted[(source, tint)] = result;
+        }
         foreach (JsonElement node in nodes.EnumerateArray())
         {
             if (!node.TryGetProperty("mesh", out JsonElement meshIndex)) { continue; }
@@ -192,6 +289,7 @@ internal sealed class GlbModel : IDisposable
                 if (primitive.TryGetProperty("material", out JsonElement mi) && materials.ValueKind == JsonValueKind.Array)
                 {
                     JsonElement material = materials[mi.GetInt32()];
+                    (Texture2D? replacement, Vector3? tint) = Override(mi.GetInt32(), material);
                     emissive = material.TryGetProperty("emissiveTexture", out _) ||
                         material.TryGetProperty("emissiveFactor", out JsonElement ef) && ef.EnumerateArray().Any(c => c.GetSingle() > 0.001f);
                     mode = material.TryGetProperty("alphaMode", out JsonElement am) ? am.GetString() switch
@@ -206,7 +304,19 @@ internal sealed class GlbModel : IDisposable
                         }
                         if (pbr.TryGetProperty("baseColorTexture", out JsonElement bt))
                         {
-                            texture = Image(bt.GetProperty("index").GetInt32());
+                            texture = replacement ?? Image(bt.GetProperty("index").GetInt32());
+                        }
+                    }
+                    // A replacement also covers a material that had only a colour; its UVs decide whether that looks right.
+                    texture ??= replacement;
+                    if (tint is { } t)
+                    {
+                        // Baked into the image: item meshes draw the texture without the material colour.
+                        if (texture is not null) { texture = Tinted(texture, t); }
+                        else
+                        {
+                            Vector4 c = baseColor.ToVector4();
+                            baseColor = new Color(Math.Clamp(c.X * t.X, 0f, 1f), Math.Clamp(c.Y * t.Y, 0f, 1f), Math.Clamp(c.Z * t.Z, 0f, 1f), c.W);
                         }
                     }
                 }
@@ -235,7 +345,7 @@ internal sealed class GlbModel : IDisposable
             }
             model.Meshes.Add(mesh);
         }
-        model.textures.AddRange(images.Values);
+        if (sharedTextures is null) { model.textures.AddRange(images.Values); }
         return model;
     }
 }

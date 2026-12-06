@@ -11,7 +11,7 @@ namespace Barotrauma3D.Workshop;
 /// <item>Handshake: the server announces the relay through <see cref="RelayAnnounceSetting"/>, which reaches only
 /// clients with this exact package. Only after that does this client say hello, so it never sends a plugin message to a
 /// server that lacks the relay (which would log an error there).</item>
-/// <item>Relay: once welcomed, it sends this player's 3D view (body depth, yaw, swim tilt) while the 3D camera is
+/// <item>Relay: once welcomed, it sends this player's 3D view (body depth, yaw, swim tilt, head look) while the 3D camera is
 /// drawing, and feeds other players' views into <see cref="RemoteViews"/> for the renderer.</item>
 /// </list>
 /// Everything is tied to the current <c>GameMain.Client</c> connection; a new connection starts from scratch.
@@ -90,7 +90,8 @@ internal static class RelayClient
         {
             return;
         }
-        RelayView state = RelayView.Encode(actor.ID, view.Head.Z, view.Yaw, view.SwimElevation, view.SwimBlend);
+        RelayView state = RelayView.Encode(actor.ID, view.Head.Z, view.Yaw, view.SwimElevation, view.SwimBlend,
+            view.HeadYaw, view.HeadPitch);
         long now = Environment.TickCount64;
         long since = now - lastSentAt;
         if (since < RelayProtocol.SendIntervalMs) { return; }
@@ -110,7 +111,9 @@ internal static class RelayClient
         int yaw = (a.Yaw - b.Yaw) & 0xFFFF;
         yaw = Math.Min(yaw, 65536 - yaw); // shortest way round
         return a.CharacterId != b.CharacterId || Math.Abs(a.DepthMm - b.DepthMm) >= DepthStepMm || yaw >= YawStep ||
-            Math.Abs(a.SwimElevationMrad - b.SwimElevationMrad) >= ElevationStepMrad || Math.Abs(a.SwimBlend - b.SwimBlend) >= BlendStep;
+            Math.Abs(a.SwimElevationMrad - b.SwimElevationMrad) >= ElevationStepMrad || Math.Abs(a.SwimBlend - b.SwimBlend) >= BlendStep ||
+            a.HasHeadLook != b.HasHeadLook ||
+            Math.Abs(a.HeadYawMrad - b.HeadYawMrad) >= ElevationStepMrad || Math.Abs(a.HeadPitchMrad - b.HeadPitchMrad) >= ElevationStepMrad;
     }
 
     private static void OnAnnounced(int protocol)
@@ -140,7 +143,8 @@ internal static class RelayClient
         foreach (RelayView view in batch.Views)
         {
             if (view.CharacterId == own) { continue; }
-            RemoteViews.Update(view.CharacterId, view.Depth, view.YawRadians, view.SwimElevation, view.SwimBlendAmount);
+            RemoteViews.Update(view.CharacterId, view.Depth, view.YawRadians, view.SwimElevation, view.SwimBlendAmount,
+                view.HeadYaw, view.HeadPitch);
         }
         if (!receivingLogged && batch.Views.Length > 0)
         {

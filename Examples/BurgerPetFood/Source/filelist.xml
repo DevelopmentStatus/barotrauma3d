@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Barotrauma 3D Burger Pet Food" corepackage="false" gameversion="1.15.33.2" modversion="1.0.1">
+  <Dependency identifier="barotrauma3d" names="Barotrauma 3D" ids="3847199015" isoptional="false" />
+  <!-- No game content: Barotrauma 3D reads Barotrauma3D/ by itself. Listing the files keeps them in a Workshop upload. -->
+  <Other file="%ModDir%/Barotrauma3D/Barotrauma3D.xml" />
+  <Other file="%ModDir%/Barotrauma3D/Models/Burger.glb" />
+</contentpackage>

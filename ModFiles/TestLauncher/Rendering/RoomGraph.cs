@@ -107,8 +107,9 @@ internal sealed class RoomGraph
         foreach (ShipEndWindow window in endWindows)
         {
             if (!index.TryGetValue(window.Cell, out int i)) { continue; }
-            Vector3[] quad = Quad(new(window.X, window.Bottom, -windowHalfDepth), new(window.X, window.Bottom, windowHalfDepth),
-                new(window.X, window.Top, windowHalfDepth), new(window.X, window.Top, -windowHalfDepth));
+            Vector3 At(float along, float z) => window.Vertical ? new(window.Position, along, z) : new(along, window.Position, z);
+            Vector3[] quad = Quad(At(window.From, -windowHalfDepth), At(window.From, windowHalfDepth),
+                At(window.To, windowHalfDepth), At(window.To, -windowHalfDepth));
             Add(fixedPortals, new Portal(i, Exterior, PortalKind.EndWindow, quad, Box(quad), null, "end window"));
         }
         foreach (ShipInterior.HullSeam seam in seams)

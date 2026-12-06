@@ -34,33 +34,37 @@ internal sealed partial class EntitySprites
     /// <summary>Records a torso wearable to draw as a solid on the back. False leaves it to the sprite path.</summary>
     private bool TrySling(object wearable, Vector2 loc, float torsoRotation, float direction, float limbScale, float poseScale, Color color)
     {
-        if (!HeldEnabled || heldFailure is not null) { return false; }
+        if (SlungMesh(wearable, limbScale, poseScale) is not { } solid) { return false; }
+        Vector3 span = solid.Mesh.Max - solid.Mesh.Min;
+        slung.Add(new SlungItem(solid.Id, solid.Mesh, loc, torsoRotation + wearableRotation(wearable) * direction, torsoRotation,
+            direction, span.X > span.Y, color));
+        return true;
+    }
+
+    private (string Id, ItemMesh Mesh)? SlungMesh(object wearable, float limbScale, float poseScale)
+    {
+        if (!HeldEnabled || heldFailure is not null) { return null; }
         try
         {
             if (wearableComponent(wearable) is not { } component || wearableItem(component) is not { } item ||
                 itemPrefab(item) is not { } prefab || wearableSprite(wearable) is not { } extra ||
                 Sprite(extra) is not RoomSprite art)
             {
-                return false;
+                return null;
             }
             heldBindings ??= new HeldBindings(gameAssembly);
             HoldInfo info = InfoOf(item, prefab);
-            if (info.Holdable is null) { return false; }
+            if (info.Holdable is null) { return null; }
             float size = wearableScale(wearable) * (wearableInheritScale(wearable) ? limbScale : 1f);
             float metresPerPixel = size * poseScale / displayUnits;
             Vector2 pivot = spriteOrigin(extra);
-            if ((itemModels?.Get(info.Id, art.Texture, art.Source, pivot, metresPerPixel) ??
-                ItemMesh.Get(art.Texture, art.Source, pivot, metresPerPixel)) is not { } mesh) { return false; }
-            Vector3 span = mesh.Max - mesh.Min;
-            slung.Add(new SlungItem(info.Id, mesh, loc, torsoRotation + wearableRotation(wearable) * direction, torsoRotation,
-                direction, span.X > span.Y, color));
-            return true;
+            return GearMesh(info.Id, art, pivot, metresPerPixel) is { } mesh ? (info.Id, mesh) : null;
         }
         catch (Exception error)
         {
             heldFailure = error.GetBaseException().Message;
             TestLog.Write($"Slung items disabled after an error; they fall back to sprites. {error}");
-            return false;
+            return null;
         }
     }
 

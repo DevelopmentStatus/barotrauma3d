@@ -248,7 +248,8 @@ internal static class StairMesh
             {
                 int cx = x % cell, cy = y % cell;
                 bool onBar = cx < bar || cy < bar;
-                if (!onBar) { data[y * size + x] = Color.Transparent; continue; }
+                // Keep steel RGB in the holes so filtering toward transparent texels doesn't darken the bars.
+                if (!onBar) { data[y * size + x] = new Color(0.50f, 0.53f, 0.55f, 0f); continue; }
                 // Lighter on the bar's first pixel, darker on its last, for a slight bevel.
                 int along = cx < bar ? cx : cy;
                 float shade = along == 0 ? 1.12f : along == bar - 1 ? 0.78f : 1f;
@@ -257,8 +258,26 @@ internal static class StairMesh
                 data[y * size + x] = new Color(steel.X, steel.Y, steel.Z, 1f);
             }
         }
-        var texture = new Texture2D(graphics, size, size, false, SurfaceFormat.Color);
-        texture.SetData(data);
+        var texture = new Texture2D(graphics, size, size, true, SurfaceFormat.Color);
+        for (int level = 0, width = size; level < texture.LevelCount; level++, width /= 2)
+        {
+            texture.SetData(level, null, data, 0, data.Length);
+            if (width == 1) { break; }
+
+            int nextWidth = width / 2;
+            var next = new Color[nextWidth * nextWidth];
+            for (int y = 0; y < nextWidth; y++)
+            {
+                for (int x = 0; x < nextWidth; x++)
+                {
+                    int i = y * 2 * width + x * 2;
+                    Vector4 average = (data[i].ToVector4() + data[i + 1].ToVector4() +
+                        data[i + width].ToVector4() + data[i + width + 1].ToVector4()) * 0.25f;
+                    next[y * nextWidth + x] = new Color(average);
+                }
+            }
+            data = next;
+        }
         return texture;
     }
 }

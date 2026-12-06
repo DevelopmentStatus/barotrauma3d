@@ -72,3 +72,13 @@ desktop.ini
 
 # --- Claude Code local settings ----------------------------------------------
 .claude/settings.local.json
+
+# --- Example extension build output (Examples/ExtensionTemplate/Build-Example.ps1) -
+/Examples/ExtensionTemplate/Barotrauma 3D Example Extension/
+
+# --- Docs reference images (game-derived / AI sheets, kept local) ------------
+/docs/**/*.png
+
+# Modding site build output
+site/_build/
+site/_publish/

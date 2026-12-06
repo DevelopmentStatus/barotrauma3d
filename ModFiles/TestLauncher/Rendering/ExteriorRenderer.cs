@@ -321,10 +321,11 @@ internal sealed partial class ExteriorRenderer : IDisposable
             periscopeDistance > 0f ? viewDistance : UnderwaterLook.LinearFogEnd, periscopeDistance);
         // The haze follows the biome; the unlit cards follow the unlit-surface setting.
         cutout.FogColor = UnderwaterLook.Haze.ToVector3();
+        if (UnderwaterLook.Veil is { } veil && periscopeDistance <= 0f) { cutout.FogColor = veil; }
         cutout.DiffuseColor = new Vector3(UnderwaterLook.CardLight);
         if (fallback is not null)
         {
-            fallback.FogColor = UnderwaterLook.Haze.ToVector3();
+            fallback.FogColor = cutout.FogColor;
             fallback.AmbientLightColor = UnderwaterLook.AmbientBottom * 3f;
             fallback.DirectionalLight0.DiffuseColor = UnderwaterLook.AmbientTop;
         }

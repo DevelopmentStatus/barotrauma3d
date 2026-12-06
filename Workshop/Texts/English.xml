@@ -10,7 +10,19 @@
   <barotrauma3d.Sprint.DisplayName>Sprint or step off a ladder</barotrauma3d.Sprint.DisplayName>
   <barotrauma3d.Crouch.DisplayName>Toggle crouch</barotrauma3d.Crouch.DisplayName>
   <barotrauma3d.Ragdoll.DisplayName>Hold to ragdoll</barotrauma3d.Ragdoll.DisplayName>
+  <barotrauma3d.Classic2DControls.DisplayName>2D-style keys</barotrauma3d.Classic2DControls.DisplayName>
+  <barotrauma3d.Classic2DControls.Tooltip>Uses Barotrauma's usual key roles: the climb or swim up key (Space) ragdolls, the climb or swim down key (Ctrl) crouches, and the crouch key (C) climbs down, swims down and drops through stairs and platforms. Ladders are grabbed and climbed with forward and backward, the way you look, and swimming goes where you look. The gamepad is unchanged. Off by default.</barotrauma3d.Classic2DControls.Tooltip>
+  <barotrauma3d.CrouchHold.DisplayName>Hold to crouch</barotrauma3d.CrouchHold.DisplayName>
+  <barotrauma3d.CrouchHold.Tooltip>Crouch only while the crouch key is held, as in 2D, instead of pressing it once to crouch and again to stand. Off by default.</barotrauma3d.CrouchHold.Tooltip>
+  <barotrauma3d.StairsByLook.DisplayName>Take stairs by looking up</barotrauma3d.StairsByLook.DisplayName>
+  <barotrauma3d.StairsByLook.Tooltip>Moving forward while looking up walks up stairs from the bottom. Looking straight ahead or down, you walk past underneath them. A ladder within reach may also be grabbed this way. Off by default.</barotrauma3d.StairsByLook.Tooltip>
+  <barotrauma3d.StairsDownByLook.DisplayName>Go down stairs by looking down</barotrauma3d.StairsDownByLook.DisplayName>
+  <barotrauma3d.StairsDownByLook.Tooltip>Moving forward while looking down does what the climb down key does: drops through stairs and platforms. Looking straight ahead or up, you stay on the deck. Off by default.</barotrauma3d.StairsDownByLook.Tooltip>
+  <barotrauma3d.LadderAutoGrab.DisplayName>Ladder auto-grab</barotrauma3d.LadderAutoGrab.DisplayName>
+  <barotrauma3d.LadderAutoGrab.Tooltip>Move forward or backward while aiming at a ladder in reach to grab it, without pressing climb up or down. On a ladder, moving forward climbs the way you look, so looking down climbs down, and moving backward always climbs down. Off by default.</barotrauma3d.LadderAutoGrab.Tooltip>
   <barotrauma3d.Toggle3D.DisplayName>Toggle 3D mode</barotrauma3d.Toggle3D.DisplayName>
+  <barotrauma3d.StartIn3D.DisplayName>Start in 3D</barotrauma3d.StartIn3D.DisplayName>
+  <barotrauma3d.StartIn3D.Tooltip>Opens each round in the 3D view instead of the normal 2D view, as if you had pressed the 3D toggle key. You can still toggle back to 2D for the rest of the round. Off by default.</barotrauma3d.StartIn3D.Tooltip>
   <barotrauma3d.ToggleView.DisplayName>Switch first and third person</barotrauma3d.ToggleView.DisplayName>
   <barotrauma3d.ToggleMouse.DisplayName>Toggle mouse capture</barotrauma3d.ToggleMouse.DisplayName>
   <barotrauma3d.ToggleMouseAlternate.DisplayName>Alternate mouse capture</barotrauma3d.ToggleMouseAlternate.DisplayName>
@@ -26,16 +38,54 @@
   <barotrauma3d.ThirdPersonFov.Tooltip>Vertical field of view in degrees for the third-person camera. The default is 65.</barotrauma3d.ThirdPersonFov.Tooltip>
   <barotrauma3d.SwimmingFov.DisplayName>Swimming field of view</barotrauma3d.SwimmingFov.DisplayName>
   <barotrauma3d.SwimmingFov.Tooltip>First-person field of view in degrees while swimming at full speed. It eases back to the first-person value as you slow down. Third person widens by the same amount. Set it equal to the first-person value to turn the effect off. The default is 72.</barotrauma3d.SwimmingFov.Tooltip>
+  <barotrauma3d.SwimFreeLook.DisplayName>Free 360° swimming look</barotrauma3d.SwimFreeLook.DisplayName>
+  <barotrauma3d.SwimFreeLook.Tooltip>While swimming in first person, the view turns around your head's own up direction instead of staying level, with no limit on looking up or down, so you can roll over and loop a full 360°. Swim up and down follow the top of your view. Off by default.</barotrauma3d.SwimFreeLook.Tooltip>
+  <barotrauma3d.SwimBodyDrift.DisplayName>Swimming body drift</barotrauma3d.SwimBodyDrift.DisplayName>
+  <barotrauma3d.SwimBodyDrift.Tooltip>Eases the first-person swimmer's torso out of the way during steep looks and backstrokes. Applies when Free 360° swimming look is off. On by default.</barotrauma3d.SwimBodyDrift.Tooltip>
+  <barotrauma3d.SurveillanceFov.DisplayName>Surveillance camera field of view</barotrauma3d.SurveillanceFov.DisplayName>
+  <barotrauma3d.SurveillanceFov.Tooltip>Vertical field of view in degrees when looking through a surveillance camera from the surveillance center. Move the mouse to look around; the mouse toggle key frees the pointer for the camera buttons, and then dragging with the right mouse button looks around. The default is 80.</barotrauma3d.SurveillanceFov.Tooltip>
   <barotrauma3d.PeriscopeTerrainGap.DisplayName>Periscope rock gap</barotrauma3d.PeriscopeTerrainGap.DisplayName>
   <barotrauma3d.PeriscopeTerrainGap.Tooltip>How far the periscope camera stays from rock in front of the submarine, as a fraction of its distance. When rock is in the way the camera stops short and the view zooms in instead of clipping into the rock. Larger values react earlier. The default is 0.10.</barotrauma3d.PeriscopeTerrainGap.Tooltip>
+  <barotrauma3d.Periscopes2D.DisplayName>Periscopes in 2D</barotrauma3d.Periscopes2D.DisplayName>
+  <barotrauma3d.Periscopes2D.Tooltip>Switches to the normal 2D view while you use a periscope to aim a ship gun, and back to 3D when you leave it. Off by default, which keeps the 3D periscope view.</barotrauma3d.Periscopes2D.Tooltip>
   <barotrauma3d.FirstPersonIK.DisplayName>First-person IK</barotrauma3d.FirstPersonIK.DisplayName>
   <barotrauma3d.FirstPersonIK.Tooltip>Turn off to use Barotrauma's physics-based arm and held-item animations in both first and third person.</barotrauma3d.FirstPersonIK.Tooltip>
   <barotrauma3d.FirstPersonLookClamp.DisplayName>First-person look clamp</barotrauma3d.FirstPersonLookClamp.DisplayName>
   <barotrauma3d.FirstPersonLookClamp.Tooltip>Lets you look side to side before your character turns. Turn it off to make your character turn with the camera.</barotrauma3d.FirstPersonLookClamp.Tooltip>
+  <barotrauma3d.HeadFollowsLook.DisplayName>Head follows where you look</barotrauma3d.HeadFollowsLook.DisplayName>
+  <barotrauma3d.HeadFollowsLook.Tooltip>Your character's head turns to where the camera looks, so a diving suit's helmet lamp shines there. It turns side to side as far as the first-person look clamp allows and up and down as far as the neck allows. In multiplayer, other 3D players see it when the server runs the Barotrauma 3D relay. On by default.</barotrauma3d.HeadFollowsLook.Tooltip>
+  <barotrauma3d.HeadFollowsLookThirdPerson.DisplayName>Head follows look in third person</barotrauma3d.HeadFollowsLookThirdPerson.DisplayName>
+  <barotrauma3d.HeadFollowsLookThirdPerson.Tooltip>Also turns your character's head to where the camera looks in the third-person camera. Only available while "Head follows where you look" is on. Off by default.</barotrauma3d.HeadFollowsLookThirdPerson.Tooltip>
   <barotrauma3d.Crosshair.DisplayName>Crosshair</barotrauma3d.Crosshair.DisplayName>
   <barotrauma3d.Crosshair.Tooltip>Shows the aiming crosshair in the middle of the screen. It is also hidden while the togglehud console command has the HUD hidden.</barotrauma3d.Crosshair.Tooltip>
+  <barotrauma3d.AimMarker.DisplayName>Aim-point marker</barotrauma3d.AimMarker.DisplayName>
+  <barotrauma3d.AimMarker.Tooltip>Shows a small marker where your aim actually lands on an item, character or wall, so you can see what you will interact with. Only you see it. Off by default.</barotrauma3d.AimMarker.Tooltip>
+  <barotrauma3d.AimMarkerGlow.DisplayName>Aim marker as a glow</barotrauma3d.AimMarkerGlow.DisplayName>
+  <barotrauma3d.AimMarkerGlow.Tooltip>On: a soft glowing dot that stays visible through everything. Off: a solid sphere in the scene, hidden by anything in front of it.</barotrauma3d.AimMarkerGlow.Tooltip>
+  <barotrauma3d.AimMarkerSize.DisplayName>Aim marker size</barotrauma3d.AimMarkerSize.DisplayName>
+  <barotrauma3d.AimMarkerSize.Tooltip>Marker diameter in centimetres. The default is 4.</barotrauma3d.AimMarkerSize.Tooltip>
+  <barotrauma3d.AimMarkerHue.DisplayName>Aim marker colour</barotrauma3d.AimMarkerHue.DisplayName>
+  <barotrauma3d.AimMarkerHue.Tooltip>Hue in degrees: 0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. The default is 180.</barotrauma3d.AimMarkerHue.Tooltip>
+  <barotrauma3d.AimMarkerSaturation.DisplayName>Aim marker colour strength</barotrauma3d.AimMarkerSaturation.DisplayName>
+  <barotrauma3d.AimMarkerSaturation.Tooltip>0 is white, 1 is the full colour. The default is 0.60.</barotrauma3d.AimMarkerSaturation.Tooltip>
+  <barotrauma3d.AimMarkerOpacity.DisplayName>Aim marker opacity</barotrauma3d.AimMarkerOpacity.DisplayName>
+  <barotrauma3d.AimMarkerOpacity.Tooltip>How solid the marker is, from barely visible to fully opaque. The default is 0.80.</barotrauma3d.AimMarkerOpacity.Tooltip>
+  <barotrauma3d.AimMarkerTargetColours.DisplayName>Aim marker shows the interaction</barotrauma3d.AimMarkerTargetColours.DisplayName>
+  <barotrauma3d.AimMarkerTargetColours.Tooltip>Colours the marker by what you are aiming at: an item you can use, a ladder you can grab, a character you can heal or grab, or something out of reach. Plain walls and floors keep the marker colour above.</barotrauma3d.AimMarkerTargetColours.Tooltip>
+  <barotrauma3d.AimMarkerItemHue.DisplayName>Aim marker: usable item colour</barotrauma3d.AimMarkerItemHue.DisplayName>
+  <barotrauma3d.AimMarkerItemHue.Tooltip>Hue in degrees (0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta). The default is 120, green.</barotrauma3d.AimMarkerItemHue.Tooltip>
+  <barotrauma3d.AimMarkerLadderHue.DisplayName>Aim marker: ladder colour</barotrauma3d.AimMarkerLadderHue.DisplayName>
+  <barotrauma3d.AimMarkerLadderHue.Tooltip>Hue in degrees for a ladder you can grab. The default is 50, yellow.</barotrauma3d.AimMarkerLadderHue.Tooltip>
+  <barotrauma3d.AimMarkerCharacterHue.DisplayName>Aim marker: character colour</barotrauma3d.AimMarkerCharacterHue.DisplayName>
+  <barotrauma3d.AimMarkerCharacterHue.Tooltip>Hue in degrees for a character you can heal, grab or interact with. The default is 215, blue.</barotrauma3d.AimMarkerCharacterHue.Tooltip>
+  <barotrauma3d.AimMarkerDeniedHue.DisplayName>Aim marker: out of reach colour</barotrauma3d.AimMarkerDeniedHue.DisplayName>
+  <barotrauma3d.AimMarkerDeniedHue.Tooltip>Hue in degrees for an item or character you are aiming at but cannot use right now (too far, locked or blocked). The default is 0, red.</barotrauma3d.AimMarkerDeniedHue.Tooltip>
   <barotrauma3d.AllowMultiplayer.DisplayName>3D in multiplayer</barotrauma3d.AllowMultiplayer.DisplayName>
   <barotrauma3d.AllowMultiplayer.Tooltip>Allows the 3D view on multiplayer servers, including ones you host. Only you need the mod; the server and other players are unaffected. Turn it off to play multiplayer rounds in 2D.</barotrauma3d.AllowMultiplayer.Tooltip>
+  <barotrauma3d.Force2DCharacters.DisplayName>Force 2D characters</barotrauma3d.Force2DCharacters.DisplayName>
+  <barotrauma3d.Force2DCharacters.Tooltip>Draws crew, creatures and the gear they hold or wear as 2D sprites in the 3D view. Dropped items use their usual world rendering.</barotrauma3d.Force2DCharacters.Tooltip>
+  <barotrauma3d.Fallback2DForUnsupportedGear.DisplayName>Use 2D for unsupported gear</barotrauma3d.Fallback2DForUnsupportedGear.DisplayName>
+  <barotrauma3d.Fallback2DForUnsupportedGear.Tooltip>If held or worn gear would appear as a flat sprite, draws that character and all their visible gear as sprites. While this is on, Force 2D characters is unavailable.</barotrauma3d.Fallback2DForUnsupportedGear.Tooltip>
   <barotrauma3d.Real3DLights.DisplayName>Real 3D screen and lamp lights</barotrauma3d.Real3DLights.DisplayName>
   <barotrauma3d.Real3DLights.Tooltip>On: the nearest lamps and glowing screens are real 3D lights that fade with distance and stop at their room's walls, instead of the game's flat light stretching across each room. Off: the flat light with a soft glow layer, which is faster.</barotrauma3d.Real3DLights.Tooltip>
   <barotrauma3d.Real3DLightBrightness.DisplayName>3D light brightness</barotrauma3d.Real3DLightBrightness.DisplayName>
@@ -71,21 +121,21 @@
   <barotrauma3d.VolumetricShadows.DisplayName>Beam shadows</barotrauma3d.VolumetricShadows.DisplayName>
   <barotrauma3d.VolumetricShadows.Tooltip>Rock, the hull, props and characters cast shadows into searchlight, periscope and flashlight beams, cutting dark shafts out of them. Works without "Flashlight and lamp shadows". Needs "Volumetric light beams" on. Can reduce performance near a lot of rock.</barotrauma3d.VolumetricShadows.Tooltip>
   <barotrauma3d.VolumetricBeamStrength.DisplayName>Beam brightness</barotrauma3d.VolumetricBeamStrength.DisplayName>
-  <barotrauma3d.VolumetricBeamStrength.Tooltip>How bright the beams and the glow around lamps in the water are. The default is 1.00. Set to 0 to hide them.</barotrauma3d.VolumetricBeamStrength.Tooltip>
+  <barotrauma3d.VolumetricBeamStrength.Tooltip>How bright the beams and the glow around lamps in the water are. The default is 0.25. Set to 0 to hide them.</barotrauma3d.VolumetricBeamStrength.Tooltip>
   <barotrauma3d.VolumetricBeamSteps.DisplayName>Beam quality</barotrauma3d.VolumetricBeamSteps.DisplayName>
-  <barotrauma3d.VolumetricBeamSteps.Tooltip>Samples along each beam: 5 is fastest, 10 is the default, 20 or more gives smoother shadow shafts at a higher GPU cost.</barotrauma3d.VolumetricBeamSteps.Tooltip>
+  <barotrauma3d.VolumetricBeamSteps.Tooltip>Samples along each beam: 5 is fastest, 10 is the default, 20 gives smoother shadow shafts at a higher GPU cost.</barotrauma3d.VolumetricBeamSteps.Tooltip>
   <barotrauma3d.VolumetricWaterDensity.DisplayName>Water murk</barotrauma3d.VolumetricWaterDensity.DisplayName>
-  <barotrauma3d.VolumetricWaterDensity.Tooltip>How much the water scatters light: higher values make beams and lamp glows in the water thicker and shorter. The default is 0.60.</barotrauma3d.VolumetricWaterDensity.Tooltip>
+  <barotrauma3d.VolumetricWaterDensity.Tooltip>How much the water scatters light: higher values make beams and lamp glows in the water thicker and shorter. The default is 0.25.</barotrauma3d.VolumetricWaterDensity.Tooltip>
   <barotrauma3d.VolumetricAirDensity.DisplayName>Air haze</barotrauma3d.VolumetricAirDensity.DisplayName>
   <barotrauma3d.VolumetricAirDensity.Tooltip>How much the air inside the submarine scatters light, so flashlight beams show in dry rooms. The default is 0.06. Set to 0 for clear air.</barotrauma3d.VolumetricAirDensity.Tooltip>
   <barotrauma3d.VolumetricBeamNoise.DisplayName>Beam drift</barotrauma3d.VolumetricBeamNoise.DisplayName>
   <barotrauma3d.VolumetricBeamNoise.Tooltip>How uneven the water and air are, as slowly drifting patches of brighter and darker light in the beams. 0 is perfectly even. The default is 0.50.</barotrauma3d.VolumetricBeamNoise.Tooltip>
   <barotrauma3d.UnderwaterBrightness.DisplayName>Underwater brightness</barotrauma3d.UnderwaterBrightness.DisplayName>
-  <barotrauma3d.UnderwaterBrightness.Tooltip>Brightness while diving, in a flooded room, or looking through a periscope. The default is 40%. Set to 100% for full brightness.</barotrauma3d.UnderwaterBrightness.Tooltip>
+  <barotrauma3d.UnderwaterBrightness.Tooltip>Brightness while diving, in a flooded room, or looking through a periscope. The default is 50%. Set to 100% for full brightness.</barotrauma3d.UnderwaterBrightness.Tooltip>
   <barotrauma3d.WaterFogDensity.DisplayName>Water fog density</barotrauma3d.WaterFogDensity.DisplayName>
   <barotrauma3d.WaterFogDensity.Tooltip>Higher values make objects fade into the water at shorter distances. The default is 1.00.</barotrauma3d.WaterFogDensity.Tooltip>
   <barotrauma3d.UnlitWaterLight.DisplayName>Unlit water light</barotrauma3d.UnlitWaterLight.DisplayName>
-  <barotrauma3d.UnlitWaterLight.Tooltip>How bright the open water is where no lamp shines: the biome's haze and its drifting particles. Lamps and searchlights still light the water to full brightness. The default is 0.25, dark like the 2D view. Set to 1.00 for each biome's full haze.</barotrauma3d.UnlitWaterLight.Tooltip>
+  <barotrauma3d.UnlitWaterLight.Tooltip>How bright the open water is where no lamp shines: the biome's haze and its drifting particles. Lamps and searchlights still light the water to full brightness. The default is 0.55. Set to 1.00 for each biome's full haze.</barotrauma3d.UnlitWaterLight.Tooltip>
   <barotrauma3d.UnlitSurfaceLight.DisplayName>Unlit surface light</barotrauma3d.UnlitSurfaceLight.DisplayName>
   <barotrauma3d.UnlitSurfaceLight.Tooltip>How much light reaches rock and scenery outside the submarine where no lamp shines. The water itself keeps its brightness, so unlit rock reads as dark shapes until a lamp lights it. Lamps, glowing plants and lava are not affected. The default is 0.30. Set to 1.00 for each biome's full brightness.</barotrauma3d.UnlitSurfaceLight.Tooltip>
   <barotrauma3d.WaterLampScatter.DisplayName>Lamp light in the water</barotrauma3d.WaterLampScatter.DisplayName>

@@ -18,11 +18,12 @@ The game itself is unchanged: the same simulation, items, crew, monsters, floodi
 
 [h2]Controls[/h2]
 [list]
+[*][b]F9[/b] or [b]`[/b] - free's the mouse from first/third person view lock
 [*][b]F8[/b] - turn 3D on and off
 [*][b]F7[/b] - switch first and third person
 [*]WASD to move, mouse to look. Interacting, using items and the inventory work with your normal Barotrauma controls.
 [/list]
-All 3D keys can be rebound in [b]Settings > Mod Settings > Barotrauma 3D[/b], where you will also find the camera, graphics, lighting and water options.
+All 3D keys can be rebound in [b]Settings > Mod Settings > Barotrauma 3D[/b], where you will also find the camera, movement, graphics, lighting and water options.
 
 [h2]Installation[/h2]
 [olist]
@@ -37,7 +38,7 @@ All 3D keys can be rebound in [b]Settings > Mod Settings > Barotrauma 3D[/b], wh
 [*]Barotrauma 1.15 or later, Windows only.
 [*]No LuaCs or other mods needed. This uses the game's built-in plugin loader.
 [*]Works in multiplayer, including servers you host yourself. Each player who wants the 3D view needs to subscribe; everyone else keeps playing in 2D and needs nothing. See [b]Multiplayer[/b] below.
-[*]Mods that add new items, subs or creatures should still work. Things without a 3D model fall back to their 2D sprites.
+[*]Mods that add new items, subs or creatures should still work. Things without a 3D model fall back to their 2D sprites, and texture mods for characters, hair and clothes show their own art.
 [/list]
 
 [h2]Multiplayer[/h2]
@@ -53,6 +54,15 @@ This is a full 3D renderer, so it is heavier than the 2D game. If you need more 
 
 [h2]Bug reports[/h2]
 This is an early version. If something looks wrong or crashes, please post in the comments or the discussions tab with what you were doing. The mod writes a log called [b]barotrauma3d-workshop.log[/b] to your Barotrauma folder; attaching it helps a lot.
+
+[h2]Modding[/h2]
+[b]Beta:[/b] other mods can add or replace 3D models for items, props, creatures, outfits and headgear through their own content package, with no code needed. This is still being tested. If you'd like to try it, the modding guide link is in the change notes. What's included:
+[list]
+[*]A modding guide with a step-by-step walkthrough.
+[*]A model mod builder in the browser: pick an item, attach a GLB and download a ready-to-publish mod. A character builder is included.
+[*]A Blender add-on that imports game sprites and current models and exports straight into LocalMods.
+[*]Example mods, a C# API for code mods, and the [b]b3d[/b] console command to check your mod and reload models without restarting.
+[/list]
 
 [h2]Credits[/h2]
 Made using [b]Opus 5.5[/b] and [b]Sol 6.2[/b]

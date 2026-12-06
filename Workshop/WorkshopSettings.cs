@@ -30,6 +30,11 @@ internal static class WorkshopSettings
         {
             Bind(service, control, value);
         }
+        Bool(service, RenderSettings.LadderAutoGrabName, false);
+        Bool(service, RenderSettings.Classic2DControlsName, false);
+        Bool(service, RenderSettings.CrouchHoldName, false);
+        Bool(service, RenderSettings.StairsByLookName, false);
+        Bool(service, RenderSettings.StairsDownByLookName, false);
 
         Heading(service, "Camera");
         foreach ((Control control, string value) in new[]
@@ -40,17 +45,38 @@ internal static class WorkshopSettings
         {
             Bind(service, control, value);
         }
+        Bool(service, RenderSettings.StartIn3DName, false);
         Float(service, "MouseSensitivity", ControlSettings.DefaultMouseSensitivity, 0.001f, 1f, 0.001f, "F3");
         Float(service, RenderSettings.FirstPersonFovName, 65f, 40f, 110f, 1f, "F0");
         Float(service, RenderSettings.ThirdPersonFovName, 65f, 30f, 100f, 1f, "F0");
         Float(service, RenderSettings.SwimmingFovName, 72f, 40f, 120f, 1f, "F0");
+        Bool(service, RenderSettings.SwimFreeLookName, false);
+        Bool(service, RenderSettings.SwimBodyDriftName, true);
+        Float(service, RenderSettings.SurveillanceFovName, RenderSettings.DefaultSurveillanceFov,
+            RenderSettings.MinSurveillanceFov, RenderSettings.MaxSurveillanceFov, 1f, "F0");
         Float(service, RenderSettings.PeriscopeTerrainGapName, 0.1f, 0f, 0.5f, 0.01f, "F2");
+        Bool(service, RenderSettings.Periscopes2DName, false);
         Bool(service, RenderSettings.FirstPersonIkName, true);
         Bool(service, RenderSettings.FirstPersonLookClampName, true);
+        BooleanSetting headFollows = Bool(service, RenderSettings.HeadFollowsLookName, true);
+        Bool(service, RenderSettings.HeadFollowsLookThirdPersonName, false, requires: headFollows);
         Bool(service, RenderSettings.CrosshairName, true);
+        BooleanSetting marker = Bool(service, RenderSettings.AimMarkerName, false);
+        Bool(service, RenderSettings.AimMarkerGlowName, false, requires: marker);
+        Float(service, RenderSettings.AimMarkerSizeName, 4f, 1f, 20f, 0.5f, "F1");
+        Float(service, RenderSettings.AimMarkerHueName, 180f, 0f, 360f, 5f, "F0");
+        Float(service, RenderSettings.AimMarkerSaturationName, 0.6f, 0f, 1f, 0.05f, "F2");
+        Float(service, RenderSettings.AimMarkerOpacityName, 0.8f, 0.05f, 1f, 0.05f, "F2");
+        Bool(service, RenderSettings.AimMarkerTargetColoursName, true, requires: marker);
+        Float(service, RenderSettings.AimMarkerItemHueName, 120f, 0f, 360f, 5f, "F0");
+        Float(service, RenderSettings.AimMarkerLadderHueName, 50f, 0f, 360f, 5f, "F0");
+        Float(service, RenderSettings.AimMarkerCharacterHueName, 215f, 0f, 360f, 5f, "F0");
+        Float(service, RenderSettings.AimMarkerDeniedHueName, 0f, 0f, 360f, 5f, "F0");
         Bool(service, RenderSettings.AllowMultiplayerName, true);
 
         Heading(service, "Graphics");
+        BooleanSetting gearFallback = Bool(service, RenderSettings.Fallback2DForUnsupportedGearName, false);
+        Bool(service, RenderSettings.Force2DCharactersName, false, requires: gearFallback, requiredValue: false);
         Float(service, RenderSettings.Real3DLightBrightnessName, 1f, 0f, 3f, 0.05f, "F2");
         Float(service, RenderSettings.Real3DLightRangeName, 1f, 0.25f, 2f, 0.05f, "F2");
         Float(service, RenderSettings.Real3DLightCountName, 64f, 4f, 128f, 4f, "F0");
@@ -78,10 +104,10 @@ internal static class WorkshopSettings
         Heading(service, "Volumetric");
         BooleanSetting beams = Bool(service, RenderSettings.VolumetricBeamsName, true);
         Bool(service, RenderSettings.VolumetricShadowsName, true, requires: beams);
-        Float(service, RenderSettings.VolumetricBeamStrengthName, 1f, 0f, 4f, 0.05f, "F2");
-        Float(service, RenderSettings.VolumetricBeamStepsName, 10f, 5f, 30f, 5f, "F0");
-        Float(service, RenderSettings.VolumetricWaterDensityName, 0.6f, 0f, 2f, 0.05f, "F2");
-        Float(service, RenderSettings.VolumetricAirDensityName, 0.06f, 0f, 1f, 0.01f, "F2");
+        Float(service, RenderSettings.VolumetricBeamStrengthName, 0.25f, 0f, 1f, 0.05f, "F2");
+        Float(service, RenderSettings.VolumetricBeamStepsName, 10f, 5f, 20f, 5f, "F0");
+        Float(service, RenderSettings.VolumetricWaterDensityName, 0.25f, 0f, 1f, 0.05f, "F2");
+        Float(service, RenderSettings.VolumetricAirDensityName, 0.06f, 0f, 0.25f, 0.01f, "F2");
         Float(service, RenderSettings.VolumetricBeamNoiseName, 0.5f, 0f, 1f, 0.05f, "F2");
 
         Heading(service, "Water");
@@ -99,6 +125,8 @@ internal static class WorkshopSettings
             RenderSettings.MinWaterLampScatter, RenderSettings.MaxWaterLampScatter, 0.05f, "F2");
         Float(service, RenderSettings.WaterLayerBrightnessName, RenderSettings.DefaultWaterLayerBrightness,
             RenderSettings.MinWaterLayerBrightness, RenderSettings.MaxWaterLayerBrightness, 0.05f, "F2");
+
+        service.OverrideUI = content => CreateAccordion(content, service.RegisteredSettings);
     }
 
     internal static KeyBindSetting? Binding(Control control) => bindings.GetValueOrDefault(control.ToString());
@@ -117,6 +145,57 @@ internal static class WorkshopSettings
 
     private static void Heading(ISettingsService service, string category) =>
         service.RegisterSetting(new HeadingSetting(category, SettingText.Get($"barotrauma3d.category.{category}", category)));
+
+    private static void CreateAccordion(GUIFrame content, IEnumerable<ISetting> settings)
+    {
+        var list = content.RectTransform.Parent?.GUIComponent as GUIListBox;
+        List<GUIComponent>? sectionRows = null;
+        foreach (ISetting setting in settings)
+        {
+            if (!setting.ShowInUI) { continue; }
+            if (setting is HeadingSetting heading)
+            {
+                var rows = new List<GUIComponent>();
+                sectionRows = rows;
+                bool expanded = false;
+                LocalizedString collapsedLabel = (LocalizedString)"+  " + heading.Label;
+                LocalizedString expandedLabel = (LocalizedString)"-  " + heading.Label;
+                new GUIButton(new RectTransform((1f, 0.07f), content.RectTransform), collapsedLabel,
+                    Alignment.CenterLeft, "GUIButtonSmall")
+                {
+                    OnClicked = (button, _) =>
+                    {
+                        foreach (KeyBindSetting binding in bindings.Values) { binding.CancelCapture(); }
+
+                        expanded = !expanded;
+                        button.Text = expanded ? expandedLabel : collapsedLabel;
+                        foreach (GUIComponent row in rows) { row.Visible = expanded; }
+
+                        if (list is not null)
+                        {
+                            float offset = Math.Max(0f, list.TotalSize - content.Rect.Height) * list.BarScroll;
+                            list.UpdateScrollBarSize();
+                            float scrollRange = list.TotalSize - content.Rect.Height;
+                            list.BarScroll = scrollRange > 0f ? Math.Clamp(offset / scrollRange, 0f, 1f) : 0f;
+                            list.ChildrenNeedRecalculation = true;
+                        }
+                        return true;
+                    }
+                };
+                continue;
+            }
+
+            int firstRow = content.CountChildren;
+            setting.AddUI(content);
+            if (sectionRows is null) { continue; }
+            for (int i = firstRow; i < content.CountChildren; i++)
+            {
+                GUIComponent row = content.GetChild(i);
+                row.Visible = false;
+                sectionRows.Add(row);
+            }
+        }
+    }
 
     private static void Bind(ISettingsService service, Control control, string value)
     {
@@ -141,11 +220,12 @@ internal static class WorkshopSettings
         floats[name] = setting;
     }
 
-    private static BooleanSetting Bool(ISettingsService service, string name, bool value, BooleanSetting? requires = null)
+    private static BooleanSetting Bool(ISettingsService service, string name, bool value,
+        BooleanSetting? requires = null, bool requiredValue = true)
     {
         BooleanSetting setting = requires is null
             ? new BooleanSetting(name.ToIdentifier(), value, Label(name))
-            : new DependentBooleanSetting(name.ToIdentifier(), value, Label(name), requires);
+            : new DependentBooleanSetting(name.ToIdentifier(), value, Label(name), requires, requiredValue);
         setting.ToolTip = Tip(name);
         setting.ShowInUI = true;
         service.RegisterSetting(setting);
@@ -153,8 +233,9 @@ internal static class WorkshopSettings
         return setting;
     }
 
-    /// <summary>A tick box that is greyed out while the setting it depends on is unticked in the menu.</summary>
-    private sealed class DependentBooleanSetting(Identifier identifier, bool defaultValue, LocalizedString label, BooleanSetting requires)
+    /// <summary>A tick box that is greyed out when the setting it depends on has a different value.</summary>
+    private sealed class DependentBooleanSetting(Identifier identifier, bool defaultValue, LocalizedString label,
+        BooleanSetting requires, bool requiredValue)
         : BooleanSetting(identifier, defaultValue, label)
     {
         public override void CreateUI()
@@ -165,7 +246,7 @@ internal static class WorkshopSettings
             tickBox.OnAddedToGUIUpdateList = component =>
             {
                 stock?.Invoke(component);
-                if (!requires.PendingValue) { tickBox.Enabled = false; }
+                tickBox.Enabled = requires.PendingValue == requiredValue;
             };
         }
     }

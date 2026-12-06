@@ -137,14 +137,20 @@ internal sealed class ItemLights
     /// <summary>Reach of a glow's light: its sprite's size times this, kept within the limits below (metres).</summary>
     private const float SurfaceReachPerSize = 4f, MinSurfaceReach = 3.5f, MaxSurfaceReach = 9f;
 
-    private readonly PropertyInfo lightSprite, paramsLightSprite, spriteScale, spriteAlpha, deformableSprite, lightRange, background;
-    private readonly FieldInfo spriteSize;
-    private readonly MethodInfo drawSprite;
+    // Read every frame for every light: compiled accessors, so no boxing (see Accessor).
+    private readonly Accessor<object?> lightSprite, deformableSprite;
+    private readonly PropertyInfo paramsLightSprite;
+    private readonly Accessor<Vector2> spriteScale, spriteSize;
+    private readonly Accessor<float?> spriteAlpha;
+    private readonly Accessor<float> lightRange;
+    private readonly Accessor<bool> background;
+    private readonly Action<object, SpriteBatch, object> drawSprite;
     private readonly Type hullType;
-    private readonly MethodInfo findHull;
-    private readonly PropertyInfo hullRect, gapRect, gapRoomToRoom, gapOpen;
-    private readonly FieldInfo hullGaps, linkedTo;
-    private readonly object?[] findArguments = new object?[4];
+    private readonly Func<Vector2, object?> findHull;
+    private readonly Accessor<Rectangle> hullRect, gapRect;
+    private readonly Accessor<bool> gapRoomToRoom;
+    private readonly Accessor<float> gapOpen;
+    private readonly Accessor<object?> hullGaps, linkedTo;
     private readonly List<(object Source, Light Light, float Distance, bool Lamp)> surfaceCandidates = [];
     private readonly List<(object Params, object Sprite)> hiddenSprites = [];
     private readonly List<object> glowSources = [];
@@ -160,9 +166,11 @@ internal sealed class ItemLights
     /// <summary>Whether glow sprites are moved to their own layer; when false they stay in the stock lightmap.</summary>
     internal bool GlowLayer { get; set; }
 
-    private readonly FieldInfo enabled;
-    private readonly PropertyInfo parentBody, worldPosition, rotation, range, colour, brightness, overrideTexture, sourceParams, paramsRotation,
-        relativeOrigin;
+    private readonly Accessor<bool> enabled;
+    private readonly Accessor<object?> parentBody, overrideTexture, sourceParams;
+    private readonly Accessor<Vector2> worldPosition, relativeOrigin;
+    private readonly Accessor<float> rotation, range, brightness, paramsRotation;
+    private readonly Accessor<Microsoft.Xna.Framework.Color> colour;
 
     /// <summary>
     /// Whether vanilla draws the light as a cone from one end (flashlight, diving suit, searchlight) rather than
@@ -170,17 +178,19 @@ internal sealed class ItemLights
     /// </summary>
     private bool IsCone(object source) => overrideTexture.GetValue(source) is { } texture &&
         ((Vector2)relativeOrigin.GetValue(texture)!).X < ConeOriginLimit;
-    private readonly FieldInfo parentSub;
-    private readonly PropertyInfo bodyUserData, subWorldPosition, controlled;
+    private readonly Accessor<object?> parentSub, bodyUserData, controlled;
+    private readonly Accessor<Vector2> subWorldPosition;
     private readonly Type itemType, limbType;
     private readonly MethodInfo rootOwner;
-    private readonly FieldInfo limbCharacter;
+    private readonly Accessor<object?>? containerOf;
+    private readonly Accessor<object?> limbCharacter;
+    /// <summary>Each light owner's ToString, for the lights' names (built once, not every frame).</summary>
+    private readonly Dictionary<object, string> ownerNames = new(ReferenceEqualityComparer.Instance);
     private readonly List<(object Source, Light Light, float Distance)> candidates = [];
     // Turret searchlights: the light sources of LightComponents on items with a Turret component (see TurretLights).
     // Each maps the light source to its turret item, so the turret cam can find its own gun's searchlight.
     private readonly Dictionary<object, object> turretLights = new(ReferenceEqualityComparer.Instance);
-    private readonly FieldInfo itemList;
-    private readonly PropertyInfo itemComponents, componentLight;
+    private readonly Accessor<object?> itemList, itemComponents, componentLight;
     private readonly Type turretType, lightComponentType;
     private int turretScanFrame = int.MinValue, turretScanItems = -1, frame;
     // Each stationary light's room this frame (LampClip), shared by its beam and its surface light.
@@ -197,53 +207,55 @@ internal sealed class ItemLights
             ?? throw new MissingMemberException(type.FullName, name);
 
         Type source = TypeOf("Lights.LightSource");
-        enabled = Field(source, "Enabled");
-        parentSub = Field(source, "ParentSub");
-        parentBody = Prop(source, "ParentBody");
-        worldPosition = Prop(source, "WorldPosition");
-        rotation = AccessTools.DeclaredProperty(source, "Rotation") ?? throw new MissingMemberException(source.FullName, "Rotation");
+        enabled = new(Field(source, "Enabled"));
+        parentSub = new(Field(source, "ParentSub"));
+        parentBody = new(Prop(source, "ParentBody"));
+        worldPosition = new(Prop(source, "WorldPosition"));
+        rotation = new(AccessTools.DeclaredProperty(source, "Rotation") ?? throw new MissingMemberException(source.FullName, "Rotation"));
         // A cone texture reaches past Range (vanilla scales it by the texture origin); use the drawn reach.
-        range = Prop(source, "TextureRange");
-        colour = Prop(source, "Color");
-        brightness = Prop(source, "CurrentBrightness");
-        overrideTexture = Prop(source, "OverrideLightTexture");
-        relativeOrigin = Prop(TypeOf("Sprite"), "RelativeOrigin");
-        sourceParams = Prop(source, "LightSourceParams");
-        paramsRotation = Prop(TypeOf("Lights.LightSourceParams"), "RotationRad");
-        bodyUserData = Prop(TypeOf("PhysicsBody"), "UserData");
-        subWorldPosition = AccessTools.DeclaredProperty(TypeOf("Submarine"), "WorldPosition")
-            ?? throw new MissingMemberException("Submarine", "WorldPosition");
-        controlled = Prop(TypeOf("Character"), "Controlled");
+        range = new(Prop(source, "TextureRange"));
+        colour = new(Prop(source, "Color"));
+        brightness = new(Prop(source, "CurrentBrightness"));
+        overrideTexture = new(Prop(source, "OverrideLightTexture"));
+        relativeOrigin = new(Prop(TypeOf("Sprite"), "RelativeOrigin"));
+        sourceParams = new(Prop(source, "LightSourceParams"));
+        paramsRotation = new(Prop(TypeOf("Lights.LightSourceParams"), "RotationRad"));
+        bodyUserData = new(Prop(TypeOf("PhysicsBody"), "UserData"));
+        subWorldPosition = new(AccessTools.DeclaredProperty(TypeOf("Submarine"), "WorldPosition")
+            ?? throw new MissingMemberException("Submarine", "WorldPosition"));
+        controlled = new(Prop(TypeOf("Character"), "Controlled"));
         itemType = TypeOf("Item");
         limbType = TypeOf("Limb");
         rootOwner = AccessTools.Method(itemType, "GetRootInventoryOwner") ?? throw new MissingMethodException("Item", "GetRootInventoryOwner");
-        limbCharacter = Field(limbType, "character");
-        lightSprite = Prop(source, "LightSprite");
+        // Optional: without it, lights on attachments keep the 2D aim.
+        containerOf = AccessTools.Property(itemType, "Container") is { } container ? new(container) : null;
+        limbCharacter = new(Field(limbType, "character"));
+        lightSprite = new(Prop(source, "LightSprite"));
         // Private setter: the sprite is taken off only while the 3D lightmap renders (see HideSprites).
         paramsLightSprite = Prop(TypeOf("Lights.LightSourceParams"), "LightSprite");
-        spriteScale = Prop(source, "SpriteScale");
-        spriteAlpha = Prop(source, "OverrideLightSpriteAlpha");
-        spriteSize = Field(TypeOf("Sprite"), "size");
-        deformableSprite = Prop(source, "DeformableLightSprite");
-        drawSprite = AccessTools.DeclaredMethod(source, "DrawSprite", [typeof(SpriteBatch), TypeOf("Camera")])
-            ?? throw new MissingMethodException(source.FullName, "DrawSprite(SpriteBatch, Camera)");
-        lightRange = Prop(source, "Range");
-        background = Prop(source, "IsBackground");
+        spriteScale = new(Prop(source, "SpriteScale"));
+        spriteAlpha = new(Prop(source, "OverrideLightSpriteAlpha"));
+        spriteSize = new(Field(TypeOf("Sprite"), "size"));
+        deformableSprite = new(Prop(source, "DeformableLightSprite"));
+        drawSprite = CompileDrawSprite(AccessTools.DeclaredMethod(source, "DrawSprite", [typeof(SpriteBatch), TypeOf("Camera")])
+            ?? throw new MissingMethodException(source.FullName, "DrawSprite(SpriteBatch, Camera)"));
+        lightRange = new(Prop(source, "Range"));
+        background = new(Prop(source, "IsBackground"));
         hullType = TypeOf("Hull");
         Type gapType = TypeOf("Gap");
-        findHull = AccessTools.Method(hullType, "FindHull", [typeof(Vector2), hullType, typeof(bool), typeof(bool)])
-            ?? throw new MissingMethodException(hullType.FullName, "FindHull");
-        hullRect = Prop(hullType, "WorldRect");
-        hullGaps = Field(hullType, "ConnectedGaps");
-        gapRoomToRoom = Prop(gapType, "IsRoomToRoom");
-        gapOpen = Prop(gapType, "Open");
-        gapRect = Prop(gapType, "WorldRect");
-        linkedTo = Field(TypeOf("MapEntity"), "linkedTo");
-        itemList = Field(itemType, "ItemList");
-        itemComponents = Prop(itemType, "Components");
+        findHull = CompileFindHull(AccessTools.Method(hullType, "FindHull", [typeof(Vector2), hullType, typeof(bool), typeof(bool)])
+            ?? throw new MissingMethodException(hullType.FullName, "FindHull"), hullType);
+        hullRect = new(Prop(hullType, "WorldRect"));
+        hullGaps = new(Field(hullType, "ConnectedGaps"));
+        gapRoomToRoom = new(Prop(gapType, "IsRoomToRoom"));
+        gapOpen = new(Prop(gapType, "Open"));
+        gapRect = new(Prop(gapType, "WorldRect"));
+        linkedTo = new(Field(TypeOf("MapEntity"), "linkedTo"));
+        itemList = new(Field(itemType, "ItemList"));
+        itemComponents = new(Prop(itemType, "Components"));
         turretType = TypeOf("Items.Components.Turret");
         lightComponentType = TypeOf("Items.Components.LightComponent");
-        componentLight = Prop(lightComponentType, "Light");
+        componentLight = new(Prop(lightComponentType, "Light"));
     }
 
     /// <summary>
@@ -318,11 +330,7 @@ internal sealed class ItemLights
 
     private Vector4? RoomClip(Vector2 world, Vector2 origin)
     {
-        findArguments[0] = world;
-        findArguments[1] = null;
-        findArguments[2] = true;
-        findArguments[3] = true;
-        if (findHull.Invoke(null, findArguments) is not { } hull) { return null; }
+        if (findHull(world) is not { } hull) { return null; }
         Vector4 box = Metres((Rectangle)hullRect.GetValue(hull)!, origin);
         foreach (object gap in (IEnumerable)hullGaps.GetValue(hull)!)
         {
@@ -355,9 +363,38 @@ internal sealed class ItemLights
     /// </summary>
     internal int DrawGlows(SpriteBatch batch, object camera)
     {
-        object[] arguments = [batch, camera];
-        foreach (object source in glowSources) { drawSprite.Invoke(source, arguments); }
+        foreach (object source in glowSources) { drawSprite(source, batch, camera); }
         return glowSources.Count;
+    }
+
+    /// <summary><c>Hull.FindHull(position, null, true, true)</c> without boxing its arguments.</summary>
+    private static Func<Vector2, object?> CompileFindHull(MethodInfo method, Type hull)
+    {
+        var position = System.Linq.Expressions.Expression.Parameter(typeof(Vector2), "position");
+        var call = System.Linq.Expressions.Expression.Call(method, position, System.Linq.Expressions.Expression.Constant(null, hull),
+            System.Linq.Expressions.Expression.Constant(true), System.Linq.Expressions.Expression.Constant(true));
+        return System.Linq.Expressions.Expression.Lambda<Func<Vector2, object?>>(
+            System.Linq.Expressions.Expression.Convert(call, typeof(object)), position).Compile();
+    }
+
+    /// <summary><c>LightSource.DrawSprite(batch, camera)</c> without an argument array.</summary>
+    private static Action<object, SpriteBatch, object> CompileDrawSprite(MethodInfo method)
+    {
+        var source = System.Linq.Expressions.Expression.Parameter(typeof(object), "source");
+        var batch = System.Linq.Expressions.Expression.Parameter(typeof(SpriteBatch), "batch");
+        var camera = System.Linq.Expressions.Expression.Parameter(typeof(object), "camera");
+        var call = System.Linq.Expressions.Expression.Call(System.Linq.Expressions.Expression.Convert(source, method.DeclaringType!), method, batch,
+            System.Linq.Expressions.Expression.Convert(camera, method.GetParameters()[1].ParameterType));
+        return System.Linq.Expressions.Expression.Lambda<Action<object, SpriteBatch, object>>(call, source, batch, camera).Compile();
+    }
+
+    /// <summary>The owner's ToString, kept per owner so a light's name isn't rebuilt every frame.</summary>
+    private string OwnerName(object? owner)
+    {
+        if (owner is null) { return "?"; }
+        if (ownerNames.TryGetValue(owner, out string? name)) { return name; }
+        if (ownerNames.Count > 1024) { ownerNames.Clear(); }
+        return ownerNames[owner] = owner.ToString() ?? "?";
     }
 
     /// <summary>
@@ -371,11 +408,41 @@ internal sealed class ItemLights
 
     internal static bool Reaches(IReadOnlyList<Light> lights, BoundingBox box)
     {
-        foreach (Light light in lights)
+        foreach (Light light in lights.Each())
         {
             if (Reaches(light, box, light.Range)) { return true; }
         }
         return false;
+    }
+
+    /// <summary>
+    /// True when any of <paramref name="lights"/> can light (or shadow) part of the sphere: its room box and range as
+    /// <see cref="Reaches(in Light, BoundingBox, float)"/>, and for a spot, its cone as the shaders draw it. Past the
+    /// cone a spot gives nothing: past its edge for a room-clipped spot, past the spill (about 63°) for an unclipped one
+    /// (carried lights, turret searchlights). An occluder outside that cone can't shadow anything inside it either.
+    /// </summary>
+    internal static bool ReachesSphere(IReadOnlyList<Light> lights, Vector3 centre, float radius)
+    {
+        foreach (Light light in lights.Each())
+        {
+            if (ReachesSphere(light, centre, radius)) { return true; }
+        }
+        return false;
+    }
+
+    internal static bool ReachesSphere(in Light light, Vector3 centre, float radius)
+    {
+        var box = new BoundingBox(centre - new Vector3(radius), centre + new Vector3(radius));
+        if (!Reaches(light, box, light.Range)) { return false; }
+        if (!light.Spot) { return true; }
+        Vector3 toCentre = centre - light.Position;
+        float distance = toCentre.Length();
+        if (distance <= radius) { return true; }
+        // Widest angle the shader lights, plus the angle the sphere subtends.
+        float edge = MathF.Acos(light.Clip is null ? MathF.Min(SpillCos, light.Outer) : light.Outer);
+        float spread = MathF.Asin(Math.Clamp(radius / distance, 0f, 1f));
+        float facing = Vector3.Dot(toCentre / distance, light.Direction);
+        return MathF.Acos(Math.Clamp(facing, -1f, 1f)) <= edge + spread;
     }
 
     internal static bool Reaches(in Light light, BoundingBox box, float range)
@@ -420,6 +487,12 @@ internal sealed class ItemLights
     /// its body (a diving suit's helmet lamp, an unposed held item) shines from the posed model.
     /// </summary>
     internal Func<object, (Matrix Turn, float Depth)?>? Bodies { get; set; }
+
+    /// <summary>
+    /// The extra scene turn of a head limb whose head follows its player's look side to side in the last frame (see
+    /// <c>EntitySprites.HeadTurn</c>), applied after <see cref="Bodies"/> so a helmet lamp turns with the head.
+    /// </summary>
+    internal Func<object, Matrix?>? HeadTurns { get; set; }
 
     /// <summary>Head position and look direction of the controlled character, in submarine-local metres.</summary>
     internal (Vector3 Head, Vector3 Forward)? Viewer { get; set; }
@@ -472,9 +545,10 @@ internal sealed class ItemLights
             Vector3 direction = new(MathF.Cos(angle), MathF.Sin(angle), 0f);
             Vector3 position = new(local, 0f);
             object? userData = bodyUserData.GetValue(body);
-            if (userData is not null && itemType.IsInstanceOfType(userData) && Posed?.Invoke(userData) is { } posed)
+            if (userData is not null && itemType.IsInstanceOfType(userData) && PosedHolder(userData) is { } posed)
             {
                 // A held item posed in 3D shines from its lens along its barrel (the view model's for the player).
+                // A light on an item inside it (a flashlight attachment on a gun) takes the held item's pose too.
                 direction = posed.Forward;
                 position = posed.Lens;
             }
@@ -485,7 +559,20 @@ internal sealed class ItemLights
                 // the helmet on the model, aimed where the head faces, not from the camera.
                 position = Vector3.Transform(new Vector3(local, posedBody.Depth), posedBody.Turn);
                 Vector3 aim = Vector3.TransformNormal(direction, posedBody.Turn);
+                // A head that follows its player's look also turns side to side (RenderSettings.HeadFollowsLook).
+                if (userData is not null && HeadTurns?.Invoke(userData) is { } headTurn)
+                {
+                    position = Vector3.Transform(position, headTurn);
+                    aim = Vector3.TransformNormal(aim, headTurn);
+                }
                 if (aim.LengthSquared() > 1e-8f) { direction = Vector3.Normalize(aim); }
+                // The controlled character's own helmet lamp points where the player looks: the body only turns once
+                // the view leaves its ±60° cone and never pitches, which left the lamp up to 60° off the view.
+                if (limbType.IsInstanceOfType(userData) && player is not null && ReferenceEquals(owner, player) &&
+                    Viewer is { } look && look.Forward.LengthSquared() > 1e-8f)
+                {
+                    direction = Vector3.Normalize(look.Forward);
+                }
             }
             else if (Viewer is { } view && player is not null && ReferenceEquals(Owner(userData), player))
             {
@@ -496,7 +583,7 @@ internal sealed class ItemLights
             }
             bool spot = IsCone(source);
             var light = new Light(position, direction, new Vector3(tint.X, tint.Y, tint.Z) * level * Gain,
-                (float)range.GetValue(source)! / DisplayUnitsPerMetre * (spot ? ConeReach : 1f), spot, userData?.ToString() ?? "?",
+                (float)range.GetValue(source)! / DisplayUnitsPerMetre * (spot ? ConeReach : 1f), spot, OwnerName(userData),
                 CastsShadows: userData is not null && itemType.IsInstanceOfType(userData) || spot);
             candidates.Add((source, light, Vector3.DistanceSquared(position, viewer)));
         }
@@ -697,7 +784,7 @@ internal sealed class ItemLights
     internal static Vector3 At(List<Light> lights, Vector3 point, Vector3? normal)
     {
         Vector3 total = Vector3.Zero;
-        foreach (Light light in lights)
+        foreach (Light light in lights.Each())
         {
             Vector4 room = light.Room;
             if (point.X < room.X || point.X > room.Z || point.Y < room.Y || point.Y > room.W) { continue; }
@@ -765,6 +852,22 @@ internal sealed class ItemLights
         return lines.Count == 0
             ? $"No stock lights within {radius} m of the viewer or carried by the controlled character ({total} lights in all)."
             : $"{lines.Count} of {total} stock lights near the viewer or carried:" + Environment.NewLine + string.Join(Environment.NewLine, lines);
+    }
+
+    /// <summary>
+    /// The posed lens and aim of <paramref name="item"/> or, when it is not held itself, of the item it sits in
+    /// (a flashlight attached to a gun), up a few container levels.
+    /// </summary>
+    private (Vector3 Lens, Vector3 Forward)? PosedHolder(object item)
+    {
+        if (Posed is not { } posed) { return null; }
+        object? current = item;
+        for (int depth = 0; depth < 4 && current is not null; depth++)
+        {
+            if (posed(current) is { } pose) { return pose; }
+            current = containerOf?.GetValue(current);
+        }
+        return null;
     }
 
     private object? Owner(object? userData)

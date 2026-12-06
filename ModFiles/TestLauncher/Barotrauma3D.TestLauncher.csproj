@@ -15,7 +15,7 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopBuild)' == 'true'">
     <Compile Remove="StartupHook.cs;SandboxStartup.cs;SandboxPresentation.cs;DebugCommandBridge.cs" />
-    <Compile Include="../../Workshop/WorkshopPlugin.cs;../../Workshop/WorkshopSettings.cs;../../Shared/PluginSettings.cs" />
+    <Compile Include="../../Workshop/WorkshopPlugin.cs;../../Workshop/WorkshopSettings.cs;../../Workshop/WorkshopExtensions.cs;../../Shared/PluginSettings.cs" />
     <!-- Client half of the optional server relay; Relay/ compiles the same protocol file for the server. -->
     <Compile Include="../../Workshop/RelayClient.cs;../../Shared/RelayProtocol.cs" />
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">

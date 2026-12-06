@@ -302,3 +302,7 @@ if __name__ == "__main__":
         geometry(mesh)
         mesh.finish()
     bpy.ops.export_scene.gltf(filepath=str(HERE / "Tables.glb"), use_selection=True, export_yup=True)
+    # One GLB per item in Tables/ (what the game loads); the combined file is removed.
+    sys.path.insert(0, str(HERE.parents[2] / "Tools"))
+    from split_model_batches import split_prop_glb
+    split_prop_glb(HERE / "Tables.glb")

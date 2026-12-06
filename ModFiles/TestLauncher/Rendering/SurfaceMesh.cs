@@ -16,31 +16,36 @@ internal sealed class SurfaceMesh
     /// </summary>
     internal LightGrid? Grid { get; init; }
 
+    /// <param name="tileOffset">Where the corner falls in the tiling, in tiles (0–1 each way): a piece cut out of a
+    /// larger surface passes its offset into that surface's tiling so the two line up.</param>
     internal void Add(RoomSprite sprite, Vector3 corner, Vector3 across, Vector3 up, float tileWidth, float tileHeight,
-        bool mirror = false, LightAnchor? light = null)
+        bool mirror = false, LightAnchor? light = null, Vector2 tileOffset = default)
     {
         float columns = across.Length() / tileWidth;
         float rows = up.Length() / tileHeight;
-        for (int row = 0; row < (int)MathF.Ceiling(rows - 0.0001f); row++)
+        if (columns <= 0.0001f || rows <= 0.0001f) { return; }
+        Rectangle rect = sprite.Source;
+        float uMin = (rect.Left + 0.5f) / sprite.Texture.Width;
+        float uMax = (rect.Right - 0.5f) / sprite.Texture.Width;
+        float vMax = (rect.Bottom - 0.5f) / sprite.Texture.Height;
+        float vMin = (rect.Top + 0.5f) / sprite.Texture.Height;
+        float startU = tileOffset.X, startV = tileOffset.Y;
+        // Walk whole tiles of the (offset) tiling; each quad covers the part of one tile inside the surface.
+        for (int row = (int)MathF.Floor(startV); row < startV + rows - 0.0001f; row++)
         {
-            float v = MathF.Min(1f, rows - row);
-            for (int col = 0; col < (int)MathF.Ceiling(columns - 0.0001f); col++)
+            float v0 = MathF.Max(row, startV), v1 = MathF.Min(row + 1, startV + rows);
+            for (int col = (int)MathF.Floor(startU); col < startU + columns - 0.0001f; col++)
             {
-                float u = MathF.Min(1f, columns - col);
-                Vector3 a = corner + across * (col / columns) + up * (row / rows);
-                Vector3 b = a + across * (u / columns);
-                Vector3 c = b + up * (v / rows);
-                Vector3 d = a + up * (v / rows);
-                Rectangle rect = sprite.Source;
-                float uMin = (rect.Left + 0.5f) / sprite.Texture.Width;
-                float uMax = (rect.Right - 0.5f) / sprite.Texture.Width;
-                float vMax = (rect.Bottom - 0.5f) / sprite.Texture.Height;
-                float vMin = (rect.Top + 0.5f) / sprite.Texture.Height;
-                float left = mirror ? uMax : uMin;
-                float right = MathHelper.Lerp(left, mirror ? uMin : uMax, u);
-                float top = MathHelper.Lerp(vMax, vMin, v);
-                vertices.Add(new(a, new(left, vMax), LightUv(a)));
-                vertices.Add(new(b, new(right, vMax), LightUv(b)));
+                float u0 = MathF.Max(col, startU), u1 = MathF.Min(col + 1, startU + columns);
+                Vector3 a = corner + across * ((u0 - startU) / columns) + up * ((v0 - startV) / rows);
+                Vector3 b = corner + across * ((u1 - startU) / columns) + up * ((v0 - startV) / rows);
+                Vector3 c = corner + across * ((u1 - startU) / columns) + up * ((v1 - startV) / rows);
+                Vector3 d = corner + across * ((u0 - startU) / columns) + up * ((v1 - startV) / rows);
+                float from = mirror ? uMax : uMin, to = mirror ? uMin : uMax;
+                float left = MathHelper.Lerp(from, to, u0 - col), right = MathHelper.Lerp(from, to, u1 - col);
+                float bottom = MathHelper.Lerp(vMax, vMin, v0 - row), top = MathHelper.Lerp(vMax, vMin, v1 - row);
+                vertices.Add(new(a, new(left, bottom), LightUv(a)));
+                vertices.Add(new(b, new(right, bottom), LightUv(b)));
                 vertices.Add(new(c, new(right, top), LightUv(c)));
                 vertices.Add(new(d, new(left, top), LightUv(d)));
             }

@@ -11,15 +11,21 @@ namespace Barotrauma3D.Gameplay;
 internal sealed class GameplayAdapter
 {
     internal enum TargetState { None, Wall, Denied, Ready }
+    /// <summary>What the aim marker is on, for its colour: a plain surface, or what using it would do.</summary>
+    internal enum AimKind { Surface, Item, Ladder, Character, Denied }
     private const float ProjectionLimit = 0.12f;
     private const float AimDistance = 1000f;
     /// <summary>Left-stick deflection that climbs a held ladder, so a slightly angled stick does not change deck.</summary>
     private const float VerticalStick = 0.3f;
     /// <summary>Sideways left-stick deflection that steps off a ladder.</summary>
     private const float DismountStick = 0.6f;
+    /// <summary>Ladder auto-grab: how far down the camera looks (sin of about 30Â°) before W climbs down instead of up.</summary>
+    private const float LookDownClimb = 0.5f;
+    /// <summary>Stairs by look: how far up the camera looks (sin of about 12Â°) before W takes stairs.</summary>
+    private const float LookUpStairs = 0.2f;
     /// <summary>Swim effort of a full stroke without sprinting (a sprint stroke is 1); scales the swimming field of view.</summary>
     private const float SwimCruiseEffort = 0.6f;
-    /// <summary>sin 22.5°: on a unit stroke, a key is held when its axis is within 67.5° of the stroke (nearest octant).</summary>
+    /// <summary>sin 22.5Â°: on a unit stroke, a key is held when its axis is within 67.5Â° of the stroke (nearest octant).</summary>
     private const float OctantThreshold = 0.38268343f;
     private static GameplayAdapter? installed;
 
@@ -48,6 +54,10 @@ internal sealed class GameplayAdapter
     private object? actor;
     private object? preview;
     private bool previewDirectFocus;
+    /// <summary>A ladder is close enough that holding Down would grab it (for <see cref="RenderSettings.StairsDownByLook"/> online).</summary>
+    private bool ladderNearby;
+    /// <summary>The crosshair is on a ladder in reach (for <see cref="RenderSettings.LadderAutoGrab"/>).</summary>
+    private bool previewLadder;
     private bool enabled = true;
     private bool sampled;
     private bool aimApplied;
@@ -59,6 +69,10 @@ internal sealed class GameplayAdapter
     private object? dropActor;
     private object? crouchActor;
     private bool crouchToggled;
+    private object vrSelect = null!, vrUse = null!, vrShoot = null!, vrAim = null!;
+    private bool vrSelectDown, vrUseDown, vrAimDown;
+    internal bool LadderAvailable => previewLadder;
+    internal (string Label, Vector3 Position, bool Reachable)? VrPrompt { get; private set; }
     private bool crouchKeyWasDown;
     private int moveSign;
     private long bindingsClaimedUntil;
@@ -70,6 +84,12 @@ internal sealed class GameplayAdapter
     private float swimSpeed;
 
     internal TargetState Target { get; private set; }
+    /// <summary>
+    /// How far along the interaction ray it last stopped on an item, character or wall (metres), for the aim marker.
+    /// The marker rebuilds the point from the current camera ray, so it stays on the crosshair between samples.
+    /// </summary>
+    internal float? AimHitDistance { get; private set; }
+    internal AimKind AimTarget { get; private set; }
     internal bool ShowHud => enabled && sampled && actor is not null && Allowed(actor);
     internal bool HoldingAim => holdingAim;
     internal bool AimApplied => aimApplied;
@@ -121,6 +141,10 @@ internal sealed class GameplayAdapter
         up = Enum.Parse(input, "Up");
         down = Enum.Parse(input, "Down");
         crouch = Enum.Parse(input, "Crouch");
+        vrSelect = Enum.Parse(input, "Select");
+        vrUse = Enum.Parse(input, "Use");
+        vrShoot = Enum.Parse(input, "Shoot");
+        vrAim = Enum.Parse(input, "Aim");
         ragdoll = Enum.Parse(input, "Ragdoll");
         Type binding = Get("KeyOrMouse");
         bindingKey = AccessTools.Field(binding, "Key");
@@ -284,7 +308,11 @@ internal sealed class GameplayAdapter
             actor = player;
             hasDirection = false;
         }
-        Vector2 projection = new(camera.Forward.X, camera.Forward.Y);
+        Matrix? vrAimPose = VrIntegration.ReadyToInteract ? VrIntegration.State.AimPose : null;
+        Vector3 rayDirection = vrAimPose?.Forward ?? camera.Forward;
+        Vector3 rayOrigin = vrAimPose?.Translation ?? camera.PickOrigin;
+        VrPrompt = null;
+        Vector2 projection = new(rayDirection.X, rayDirection.Y);
         holdingAim = projection.LengthSquared() < ProjectionLimit * ProjectionLimit;
         if (!holdingAim)
         {
@@ -299,35 +327,55 @@ internal sealed class GameplayAdapter
         }
 
         sampled = true;
-        if (camera.TurretView)
+        if (camera.TurretView || camera.SurveillanceView)
         {
-            // The periscope is already selected; the periscope view picks nothing in the ship.
+            // The periscope or surveillance center is already selected; these views pick nothing in the ship.
             preview = null;
             previewDirectFocus = false;
+            previewLadder = false;
+            ladderNearby = false;
+            AimHitDistance = null;
             characterHover?.Clear();
             Target = TargetState.None;
             return;
         }
+        ladderNearby = LadderNearby(ship, camera.Head);
         SampleWires(ship, wires, viewProjection, player);
         SampleLaying(ship, player);
         SampleAttach(ship, player);
-        var hit = ship.Pick(camera.PickOrigin, camera.Forward, items, characterHover is null ? null : characters);
+        var hit = ship.Pick(rayOrigin, rayDirection, items, characterHover is null ? null : characters);
+        ShipInterior hitShip = ship;
         foreach (var scene in nearby)
         {
-            var candidate = scene.Ship.Pick(camera.PickOrigin - scene.Offset, camera.Forward, scene.Items, null);
-            if (candidate.Distance < hit.Distance) { hit = candidate; }
+            var candidate = scene.Ship.Pick(rayOrigin - scene.Offset, rayDirection, scene.Items, null);
+            if (candidate.Distance < hit.Distance)
+            {
+                hit = candidate;
+                hitShip = scene.Ship;
+            }
         }
-        var (item, character, wall, _, directFocus) = hit;
+        var (item, character, wall, reach, directFocus) = hit;
+        AimHitDistance = item is not null || character is not null || wall ? reach : null;
         preview = item;
         previewDirectFocus = directFocus;
         Target = item is null ? wall ? TargetState.Wall : TargetState.None
             : CanFocus(player, item) ? TargetState.Ready : TargetState.Denied;
+        if (vrAimPose.HasValue && item is not null && reach < 3f && itemName.GetValue(item)?.ToString() is { Length: > 0 } label)
+        {
+            VrPrompt = (label, rayOrigin + rayDirection * reach, Target == TargetState.Ready);
+        }
+        previewLadder = Target == TargetState.Ready && item is not null && hitShip.IsLadder(item);
         if (InteractionLabels3D.Hovered is { } labelled && Validate(player, labelled)) { Target = TargetState.Ready; }
+        AimTarget = item is null ? AimKind.Surface
+            : previewLadder ? AimKind.Ladder
+            : Target == TargetState.Ready ? AimKind.Item : AimKind.Denied;
         if (characterHover is not { } hover) { return; }
         try
         {
             hover.Sample(character, viewProjection, player);
             if (hover.HasAction) { Target = TargetState.Ready; }
+            // A character with something to do (heal, grab, play) is a target; one out of reach is denied.
+            if (character is not null) { AimTarget = hover.HasAction ? AimKind.Character : AimKind.Denied; }
         }
         catch (Exception error) { DisableCharacterHover(error); }
     }
@@ -415,6 +463,9 @@ internal sealed class GameplayAdapter
         dropActor = null;
         preview = null;
         previewDirectFocus = false;
+        previewLadder = false;
+        ladderNearby = false;
+        AimHitDistance = null;
         characterHover?.Clear();
         wirePick?.Clear();
         WireLayingState.Clear();
@@ -484,8 +535,26 @@ internal sealed class GameplayAdapter
     /// </summary>
     private bool Multiplayer => network.GetValue(null) is not null;
 
+    /// <summary>
+    /// Whether a ladder of the ship is within stock's grab reach of a head at <paramref name="head"/> (scene metres).
+    /// Generous on purpose: it only stops looking down from holding Down online, where Down would grab the ladder.
+    /// </summary>
+    private static bool LadderNearby(ShipInterior ship, Vector3 head)
+    {
+        const float Reach = 1.2f;
+        foreach (ShipTraversal marker in ship.Layout.Traversal)
+        {
+            if (!marker.Ladder) { continue; }
+            RoomRect r = marker.Bounds;
+            if (head.X >= r.Left - Reach && head.X <= r.Right + Reach &&
+                head.Y >= r.Bottom - Reach && head.Y <= r.Top + 2.4f) { return true; }
+        }
+        return false;
+    }
+
     private bool Allowed(object character) => isPlaying() &&
-        camera.MouseCaptured && camera.InputAvailable && !(bool)mouseOnUi.GetValue(null)! &&
+        (VrIntegration.Active ? VrIntegration.ReadyToInteract :
+            camera.MouseCaptured && camera.InputAvailable && !(bool)mouseOnUi.GetValue(null)!) &&
         (viewTarget.GetValue(character) is not { } target || ReferenceEquals(target, character));
 
     private bool ActiveFor(object character) =>
@@ -532,27 +601,63 @@ internal sealed class GameplayAdapter
             crouchToggled = false;
         }
 
-        bool controlsFree = camera.ShortcutsAvailable;
+        bool vr = VrIntegration.Active;
+        bool vrInput = VrIntegration.ReadyToInteract;
+        var vrState = VrIntegration.State;
+        bool controlsFree = !vr && camera.ShortcutsAvailable;
         KeyboardState keys = controlsFree ? Keyboard.GetState() : default;
         bool Down(Control control) => controlsFree && ControlSettings.Down(control, keys);
         bindingsClaimedUntil = controlsFree ? Environment.TickCount64 + 250 : 0;
         // The pad is already neutral while the window is unfocused or a text field has focus.
-        bool padFree = camera.InputAvailable;
-        Vector2 stick = padFree ? GamepadInput.Move : Vector2.Zero;
+        bool padFree = !vr && camera.InputAvailable;
+        Vector2 stick = vrInput ? vrState.Move : padFree ? GamepadInput.Move : Vector2.Zero;
         bool Pad(Buttons button) => padFree && GamepadInput.Down(button);
         float forward = Math.Clamp(Axis(Down(Control.Forward), Down(Control.Backward)) + stick.Y, -1f, 1f);
         bool strafeLeft = Down(Control.StrafeLeft), strafeRight = Down(Control.StrafeRight);
         float strafe = Math.Clamp(Axis(strafeRight, strafeLeft) + stick.X, -1f, 1f);
         // Space climbs and swims up. Ctrl climbs and swims down, and drops through stairs and platforms.
         // Pad: A is Space, D-pad down is Ctrl, D-pad left is C and D-pad right is V.
-        bool rise = Down(Control.Ascend) || Pad(Buttons.A);
-        bool sink = Down(Control.Descend) || Pad(Buttons.DPadDown);
+        // 2D-style keys (RenderSettings.Classic2DControls) move the keyboard roles to vanilla's: the Ascend key (Space)
+        // ragdolls, the Descend key (Ctrl) crouches, and the Crouch key (C) climbs down, swims down and drops through
+        // stairs and platforms. Ladders are taken with W/S (auto-grab) and swimming goes where the camera looks. The pad
+        // keeps its layout.
+        bool classic = RenderSettings.Classic2DControls;
+        bool rise = !classic && Down(Control.Ascend) || Pad(Buttons.A);
+        bool sink = Down(classic ? Control.Crouch : Control.Descend) || Pad(Buttons.DPadDown);
         if (!sink) { suppressSinkUntilRelease = false; }
         bool sprint = Down(Control.Sprint);
         bool sprintPressed = sprint && !sprintWasDown;
         sprintWasDown = sprint;
         if (ControlSettings.HasSprintBinding) { SetHeld(player, run, sprint); }
         bool climbingNow = (bool)climbing.GetValue(player)!;
+        if (climbingNow && vrInput && vrState.Has(VrIntegration.Buttons.DropLadder))
+        {
+            stopClimbing.Invoke(player, null);
+            climbingNow = false;
+        }
+        if (vr)
+        {
+            bool selectDown = vrInput && vrState.Has(VrIntegration.Buttons.Select);
+            bool useDown = vrInput && vrState.Has(VrIntegration.Buttons.Use);
+            bool aimDown = vrInput && vrState.Has(VrIntegration.Buttons.Aim);
+            ApplyVrKey(vrSelect, selectDown, vrSelectDown);
+            ApplyVrKey(vrUse, useDown, vrUseDown);
+            ApplyVrKey(vrShoot, useDown, vrUseDown);
+            ApplyVrKey(vrAim, aimDown, vrAimDown);
+            vrSelectDown = selectDown;
+            vrUseDown = useDown;
+            vrAimDown = aimDown;
+        }
+        else { vrSelectDown = vrUseDown = vrAimDown = false; }
+
+        void ApplyVrKey(object key, bool held, bool wasHeld)
+        {
+            movementArgs[0] = key;
+            movementArgs[1] = held && !wasHeld;
+            movementArgs[2] = held;
+            setInput.Invoke(player, movementArgs);
+            movementArgs[1] = false;
+        }
         bool swimming = !climbingNow && (bool)inWater.GetValue(player)!;
         camera.MoveHeld = forward != 0f || strafe != 0f || swimming && (rise || sink);
         bool free = (bool)canMove.GetValue(player)! && overrideMovement.GetValue(player) is null;
@@ -560,9 +665,22 @@ internal sealed class GameplayAdapter
 
         if (swimming)
         {
+            if (vrInput && vrState.Climb is int ladderPull && ladderPull != 0)
+            {
+                swimActor = null;
+                camera.SwimStroke = Vector3.Zero;
+                camera.SwimEffort = 0f;
+                camera.SwimDepth(0f, elapsed);
+                SetHeld(player, left, false);
+                SetHeld(player, right, false);
+                SetHeld(player, up, ladderPull > 0);
+                SetHeld(player, down, ladderPull < 0);
+                return;
+            }
             // Swim where the camera looks: W/S along the view (pitch included), A/D strafe, Space/Ctrl straight
             // up and down. The 2D part drives the stock swim; the depth part moves the diver through the 3D scene.
-            Vector3 wish = camera.Forward * forward + camera.Right * strafe + Vector3.Up * ((rise ? 1f : 0f) - (sink ? 1f : 0f));
+            Vector3 wish = vr ? (vrInput ? vrState.Swim.GetValueOrDefault() : Vector3.Zero)
+                : camera.Forward * forward + camera.Right * strafe + camera.SwimUp * ((rise ? 1f : 0f) - (sink ? 1f : 0f));
             if (wish.LengthSquared() > 1f) { wish.Normalize(); }
             object controller = animation.GetValue(player)!;
             speedArgs[0] = (bool)keyDown.Invoke(player, runKey)! && (bool)canRun.GetValue(player)!;
@@ -604,24 +722,51 @@ internal sealed class GameplayAdapter
                 suppressSinkUntilRelease |= sink;
             }
             bool descend = sink && !suppressSinkUntilRelease && (climbingNow || free);
-            Vector2 movement = climbingNow ? Vector2.Zero : camera.ProjectMovement(forward, strafe);
-            // Space and Ctrl feed the stock ladder grab inputs. W/S only climb once attached.
+            Vector3 vrDirection = vrInput ? vrState.Swim.GetValueOrDefault() : Vector3.Zero;
+            Vector2 movement = climbingNow ? Vector2.Zero
+                : vr ? new Vector2(vrDirection.X, vrDirection.Z)
+                : camera.ProjectMovement(forward, strafe);
+            // Space and Ctrl feed the stock ladder grab inputs. W/S only climb once attached, unless ladder auto-grab
+            // is on: then W/S at a ladder under the crosshair (in reach) hold the stock grab key too, and on the
+            // ladder W climbs the way the camera looks (down while looking down) and S always climbs down.
+            bool autoGrab = RenderSettings.LadderAutoGrab || classic;
+            float climb = vr ? vrState.Climb ?? forward
+                : autoGrab && forward > 0f && camera.Forward.Y < -LookDownClimb ? -forward : forward;
+            if (vr && !vrInput) { climb = 0f; }
+            bool grab = !climbingNow && !dismount && free &&
+                (vr && vrInput && vrState.Climb is not null and not 0 || autoGrab && previewLadder);
+            // Stairs by look (RenderSettings.StairsByLook): W while looking up holds the stock up key, which is what
+            // takes a staircase from its foot in vanilla; looking level or down, the player walks past underneath.
+            bool stairs = RenderSettings.StairsByLook && !climbingNow && free && forward > VerticalStick &&
+                camera.Forward.Y > LookUpStairs;
+            // Stairs down by look (RenderSettings.StairsDownByLook): W while looking down drops through stairs and
+            // platforms like the descend key, but never grabs a ladder: stock grabs any ladder in reach while Down is
+            // held. Offline it uses only the drop stroke below, so Down is never pressed. Online the server needs
+            // Down, so there it holds Down only while no ladder is in reach.
+            bool online = Multiplayer;
+            bool stairsDown = RenderSettings.StairsDownByLook && !descend && !climbingNow && !grab && free &&
+                forward > VerticalStick && camera.Forward.Y < -LookUpStairs && !(online && ladderNearby);
             SetHeld(player, left, movement.X < -0.12f);
             SetHeld(player, right, movement.X > 0.12f);
-            SetHeld(player, up, !dismount && !descend && (rise || climbingNow && forward > VerticalStick));
-            SetHeld(player, down, descend || climbingNow && forward < -VerticalStick);
+            SetHeld(player, up, !dismount && !descend && !stairsDown &&
+                (rise || stairs || (climbingNow || grab) && climb > VerticalStick));
+            SetHeld(player, down, descend || stairsDown && online || (climbingNow || grab) && climb < -VerticalStick);
             // Offline the drop releases Down after the ladder check and points the stroke down instead. Online the
             // release would reach the server before the stroke does, so the server would stand on the platform the
             // client fell through. There Down stays held: stock then ignores platforms on both sides.
-            dropActor = !climbingNow && descend && !Multiplayer ? player : null;
+            dropActor = !climbingNow && (descend || stairsDown) && !online ? player : null;
             moveSign = Math.Abs(movement.X) > 0.12f ? Math.Sign(movement.X) : 0;
             if (!climbingNow && free) { camera.Strafe(movement.Y, elapsed); }
         }
-        bool crouchKey = Down(Control.Crouch) || Pad(Buttons.DPadLeft);
+        bool crouchKey = Down(classic ? Control.Descend : Control.Crouch) || Pad(Buttons.DPadLeft);
         if (crouchKey && !crouchKeyWasDown) { crouchToggled = !crouchToggled; }
         crouchKeyWasDown = crouchKey;
-        SetHeld(player, crouch, crouchToggled);
-        SetHeld(player, ragdoll, Down(Control.Ragdoll) || Pad(Buttons.DPadRight));
+        // Hold to crouch (RenderSettings.CrouchHold) crouches only while the key is down, as in vanilla.
+        bool holdCrouch = RenderSettings.CrouchHold;
+        if (holdCrouch) { crouchToggled = false; }
+        SetHeld(player, crouch, vr ? vrInput && vrState.Has(VrIntegration.Buttons.Crouch)
+            : holdCrouch ? crouchKey : crouchToggled);
+        SetHeld(player, ragdoll, Down(Control.Ragdoll) || classic && Down(Control.Ascend) || Pad(Buttons.DPadRight));
     }
 
     /// <summary>
@@ -671,7 +816,8 @@ internal sealed class GameplayAdapter
                 adapter.turretAims++;
                 return;
             }
-            if (!adapter.Allowed(__instance)) { return; }
+            // Watching a surveillance camera: the stock cursor stays where the stock camera puts it.
+            if (adapter.camera.SurveillanceView || !adapter.Allowed(__instance)) { return; }
             // Laying a wire: the next node goes where the reticle meets the back wall. The stock Wire.Update clamps
             // it to the reach and snaps it to the grid; facing follows it, as it follows the cursor in 2D.
             if (WireLayingState.Fresh && WireLayingState.Valid && adapter.wireLaying is { } laying)

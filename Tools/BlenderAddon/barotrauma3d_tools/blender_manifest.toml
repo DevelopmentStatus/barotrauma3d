@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "barotrauma3d_tools"
+version = "1.0.0"
+name = "Barotrauma 3D Tools"
+tagline = "Import Barotrauma sprites, models and rigs; export Barotrauma 3D mods"
+maintainer = "Barotrauma 3D"
+type = "add-on"
+website = "https://developmentstatus.github.io/barotrauma3d-docs/files/#blender"
+tags = ["Import-Export", "Game Engine"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Reads the Barotrauma folder; writes mod files to Barotrauma/LocalMods"

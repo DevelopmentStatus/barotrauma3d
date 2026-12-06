@@ -2,12 +2,17 @@ using Microsoft.Xna.Framework;
 
 namespace Barotrauma3D.Rendering;
 
-internal enum WallLayerKind { Panel, Glass, DecorativeGlass, InteriorGlass, Frame, ForegroundScenery }
+/// <summary>
+/// <c>TintedGlass</c>: a background wall the designer made see-through with its colour's alpha (a common sub editor
+/// window trick). Like <c>Glass</c> it opens the back wall to the sea, over its whole rectangle, and draws translucent.
+/// </summary>
+internal enum WallLayerKind { Panel, Glass, DecorativeGlass, InteriorGlass, Frame, ForegroundScenery, TintedGlass }
 
 internal sealed record WallLayer(object Entity, object Owner, RoomRect Bounds, WallLayerKind Kind,
     RoomSprite? Sprite, float Depth, bool CanBackOpening)
 {
-    internal bool IsGlass => Kind is WallLayerKind.Glass or WallLayerKind.DecorativeGlass or WallLayerKind.InteriorGlass;
+    internal bool IsGlass => Kind is WallLayerKind.Glass or WallLayerKind.DecorativeGlass or WallLayerKind.InteriorGlass
+        or WallLayerKind.TintedGlass;
     internal RoomRect[]? Apertures { get; init; }
 }
 

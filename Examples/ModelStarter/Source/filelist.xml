@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Barotrauma 3D Model Starter" corepackage="false" gameversion="1.15.33.2" modversion="1.0.0">
+  <Dependency identifier="barotrauma3d" names="Barotrauma 3D" ids="3847199015" isoptional="false" />
+
+  <!-- List each companion file so it is included in a Steam Workshop upload. -->
+  <Other file="%ModDir%/Barotrauma3D/Barotrauma3D.xml" />
+  <Other file="%ModDir%/Barotrauma3D/Models/Characters/Hair_Female/0_0.glb" />
+  <Other file="%ModDir%/Barotrauma3D/Models/Props/Machines/StarterOxygenGenerator.glb" />
+  <Other file="%ModDir%/Barotrauma3D/Models/StarterCrowbar.glb" />
+  <Other file="%ModDir%/Barotrauma3D/Models/Items/weldingtool/weldingtool.glb" />
+</contentpackage>

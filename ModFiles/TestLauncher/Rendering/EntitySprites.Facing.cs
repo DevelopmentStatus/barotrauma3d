@@ -79,7 +79,15 @@ internal sealed partial class EntitySprites
     /// weighted by <see cref="PlayerViewState.SwimBlend"/>. Applied before the yaw turn. Purely visual.
     /// </summary>
     private static Matrix SwimTilt(in PlayerViewState view, in LimbPose torso) =>
-        SwimTilt(view.SwimElevation, view.SwimBlend, new Vector2(view.Head.X, view.Head.Y), torso);
+        RotateSwimmer(new Vector2(view.Head.X, view.Head.Y), SwimTiltAngle(view, torso));
+
+    /// <summary>The local swimmer's in-plane turn (radians, counter-clockwise) that <see cref="SwimTilt(in PlayerViewState, in LimbPose)"/> applies.</summary>
+    private static float SwimTiltAngle(in PlayerViewState view, in LimbPose torso)
+    {
+        float delta = SwimTiltAngle(view.SwimElevation, view.SwimBlend, torso.Rotation, torso.Dir);
+        float facing = torso.Dir < 0f ? -1f : 1f;
+        return delta + facing * view.SwimPitchAdjustment;
+    }
 
     /// <summary>
     /// The same tilt for any swimmer, about <paramref name="pivot"/>: the local body pivots about its head, other 3D
@@ -88,10 +96,21 @@ internal sealed partial class EntitySprites
     private static Matrix SwimTilt(float elevation, float blend, Vector2 pivot, in LimbPose torso)
     {
         if (blend <= 0f || !torso.Valid) { return Matrix.Identity; }
-        float dir = torso.Dir < 0f ? -1f : 1f;
+        return RotateSwimmer(pivot, SwimTiltAngle(elevation, blend, torso.Rotation, torso.Dir));
+    }
+
+    internal static float SwimTiltAngle(float elevation, float blend, float rotation, float facing)
+    {
+        if (blend <= 0f) { return 0f; }
+        float dir = facing < 0f ? -1f : 1f;
         // The torso's up axis (towards the head) is (-sin r, cos r); measure its elevation on the facing side.
-        float actual = MathF.Atan2(MathF.Cos(torso.Rotation), -MathF.Sin(torso.Rotation) * dir);
-        float delta = dir * BodyYaw.WrapPi(elevation - actual) * blend;
+        float actual = MathF.Atan2(MathF.Cos(rotation), -MathF.Sin(rotation) * dir);
+        return dir * BodyYaw.WrapPi(elevation - actual) * blend;
+    }
+
+    private static Matrix RotateSwimmer(Vector2 pivot, float delta)
+    {
+        if (delta == 0f) { return Matrix.Identity; }
         return Matrix.CreateTranslation(-pivot.X, -pivot.Y, 0f) * Matrix.CreateRotationZ(delta) *
             Matrix.CreateTranslation(pivot.X, pivot.Y, 0f);
     }

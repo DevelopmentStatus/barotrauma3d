@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>$(ModVersion)</Version>
+    <Company>Barotrauma 3D VR</Company>
+    <Authors>Barotrauma 3D VR</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameVersion</_Parameter1>
+      <_Parameter2>$(GameVersion)</_Parameter2>
+    </AssemblyAttribute>
+    <Reference Include="Barotrauma;BarotraumaCore;MonoGame.Framework.Windows.NetStandard;XNATypes;SharpDX;SharpDX.Direct3D11;SharpDX.DXGI;0Harmony;System.Collections.Immutable;System.Reflection.Metadata">
+      <HintPath>$(BarotraumaDirectory)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

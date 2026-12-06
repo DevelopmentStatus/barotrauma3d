@@ -14,6 +14,7 @@ A client mod that renders Barotrauma's submarines, characters, creatures and ite
 | `AutoPlay/` | Companion auto-play mod used for automated testing |
 | `Tools/` | Assembly publicizer and update/playtest helper scripts |
 | `docs/` | Design notes, modeling workflows, performance plans |
+| `Examples/ExtensionTemplate/` | Example mod that extends Barotrauma 3D with its own models ([docs/extending.md](docs/extending.md)) |
 | `Start-*.ps1` | Local test launchers (single instance, no-Steam mirror, second instance) |
 
 ## Not in the repo
@@ -27,3 +28,7 @@ Building requires a local Barotrauma install; game assemblies are publicized loc
 ```powershell
 ./Workshop/Build-Workshop.ps1
 ```
+
+## Extending
+
+Other mods can add or replace models without editing this mod's files: drop GLBs in `<YourMod>/Barotrauma3D/Models`, tag items with `b3d_*` attributes, or use a `Barotrauma3D.xml` manifest. See [docs/extending.md](docs/extending.md).

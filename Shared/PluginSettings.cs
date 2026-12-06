@@ -31,6 +31,8 @@ internal sealed class KeyBindSetting : BaseSetting<string>
 
     internal bool IsDown() => Binding.IsDown();
 
+    internal void CancelCapture() => listening = false;
+
     internal static KeyOrMouse? Parse(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) { return null; }
@@ -50,7 +52,7 @@ internal sealed class KeyBindSetting : BaseSetting<string>
     public override void Revert()
     {
         base.Revert();
-        listening = false;
+        CancelCapture();
     }
 
     public override void CreateUI()
@@ -112,11 +114,11 @@ internal sealed class KeyBindSetting : BaseSetting<string>
 /// <summary>A section title in the mod's settings list. It has no value and is never saved.</summary>
 internal sealed class HeadingSetting : BaseSetting<bool>
 {
-    private readonly LocalizedString text;
+    internal LocalizedString Label { get; }
 
     internal HeadingSetting(string name, LocalizedString text) : base(("heading." + name).ToIdentifier(), false)
     {
-        this.text = text;
+        Label = text;
         ShowInUI = true;
     }
 
@@ -128,7 +130,7 @@ internal sealed class HeadingSetting : BaseSetting<bool>
     public override void CreateUI()
     {
         MainUI = new GUIFrame(new RectTransform((1f, 0.07f), null), style: null);
-        new GUITextBlock(new RectTransform(Vector2.One, MainUI.RectTransform), text, font: GUIStyle.SubHeadingFont,
+        new GUITextBlock(new RectTransform(Vector2.One, MainUI.RectTransform), Label, font: GUIStyle.SubHeadingFont,
             textAlignment: Alignment.BottomLeft);
     }
 }

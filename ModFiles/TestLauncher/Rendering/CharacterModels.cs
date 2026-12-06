@@ -31,6 +31,7 @@ internal sealed class CharacterRequest
     internal readonly List<HeldItemDraw> HeldItems = [];
     /// <summary>First person: the IK arms and held items are drawn over the scene (see <see cref="CharacterModels.DrawForeground"/>).</summary>
     internal bool ForegroundArms;
+    internal bool TrackedArms;
     /// <summary>Head centre and level view-right axis for the first-person shoulder positions.</summary>
     internal (Vector3 Head, Vector3 Right)? ForegroundShoulders;
     internal readonly LimbPose[] Limbs = new LimbPose[CharacterModels.BoneNames.Length];
@@ -45,6 +46,8 @@ internal sealed class CharacterRequest
     internal float Depth;
     /// <summary>Scene transform applied to the whole ragdoll pose.</summary>
     internal Matrix Turn;
+    /// <summary>Extra scene transform of the head bone after <see cref="Turn"/>: the head following the look side to side.</summary>
+    internal Matrix? HeadTurn;
     internal bool HideHead;
     internal Point HeadTile;
     internal Color Skin = Color.White;
@@ -64,9 +67,11 @@ internal sealed class CharacterRequest
         Skin = Color.White;
         Depth = 0f;
         Turn = Matrix.Identity;
+        HeadTurn = null;
         Array.Clear(Hands);
         HeldItems.Clear();
         ForegroundArms = false;
+        TrackedArms = false;
         ForegroundShoulders = null;
     }
 }
@@ -119,12 +124,15 @@ internal sealed partial class CharacterModels : IDisposable
 
     private readonly string root;
     private readonly GraphicsDevice graphics;
+    private readonly GlbModel.TextureCache textures = new();
     private readonly Dictionary<string, Entry?> cache = [];
+    private readonly Dictionary<(string Type, bool Female, Point Sheet), Entry?> cosmetics = [];
     private readonly Dictionary<bool, Skeleton?> skeletons = [];
     private readonly Dictionary<Texture2D, List<VertexPositionColorTexture>> opaque = [], foreground = [];
     /// <summary>Arm, forearm and hand bones, per side: [0] left, [1] right.</summary>
     private static readonly (int Arm, int Forearm, int Hand)[] ArmChains =
         [(Bone("LeftArm"), Bone("LeftForearm"), Bone("LeftHand")), (Bone("RightArm"), Bone("RightForearm"), Bone("RightHand"))];
+    private readonly Vector3[] previousVrElbow = new Vector3[2];
     private readonly bool[] foregroundBones = new bool[BoneNames.Length];
     private readonly List<(Texture2D Texture, VertexPositionColorTexture[] Triangles, float Distance)> glass = [];
     private readonly Matrix[] bones = new Matrix[BoneNames.Length];
@@ -172,39 +180,67 @@ internal sealed partial class CharacterModels : IDisposable
         SkeletonOf(request.Female) is { PixelsToModel: > 0f } skeleton && request.MetresPerPixel > 0f
             ? request.MetresPerPixel / skeleton.PixelsToModel : 1f;
     internal bool HasItem(string item, bool female) => ItemModel(item, female) is not null;
-    internal bool HasCosmetic(string type, bool female) => CosmeticModel(type, female) is not null;
+    internal bool HasCosmetic(string type, bool female, Point sheet) => CosmeticModel(type, female, sheet) is not null;
 
     private static string Sex(bool female) => female ? "Female" : "Male";
     private Entry? Body(bool female) => Load($"Human_{Sex(female)}.glb");
     private Entry? ItemModel(string item, bool female) =>
         Load(Path.Combine("Outfits", $"Outfit_{item}_{Sex(female)}.glb")) ?? Load(Path.Combine("Headgear", $"Headgear_{item}_{Sex(female)}.glb"));
-    private Entry? CosmeticModel(string type, bool female) => type switch
+    private Entry? CosmeticModel(string type, bool female, Point sheet)
     {
-        "Hair" => Load($"Hair_{Sex(female)}.glb"),
-        "Beard" => Load($"Beard_{Sex(female)}.glb"),
-        "FaceAttachment" => Load($"FaceAttachment_{Sex(female)}.glb"),
-        _ => null,
-    };
+        if (type is not ("Hair" or "Beard" or "FaceAttachment")) { return null; }
+        var key = (type, female, sheet);
+        if (cosmetics.TryGetValue(key, out Entry? entry)) { return entry; }
+        string group = $"{type}_{Sex(female)}";
+        string piece = FormattableString.Invariant($"{sheet.X}_{sheet.Y}.glb");
+        Entry? Match(string folder)
+        {
+            foreach (string path in new[] { Path.Combine(folder, group, piece), Path.Combine(folder, group + ".glb") })
+            {
+                if (!cache.TryGetValue(path, out Entry? candidate)) { candidate = LoadFile(path, path); }
+                if (candidate is not null && candidate.Model.Meshes.Any(mesh => mesh.Index("sheet_index") == sheet))
+                {
+                    return candidate;
+                }
+            }
+            return null;
+        }
+
+        foreach (ModelSources.Source source in ModelSources.Sources.Reverse())
+        {
+            if (!source.Builtin && Match(Path.Combine(source.Models, "Characters")) is { } match)
+            {
+                return cosmetics[key] = match;
+            }
+        }
+        return cosmetics[key] = Match(root);
+    }
 
     private Entry? Load(string relative)
     {
         if (cache.TryGetValue(relative, out Entry? entry)) { return entry; }
-        string path = Path.Combine(root, relative);
-        entry = null;
+        // Mods first (later in the load order wins), then this mod's own folder.
+        string path = ModelSources.Find("Characters", relative) ?? Path.Combine(root, relative);
+        return LoadFile(relative, path);
+    }
+
+    private Entry? LoadFile(string key, string path)
+    {
+        Entry? entry = null;
         if (File.Exists(path))
         {
             try
             {
-                GlbModel model = GlbModel.Load(graphics, path);
+                GlbModel model = GlbModel.Load(graphics, path, textures);
                 entry = new Entry { Model = model, JointToBone = model.JointNames.Select(Bone).ToArray() };
             }
             catch (Exception error)
             {
-                LastError = $"{relative}: {error.GetBaseException().Message}";
-                TestLog.Write($"Character model {relative} failed to load. {error.GetBaseException().Message}");
+                LastError = $"{path}: {error.GetBaseException().Message}";
+                TestLog.Write($"Character model {path} failed to load. {error.GetBaseException().Message}");
             }
         }
-        cache[relative] = entry;
+        cache[key] = entry;
         return entry;
     }
 
@@ -262,6 +298,7 @@ internal sealed partial class CharacterModels : IDisposable
         glass.Clear();
         ClearGpu();
         ClearLods();
+        AgeSolidCache();
         Characters = Triangles = CreatureCount = 0;
     }
 
@@ -291,6 +328,7 @@ internal sealed partial class CharacterModels : IDisposable
                 (pose.Dir < 0f ? Matrix.CreateRotationY(MathHelper.Pi) : Matrix.Identity) *
                 Matrix.CreateRotationZ(pose.Rotation) *
                 Matrix.CreateTranslation(pose.Position.X, pose.Position.Y, request.Depth) * turn;
+            if (b == HeadBone && request.HeadTurn is { } headTurn) { bones[b] *= headTurn; }
             light[b] = lit ? BoneLight(lighting!, pose.Position, palette: UseGpu) : Vector3.One;
         }
         // Limbs, clothes and a held item stay within HumanReach of some limb body centre.
@@ -348,7 +386,7 @@ internal sealed partial class CharacterModels : IDisposable
         foreach ((string type, Point sheet, Color color) in request.Cosmetics)
         {
             if (hideAllCosmetics || type == "Hair" && hideHair || (type is "Beard" or "Moustache") && hideFacial) { continue; }
-            if (CosmeticModel(type, request.Female) is not { } entry) { continue; }
+            if (CosmeticModel(type, request.Female, sheet) is not { } entry) { continue; }
             foreach (GlbModel.Mesh mesh in entry.Model.Meshes)
             {
                 if (mesh.Index("sheet_index") == sheet) { Mesh(entry, mesh, color, Vector2.Zero); }
@@ -430,21 +468,55 @@ internal sealed partial class CharacterModels : IDisposable
         Vector3 toWrist = wrist - shoulder;
         float distance = toWrist.Length();
         Vector3 along = distance > 1e-5f ? toWrist / distance : Vector3.Down;
+        if (request.TrackedArms)
+        {
+            float lift = Math.Clamp(distance / (upper + lower) - 0.7f, 0f, 0.35f);
+            shoulder += (along + Vector3.Up * MathF.Max(0f, along.Y)) * (0.10f * lift);
+            toWrist = wrist - shoulder;
+            distance = toWrist.Length();
+            along = SafeNormal(toWrist, along);
+        }
         // Leave a little bend at both limits, with a margin proportional to the arm length.
         float margin = MathF.Min(upper, lower) * 0.03f;
-        distance = Math.Clamp(distance, MathF.Abs(upper - lower) + margin, upper + lower - margin);
+        float min = request.TrackedArms ? MathF.Sqrt(upper * upper + lower * lower - 1.8f * upper * lower)
+            : MathF.Abs(upper - lower) + margin;
+        distance = Math.Clamp(distance, min, upper + lower - margin);
         wrist = shoulder + along * distance;
         float a = (upper * upper - lower * lower + distance * distance) / (2 * distance);
         float h = MathF.Sqrt(MathF.Max(0f, upper * upper - a * a));
         Vector3 pole = target.Pole - along * Vector3.Dot(target.Pole, along);
+        if (request.TrackedArms)
+        {
+            int side = arm == ArmChains[0].Arm ? 0 : 1;
+            Vector3 previous = previousVrElbow[side] - along * Vector3.Dot(previousVrElbow[side], along);
+            if (previous.LengthSquared() > 1e-5f)
+            {
+                Vector3 stable = Vector3.Normalize(previous);
+                Vector3 desired = SafeNormal(pole, stable);
+                if (h < upper * 0.21f || pole.LengthSquared() < 0.02f) { pole = stable; }
+                else { pole = SafeNormal(Vector3.Lerp(stable, desired, 0.35f), desired); }
+            }
+            previousVrElbow[side] = pole;
+        }
         pole = SafeNormal(pole, SafeNormal(Vector3.Cross(along, Vector3.UnitZ), Vector3.UnitY));
         Vector3 elbow = shoulder + along * a + pole * h;
 
         // A flexed elbow pokes out along the pole, so the bend axis is pole x along.
         Vector3 bend = Vector3.Cross(pole, along);
         bones[arm] = Place(skeleton.Head[arm], skeleton.Head[forearm] - skeleton.Head[arm], Vector3.UnitZ, k, shoulder, elbow - shoulder, bend);
-        bones[forearm] = Place(skeleton.Head[forearm], skeleton.Head[hand] - skeleton.Head[forearm], Vector3.UnitZ, k, elbow, wrist - elbow, bend);
+        Vector3 forearmSide = request.TrackedArms ? Vector3.Lerp(bend, target.Side, 0.22f) : bend;
+        bones[forearm] = Place(skeleton.Head[forearm], skeleton.Head[hand] - skeleton.Head[forearm], Vector3.UnitZ, k, elbow, wrist - elbow, forearmSide);
         bones[hand] = Place(skeleton.Head[hand], skeleton.Palm[hand] - skeleton.Head[hand], Vector3.UnitZ, k, wrist, fingers, target.Side);
+        if (request.TrackedArms)
+        {
+            Vector3 axis = Vector3.Normalize(elbow - wrist);
+            Matrix? tracked = arm == ArmChains[0].Arm ? VrIntegration.State.LeftHand : VrIntegration.State.RightHand;
+            Vector3 up = tracked?.Up ?? Vector3.Up;
+            Vector3 normal = SafeNormal(up - axis * Vector3.Dot(up, axis), SafeNormal(Vector3.Cross(axis, forearmSide), Vector3.Up));
+            Matrix sleeve = Matrix.CreateWorld(wrist + (elbow - wrist) * 0.55f, axis, normal);
+            var arms = VrIntegration.Forearms;
+            VrIntegration.Forearms = arm == ArmChains[0].Arm ? (sleeve, arms.Right) : (arms.Left, sleeve);
+        }
         return true;
     }
 
@@ -472,10 +544,73 @@ internal sealed partial class CharacterModels : IDisposable
     /// Queues a textured solid, shaded like the body. Its see-through triangles (<see cref="ItemMesh.GlassFrom"/>)
     /// join the glass, drawn blended back to front, when a camera is given and it is not in the foreground.
     /// </summary>
+    /// <summary>
+    /// Shaded vertices of static solids (the ammo boxes in racks and shelves), keyed by everything that shapes them: the
+    /// mesh, its placement, tint and light (quantised to the vertex colour's 8 bits). A rack that hasn't changed reuses
+    /// last frame's vertices instead of transforming and shading every one again. Entries unused for a while are dropped.
+    /// </summary>
+    private readonly Dictionary<(ItemMesh Mesh, Matrix World, Color Color, int Light), (VertexPositionColorTexture[] Vertices, int Frame)> solidCache = [];
+    private int solidFrame;
+    private const int SolidCacheLife = 300;
+
+    /// <summary>For <c>:3d memory</c>: cached static solids and their vertex bytes; uploaded GPU primitives.</summary>
+    internal (int Solids, long SolidBytes, int GpuPrimitives) CacheSize() =>
+        (solidCache.Count, solidCache.Values.Sum(entry => (long)entry.Vertices.Length * 24), gpuPrimitives.Count);
+
+    /// <summary><c>:3d solidcache on|off</c>: reuse static solids' shaded vertices (on by default).</summary>
+    internal static bool SolidCacheEnabled { get; set; } = true;
+
+    private void AgeSolidCache()
+    {
+        solidFrame++;
+        if (solidFrame % SolidCacheLife != 0 || solidCache.Count == 0) { return; }
+        foreach (var key in solidCache.Where(entry => solidFrame - entry.Value.Frame > SolidCacheLife).Select(entry => entry.Key).ToList())
+        {
+            solidCache.Remove(key);
+        }
+    }
+
     internal void AddSolid(ItemMesh mesh, Matrix world, Color color, Vector3 light, bool inForeground = false, Vector3? camera = null,
-        ShipLighting? lighting = null)
+        ShipLighting? lighting = null, bool cacheStatic = false)
     {
         if (mesh.Texture.IsDisposed) { return; }
+        // Static, lit by one value, no glass sorting: the result depends only on the key.
+        if (cacheStatic && SolidCacheEnabled && lighting is null && !inForeground && !camera.HasValue)
+        {
+            Vector3 q = Vector3.Clamp(light, Vector3.Zero, new Vector3(4f)) * 63.75f;
+            int lightKey = ((int)MathF.Round(q.X) << 20) | ((int)MathF.Round(q.Y) << 10) | (int)MathF.Round(q.Z);
+            // The position is the item's minus the moving submarine's: round away float jitter (a millimetre).
+            Matrix keyWorld = world;
+            keyWorld.Translation = new Vector3(MathF.Round(world.M41 * 1000f), MathF.Round(world.M42 * 1000f), MathF.Round(world.M43 * 1000f));
+            var key = (mesh, keyWorld, color, lightKey);
+            if (!solidCache.TryGetValue(key, out var cached))
+            {
+                var vertices = new VertexPositionColorTexture[mesh.Triangles.Length];
+                Vector4 shadeTint = color.ToVector4();
+                for (int i = 0; i < vertices.Length; i++)
+                {
+                    ItemMesh.Vertex vertex = mesh.Triangles[i];
+                    Vector3 normal = Vector3.TransformNormal(vertex.Normal, world);
+                    bool hasNormal = normal.LengthSquared() > 1e-12f;
+                    if (hasNormal) { normal = Vector3.Normalize(normal); }
+                    float facing = hasNormal ? Vector3.Dot(normal, LightDirection) : 0.5f;
+                    float shape = 0.72f + 0.28f * Math.Clamp(facing, 0f, 1f);
+                    Vector3 rgb = new Vector3(shadeTint.X, shadeTint.Y, shadeTint.Z) * (light * shape);
+                    vertices[i] = new VertexPositionColorTexture(Vector3.Transform(vertex.Position, world),
+                        new Color(new Vector4(rgb, shadeTint.W)), vertex.Uv);
+                }
+                cached = (vertices, solidFrame);
+            }
+            solidCache[key] = (cached.Vertices, solidFrame);
+            if (!opaque.TryGetValue(mesh.Texture, out List<VertexPositionColorTexture>? cachedGroup))
+            {
+                cachedGroup = [];
+                opaque.Add(mesh.Texture, cachedGroup);
+            }
+            cachedGroup.AddRange(cached.Vertices);
+            Triangles += mesh.Triangles.Length / 3;
+            return;
+        }
         // Lit per vertex when lighting is on: the stock map where each vertex sits and the 3D lights (lamps,
         // flashlights) on the side its normal faces, so a dropped or held item is shaded by the room around it
         // instead of taking one flat value at its centre.
@@ -752,8 +887,8 @@ internal sealed partial class CharacterModels : IDisposable
 
     public void Dispose()
     {
-        foreach (Entry? entry in cache.Values) { entry?.Model.Dispose(); }
         cache.Clear();
+        cosmetics.Clear();
         foreach (Creature? creature in creatures.Values)
         {
             if (creature is null) { continue; }
@@ -763,6 +898,7 @@ internal sealed partial class CharacterModels : IDisposable
         creatures.Clear();
         buffer?.Dispose();
         DisposeGpu();
+        textures.Dispose();
         white.Dispose();
     }
 }

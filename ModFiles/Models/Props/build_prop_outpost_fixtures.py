@@ -252,6 +252,10 @@ def main():
     generator["build"](steel)
     bpy.ops.export_scene.gltf(filepath=str(HERE / "OutpostFixtures.glb"), use_selection=True,
                               export_extras=True, export_yup=True)
+    # One GLB per item in OutpostFixtures/ (what the game loads); the combined file is removed.
+    sys.path.insert(0, str(HERE.parents[2] / "Tools"))
+    from split_model_batches import split_prop_glb
+    split_prop_glb(HERE / "OutpostFixtures.glb")
 
 
 if __name__ == "__main__":

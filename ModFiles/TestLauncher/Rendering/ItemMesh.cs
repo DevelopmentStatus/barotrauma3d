@@ -33,6 +33,10 @@ internal sealed class ItemMesh
 
     internal static void ClearCache() => cache.Clear();
 
+    /// <summary>For <c>:3d memory</c>: cached meshes (including misses) and their vertex bytes.</summary>
+    internal static (int Entries, long Bytes) CacheSize() =>
+        (cache.Count, cache.Values.Sum(mesh => (long)(mesh?.Triangles.Length ?? 0) * 32));
+
     /// <param name="metresPerPixel">Item scale / display units per metre.</param>
     internal static ItemMesh? Get(Texture2D texture, Rectangle source, Vector2 origin, float metresPerPixel)
     {

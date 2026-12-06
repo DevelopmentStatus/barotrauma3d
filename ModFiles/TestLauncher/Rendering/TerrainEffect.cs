@@ -66,9 +66,13 @@ internal sealed class TerrainEffect : IDisposable
         lights.SetValue(lightData);
         // Wrap the time so the caustic phase keeps its precision in long rounds.
         float density = periscopeDistance > 0f ? UnderwaterLook.PeriscopeFogDensity : UnderwaterLook.FogDensity;
-        settings.SetValue(new Vector4(count, density * RenderSettings.WaterFogDensity, time % 3600f, UnderwaterLook.Caustics));
+        density *= RenderSettings.WaterFogDensity;
+        Vector3 fogColour = UnderwaterLook.Haze.ToVector3();
+        // Seen from inside a flooded hull, the rock fades into that room's water (see UnderwaterLook.Veil).
+        if (UnderwaterLook.Veil is { } veil && periscopeDistance <= 0f) { fogColour = veil; }
+        settings.SetValue(new Vector4(count, density, time % 3600f, UnderwaterLook.Caustics));
         // The biome look can change between levels while this effect lives on.
-        fog.SetValue(new Vector4(UnderwaterLook.Haze.ToVector3(), UnderwaterLook.RedAbsorption));
+        fog.SetValue(new Vector4(fogColour, UnderwaterLook.RedAbsorption));
         BiomeLook look = BiomeLook.Current;
         bool textured = look.Wall is { IsDisposed: false };
         rockTexture.SetValue(textured ? look.Wall : plain);

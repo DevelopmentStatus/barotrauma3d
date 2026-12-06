@@ -2,8 +2,13 @@ using Microsoft.Xna.Framework;
 
 namespace Barotrauma3D.Rendering;
 
-/// <summary>A remote 3D player's view as drawn this frame (eased): body depth, body yaw and swim tilt.</summary>
-internal readonly record struct RemoteView(float Depth, float Yaw, float SwimElevation, float SwimBlend);
+/// <summary>
+/// A remote 3D player's view as drawn this frame (eased): body depth, body yaw and swim tilt, and where their head
+/// looks (<see cref="RenderSettings.HeadFollowsLook"/>): its turn from the body, and the look's elevation, or null when
+/// their head keeps vanilla's angle.
+/// </summary>
+internal readonly record struct RemoteView(float Depth, float Yaw, float SwimElevation, float SwimBlend,
+    float HeadYaw = 0f, float? HeadPitch = null);
 
 /// <summary>
 /// Other 3D players' views received through the optional server relay (docs/multiplayer-support.md, "Optional 3D
@@ -22,10 +27,11 @@ internal static class RemoteViews
 
     private sealed class Entry
     {
-        internal float Depth, Yaw, SwimElevation, SwimBlend;
-        internal float ShownDepth, ShownYaw, ShownElevation, ShownBlend;
+        internal float Depth, Yaw, SwimElevation, SwimBlend, HeadYaw;
+        internal float? HeadPitch;
+        internal float ShownDepth, ShownYaw, ShownElevation, ShownBlend, ShownHeadYaw, ShownHeadPitch;
         internal long ReceivedAt;
-        internal bool Shown;
+        internal bool Shown, LookShown;
     }
 
     private static readonly Dictionary<ushort, Entry> entries = [];
@@ -35,7 +41,8 @@ internal static class RemoteViews
 
     internal static int Count => entries.Count;
 
-    internal static void Update(ushort characterId, float depth, float yaw, float swimElevation, float swimBlend)
+    internal static void Update(ushort characterId, float depth, float yaw, float swimElevation, float swimBlend,
+        float headYaw = 0f, float? headPitch = null)
     {
         if (!entries.TryGetValue(characterId, out Entry? entry))
         {
@@ -46,6 +53,8 @@ internal static class RemoteViews
         entry.Yaw = yaw;
         entry.SwimElevation = swimElevation;
         entry.SwimBlend = swimBlend;
+        entry.HeadYaw = headPitch.HasValue ? headYaw : 0f;
+        entry.HeadPitch = headPitch;
         entry.ReceivedAt = Environment.TickCount64;
     }
 
@@ -62,10 +71,13 @@ internal static class RemoteViews
         bool fresh = Environment.TickCount64 - entry.ReceivedAt < FreshMs;
         float depth = fresh ? entry.Depth : 0f, yaw = fresh ? entry.Yaw : stockYaw;
         float elevation = fresh ? entry.SwimElevation : 0f, blend = fresh ? entry.SwimBlend : 0f;
+        float? headPitch = fresh ? entry.HeadPitch : null;
+        float headYaw = headPitch.HasValue ? entry.HeadYaw : 0f;
         if (!entry.Shown)
         {
             // First sight: start where the player really is.
             (entry.ShownDepth, entry.ShownYaw, entry.ShownElevation, entry.ShownBlend) = (depth, yaw, elevation, blend);
+            (entry.ShownHeadYaw, entry.ShownHeadPitch) = (headYaw, headPitch ?? 0f);
             entry.Shown = true;
         }
         else
@@ -75,14 +87,23 @@ internal static class RemoteViews
             entry.ShownYaw = BodyYaw.WrapPi(entry.ShownYaw + BodyYaw.WrapPi(yaw - entry.ShownYaw) * k);
             entry.ShownElevation = MathHelper.Lerp(entry.ShownElevation, elevation, k);
             entry.ShownBlend = MathHelper.Lerp(entry.ShownBlend, blend, k);
+            // The head turn eases back to the body when the look stops; the pitch is only eased while it is followed
+            // (without it the game's own head angle takes over, which the physics already smooths).
+            entry.ShownHeadYaw = MathHelper.Lerp(entry.ShownHeadYaw, headYaw, k);
+            entry.ShownHeadPitch = headPitch is float pitch
+                ? entry.LookShown ? MathHelper.Lerp(entry.ShownHeadPitch, pitch, k) : pitch
+                : 0f;
         }
+        entry.LookShown = headPitch.HasValue;
         if (!fresh && MathF.Abs(entry.ShownDepth) < 0.005f && entry.ShownBlend < 0.01f &&
-            MathF.Abs(BodyYaw.WrapPi(entry.ShownYaw - stockYaw)) < 0.01f)
+            MathF.Abs(BodyYaw.WrapPi(entry.ShownYaw - stockYaw)) < 0.01f && MathF.Abs(entry.ShownHeadYaw) < 0.01f)
         {
             entries.Remove(id);
             return null;
         }
-        return new RemoteView(entry.ShownDepth, entry.ShownYaw, entry.ShownElevation, entry.ShownBlend);
+        float shownHeadYaw = MathF.Abs(entry.ShownHeadYaw) < 0.001f ? 0f : entry.ShownHeadYaw;
+        return new RemoteView(entry.ShownDepth, entry.ShownYaw, entry.ShownElevation, entry.ShownBlend,
+            shownHeadYaw, headPitch.HasValue ? entry.ShownHeadPitch : null);
     }
 
     internal static void Clear() => entries.Clear();

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginInfo notSyncedInMultiplayer="true">
+  <MainAssemblyInfo AssemblyPath="%ModDir%/bin/Client/Windows/Barotrauma3D.VR.dll" Targets="Client" Platforms="Windows" />
+</PluginInfo>

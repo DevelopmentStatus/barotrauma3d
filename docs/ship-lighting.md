@@ -114,7 +114,7 @@ Spot lights show a visible beam in the water or air they cross: flashlights, sco
 .\Send-Barotrauma3DDebugCommand.ps1 ':3d lighting set VolumetricBeamStrength 2'
 ```
 
-Settings (Workshop menu: Settings → Mod Settings → Barotrauma 3D → **Volumetric lighting**, or `:3d lighting set`): `VolumetricBeams` (0/1, default on), `VolumetricShadows` (**Beam shadows**, 0/1, default on, needs beams), `VolumetricBeamStrength` (0–4, default 1), `VolumetricBeamSteps` (5–30, default 10), `VolumetricAirDensity` (default 0.06), `VolumetricWaterDensity` (default 0.6) and `VolumetricBeamNoise` (0–1, default 0.5). `:3d lighting beams shadows on|off` toggles beam shadows.
+Settings (Workshop menu: Settings → Mod Settings → Barotrauma 3D → **Volumetric lighting**, or `:3d lighting set`): `VolumetricBeams` (0/1, default on), `VolumetricShadows` (**Beam shadows**, 0/1, default on, needs beams), `VolumetricBeamStrength` (0–4, default 0.55), `VolumetricBeamSteps` (5–30, default 10), `VolumetricAirDensity` (default 0.06), `VolumetricWaterDensity` (default 0.3) and `VolumetricBeamNoise` (0–1, default 0.5). `:3d lighting beams shadows on|off` toggles beam shadows.
 
 Prototype limits:
 
