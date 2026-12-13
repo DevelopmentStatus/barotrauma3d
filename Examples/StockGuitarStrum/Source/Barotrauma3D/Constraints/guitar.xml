@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemPose schemaVersion="1" referenceScale="0.5">
+  <VirtualAttachment id="fret_grip" parent="ItemRoot" position="-0.0025,0.175,0.025" />
+  <VirtualAttachment id="strum_ik_end" parent="ItemRoot" position="-0.0025,-0.255,0.025" />
+  <TwoBoneIKConstraint chain="character:arm_l" goal="item:fret_grip" />
+  <TwoBoneIKConstraint chain="character:arm_r" goal="item:strum_ik_end" />
+  <AnimationClipConstraint target="strum_ik_end" file="Barotrauma3D/Constraints/guitar_strum.xml"
+    activation="Item.InstrumentPlaying" blendInSeconds="0.10" blendOutSeconds="0.12" />
+</ItemPose>

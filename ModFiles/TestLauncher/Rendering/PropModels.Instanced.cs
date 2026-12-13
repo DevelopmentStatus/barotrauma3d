@@ -25,6 +25,8 @@ internal sealed partial class PropModels
         internal required int Triangles { get; init; }
         internal required Texture2D Texture { get; init; }
         internal required Vector4 Colour { get; init; }
+        /// <summary>A glTF MASK material: drawn with the cut-out pass.</summary>
+        internal required bool Cutout { get; init; }
         internal readonly List<Matrix> Worlds = [];
     }
 
@@ -93,6 +95,7 @@ internal sealed partial class PropModels
             Triangles = count / 3,
             Texture = primitive.Texture ?? white,
             Colour = primitive.BaseColor.ToVector4(),
+            Cutout = primitive.Mode == GlbModel.AlphaMode.Mask,
         };
     }
 
@@ -135,7 +138,7 @@ internal sealed partial class PropModels
                     graphics.SetVertexBuffers(new VertexBufferBinding(gpu.Vertices), new VertexBufferBinding(instanceBuffer, offset, 1));
                     graphics.Indices = gpu.Indices;
                     instancedEffect.SetDraw(gpu.Texture, gpu.Colour);
-                    instancedEffect.Apply();
+                    instancedEffect.Apply(gpu.Cutout ? PropInstancedEffect.Pass.Mask : PropInstancedEffect.Pass.Main);
                     graphics.DrawInstancedPrimitives(PrimitiveType.TriangleList, 0, 0, gpu.Triangles, copies);
                     frameInstancedDraws++;
                     frameInstancedCopies += copies;

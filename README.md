@@ -1,6 +1,12 @@
 # Barotrauma 3D
 
-A client mod that renders Barotrauma's submarines, characters, creatures and items in 3D, with first-person, third-person and side-view cutaway cameras. Source is published here for transparency.
+A client mod that renders Barotrauma's submarines, characters, creatures and items in 3D, with first-person, third-person and side-view cutaway cameras.
+
+## License
+
+Code is GPL-3.0-only, with a permission to link with Barotrauma. Original models and textures are CC BY-SA 4.0, and docs are CC BY 4.0. The logo and the official Workshop page are reserved. See [LICENSING.md](LICENSING.md), [BRANDING.md](BRANDING.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+You may upload your own version to the Workshop, such as a Linux or Mac port. Mark it as unofficial and link to its source code, for example a GitHub fork.
 
 ## Repository layout
 
@@ -18,6 +24,8 @@ A client mod that renders Barotrauma's submarines, characters, creatures and ite
 | `Start-*.ps1` | Local test launchers (single instance, no-Steam mirror, second instance) |
 
 ## Not in the repo
+
+The mod's models, textures and images are not in the repo. They ship in the Steam Workshop item.
 
 Kept local and excluded by `.gitignore`: build output and packaged mod copies (`build/`, `bin/`, `obj/`, `Workshop/Barotrauma 3D/`), game binaries and publicized assemblies, third-party sources and AI model checkpoints (`resources/`), reference sheets and sprite extracts used while modeling, QA renders, and Blender `.blend1` backups.
 

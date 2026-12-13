@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # Barotrauma 3D — repository ignore rules
-# The repo tracks source code, build/test scripts, docs, and the mod's own
-# shipped 3D assets. Build output, packaged copies, third-party downloads,
+# The repo tracks source code, build/test scripts and docs. Models, textures
+# and images ship through the Steam Workshop item instead. Build output, packaged copies, third-party downloads,
 # game-extracted references, and regenerable intermediates stay local.
 # ---------------------------------------------------------------------------
 
@@ -28,6 +28,48 @@ obj/
 /Workshop/.build-*/
 /AutoPlay/Barotrauma Auto-Play/
 /AutoPlay/.build-*/
+
+# --- Art assets ship only through the Steam Workshop item, never in git -------
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.dds
+*.tga
+*.psd
+*.webp
+*.fbx
+*.obj
+*.xnb
+*.ogg
+*.wav
+*.mp3
+*.flac
+*.bmp
+*.tif
+*.tiff
+*.exr
+*.hdr
+*.ktx
+*.ktx2
+*.basis
+*.3ds
+*.dae
+*.stl
+*.ply
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+
+# --- Personal / local tooling ------------------------------------------------
+/server ip.txt
+/.claude/
 
 # --- Never commit game binaries / publicized assemblies ----------------------
 *.dll

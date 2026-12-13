@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Barotrauma3D version="3">
+  <VisualDefinition kind="propPose" key="hatch" file="Barotrauma3D/Constraints/hatch.xml" />
+  <VisualDefinition kind="propPose" key="hatchwbuttons" file="Barotrauma3D/Constraints/hatch.xml" />
+</Barotrauma3D>

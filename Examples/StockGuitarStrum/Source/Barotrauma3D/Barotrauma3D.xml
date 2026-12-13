@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Barotrauma3D version="3">
+  <VisualDefinition kind="itemPose" key="guitar" file="Barotrauma3D/Constraints/guitar.xml" />
+</Barotrauma3D>

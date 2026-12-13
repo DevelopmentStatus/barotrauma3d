@@ -1,3 +1,18 @@
+v0.1.6 - Barotrauma 3D Studio: authored grips, hatch poses and item motion
+
+Settings:
+- The Barotrauma 3D page in Mod Settings is now an accordion. Each category (Camera, Movement, Graphics and so on) starts collapsed; click its heading to open or close it, so the long list is easier to find your way around.
+
+Modding:
+- New Barotrauma 3D Studio in the Blender add-on. Open an item from the Assets list to get its model and sprite reference in its own Blender project, set up hand grips and hold placement in Properties, and preview companion or GLB clips in Animation. Save Item Project keeps the editable file in the Studio Projects folder.
+- Companion mods can now ship constraint files (Barotrauma3D/Constraints) for held items: one or two palm targets on the stock arms, optional elbow poles, a hold-placement offset and an optional looping clip, such as strumming a guitar.
+- Hatch poses: a constraint file can drive how a hatch's two leaves and button move as it opens, with an optional clip box that hides the leaves where they slide into the frame.
+- Item behaviours: data-only drivers that move parts of an item's model from a value or event, with visual springs and swinging parts that run per item.
+- C# API: SetBehaviorReader, FireBehaviorSignal and TryGetBehaviorOffset let code mods feed and read item behaviours.
+- New example mods: StockCrateGrip, StockGuitarStrum and StockHatchPose.
+
+Join the Barotrauma 3D Discord for sneak peaks, discussion, help, bug reports, and modding: https://discord.gg/SDC79eKfQ
+
 v0.1.5 - VR support(Not available yet), model viewer, Start in 3D, 2D periscopes and faster windows
 
 New settings (off by default):

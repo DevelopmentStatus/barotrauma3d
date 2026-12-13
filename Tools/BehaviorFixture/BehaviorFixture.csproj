@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/ClassicPoseMath.cs;../../ModFiles/TestLauncher/VisualConstraints/HeldGripProfile.cs;../../ModFiles/TestLauncher/VisualConstraints/ItemMotionProfile.cs;../../ModFiles/TestLauncher/VisualConstraints/ItemBehavior.cs" />
+    <Compile Include="../../resources/Barotrauma-Source-Code-1.15.34.1/Libraries/BarotraumaLibs/BarotraumaCore/Utils/NamedEvent.cs" />
+    <EmbeddedResource Include="../BlenderAddon/barotrauma3d_tools/component_catalog.json" LogicalName="StudioComponentCatalog" />
+  </ItemGroup>
+</Project>

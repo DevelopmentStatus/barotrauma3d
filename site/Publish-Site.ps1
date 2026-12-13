@@ -67,7 +67,10 @@ if (-not (Test-Path -LiteralPath $burger -PathType Leaf)) { throw "Missing $burg
 Copy-Item -LiteralPath $burger -Destination (Join-Path $build 'files\BurgerPetFood.zip')
 
 # The Blender add-on, zipped with its package folder at the root (installs on Blender 4.2 and later).
-python (Join-Path $workspace 'Tools\BlenderAddon\Build-Addon.py') (Join-Path $build 'files\barotrauma3d_tools.zip')
+$previewHost = Join-Path $workspace 'build\studio-release-preview'
+dotnet publish (Join-Path $workspace 'Tools\StudioPreviewHost') -c Release -o $previewHost
+if ($LASTEXITCODE -ne 0) { throw 'Could not build the Blender character preview host.' }
+python (Join-Path $workspace 'Tools\BlenderAddon\Build-Addon.py') (Join-Path $build 'files\barotrauma3d_tools.zip') --preview-host $previewHost
 if ($LASTEXITCODE -ne 0) { throw 'Could not build the Blender add-on ZIP.' }
 
 python (Join-Path $workspace 'Examples\ModelStarter\Build-Example.py') (Join-Path $build 'files\ModelStarter.zip')

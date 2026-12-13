@@ -8,6 +8,7 @@ namespace Barotrauma3D.Rendering;
 /// Hardware-instanced lightmapped props (Shaders/PropInstanced.hlsl). Built like <see cref="SkinnedModelEffect"/>:
 /// fxc bytecode for feature level 9_3, embedded, and wrapped in MonoGame's MGFX container (version 8, DirectX
 /// profile). One constant buffer (b0) and three textures: the surface (t0), the lightmap (t1) and its soft copy (t2).
+/// Its Mask and MappedMask passes draw cut-out (glTF MASK) materials, instanced or from PropModels.AddMapped.
 /// </summary>
 internal sealed class PropInstancedEffect : IDisposable
 {
@@ -67,7 +68,13 @@ internal sealed class PropInstancedEffect : IDisposable
         material.SetValue(colour);
     }
 
-    internal void Apply() => effect.CurrentTechnique.Passes[0].Apply();
+    /// <summary>The lightmap a <see cref="Pass.MappedMask"/> draw reads (the group's hard or soft map); SetFrame resets it.</summary>
+    internal void SetLightmap(Texture2D map) => lightmap.SetValue(map);
+
+    /// <summary>Instanced opaque, instanced cut-out (glTF MASK), and cut-out for PropModels.AddMapped's CPU triangles.</summary>
+    internal enum Pass { Main, Mask, MappedMask }
+
+    internal void Apply(Pass pass = Pass.Main) => effect.CurrentTechnique.Passes[(int)pass].Apply();
 
     public void Dispose() => effect.Dispose();
 
@@ -83,14 +90,12 @@ internal sealed class PropInstancedEffect : IDisposable
 
     private static byte[] Build()
     {
-        byte[] vertex = Resource("PropInstanced.vs.bin");
-        byte[] pixel = Resource("PropInstanced.ps.bin");
         using var memory = new MemoryStream();
         using var writer = new BinaryWriter(memory);
         writer.Write((byte)'M'); writer.Write((byte)'G'); writer.Write((byte)'F'); writer.Write((byte)'X');
         writer.Write((byte)8); // MGFX version read by the game's MonoGame build
         writer.Write((byte)1); // DirectX 11 profile
-        writer.Write(unchecked((int)0x6E2B_4F83)); // effect cache key, unique to this effect
+        writer.Write(unchecked((int)0x6E2B_4F84)); // effect cache key, unique to this effect (and its shader set)
 
         // One constant buffer, laid out by packoffset in PropInstanced.hlsl.
         writer.Write((byte)1);
@@ -107,25 +112,63 @@ internal sealed class PropInstancedEffect : IDisposable
             writer.Write((ushort)(register * 16));
         }
 
-        writer.Write((byte)2);
-        // Vertex shader: no samplers, constant buffer 0.
+        // Shaders: 0 instanced VS, 1 main PS, 2 cut-out PS, 3 mapped VS.
+        writer.Write((byte)4);
+        VertexShader(writer, Resource("PropInstanced.vs.bin"),
+        [
+            ("POSITION0", VertexElementUsage.Position, 0), ("NORMAL0", VertexElementUsage.Normal, 0),
+            ("TEXCOORD0", VertexElementUsage.TextureCoordinate, 0), ("TEXCOORD1", VertexElementUsage.TextureCoordinate, 1),
+            ("TEXCOORD2", VertexElementUsage.TextureCoordinate, 2), ("TEXCOORD3", VertexElementUsage.TextureCoordinate, 3),
+            ("TEXCOORD4", VertexElementUsage.TextureCoordinate, 4),
+        ]);
+        PixelShader(writer, Resource("PropInstanced.ps.bin"));
+        PixelShader(writer, Resource("PropInstanced.mask.ps.bin"));
+        VertexShader(writer, Resource("PropInstanced.mapped.vs.bin"),
+        [
+            ("POSITION0", VertexElementUsage.Position, 0), ("COLOR0", VertexElementUsage.Color, 0),
+            ("TEXCOORD0", VertexElementUsage.TextureCoordinate, 0), ("TEXCOORD1", VertexElementUsage.TextureCoordinate, 1),
+        ]);
+
+        WriteParameters(writer);
+
+        writer.Write((byte)1);
+        writer.Write("PropInstanced");
+        writer.Write((byte)0); // annotations
+        (string Name, byte Vertex, byte Pixel)[] passes = [("P0", 0, 1), ("Mask", 0, 2), ("MappedMask", 3, 2)];
+        writer.Write((byte)passes.Length);
+        foreach ((string name, byte vertexShader, byte pixelShader) in passes)
+        {
+            writer.Write(name);
+            writer.Write((byte)0); // annotations
+            writer.Write(vertexShader);
+            writer.Write(pixelShader);
+            writer.Write(false); writer.Write(false); writer.Write(false); // blend, depth and raster states come from the device
+        }
+        writer.Flush();
+        return memory.ToArray();
+    }
+
+    /// <summary>A vertex shader entry: no samplers, constant buffer 0, and its input attributes in register order.</summary>
+    private static void VertexShader(BinaryWriter writer, byte[] code, (string Name, VertexElementUsage Usage, byte Index)[] inputs)
+    {
         writer.Write(true);
-        writer.Write(vertex.Length);
-        writer.Write(vertex);
+        writer.Write(code.Length);
+        writer.Write(code);
         writer.Write((byte)0);
         writer.Write((byte)1); writer.Write((byte)0);
-        writer.Write((byte)7);
-        writer.Write("POSITION0"); writer.Write((byte)VertexElementUsage.Position); writer.Write((byte)0); writer.Write((short)0);
-        writer.Write("NORMAL0"); writer.Write((byte)VertexElementUsage.Normal); writer.Write((byte)0); writer.Write((short)1);
-        writer.Write("TEXCOORD0"); writer.Write((byte)VertexElementUsage.TextureCoordinate); writer.Write((byte)0); writer.Write((short)2);
-        for (int i = 1; i <= 4; i++)
+        writer.Write((byte)inputs.Length);
+        for (int i = 0; i < inputs.Length; i++)
         {
-            writer.Write($"TEXCOORD{i}"); writer.Write((byte)VertexElementUsage.TextureCoordinate); writer.Write((byte)i); writer.Write((short)(2 + i));
+            writer.Write(inputs[i].Name); writer.Write((byte)inputs[i].Usage); writer.Write(inputs[i].Index); writer.Write((short)i);
         }
-        // Pixel shader: three textures in t0-t2/s0-s2 (sampler states left to the device), constant buffer 0.
+    }
+
+    /// <summary>A pixel shader entry: three textures in t0-t2/s0-s2 (sampler states left to the device), constant buffer 0.</summary>
+    private static void PixelShader(BinaryWriter writer, byte[] code)
+    {
         writer.Write(false);
-        writer.Write(pixel.Length);
-        writer.Write(pixel);
+        writer.Write(code.Length);
+        writer.Write(code);
         writer.Write((byte)3);
         foreach ((int slot, string name, int parameter) in new[] { (0, "Texture", TextureIndex), (1, "Lightmap", LightmapIndex), (2, "SoftLightmap", SoftIndex) })
         {
@@ -138,20 +181,6 @@ internal sealed class PropInstancedEffect : IDisposable
         }
         writer.Write((byte)1); writer.Write((byte)0);
         writer.Write((byte)0);
-
-        WriteParameters(writer);
-
-        writer.Write((byte)1);
-        writer.Write("PropInstanced");
-        writer.Write((byte)0); // annotations
-        writer.Write((byte)1);
-        writer.Write("P0");
-        writer.Write((byte)0); // annotations
-        writer.Write((byte)0); // vertex shader index
-        writer.Write((byte)1); // pixel shader index
-        writer.Write(false); writer.Write(false); writer.Write(false); // blend, depth and raster states come from the device
-        writer.Flush();
-        return memory.ToArray();
     }
 
     private static void WriteParameters(BinaryWriter writer)

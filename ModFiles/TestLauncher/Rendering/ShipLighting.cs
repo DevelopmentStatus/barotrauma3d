@@ -518,12 +518,13 @@ internal sealed class ShipLighting : IDisposable
 
     /// <summary>Draws a surface again with the item lights added on top of what is already there.</summary>
     internal static void DrawItemPass(GraphicsDevice graphics, ItemLightEffect pass, Texture2D texture, Vector3 tint,
-        Action<Effect> draw, bool quad = false)
+        Action<Effect> draw, bool quad = false, bool cutout = false)
     {
         BlendState blend = graphics.BlendState;
         DepthStencilState depth = graphics.DepthStencilState;
         SamplerState sampler = graphics.SamplerStates[1];
-        graphics.BlendState = quad ? ItemLightEffect.AlphaAdditive : ItemLightEffect.Additive;
+        // Cut-out surfaces add light weighted by texture alpha, so their holes stay unlit (the pass itself can't discard).
+        graphics.BlendState = quad || cutout ? ItemLightEffect.AlphaAdditive : ItemLightEffect.Additive;
         graphics.DepthStencilState = DepthStencilState.DepthRead;
         graphics.SamplerStates[1] = SamplerState.PointClamp;
         try

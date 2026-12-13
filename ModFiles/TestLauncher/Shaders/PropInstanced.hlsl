@@ -72,11 +72,51 @@ float4 MainPS(VSOut input) : SV_Target0
     return colour;
 }
 
+// Cut-out (glTF MASK) materials such as grates and fan blades: the same shading, but texels under the 0.5 cutoff are
+// discarded, so they neither draw nor write depth. Opaque materials keep MainPS, so stock props are untouched.
+float4 MaskPS(VSOut input) : SV_Target0
+{
+    clip(Texture.Sample(TextureSampler, input.Uv).a * input.Colour.a - 0.5);
+    return MainPS(input);
+}
+
+// The CPU-built lightmapped triangles of PropModels.AddMapped (VertexPositionColorDualTexture, submarine-local
+// metres), as DualTextureEffect draws them, so cut-out pieces on that path can use MaskPS. The caller binds the
+// group's lightmap (hard or soft) to Lightmap; FogSoft.y = 0 reads it.
+struct MappedIn
+{
+    float4 Position : POSITION0;
+    float4 Colour : COLOR0;
+    float2 Uv : TEXCOORD0;
+    float2 LightUv : TEXCOORD1;
+};
+
+VSOut MappedVS(MappedIn input)
+{
+    VSOut output;
+    output.Position = mul(input.Position, ViewProj);
+    output.Colour = input.Colour * Material;
+    output.Uv = input.Uv;
+    output.LightUv = input.LightUv;
+    output.FogSoft = float2(saturate(dot(input.Position, FogVector)), 0);
+    return output;
+}
+
 technique PropInstanced
 {
     pass P0
     {
         VertexShader = compile vs_4_0_level_9_3 MainVS();
         PixelShader = compile ps_4_0_level_9_3 MainPS();
+    }
+    pass Mask
+    {
+        VertexShader = compile vs_4_0_level_9_3 MainVS();
+        PixelShader = compile ps_4_0_level_9_3 MaskPS();
+    }
+    pass MappedMask
+    {
+        VertexShader = compile vs_4_0_level_9_3 MappedVS();
+        PixelShader = compile ps_4_0_level_9_3 MaskPS();
     }
 }

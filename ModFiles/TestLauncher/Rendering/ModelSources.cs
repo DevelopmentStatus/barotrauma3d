@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Xml.Linq;
+using Barotrauma3D.VisualConstraints;
 using Microsoft.Xna.Framework;
 
 namespace Barotrauma3D.Rendering;
@@ -49,6 +50,11 @@ internal static class ModelSources
     private static List<Source> sources = [];
     private static Dictionary<string, ItemEntry> items = new(StringComparer.OrdinalIgnoreCase);
     private static Dictionary<string, PropEntry> props = new(StringComparer.OrdinalIgnoreCase);
+    private static Dictionary<string, HatchPoseProfile?> hatchPoses = new(StringComparer.OrdinalIgnoreCase);
+    private static Dictionary<string, HeldGripProfile?> crateGrips = new(StringComparer.OrdinalIgnoreCase);
+    private static Dictionary<string, ItemPoseProfile?> itemPoses = new(StringComparer.OrdinalIgnoreCase);
+    private static Dictionary<string, ItemMotionProfile?> itemMotions = new(StringComparer.OrdinalIgnoreCase);
+    private static Dictionary<string, ItemBehavior?> behaviors = new(StringComparer.OrdinalIgnoreCase);
     private static Dictionary<string, (string Path, string Origin)> creatures = new(StringComparer.OrdinalIgnoreCase);
     private static Dictionary<string, (float Value, string Origin)> settings = new(StringComparer.OrdinalIgnoreCase);
     private static Dictionary<string, TextureEntry> textures = new(StringComparer.OrdinalIgnoreCase);
@@ -93,6 +99,11 @@ internal static class ModelSources
         internal List<Source> Sources { get; } = [];
         internal Dictionary<string, ItemEntry> Items { get; } = new(StringComparer.OrdinalIgnoreCase);
         internal Dictionary<string, PropEntry> Props { get; } = new(StringComparer.OrdinalIgnoreCase);
+        internal Dictionary<string, HatchPoseProfile?> HatchPoses { get; } = new(StringComparer.OrdinalIgnoreCase);
+        internal Dictionary<string, HeldGripProfile?> CrateGrips { get; } = new(StringComparer.OrdinalIgnoreCase);
+        internal Dictionary<string, ItemPoseProfile?> ItemPoses { get; } = new(StringComparer.OrdinalIgnoreCase);
+        internal Dictionary<string, ItemMotionProfile?> ItemMotions { get; } = new(StringComparer.OrdinalIgnoreCase);
+        internal Dictionary<string, ItemBehavior?> Behaviors { get; } = new(StringComparer.OrdinalIgnoreCase);
         internal Dictionary<string, (string Path, string Origin)> Creatures { get; } = new(StringComparer.OrdinalIgnoreCase);
         internal Dictionary<string, (float Value, string Origin)> Settings { get; } = new(StringComparer.OrdinalIgnoreCase);
         /// <summary>Keyed by <see cref="TextureKey"/>; a material of <c>*</c> covers every material of the model.</summary>
@@ -224,10 +235,72 @@ internal static class ModelSources
                     case "texture":
                         ReadTextureElement(element, origin, Resolve);
                         break;
+                    case "visualdefinition":
+                        ReadVisualDefinition(element, origin, Resolve);
+                        break;
                     default:
                         Problem($"{origin}: unknown element <{element.Name.LocalName}> ignored.");
                         break;
                 }
+            }
+        }
+
+        private void ReadVisualDefinition(XElement element, string origin, Func<string, string?> resolve)
+        {
+            string? kind = Attribute(element, "kind");
+            if (kind == "itemBehavior" && Attribute(element, "key") is { } behaviorItem && IsPlainName(behaviorItem))
+            {
+                ReadProfile(element, origin, resolve, behaviorItem, "item behavior", Behaviors, ItemBehavior.Read);
+                return;
+            }
+            if (kind == "itemMotion" && Attribute(element, "key") is { } motionItem && IsPlainName(motionItem))
+            {
+                ReadProfile(element, origin, resolve, motionItem, "item motion", ItemMotions, ItemMotionProfile.Read);
+                return;
+            }
+            if (kind == "itemPose")
+            {
+                if (Attribute(element, "key") is not { } item || !IsPlainName(item))
+                {
+                    Problem($"{origin}: itemPose needs an item identifier key.");
+                    return;
+                }
+                if (HeldGripProfile.SupportsCrate(item))
+                {
+                    ReadProfile(element, origin, resolve, item, "crate grip", CrateGrips, HeldGripProfile.Read);
+                    return;
+                }
+                ReadProfile(element, origin, resolve, item, "item pose", ItemPoses,
+                    stream => ItemPoseProfile.Read(stream, resolve));
+                return;
+            }
+            if (kind != "propPose" || Attribute(element, "key") is not { } prefab ||
+                !IsPlainName(prefab))
+            {
+                Problem($"{origin}: <VisualDefinition> needs kind=\"propPose\", \"itemPose\" or \"itemMotion\" and a matching prefab key.");
+                return;
+            }
+            ReadProfile(element, origin, resolve, prefab, "hatch", HatchPoses, HatchPoseProfile.Read);
+        }
+
+        private void ReadProfile<T>(XElement element, string origin, Func<string, string?> resolve,
+            string prefab, string label, Dictionary<string, T?> profiles, Func<Stream, T> read) where T : class
+        {
+            // An invalid higher-priority definition restores Classic for this prefab.
+            profiles[prefab] = null;
+            try
+            {
+                if (Attribute(element, "file") is not { } file || resolve(file) is not { } path)
+                {
+                    throw new InvalidDataException("Expected a profile file inside the companion package.");
+                }
+                using FileStream stream = File.OpenRead(path);
+                profiles[prefab] = read(stream);
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or
+                System.Xml.XmlException or ArgumentException or NotSupportedException)
+            {
+                Problem($"{origin}: {label} profile for {prefab}: {error.Message} Using Classic.");
             }
         }
 
@@ -326,6 +399,11 @@ internal static class ModelSources
             sources = builder.Sources;
             items = builder.Items;
             props = builder.Props;
+            hatchPoses = builder.HatchPoses;
+            crateGrips = builder.CrateGrips;
+            itemPoses = builder.ItemPoses;
+            itemMotions = builder.ItemMotions;
+            behaviors = builder.Behaviors;
             creatures = builder.Creatures;
             settings = builder.Settings;
             textures = builder.Textures;
@@ -347,6 +425,37 @@ internal static class ModelSources
     internal static void ClearRegistrations()
     {
         lock (Gate) { registered.Clear(); }
+    }
+
+    internal static HatchPoseProfile? HatchPose(string? prefab)
+    {
+        if (prefab is null) { return null; }
+        Current();
+        lock (Gate) { return hatchPoses.GetValueOrDefault(prefab); }
+    }
+
+    internal static HeldGripProfile? CrateGrip(string prefab)
+    {
+        Current();
+        lock (Gate) { return crateGrips.GetValueOrDefault(prefab); }
+    }
+
+    internal static ItemPoseProfile? ItemPose(string prefab)
+    {
+        Current();
+        lock (Gate) { return itemPoses.GetValueOrDefault(prefab); }
+    }
+
+    internal static ItemBehavior? Behavior(string prefab)
+    {
+        Current();
+        lock (Gate) { return behaviors.GetValueOrDefault(prefab); }
+    }
+
+    internal static ItemMotionProfile? ItemMotion(string prefab)
+    {
+        Current();
+        lock (Gate) { return itemMotions.GetValueOrDefault(prefab); }
     }
 
     /// <summary>
@@ -552,7 +661,11 @@ internal static class ModelSources
             text.AppendJoin("; ", sources.Select(s => $"{s.Name} [{s.Models}]"));
             text.Append(CultureInfo.InvariantCulture,
                 $". Mod entries: {items.Count} items, {props.Count} prop mappings, {creatures.Count} creatures, {settings.Count} settings, " +
-                $"{textures.Count} textures; {sources.Count(s => s.Textures is not null)} textures folders.");
+                $"{textures.Count} textures; {sources.Count(s => s.Textures is not null)} textures folders; " +
+                $"{hatchPoses.Count(pair => pair.Value is not null)} hatch pose profiles; " +
+                $"{crateGrips.Count(pair => pair.Value is not null)} crate grip profiles; {itemPoses.Count(pair => pair.Value is not null)} item pose profiles; " +
+                $"{itemMotions.Count(pair => pair.Value is not null)} item motion profiles; " +
+                $"{behaviors.Count(pair => pair.Value is not null)} item behavior profiles.");
             if (problems.Count > 0) { text.Append(CultureInfo.InvariantCulture, $" {problems.Count} problems (see :3d extensions problems)."); }
             return text.ToString();
         }
@@ -571,6 +684,10 @@ internal static class ModelSources
             {
                 yield return FormattableString.Invariant(
                     $"prop {id} -> {p.Piece}, mount {p.Mount}, Z {p.ZOffset} m, sprite behind overlay {p.SpriteBehindOverlay} — {p.Origin}");
+            }
+            foreach (var (id, pose) in hatchPoses.OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase))
+            {
+                yield return $"hatch pose {id}: {(pose is null ? "invalid, using Classic" : "two Sliders")}";
             }
             foreach (var (id, c) in creatures.OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase)) { yield return $"creature {id}: {c.Path} — {c.Origin}"; }
             foreach (var (id, s) in settings.OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase))

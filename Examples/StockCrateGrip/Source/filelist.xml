@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Stock Crate Grip" corepackage="false" gameversion="1.15.34.1" modversion="1.0.0">
+  <Dependency identifier="barotrauma3d" names="Barotrauma 3D" ids="3847199015" isoptional="false" />
+  <Other file="%ModDir%/Barotrauma3D/Constraints/metalcrate.xml" />
+  <Other file="%ModDir%/Barotrauma3D/Barotrauma3D.xml" />
+</contentpackage>

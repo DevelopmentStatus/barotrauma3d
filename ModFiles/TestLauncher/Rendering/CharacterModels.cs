@@ -18,7 +18,7 @@ internal struct LimbPose
 /// Where one hand should hold an item, in scene metres: the palm centre, the wrist-to-palm direction, the hand's
 /// sideways axis (the rig's +Z, the character's right), and the direction the elbow should point.
 /// </summary>
-internal readonly record struct HandTarget(Vector3 Grip, Vector3 Fingers, Vector3 Side, Vector3 Pole);
+internal readonly record struct HandTarget(Vector3 Grip, Vector3 Fingers, Vector3 Side, Vector3 Pole, Vector3? PolePoint = null);
 
 /// <summary>A held item's mesh placed in the scene with the character.</summary>
 internal readonly record struct HeldItemDraw(ItemMesh Mesh, Matrix World, Color Tint, Vector3 Light, bool Foreground);
@@ -28,6 +28,8 @@ internal sealed class CharacterRequest
 {
     /// <summary>Hand targets for arm IK: [0] left, [1] right; null keeps the ragdoll's arm.</summary>
     internal readonly HandTarget?[] Hands = new HandTarget?[2];
+    internal bool ReportPalms;
+    internal readonly float?[] PalmErrors = new float?[2];
     internal readonly List<HeldItemDraw> HeldItems = [];
     /// <summary>First person: the IK arms and held items are drawn over the scene (see <see cref="CharacterModels.DrawForeground"/>).</summary>
     internal bool ForegroundArms;
@@ -56,6 +58,8 @@ internal sealed class CharacterRequest
 
     internal void Reset()
     {
+        ReportPalms = false;
+        Array.Clear(PalmErrors);
         Cullable = true;
         Array.Clear(Limbs);
         Array.Clear(HiddenLimbs);
@@ -109,12 +113,6 @@ internal sealed partial class CharacterModels : IDisposable
         internal readonly Vector3[] Spread = new Vector3[BoneNames.Length];
         internal float PixelsToModel;
     }
-
-    /// <summary>
-    /// Model metres each arm chain is moved outward at draw time, so the upper arms clip less into the torso.
-    /// Applied to the bone matrices (body, clothes and headgear follow) and to the IK shoulders; the .glb files are unchanged.
-    /// </summary>
-    private const float ArmSpread = 0.03f;
 
     private sealed class Entry
     {
@@ -282,9 +280,9 @@ internal sealed partial class CharacterModels : IDisposable
             }
             foreach ((int arm, int forearm, int hand) in ArmChains)
             {
-                // Outward is the side the arm already hangs on.
+                // Move each arm farther to the side it already hangs on for both drawing and IK.
                 float side = MathF.Sign(skeleton.Palm[arm].Z - skeleton.Palm[0].Z);
-                foreach (int b in new[] { arm, forearm, hand }) { skeleton.Spread[b] = new Vector3(0f, 0f, side * ArmSpread); }
+                foreach (int b in new[] { arm, forearm, hand }) { skeleton.Spread[b] = new Vector3(0f, 0f, side * VisualConstraints.ClassicPoseMath.ArmSpread); }
             }
         }
         skeletons[female] = skeleton;
@@ -340,9 +338,15 @@ internal sealed partial class CharacterModels : IDisposable
         Array.Clear(foregroundBones);
         for (int side = 0; side < 2; side++)
         {
-            if (request.Hands[side] is { } target && SolveArm(request, skeleton, k, ArmChains[side], target) && request.ForegroundArms)
+            if (request.Hands[side] is not { } target || !SolveArm(request, skeleton, k, ArmChains[side], target)) { continue; }
+            var chain = ArmChains[side];
+            if (request.ReportPalms)
             {
-                foregroundBones[ArmChains[side].Arm] = foregroundBones[ArmChains[side].Forearm] = foregroundBones[ArmChains[side].Hand] = true;
+                request.PalmErrors[side] = Vector3.Distance(target.Grip, Vector3.Transform(skeleton.Palm[chain.Hand], bones[chain.Hand]));
+            }
+            if (request.ForegroundArms)
+            {
+                foregroundBones[chain.Arm] = foregroundBones[chain.Forearm] = foregroundBones[chain.Hand] = true;
             }
         }
 
@@ -457,6 +461,18 @@ internal sealed partial class CharacterModels : IDisposable
             Vector3 offset = (skeleton.Head[arm] + skeleton.Spread[arm] - skeleton.Centre[HeadBone]) * k;
             Vector3 forward = Vector3.Cross(Vector3.Up, view.Right);
             shoulder = view.Head + forward * offset.X + Vector3.Up * offset.Y + view.Right * offset.Z;
+        }
+        if (!request.TrackedArms)
+        {
+            var rest = new VisualConstraints.ClassicPoseMath.Arm(skeleton.Head[arm].Numerics(),
+                skeleton.Head[forearm].Numerics(), skeleton.Head[hand].Numerics(), skeleton.Palm[hand].Numerics());
+            if (!VisualConstraints.ClassicPoseMath.TrySolveArm(rest, k, shoulder.Numerics(), target.Grip.Numerics(),
+                target.Fingers.Numerics(), target.Side.Numerics(), target.Pole.Numerics(), out var pose,
+                target.PolePoint?.Numerics())) { return false; }
+            bones[arm] = pose.Upper.Xna();
+            bones[forearm] = pose.Lower.Xna();
+            bones[hand] = pose.Hand.Xna();
+            return true;
         }
         float upper = Vector3.Distance(skeleton.Head[arm], skeleton.Head[forearm]) * k;
         float lower = Vector3.Distance(skeleton.Head[forearm], skeleton.Head[hand]) * k;

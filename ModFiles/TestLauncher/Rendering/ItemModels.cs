@@ -1,4 +1,5 @@
 using System.Reflection;
+using Barotrauma3D.VisualConstraints;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -22,7 +23,7 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
 
     /// <param name="tuning">A mod's size multiplier, about the sprite's centre, after the model is fitted to the sprite.</param>
     /// <param name="shift">A mod's offset in metres (x right, y up, z toward the viewer), after fitting.</param>
-    private sealed class Asset(GlbModel model, GlbModel.Primitive primitive, float tuning = 1f, Vector3 shift = default)
+    private sealed class Asset(GlbModel model, GlbModel.Primitive primitive, float tuning, Vector3 shift, HeldGripProfile? grips)
     {
         private readonly Vector3 min = primitive.Positions.Aggregate(Vector3.Min);
         private readonly Vector3 max = primitive.Positions.Aggregate(Vector3.Max);
@@ -83,10 +84,23 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
                 Min = min * scale + offset,
                 Max = max * scale + offset,
                 Source = ItemMesh.MeshSource.Glb,
+                LeftGrip = FitGrip(grips?.Left, scale, offset),
+                RightGrip = FitGrip(grips?.Right, scale, offset),
+                FitScale = scale,
+                FitOffset = offset,
                 GlassFrom = layout.Opaque < primitive.Indices.Length / 3 ? layout.Opaque * 3 : int.MaxValue,
             };
             fitted.Add(key, mesh);
             return mesh;
+        }
+
+        private static ItemMesh.FittedGrip? FitGrip(GripAttachment? attachment, Vector3 scale, Vector3 offset)
+        {
+            if (attachment is not { } grip) { return null; }
+            System.Numerics.Vector3 p = grip.Fit(new(scale.X, scale.Y, scale.Z), new(offset.X, offset.Y, offset.Z));
+            if (!float.IsFinite(p.X) || !float.IsFinite(p.Y) || !float.IsFinite(p.Z)) { return null; }
+            Quaternion? rotation = grip.Rotation is { } q ? new Quaternion(q.X, q.Y, q.Z, q.W) : null;
+            return new ItemMesh.FittedGrip(new Vector3(p.X, p.Y, p.Z), rotation, grip.Id);
         }
     }
 
@@ -153,7 +167,8 @@ internal sealed class ItemModels(GraphicsDevice graphics) : IDisposable
                 {
                     throw new InvalidDataException("Expected textured triangles with a valid side profile.");
                 }
-                asset = new Asset(model, primitive, entry?.Scale ?? 1f, entry?.Offset ?? Vector3.Zero);
+                asset = new Asset(model, primitive, entry?.Scale ?? 1f, entry?.Offset ?? Vector3.Zero,
+                    HeldGripProfile.SupportsCrate(id) ? ModelSources.CrateGrip(id) : null);
                 model = null;
                 TestLog.Write($"Item model {id}: {primitive.Indices.Length / 3} triangles from {path}{(entry is null ? "" : $" ({entry.Origin})")}.");
             }

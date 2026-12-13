@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using Barotrauma3D.VisualConstraints;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 
@@ -63,6 +64,10 @@ internal sealed partial class EntitySprites
         internal float ReloadTimer, Recoil, Aim, Use, Strum, Swing = 1f;
         internal bool WasHitting;
         internal long Seen;
+        internal ItemPoseProfile.Playback Clip;
+        internal ItemMotionProfile? Motion;
+        internal object? Holder;
+        internal double MotionAge;
     }
 
     /// <summary>A view-model placement: grip offset from the eye (right, up, forward) and a pitch in degrees.</summary>
@@ -70,7 +75,7 @@ internal sealed partial class EntitySprites
 
     private const float CompactToolScale = 0.5f;
     /// <summary>Third person: the view model sits in front of the head instead of the eye, a little further out.</summary>
-    private const float ThirdPersonReach = 0.10f;
+    private const float ThirdPersonReach = ClassicPoseMath.ThirdPersonReach;
 
     private HeldBindings? heldBindings;
     private string? heldFailure;
@@ -414,6 +419,16 @@ internal sealed partial class EntitySprites
             float metresPerPixel = itemScale(item) / displayUnits;
             float visualScale = info.Id is "plasmacutter" or "weldingtool" ? CompactToolScale : 1f;
             if (!holdStates.TryGetValue(item, out HoldState? state)) { holdStates[item] = state = new HoldState(); }
+            ItemMotionProfile? motion = ModelSources.ItemMotion(info.Id);
+            if (state.Seen < holdFrame - 1 || !ReferenceEquals(state.Holder, character))
+            {
+                state.Clip = default;
+                state.MotionAge = 0;
+            }
+            else if (!ReferenceEquals(state.Motion, motion)) { state.MotionAge = 0; }
+            else if (state.Seen != holdFrame && motion is not null) { state.MotionAge += step; }
+            state.Motion = motion;
+            state.Holder = character;
             state.Seen = holdFrame;
 
             bool inRight = b.InSlot(character, item, b.RightHand), inLeft = b.InSlot(character, item, b.LeftHand);
@@ -468,6 +483,37 @@ internal sealed partial class EntitySprites
             Vector3 itemForward, itemUp, itemRight;
             string mode;
             Matrix? tracked = isPlayer && VrIntegration.Active ? (inRight ? VrIntegration.State.RightHand : VrIntegration.State.LeftHand) : null;
+            // Authored item pose: palm targets in sprite space (scaled from the authoring scale) or, for GLB models,
+            // in model space fitted the same way as the mesh.
+            ItemPoseProfile? pose = !crate && tracked is null && !climbing && !usePhysicsPose ? ModelSources.ItemPose(info.Id) : null;
+            Vector3 poseScale = Vector3.One, poseShift = Vector3.Zero;
+            if (pose is not null)
+            {
+                if (mesh.Source == ItemMesh.MeshSource.Glb)
+                {
+                    poseScale = mesh.FitScale;
+                    poseShift = mesh.FitOffset;
+                }
+                else
+                {
+                    float size = pose.ReferenceScale is { } reference ? itemScale(item) / reference : 1f;
+                    if (float.IsFinite(size) && size > 0f && size <= 100f) { poseScale = new Vector3(size); }
+                    else { pose = null; }
+                }
+            }
+            float clipOffset = 0f;
+            bool acceptedUse = false, instrumentPlaying = false;
+            if (pose?.HasClip == true)
+            {
+                if (ItemUseObservation.Available)
+                {
+                    var observed = ItemUseObservation.Read(item, character);
+                    acceptedUse = observed.Accepted;
+                    instrumentPlaying = observed.Sustained && (!isPlayer || b.Key(character, b.AimKey) && b.Key(character, b.ShootKey));
+                }
+                clipOffset = pose.Advance(ref state.Clip, instrumentPlaying || isPlayer && testUse, step) * poseScale.Y;
+            }
+            else { state.Clip = default; }
             if (tracked is { } gripPose && !usePhysicsPose)
             {
                 itemForward = gripPose.Forward;
@@ -490,7 +536,7 @@ internal sealed partial class EntitySprites
                 // Something else in the other hand (dual-wielded revolvers): aiming must not pull both onto one sight line.
                 bool paired = !bothHands && HoldsOther(heldList, item, character, inRight ? 0 : 1);
                 (world, itemForward, itemUp, itemRight) = ViewModel(info, state, mesh, grip1, grip2, eye + bob, forward, right, up,
-                    side, firstPerson, bothHands, paired, visualScale);
+                    side, firstPerson, bothHands, paired, visualScale, pose?.HoldOffset(firstPerson) ?? default);
                 mode = (firstPerson ? "view model" : "third person") + (paired ? " (paired)" : "");
             }
             else
@@ -508,14 +554,37 @@ internal sealed partial class EntitySprites
                 mode = climbing ? "2D (climbing)" : "2D";
             }
 
+            ItemMotionPose? editedPlacement = tracked is null
+                ? motion?.Sample(firstPerson ? ItemMotionView.FirstPerson : ItemMotionView.FullBody, state.MotionAge) : null;
+            var behavior = tracked is null ? BehaviorPoses(item) : null;
+            if (editedPlacement.HasValue || behavior?.ContainsKey("item") == true)
+            {
+                if (editedPlacement is { } authoredPlacement) { world = authoredPlacement.Apply(world.Numerics()).Xna(); }
+                world = BehaviorWorld(behavior, "item", world);
+                itemForward = CharacterModels.SafeNormal(new Vector3(world.M11, world.M12, world.M13), itemForward);
+                itemUp = CharacterModels.SafeNormal(new Vector3(world.M21, world.M22, world.M23), itemUp);
+                itemRight = CharacterModels.SafeNormal(new Vector3(world.M31, world.M32, world.M33), itemRight);
+            }
+
             // Hands onto the handles: the right (main) hand on handle 1, the left on handle 2.
+            ItemMesh.FittedGrip? authoredLeft = null, authoredRight = null;
             if (tracked is null && !climbing && !usePhysicsPose)
             {
+                request.ReportPalms |= isPlayer && crate;
                 Vector3 fingers = CharacterModels.SafeNormal(itemForward * 0.85f - itemUp * 0.25f, itemForward);
-                void Grip(int hand, Vector3 point)
+                void Grip(int hand, Vector3 point, bool authored = true)
                 {
+                    void ApplyGoal(string? id, ref Vector3 at, ref Vector3 fingersLocal, ref Vector3 palmLocal)
+                    {
+                        if (behavior == null) { return; }
+                        Matrix frame = BehaviorWorld(behavior, "attachment:" + id, Matrix.CreateTranslation(at));
+                        frame = BehaviorWorld(behavior, hand == 0 ? "constraint:arm_l" : "constraint:arm_r", frame);
+                        at = frame.Translation;
+                        fingersLocal = Vector3.TransformNormal(fingersLocal, frame);
+                        palmLocal = Vector3.TransformNormal(palmLocal, frame);
+                    }
                     float outward = hand == 1 ? 1f : -1f;
-                    Vector3 pole = -up + right * (0.55f * outward) - forward * 0.25f;
+                    Vector3 pole = ClassicPoseMath.ArmPole(up.Numerics(), right.Numerics(), forward.Numerics(), outward).Xna();
                     if (crate)
                     {
                         // Over the top of the end handle, fingers curling down and in around the bar, which runs
@@ -524,17 +593,59 @@ internal sealed partial class EntitySprites
                         Vector3 curl = CharacterModels.SafeNormal(inward * 0.55f - itemUp * 0.8f, -itemUp);
                         Vector3 side = CharacterModels.SafeNormal(Vector3.Cross(curl, itemRight) * outward, itemUp);
                         Vector3 elbow = -itemUp + itemForward * (0.6f * outward) + itemRight * 0.3f;
+                        if ((hand == 1 ? mesh.RightGrip : mesh.LeftGrip) is { } grip)
+                        {
+                            if (hand == 1) { authoredRight = grip; }
+                            else { authoredLeft = grip; }
+                            point = grip.Position;
+                            if (grip.Rotation is { } rotation)
+                            {
+                                curl = Vector3.TransformNormal(Vector3.Transform(Vector3.UnitX, rotation), world);
+                                side = Vector3.TransformNormal(Vector3.Transform(Vector3.UnitZ, rotation), world);
+                            }
+                        }
+                        if (behavior != null)
+                        {
+                            var inv = Matrix.Invert(world);
+                            curl = Vector3.TransformNormal(curl,inv); side = Vector3.TransformNormal(side,inv);
+                            ApplyGoal((hand == 1 ? mesh.RightGrip : mesh.LeftGrip)?.Id, ref point, ref curl, ref side);
+                            curl = Vector3.TransformNormal(curl,world); side = Vector3.TransformNormal(side,world);
+                        }
                         request.Hands[hand] = new HandTarget(Vector3.Transform(point, world), curl, side, elbow);
                         handUsed[hand] = true;
                         return;
                     }
-                    request.Hands[hand] = new HandTarget(Vector3.Transform(point, world), fingers, itemRight, pole);
+                    Vector3 handFingers = fingers, palmSide = itemRight;
+                    // A one-handed item held in the other hand falls back to the single authored grip.
+                    bool ownGrip = pose?.Grip(hand) is not null;
+                    GripAttachment? poseGrip = authored ? pose?.Grip(hand) ?? pose?.Grip(1 - hand) : null;
+                    if (poseGrip is { } authoredGrip)
+                    {
+                        point = authoredGrip.Position.Xna() * poseScale + poseShift;
+                        if (pose!.Animates(authoredGrip)) { point.Y += clipOffset; }
+                        if (authoredGrip.Rotation is { } q)
+                        {
+                            var rotation = new Quaternion(q.X, q.Y, q.Z, q.W);
+                            handFingers = Vector3.TransformNormal(Vector3.Transform(Vector3.UnitX, rotation), world);
+                            palmSide = Vector3.TransformNormal(Vector3.Transform(Vector3.UnitZ, rotation), world);
+                        }
+                    }
+                    if (behavior != null)
+                    {
+                        var inv = Matrix.Invert(world);
+                        handFingers = Vector3.TransformNormal(handFingers,inv); palmSide = Vector3.TransformNormal(palmSide,inv);
+                        ApplyGoal(poseGrip?.Id, ref point, ref handFingers, ref palmSide);
+                        handFingers = Vector3.TransformNormal(handFingers,world); palmSide = Vector3.TransformNormal(palmSide,world);
+                    }
+                    Vector3? polePoint = poseGrip is not null && ownGrip && pose!.ElbowPole(hand) is { } localPole
+                        ? Vector3.Transform(BehaviorWorld(behavior, "attachment:" + pose.PoleId(hand), Matrix.CreateTranslation(localPole.Xna() * poseScale + poseShift)).Translation, world) : null;
+                    request.Hands[hand] = new HandTarget(Vector3.Transform(point, world), handFingers, palmSide, pole, polePoint);
                     handUsed[hand] = true;
                 }
                 if (bothHands)
                 {
                     // Strumming: the right hand runs up and down the body while the instrument is played.
-                    Vector3 strum = info.Kind == HoldKind.Instrument ? new Vector3(0f, 0.035f * MathF.Sin(state.Strum * 18f) * state.Use, 0f) : Vector3.Zero;
+                    Vector3 strum = pose?.HasClip != true && info.Kind == HoldKind.Instrument ? new Vector3(0f, 0.035f * MathF.Sin(state.Strum * 18f) * state.Use, 0f) : Vector3.Zero;
                     Grip(1, grip1 + strum);
                     Grip(0, grip2);
                 }
@@ -547,7 +658,7 @@ internal sealed partial class EntitySprites
                     if (procedural && info.Kind == HoldKind.Pistol && state.Aim > 0.5f && !handUsed[other] && !HoldsOther(heldList, item, character, other))
                     {
                         Vector3 primary = hand == 1 ? grip1 : grip2;
-                        Grip(other, primary + new Vector3(-0.015f, -0.035f, -0.04f * side));
+                        Grip(other, primary + new Vector3(-0.015f, -0.035f, -0.04f * side), authored: false);
                     }
                 }
             }
@@ -569,7 +680,7 @@ internal sealed partial class EntitySprites
                 Vector2 barrelAt = loc + along * (muzzle.X * pixel) + across * (muzzle.Y * pixel);
                 posedMuzzles[item] = MuzzleFrame.Create(barrelAt, along, across, lensAt, itemForward, itemUp);
             }
-            posedGrips[item] = Vector3.Transform(grip1, world);
+            posedGrips[item] = Vector3.Transform(authoredRight?.Position ?? grip1, world);
             posedItems.Add(item);
             if (isPlayer && procedural) { LocalHolding = true; }
             string meshSource = mesh.Source switch
@@ -578,8 +689,28 @@ internal sealed partial class EntitySprites
                 ItemMesh.MeshSource.Extruded => "extruded",
                 _ => "sliced",
             };
+            string gripSource = !crate ? "" :
+                $", grips L {DescribeGrip(authoredLeft)}, R {DescribeGrip(authoredRight)}";
+            if (pose is not null)
+            {
+                gripSource = FormattableString.Invariant(
+                    $", item pose {pose.Revision[..8]}, grips {(pose.Left is null ? "" : "L")}{(pose.Right is null ? "" : "R")}");
+                if (pose.HasClip)
+                {
+                    gripSource += FormattableString.Invariant(
+                        $", clip on {pose.ClipTarget}, accepted use {acceptedUse}, sustained {instrumentPlaying}, phase {state.Clip.Phase:F3} s, blend {state.Clip.Weight:F2}, offset {clipOffset:F4} m");
+                }
+                if (pose.ElbowPole(0).HasValue || pose.ElbowPole(1).HasValue)
+                {
+                    gripSource += $", elbow poles {(pose.ElbowPole(0).HasValue ? "L" : "")}{(pose.ElbowPole(1).HasValue ? "R" : "")}";
+                }
+            }
+            if (editedPlacement is { } edited)
+            {
+                gripSource += FormattableString.Invariant($", item motion size {edited.Size:F3}");
+            }
             heldReport.Add(FormattableString.Invariant(
-                $"{info.Id} ({info.Kind}{(info.TwoHanded ? ", two-handed" : "")}) {mode}, hands {(inLeft ? "L" : "")}{(inRight ? "R" : "")}, aim {state.Aim:F2}, recoil {state.Recoil:F2}, {meshSource} {mesh.Triangles.Length / 3} tris"));
+                $"{info.Id} ({info.Kind}{(info.TwoHanded ? ", two-handed" : "")}) {mode}, hands {(inLeft ? "L" : "")}{(inRight ? "R" : "")}, aim {state.Aim:F2}, recoil {state.Recoil:F2}, {meshSource} {mesh.Triangles.Length / 3} tris{gripSource}"));
         }
         request.ForegroundArms = firstPerson && LocalHolding && !VrIntegration.Active;
         if (isPlayer)
@@ -588,6 +719,9 @@ internal sealed partial class EntitySprites
             testSwing = false;
         }
     }
+
+    private static string DescribeGrip(ItemMesh.FittedGrip? grip) => grip is { Position: var p }
+        ? FormattableString.Invariant($"authored ({p.X:F4},{p.Y:F4},{p.Z:F4} m fitted)") : "Classic";
 
     private bool HoldsOther(List<object> heldList, object item, object character, int hand)
     {
@@ -605,41 +739,38 @@ internal sealed partial class EntitySprites
     /// </summary>
     private static (Matrix World, Vector3 Forward, Vector3 Up, Vector3 Right) ViewModel(HoldInfo info, HoldState state, ItemMesh mesh,
         Vector3 grip1, Vector3 grip2, Vector3 eye, Vector3 forward, Vector3 right, Vector3 up, float side, bool firstPerson, bool bothHands,
-        bool paired, float visualScale)
+        bool paired, float visualScale, System.Numerics.Vector3 holdOffset)
     {
         float reach = firstPerson ? 0f : ThirdPersonReach;
         Vector3 anchor = side < 0f ? grip2 : grip1;
         // Sight line: the item's top just below the eye.
         float sightDrop = -(mesh.Max.Y - anchor.Y) * visualScale - 0.035f;
-        Hold hip, aim;
+        var classicHip = ClassicPoseMath.HipHold(info.Kind.ToString(), bothHands);
+        Hold hip = new(classicHip.Offset.Xna(), classicHip.Pitch), aim;
         switch (info.Kind)
         {
             case HoldKind.Pistol:
-                hip = new(new Vector3(0.15f, -0.19f, 0.36f), 0f);
                 // Dual-wielded: each gun stays on its own side, a little below the eye, instead of both on the sight line.
                 aim = new(paired ? new Vector3(0.10f, sightDrop - 0.03f, 0.32f) : new Vector3(0f, sightDrop, 0.30f), 0f);
                 break;
             case HoldKind.Rifle:
-                hip = new(new Vector3(0.16f, -0.23f, 0.36f), 0f);
                 aim = new(paired ? new Vector3(0.12f, sightDrop - 0.04f, 0.26f) : new Vector3(0f, sightDrop, 0.22f), 0f);
                 break;
             case HoldKind.Tool:
-                hip = new(new Vector3(bothHands ? 0.10f : 0.15f, -0.23f, 0.32f), -4f);
                 aim = new(new Vector3(0.09f, -0.18f, 0.34f), 0f);
                 break;
             case HoldKind.Flashlight:
-                hip = new(new Vector3(0.17f, -0.19f, 0.34f), 0f);
                 aim = new(new Vector3(0.11f, -0.15f, 0.37f), 0f);
                 break;
             case HoldKind.Melee:
-                hip = aim = new(new Vector3(0.19f, -0.20f, 0.34f), 40f);
+                aim = hip;
                 break;
             case HoldKind.Scooter:
                 anchor = (grip1 + grip2) / 2;
-                hip = aim = new(new Vector3(0f, -0.12f, 0.44f), 0f);
+                aim = hip;
                 break;
             case HoldKind.Instrument:
-                return Instrument(mesh, eye, forward, right, firstPerson, visualScale);
+                return Instrument(mesh, eye, forward, right, firstPerson, visualScale, holdOffset);
             case HoldKind.Crate when bothHands:
             {
                 // Level in front of the chest, below the view: in first person only the far part of the lid shows.
@@ -649,15 +780,16 @@ internal sealed partial class EntitySprites
                 return CratePose(mesh, chest, level, across);
             }
             case HoldKind.Consumable:
-                hip = aim = new(new Vector3(0.16f, -0.18f, 0.32f), -10f);
+                aim = hip;
                 break;
             default:
                 if (bothHands) { anchor = (grip1 + grip2) / 2; }
-                hip = aim = new(bothHands ? new Vector3(0f, -0.24f, 0.40f) : new Vector3(0.17f, -0.19f, 0.34f), -10f);
+                aim = hip;
                 break;
         }
         float a = state.Aim;
-        Vector3 offset = Vector3.Lerp(hip.Offset, aim.Offset, a);
+        // An authored hold offset (right, up, forward) moves every view-model hold, mirrored with the hand.
+        Vector3 offset = Vector3.Lerp(hip.Offset, aim.Offset, a) + holdOffset.Xna();
         float pitch = MathHelper.Lerp(hip.Pitch, aim.Pitch, a);
         if (info.Kind == HoldKind.Consumable)
         {
@@ -690,17 +822,14 @@ internal sealed partial class EntitySprites
 
     /// <summary>An instrument across the chest, neck up to the left, face away from the player; strummed while used.</summary>
     private static (Matrix World, Vector3 Forward, Vector3 Up, Vector3 Right) Instrument(ItemMesh mesh,
-        Vector3 eye, Vector3 forward, Vector3 right, bool firstPerson, float visualScale)
+        Vector3 eye, Vector3 forward, Vector3 right, bool firstPerson, float visualScale, System.Numerics.Vector3 holdOffset)
     {
-        Vector3 level = CharacterModels.SafeNormal(new Vector3(forward.X, 0f, forward.Z), forward);
-        Vector3 itemUp = CharacterModels.SafeNormal(-right * 0.8f + Vector3.Up * 0.55f + level * 0.15f, Vector3.Up);
-        Vector3 itemRight = CharacterModels.SafeNormal(-level - itemUp * Vector3.Dot(-level, itemUp), -level);
-        Vector3 itemForward = Vector3.Cross(itemUp, itemRight);
-        Vector3 middle = (mesh.Min + mesh.Max) / 2;
-        Vector3 target = eye + Vector3.Up * (firstPerson ? -0.46f : -0.40f) + level * (firstPerson ? 0.30f : 0.26f) + right * 0.03f;
-        Matrix world = Matrix.CreateScale(visualScale) * Pose(itemForward, itemUp, itemRight, Vector3.Zero);
-        world.Translation = target - Vector3.TransformNormal(middle, world);
-        return (world, itemForward, itemUp, itemRight);
+        var placement = ClassicPoseMath.Instrument(((mesh.Min + mesh.Max) / 2).Numerics(),
+            eye.Numerics(), forward.Numerics(), right.Numerics(), firstPerson, visualScale, holdOffset);
+        Matrix world = placement.Xna();
+        return (world, new Vector3(placement.M11, placement.M12, placement.M13) / visualScale,
+            new Vector3(placement.M21, placement.M22, placement.M23) / visualScale,
+            new Vector3(placement.M31, placement.M32, placement.M33) / visualScale);
     }
 
     /// <summary>

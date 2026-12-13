@@ -46,14 +46,14 @@
   <p>Point the add-on at your Barotrauma folder and it reads the game for you: every item, structure and creature, their sprites, and the Barotrauma 3D models. It exports straight into a mod in <code>LocalMods</code> and keeps that mod's <code>filelist.xml</code> and <code>Barotrauma3D.xml</code> up to date. It needs Blender 4.2 or later and only reads the game folder.</p>
   <ol>
     <li>In Blender, open <strong>Edit &gt; Preferences &gt; Add-ons</strong>, choose <strong>Install from Disk</strong>, and pick the ZIP.</li>
-    <li>Open the sidebar in the 3D Viewport (<kbd>N</kbd>), go to the <strong>Barotrauma</strong> tab, set <strong>Game</strong> to the folder with <code>Barotrauma.exe</code>, and press <strong>Load game data</strong>.</li>
-    <li>Search for an item, structure or creature by name or identifier.</li>
+    <li>Open the sidebar in the 3D Viewport (<kbd>N</kbd>), go to <strong>Barotrauma → Setup</strong>, set <strong>Game Folder</strong> to the folder with <code>Barotrauma.exe</code>, and press <strong>Load game data</strong>.</li>
+    <li>Search for an item in <strong>Assets</strong> and choose <strong>Open Item</strong>. Studio opens its saved project or finds matching companion profiles.</li>
   </ol>
   <table class="cds--data-table">
     <thead><tr><th>Button</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Sprite reference</td><td>Adds the sprite as a plane at its in-game size in metres (sprite pixels × scale × 0.01), with the origin at the sprite's pivot and the front facing −Y. Model around it.</td></tr>
-      <tr><td>3D model</td><td>Imports the item's current Barotrauma 3D model, ready to edit or repaint.</td></tr>
+      <tr><td>Open Item</td><td>Opens the item model and sprite reference in a dedicated Blender project. View grips and hold placement in Properties. Open companion or GLB clips in Animation.</td></tr>
+      <tr><td>Save Item Project</td><td>Saves the editable Blender file to the Studio Projects folder. Opening a different item offers to save the current project.</td></tr>
       <tr><td>Creature rig</td><td>Builds an armature with the <code>L&lt;id&gt;_&lt;Name&gt;</code> bones from the creature's default ragdoll, with each limb's sprite on its bone.</td></tr>
       <tr><td>Barotrauma 3D models</td><td>Lists every stock and LocalMods model by key, such as <code>Props/Bunks</code> or <code>Characters/Human_Male</code>, and imports it. Imported objects remember their key for texture exports.</td></tr>
       <tr><td>Export: Item model</td><td>Joins the selected meshes into one item model and saves <code>Barotrauma3D/Models/Items/&lt;item&gt;/&lt;item&gt;.glb</code>.</td></tr>

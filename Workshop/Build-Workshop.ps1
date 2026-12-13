@@ -3,7 +3,7 @@
 param(
     [string] $BarotraumaDirectory = 'A:\SteamLibrary\steamapps\common\Barotrauma',
     [ValidateNotNullOrEmpty()]
-    [string] $ModVersion = '0.1.5',
+    [string] $ModVersion = '0.1.6',
     # The published Workshop item. Without this ID in filelist.xml the game treats the local copy as a new,
     # unpublished mod and offers to publish it as a separate item.
     [ValidatePattern('^\d+$')]

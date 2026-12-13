@@ -4,7 +4,7 @@
 #   HullDamage.hlsl -> hulldamage.surface.vs.bin, hulldamage.model.vs.bin,
 #                      hulldamage.surface.ps.bin, hulldamage.lights.ps.bin, hulldamage.model.ps.bin
 #   Skinned.hlsl    -> skinned.vs.bin, skinned.ps.bin, skinned.lights.ps.bin, skinned.shadowed.ps.bin
-#   PropInstanced.hlsl -> propinstanced.vs.bin, propinstanced.ps.bin
+#   PropInstanced.hlsl -> propinstanced.vs.bin, propinstanced.ps.bin, propinstanced.mask.ps.bin, propinstanced.mapped.vs.bin
 #   WireLighting.hlsl -> wirelighting.vs.bin, wirelighting.ps.bin
 #   ShadowCaster.hlsl -> shadowcaster.mesh.vs.bin, shadowcaster.instanced.vs.bin, shadowcaster.skinned.vs.bin, shadowcaster.rock.vs.bin, shadowcaster.ps.bin
 #   VolumetricBeams.hlsl -> volumetricbeams.vs.bin, volumetricbeams.ps.bin, volumetricbeams.point.ps.bin
@@ -32,6 +32,8 @@ $outputs = @(
     @{ Source = 'Skinned.hlsl'; Profile = 'ps_4_0_level_9_3'; Entry = 'ShadowedLightsPS'; Output = 'skinned.shadowed.ps.bin' },
     @{ Source = 'PropInstanced.hlsl'; Profile = 'vs_4_0_level_9_3'; Entry = 'MainVS'; Output = 'propinstanced.vs.bin' },
     @{ Source = 'PropInstanced.hlsl'; Profile = 'ps_4_0_level_9_3'; Entry = 'MainPS'; Output = 'propinstanced.ps.bin' },
+    @{ Source = 'PropInstanced.hlsl'; Profile = 'ps_4_0_level_9_3'; Entry = 'MaskPS'; Output = 'propinstanced.mask.ps.bin' },
+    @{ Source = 'PropInstanced.hlsl'; Profile = 'vs_4_0_level_9_3'; Entry = 'MappedVS'; Output = 'propinstanced.mapped.vs.bin' },
     @{ Source = 'WireLighting.hlsl'; Profile = 'vs_4_0_level_9_3'; Entry = 'MainVS'; Output = 'wirelighting.vs.bin' },
     @{ Source = 'WireLighting.hlsl'; Profile = 'ps_4_0_level_9_3'; Entry = 'MainPS'; Output = 'wirelighting.ps.bin' },
     @{ Source = 'ShadowCaster.hlsl'; Profile = 'vs_4_0_level_9_3'; Entry = 'MeshVS'; Output = 'shadowcaster.mesh.vs.bin' },

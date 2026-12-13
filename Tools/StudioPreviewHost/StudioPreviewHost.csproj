@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/HatchPoseProfile.cs" Link="HatchPoseProfile.cs" />
+    <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/ClassicPoseMath.cs" Link="ClassicPoseMath.cs" />
+    <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/ItemMotionProfile.cs" Link="ItemMotionProfile.cs" />
+    <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/HeldGripProfile.cs" Link="HeldGripProfile.cs" />
+  </ItemGroup>
+</Project>

@@ -12,6 +12,7 @@ internal struct CreatureLimbPose
     /// <summary>Limb body centre, submarine-local metres.</summary>
     internal Vector2 Position;
     internal float Rotation;
+    internal float SimulationRotation;
     internal float Dir;
     internal bool Severed;
 }
@@ -28,10 +29,12 @@ internal sealed class CreatureRequest
     internal Color Tint = Color.White;
     /// <summary>Identifies the creature across frames for level-of-detail hysteresis (the Character).</summary>
     internal object? Key;
+    internal (long Tick, Vector2 Root, object? Frame)? SpringSample;
 
     internal void Reset()
     {
         Key = null;
+        SpringSample = null;
         Species = "";
         Limbs.Clear();
         MetresPerPixel = 0f;
@@ -63,6 +66,7 @@ internal sealed partial class CharacterModels
         internal float PixelsToModel;
         /// <summary>Model units from a limb body centre to the farthest vertex of its mesh.</summary>
         internal float Reach;
+        internal (int Joint, int Tip)? SpringTail;
         /// <summary>Level 0 is <see cref="Model"/>; then the <c>&lt;Species&gt;_LOD&lt;n&gt;.glb</c> files that share its rig.</summary>
         internal List<Level> Levels = [];
     }
@@ -234,6 +238,7 @@ internal sealed partial class CharacterModels
                     Model = model, JointLimb = limb, JointCentre = centre, MeshJoint = meshJoint,
                     LimbIds = limb.Where(id => id >= 0).ToHashSet(), PixelsToModel = pxToM, Reach = reach,
                 };
+                creature.SpringTail = FindSpringTail(species, path, model);
                 TestLog.Write($"Creature model {relative}: {joints} limbs, {model.Meshes.Count} meshes.");
                 LoadLevels(creature, species, path);
             }
@@ -322,8 +327,9 @@ internal sealed partial class CharacterModels
             any = true;
         }
         if (!any) { return false; }
+        float springReach = ApplyCreatureSpring(creature, request);
         BoundingSphere sphere = LimbSphere(request.Limbs.Values.Select(l => (l.Position, l.Valid)), request.Depth, request.Turn,
-            creature.Reach * k + 0.25f);
+            creature.Reach * k + springReach + 0.25f);
         // Culled creatures count as handled, so they do not fall back to sprites.
         // Inside, creatures seen through windows are drawn before a depth clear, so only outside views use queries.
         object? occlusionKey = ViewCull.Mode == ViewCull.CameraMode.Interior ? null : request.Key;

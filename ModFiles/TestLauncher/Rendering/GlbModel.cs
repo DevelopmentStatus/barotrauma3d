@@ -36,6 +36,8 @@ internal sealed class GlbModel : IDisposable
     internal sealed class Mesh
     {
         internal required string Name { get; init; }
+        internal Matrix NodeRest { get; init; } = Matrix.Identity;
+        internal (string Target, Matrix Frame)[] Anchors { get; init; } = [];
         internal required IReadOnlyDictionary<string, JsonElement> Extras { get; init; }
         internal required List<Primitive> Primitives { get; init; }
 
@@ -113,7 +115,42 @@ internal sealed class GlbModel : IDisposable
         textures.Clear();
     }
 
-    internal static GlbModel Load(GraphicsDevice graphics, string path, TextureCache? sharedTextures = null)
+    private static Matrix[] RestTransforms(JsonElement nodes, int[] parents)
+    {
+        int count = nodes.GetArrayLength();
+        var local = new Matrix[count];
+        for (int i = 0; i < count; i++)
+        {
+            var node = nodes[i];
+            if (node.TryGetProperty("children",out var children))
+                foreach (var child in children.EnumerateArray()) { parents[child.GetInt32()] = i; }
+            if (node.TryGetProperty("matrix",out var matrix))
+            {
+                float[] a = matrix.EnumerateArray().Select(e => e.GetSingle()).ToArray();
+                local[i] = new Matrix(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11],a[12],a[13],a[14],a[15]);
+                continue;
+            }
+            Vector3 Vector(string key, Vector3 fallback) => node.TryGetProperty(key,out var v)
+                ? new Vector3(v[0].GetSingle(),v[1].GetSingle(),v[2].GetSingle()) : fallback;
+            Quaternion rotation = node.TryGetProperty("rotation",out var q)
+                ? new Quaternion(q[0].GetSingle(),q[1].GetSingle(),q[2].GetSingle(),q[3].GetSingle()) : Quaternion.Identity;
+            local[i] = Matrix.CreateScale(Vector("scale",Vector3.One)) * Matrix.CreateFromQuaternion(rotation) *
+                       Matrix.CreateTranslation(Vector("translation",Vector3.Zero));
+        }
+        var result = (Matrix[])local.Clone();
+        for (int i=0; i<count; i++)
+        {
+            int depth = 0;
+            for (int parent = parents[i]; parent >= 0; parent = parents[parent])
+            {
+                if (++depth >= count) { throw new InvalidDataException("Circular GLB node hierarchy."); }
+                result[i] *= local[parent];
+            }
+        }
+        return result;
+    }
+
+    internal static GlbModel Load(GraphicsDevice graphics, string path, TextureCache? sharedTextures = null, bool propNodes = false)
     {
         byte[] file = File.ReadAllBytes(path);
         if (file.Length < 20 || BitConverter.ToUInt32(file, 0) != 0x46546C67) { throw new InvalidDataException($"{path} is not a GLB file."); }
@@ -124,6 +161,22 @@ internal sealed class GlbModel : IDisposable
         var binary = new ReadOnlyMemory<byte>(file, binStart, file.Length - binStart);
 
         JsonElement nodes = root.GetProperty("nodes");
+        var parents = propNodes ? Enumerable.Repeat(-1,nodes.GetArrayLength()).ToArray() : [];
+        Matrix[]? rest = propNodes ? RestTransforms(nodes,parents) : null;
+        IEnumerable<(string,Matrix)> Anchors(int index)
+        {
+            if (rest == null) { yield break; }
+            for (int p = parents[index]; p >= 0; p = parents[p])
+            {
+                JsonElement parent = nodes[p];
+                if (parent.TryGetProperty("mesh",out _)) { continue; }
+                string? id = parent.TryGetProperty("name",out var name) ? name.GetString() : null;
+                if (parent.TryGetProperty("extras",out var extras) && extras.ValueKind == JsonValueKind.Object &&
+                    (extras.TryGetProperty("b3d_attachment_id",out var stable) || extras.TryGetProperty("attachmentId",out stable)) &&
+                    stable.ValueKind == JsonValueKind.String) { id = stable.GetString(); }
+                if (!string.IsNullOrEmpty(id)) { yield return ("attachment:" + id,rest[p]); }
+            }
+        }
         JsonElement accessors = root.GetProperty("accessors");
         JsonElement views = root.GetProperty("bufferViews");
 
@@ -260,15 +313,24 @@ internal sealed class GlbModel : IDisposable
             if (sharedTextures is null) { model.textures.Add(result); }
             return tinted[(source, tint)] = result;
         }
+        int nodeIndex = -1;
         foreach (JsonElement node in nodes.EnumerateArray())
         {
+            nodeIndex++;
             if (!node.TryGetProperty("mesh", out JsonElement meshIndex)) { continue; }
             var extras = new Dictionary<string, JsonElement>();
             if (node.TryGetProperty("extras", out JsonElement nodeExtras) && nodeExtras.ValueKind == JsonValueKind.Object)
             {
                 foreach (JsonProperty property in nodeExtras.EnumerateObject()) { extras[property.Name] = property.Value.Clone(); }
             }
-            var mesh = new Mesh { Name = node.TryGetProperty("name", out JsonElement nm) ? nm.GetString() ?? "" : "", Extras = extras, Primitives = [] };
+            Matrix nodeRest = rest?[nodeIndex] ?? Matrix.Identity;
+            // Placement and picking use the housing's vertices directly, in the prop's authored coordinates.
+            bool assemblyHousing = propNodes && extras.TryGetValue("b3d_behavior_assembly", out var assembly) &&
+                assembly.ValueKind == JsonValueKind.True;
+            Matrix normalBasis = assemblyHousing ? Matrix.Transpose(Matrix.Invert(nodeRest)) : Matrix.Identity;
+            var mesh = new Mesh { Name = node.TryGetProperty("name", out JsonElement nm) ? nm.GetString() ?? "" : "",
+                Extras = extras, Primitives = [], NodeRest = assemblyHousing ? Matrix.Identity : nodeRest,
+                Anchors = propNodes ? Anchors(nodeIndex).ToArray() : [] };
             foreach (JsonElement primitive in meshes[meshIndex.GetInt32()].GetProperty("primitives").EnumerateArray())
             {
                 JsonElement attributes = primitive.GetProperty("attributes");
@@ -331,6 +393,12 @@ internal sealed class GlbModel : IDisposable
                 {
                     prim.Positions[i] = new Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
                     prim.Normals[i] = new Vector3(nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]);
+                    if (assemblyHousing)
+                    {
+                        prim.Positions[i] = Vector3.Transform(prim.Positions[i], nodeRest);
+                        Vector3 normal = Vector3.TransformNormal(prim.Normals[i], normalBasis);
+                        prim.Normals[i] = normal.LengthSquared() > 0 ? Vector3.Normalize(normal) : Vector3.Zero;
+                    }
                     prim.Uvs[i] = new Vector2(uv[i * 2], uv[i * 2 + 1]);
                     float sum = 0f;
                     for (int k = 0; k < 4; k++)

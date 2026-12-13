@@ -16,6 +16,7 @@ internal sealed class SmokeRenderer
 
     private static SmokeRenderer? active;
     private readonly Assembly assembly;
+    private readonly Func<double> itemMotionTime;
     private readonly object gameScreen;
     private readonly Func<bool> hasConnection;
     private readonly PropertyInfo selectedScreen;
@@ -145,6 +146,8 @@ internal sealed class SmokeRenderer
         this.selectedScreen = selectedScreen;
         this.gameSession = gameSession;
         Type TypeOf(string name) => assembly.GetType($"Barotrauma.{name}", throwOnError: true)!;
+        FieldInfo motionClock = AccessTools.Field(TypeOf("Timing"), "TotalTimeUnpaused");
+        itemMotionTime = () => (double)motionClock.GetValue(null)!;
         Type level = TypeOf("Level"), sub = TypeOf("Submarine"), character = TypeOf("Character"), entity = TypeOf("Entity");
         loadedLevel = AccessTools.Property(level, "Loaded");
         startOutpost = AccessTools.Property(level, "StartOutpost");
@@ -216,6 +219,8 @@ internal sealed class SmokeRenderer
             harmony.Patch(draw, postfix: Patch(nameof(AfterFrame)));
             try { FrameProfile.Install(game, harmony); }
             catch (Exception error) { TestLog.Write($"Frame profiling unavailable (:3d profile). {error.GetBaseException().Message}"); }
+            try { ItemUseObservation.Install(game, harmony); }
+            catch (Exception error) { TestLog.Write($"Stock guitar keeps Classic use visuals. {error.GetBaseException().Message}"); }
             try { FarCharacterPhysics.Install(game, harmony); }
             catch (Exception error) { TestLog.Write($"Far characters keep vanilla's simple physics. {error.GetBaseException().Message}"); }
             try { HeadLook.Install(game, harmony); }
@@ -947,7 +952,7 @@ internal sealed class SmokeRenderer
                 ShipLayout read = ShipLayout.Read(assembly, interior!, dockedOutpost);
                 double readMs = Elapsed(timer);
                 timer = System.Diagnostics.Stopwatch.GetTimestamp();
-                ship = new ShipInterior(graphics, read, screen.BackBufferWidth, screen.BackBufferHeight);
+                ship = new ShipInterior(graphics, read, screen.BackBufferWidth, screen.BackBufferHeight, itemMotionTime);
                 TestLog.Write(FormattableString.Invariant($"Build timing, {interiorName}: layout read {readMs:F0} ms, interior {Elapsed(timer):F0} ms."));
                 TestLog.Write(ship.Describe(interiorName));
             }
@@ -1230,7 +1235,7 @@ internal sealed class SmokeRenderer
                     ShipLayout read = ShipLayout.Read(assembly, submarine, dockedOutpost: null);
                     double readMs = Elapsed(timer);
                     timer = System.Diagnostics.Stopwatch.GetTimestamp();
-                    nearby = new NearbyInterior(new ShipInterior(graphics, read, screen.BackBufferWidth, screen.BackBufferHeight));
+                    nearby = new NearbyInterior(new ShipInterior(graphics, read, screen.BackBufferWidth, screen.BackBufferHeight, itemMotionTime));
                     TestLog.Write(FormattableString.Invariant(
                         $"Build timing, nearby {subName.GetValue(subInfo.GetValue(submarine))}: layout read {readMs:F0} ms, interior {Elapsed(timer):F0} ms."));
                 }

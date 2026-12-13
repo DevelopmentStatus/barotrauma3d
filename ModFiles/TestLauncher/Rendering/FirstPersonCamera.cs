@@ -30,11 +30,6 @@ internal sealed class FirstPersonCamera
     private const float SwimDepthResponse = 3.5f;
     /// <summary>How quickly the view eases to a depth the ship narrows it to (per second).</summary>
     private const float DepthEase = 9f;
-    /// <summary>Eye position relative to the head limb centre, in metres (forward along the view yaw, up).</summary>
-    private const float EyeForward = 0.09f;
-    private const float EyeUp = 0.03f;
-    /// <summary>Extra forward offset when looking straight down, so the player sees their own body.</summary>
-    private const float EyeOutLookingDown = 0.15f;
     /// <summary>Swimming: view bank at a full sideways stroke, and how fast the bank follows (per second).</summary>
     private const float MaxSwimBank = MathHelper.Pi / 22f;
     private const float SwimRollRate = 5f;
@@ -1133,7 +1128,7 @@ internal sealed class FirstPersonCamera
         // Looking down pushes them further out so the body below comes into view.
         float lookDown = Math.Clamp(-MathF.Sin(pitchRadians), 0f, 1f);
         var heading = new Vector3(MathF.Cos(yawRadians), 0f, MathF.Sin(yawRadians));
-        Vector3 eyeOffset = heading * (EyeForward + EyeOutLookingDown * lookDown) + Vector3.Up * EyeUp;
+        Vector3 eyeOffset = VisualConstraints.ClassicPoseMath.StandingEyeOffset(heading.Numerics(), lookDown).Xna();
         if (caveCast is not null)
         {
             float length = eyeOffset.Length();
@@ -1164,11 +1159,11 @@ internal sealed class FirstPersonCamera
         if (Bunk is { } bunk)
         {
             // Keep the eye above the reclined head and shoulders.
-            position += (Vector3.Up * 0.32f - facing * EyeUp) * bunk.Scale;
+            position += (Vector3.Up * 0.32f - facing * VisualConstraints.ClassicPoseMath.EyeUp) * bunk.Scale;
         }
         else
         {
-            position += Vector3.TransformNormal(facing * EyeForward + Vector3.Up * EyeUp, rotation);
+            position += Vector3.TransformNormal(VisualConstraints.ClassicPoseMath.StandingEyeOffset(facing.Numerics(), 0f).Xna(), rotation);
         }
         return Matrix.CreateLookAt(position, position + Forward, Vector3.Cross(Right, Forward));
     }

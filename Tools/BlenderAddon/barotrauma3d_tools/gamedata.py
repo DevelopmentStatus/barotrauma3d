@@ -33,6 +33,10 @@ class Entry:
     source: Path | None = None  # the XML file that defines it
     ragdoll: Path | None = None  # creatures only
     fields: dict = field(default_factory=dict)
+    package_id: str = ""
+    hold_handles: tuple = ()
+    two_handed: bool = False
+    hold_kind: str = ""  # Classic's HoldKind for held items: Pistol, Rifle, Instrument, Crate, ...
 
 
 def _attrs(element) -> dict:
@@ -80,7 +84,7 @@ def read_package(game: Path, filelist: Path) -> Package | None:
 
 
 def packages(game: Path, include_local_mods: bool) -> list[Package]:
-    """Vanilla first, then LocalMods (each folder with a filelist.xml), so later entries override earlier ones."""
+    """Keep local authoring packages browsable. Prefer enabled definitions in the game's priority order."""
     found = []
     vanilla = read_package(game, game / "Content/ContentPackages/Vanilla.xml")
     if vanilla is None:
@@ -91,6 +95,20 @@ def packages(game: Path, include_local_mods: bool) -> list[Package]:
         for folder in sorted((game / "LocalMods").iterdir()):
             if (folder / "filelist.xml").is_file() and (package := read_package(game, folder / "filelist.xml")):
                 found.append(package)
+    if include_local_mods and (config := _parse(game / "config_player.xml")) is not None:
+        enabled = []
+        for spec in config.findall("./contentpackages/regularpackages/package"):
+            location = spec.get("path","")
+            path = (game / location).resolve() if location else None
+            name = spec.get("name","").casefold()
+            chosen = next((p for p in found[1:] if path and (p.directory / "filelist.xml").resolve() == path),None)
+            if chosen is None and path and path.is_file():
+                chosen = read_package(game,path)
+            if chosen is None and name:
+                chosen = next((p for p in found[1:] if p.name.casefold() == name),None)
+            if chosen and chosen not in enabled:
+                enabled.append(chosen)
+        found = [p for p in found if p not in enabled] + list(reversed(enabled))
     return found
 
 
@@ -186,6 +204,7 @@ class Catalog:
                         float(a.get("scale", 1) or 1), path, fields=a)
             for path in package.files.get("character", []):
                 self._read_character(package, path)
+        self.raw_items = raw_items
         for identifier in raw_items:
             self._add_item(identifier, raw_items, names)
 
@@ -213,6 +232,59 @@ class Catalog:
         except ValueError:
             scale = 1.0
         self.entries[("item", identifier)] = Entry("item", identifier, name, raw_items[identifier][2].name, sprite, scale, path, fields=a)
+        entry = self.entries[("item", identifier)]
+        folder = raw_items[identifier][2].directory
+        entry.package_id = folder.relative_to(self.game).as_posix() if folder.is_relative_to(self.game) else folder.as_posix()
+        self._classify_hold(entry, identifier, raw_items)
+        node, seen = identifier, set()
+        while node in raw_items and node not in seen:
+            seen.add(node)
+            attrs, element, _, _ = raw_items[node]
+            holdable = next((child for child in element if child.tag.lower() == "holdable"), None)
+            if holdable is None:
+                holdable = next((child for child in element if {"handle1", "handle2"} & _attrs(child).keys()), None)
+            if holdable is not None:
+                values = _attrs(holdable)
+                handles = []
+                for key in ("handle1", "handle2"):
+                    try:
+                        point = _numbers(values.get(key, ""))
+                        if len(point) == 2 and all(abs(v) < 100000 for v in point):
+                            handles.append((key, *point))
+                    except ValueError:
+                        pass
+                entry.hold_handles = tuple(handles)
+                break
+            node = attrs.get("variantof", "").lower()
+
+    @staticmethod
+    def _classify_hold(entry, identifier, raw_items):
+        """Mirror Classic's hold classification (EntitySprites.Held InfoOf) from the item XML."""
+        components, slots, node, seen = set(), [], identifier, set()
+        while node in raw_items and node not in seen:
+            seen.add(node)
+            attrs, element, _, _ = raw_items[node]
+            for child in element:
+                tag = child.tag.lower()
+                components.add(tag)
+                if "slots" in _attrs(child):
+                    slots.append(_attrs(child)["slots"])
+            node = attrs.get("variantof", "").lower()
+        entry.two_handed = any("righthand" in group.lower() and "lefthand" in group.lower()
+                               for value in slots for group in value.split(",") if "+" in group)
+        tags = (entry.fields.get("tags") or "").lower()
+        tag_list = {tag.strip() for tag in tags.split(",")}
+        ranged = bool(components & {"rangedweapon"})
+        entry.hold_kind = (
+            "Scooter" if "propulsion" in components
+            else "Crate" if entry.two_handed and "crate" in tag_list
+            else "Instrument" if "instrument" in tags
+            else ("Rifle" if entry.two_handed else "Pistol") if ranged
+            else "Consumable" if any(word in tags for word in ("medical", "chem", "food", "drink", "syringe", "pill"))
+            else "Tool" if "repairtool" in components
+            else "Melee" if "meleeweapon" in components
+            else "Flashlight" if "lightcomponent" in components
+            else "Generic")
 
     def _read_character(self, package: Package, path: Path):
         root = _parse(path)
@@ -333,6 +405,54 @@ def model_roots(game: Path, b3d_mod: str = "") -> list[tuple[str, Path]]:
             if models.is_dir():
                 roots.append((folder.name, models))
     return roots
+
+
+WRECKED_SUFFIX = "wrecked"
+
+
+@dataclass
+class Relative:
+    """An item that could share an exported prop model, and why."""
+    identifier: str
+    reason: str
+    default: bool  # ticked unless the author unticks it
+    automatic: bool = False  # the renderer already follows the model; nothing to write
+
+
+def item_components(raw_items: dict, identifier: str) -> set[str]:
+    """Lower-case component tags of an item, inherited ones from its variantof chain included."""
+    components, node, seen = set(), identifier.lower(), set()
+    while node in raw_items and node not in seen:
+        seen.add(node)
+        attrs, element, _, _ = raw_items[node]
+        components.update(child.tag.lower() for child in element if isinstance(child.tag, str))
+        node = attrs.get("variantof", "").lower()
+    return components
+
+
+def model_relatives(raw_items: dict, stock: dict, identifier: str) -> list[Relative]:
+    """Items an export of identifier's prop model would sensibly also cover.
+
+    Items that draw the same stock model today are ticked, so replacing one doesn't leave the others stock.
+    Plain variants are offered unticked. The wrecked version follows the clean item on its own in the renderer.
+    """
+    identifier = identifier.lower()
+    stock = {key.lower(): piece for key, piece in stock.items()}
+    found = {}
+    piece = stock.get(identifier)
+    if piece:
+        for other, other_piece in stock.items():
+            if other_piece == piece and other != identifier and (not raw_items or other in raw_items):
+                found[other] = Relative(other, f"Draws the stock {piece} model too", True)
+    wrecked = identifier + WRECKED_SUFFIX
+    for other, (attrs, _, _, _) in raw_items.items():
+        if other in found or other == identifier:
+            continue
+        if other == wrecked:
+            found[other] = Relative(other, "Wrecked version: follows this model by itself", False, True)
+        elif attrs.get("variantof", "").lower() == identifier:
+            found[other] = Relative(other, f"Variant of {identifier}", False)
+    return sorted(found.values(), key=lambda r: (r.automatic, not r.default, r.identifier))
 
 
 def model_key(relative: str) -> str:

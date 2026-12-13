@@ -51,12 +51,15 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../Tools/BlenderAddon/barotrauma3d_tools/component_catalog.json" LogicalName="StudioComponentCatalog" />
     <!-- Compiled by Shaders/Build-Shaders.ps1 (fxc, feature level 9_3); wrapped into MGFX at run time.
          WithCulture="false": MSBuild would otherwise read "ps" in terrain.ps.bin as a culture and move it to a satellite assembly. -->
     <EmbeddedResource Include="Shaders/vs.bin" LogicalName="ItemLights.vs.bin" />
     <EmbeddedResource Include="Shaders/itemlights.quad.vs.bin" LogicalName="ItemLights.quad.vs.bin" WithCulture="false" />
     <EmbeddedResource Include="Shaders/propinstanced.vs.bin" LogicalName="PropInstanced.vs.bin" WithCulture="false" />
     <EmbeddedResource Include="Shaders/propinstanced.ps.bin" LogicalName="PropInstanced.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/propinstanced.mask.ps.bin" LogicalName="PropInstanced.mask.ps.bin" WithCulture="false" />
+    <EmbeddedResource Include="Shaders/propinstanced.mapped.vs.bin" LogicalName="PropInstanced.mapped.vs.bin" WithCulture="false" />
     <EmbeddedResource Include="Shaders/wirelighting.vs.bin" LogicalName="WireLighting.vs.bin" WithCulture="false" />
     <EmbeddedResource Include="Shaders/wirelighting.ps.bin" LogicalName="WireLighting.ps.bin" WithCulture="false" />
     <EmbeddedResource Include="Shaders/ps.bin" LogicalName="ItemLights.ps.bin" />

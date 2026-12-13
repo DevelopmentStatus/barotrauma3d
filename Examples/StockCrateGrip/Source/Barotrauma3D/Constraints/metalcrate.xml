@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ItemPose schemaVersion="1">
+  <VirtualAttachment id="LeftHandIK" parent="ItemRoot" position="-0.8892113,0.03,0" />
+  <VirtualAttachment id="RightHandIK" parent="ItemRoot" position="0.8892113,0.03,0" />
+  <TwoBoneIKConstraint chain="character:arm_l" goal="item:LeftHandIK" />
+  <TwoBoneIKConstraint chain="character:arm_r" goal="item:RightHandIK" />
+</ItemPose>

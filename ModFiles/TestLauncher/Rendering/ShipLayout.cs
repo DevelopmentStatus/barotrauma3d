@@ -46,6 +46,7 @@ internal sealed record ShipPortal(ushort Id, RoomRect Bounds, bool WallGap, Ship
 }
 internal sealed record ShipTraversal(RoomRect Bounds, RoomSprite Sprite, bool Ladder, bool Mirror, object? Item, bool Platform = false, bool? RisesRight = null)
 {
+    internal string? ItemKind { get; init; }
     internal object? Owner { get; init; }
     internal object? Entity { get; init; }
 }
@@ -575,6 +576,7 @@ internal sealed record ShipLayout(ShipCell[] Cells, ShipPortal[] Portals, ShipTr
                 : null;
             var route = new ShipTraversal(Bounds(entity), sprite, ladder, mirror, ladder ? entity : null, platform, risesRight)
             {
+                ItemKind = ladder ? key : null,
                 Owner = owner.GetValue(entity),
                 Entity = entity,
             };

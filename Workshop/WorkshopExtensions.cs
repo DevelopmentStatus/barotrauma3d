@@ -174,6 +174,30 @@ public static class ExtensionApi
 {
     public const int Version = 1;
 
+    /// <summary>Supply the scalar declared by a mod's Studio schema. Pass null when unloading the provider.</summary>
+    public static void SetBehaviorReader(string source, Func<object,float>? reader)
+    {
+        VisualConstraints.ItemBehavior.Register(source, reader);
+        ModelSources.RequestReload();
+    }
+
+    /// <summary>Trigger a schema-declared visual event on this item instance.</summary>
+    public static void FireBehaviorSignal(Item item, string source) => VisualConstraints.ItemBehavior.Signal(item, source);
+
+    /// <summary>Read an authored target's current additive offset in Blender local axes (metres and radians).</summary>
+    public static bool TryGetBehaviorOffset(Item item, string target, out System.Numerics.Vector3 position, out System.Numerics.Vector3 rotation)
+    {
+        var profile = ModelSources.Behavior(item.Prefab.Identifier.ToString());
+        if (profile != null && profile.Evaluate(item, Timing.TotalTimeUnpaused, ModelSources.ReportProblem).TryGetValue(target,out var pose))
+        {
+            position = pose.Position;
+            rotation = pose.Rotation;
+            return true;
+        }
+        position = rotation = System.Numerics.Vector3.Zero;
+        return false;
+    }
+
     /// <summary>The manifest version this build reads (<c>&lt;Barotrauma3D version="..."&gt;</c>).</summary>
     public const int ManifestVersion = ModelSources.ManifestVersion;
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq.Expressions;
 using System.Reflection;
+using Barotrauma3D.VisualConstraints;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -231,6 +232,8 @@ internal sealed partial class EntitySprites : IDisposable
     private readonly Func<object?, object?> speciesName;
     private readonly Func<object?, int> limbId;
     private readonly CreatureRequest creatureRequest = new();
+    private readonly Func<object?, double> simulationTime;
+    private readonly Func<object?, float>? simulationBodyRotation;
     private readonly Func<object?, float> itemCondition, itemMaxCondition;
     private readonly Dictionary<int, string> wearableTypeNames = [];
     private readonly CharacterRequest request = new();
@@ -356,6 +359,11 @@ internal sealed partial class EntitySprites : IDisposable
         Type parameters = AccessTools.Field(limb, "Params").FieldType;
         Type infoType = AccessTools.Property(character, "Info").PropertyType;
         Type head = AccessTools.Property(infoType, "Head").PropertyType;
+        simulationTime = Bind<double>(Get("Timing"), "TotalTimeUnpaused");
+        if (CharacterModels.BoneSpringFixtureEnabled)
+        {
+            simulationBodyRotation = Bind<float>(physics, "Rotation");
+        }
 
         owner = Bind<object?>(entity, "Submarine");
         entityRemoved = Bind<bool>(entity, "Removed");
@@ -412,7 +420,9 @@ internal sealed partial class EntitySprites : IDisposable
         limbRemoved = Bind<bool>(limb, "Removed");
         limbSevered = Bind<bool>(limb, "IsSevered");
         // Barotrauma 1.15: a prosthetic hides the limbs it replaces and is drawn as a wearable on them.
-        limbProsthesis = AccessTools.Field(limb, "HiddenByProsthesis") is not null ? Bind<bool>(limb, "HiddenByProsthesis") : _ => false;
+        // 1.15.38 renamed HiddenByProsthesis to ReplacedByProsthesis; read whichever this game build has.
+        string? prosthesisField = new[] { "ReplacedByProsthesis", "HiddenByProsthesis" }.FirstOrDefault(n => AccessTools.Field(limb, n) is not null);
+        limbProsthesis = prosthesisField is not null ? Bind<bool>(limb, prosthesisField) : _ => false;
         limbSeveredTime = Bind<float>(limb, "severedFadeOutTimer");
         limbSeveredLimit = Bind<float>(limb, "SeveredFadeOutTime");
         limbScale = Bind<float>(limb, "Scale");
@@ -929,6 +939,13 @@ internal sealed partial class EntitySprites : IDisposable
                 creatureRequest.Species = species!;
                 creatureRequest.Depth = depth;
                 creatureRequest.Turn = ladderTurn;
+                if (CharacterModels.BoneSpringFixtureEnabled && models!.CreatureHasSpring(species!))
+                {
+                    Vector2 root = entityDraw(character);
+                    if (characterSub is not null) { root -= subDraw(characterSub); }
+                    long tick = (long)Math.Round(simulationTime(null) / VisualConstraints.BoneSpring.TickSeconds);
+                    creatureRequest.SpringSample = (tick, root / displayUnits, characterSub);
+                }
             }
 
             Vector3 Project(Vector2 loc, float layer) => ladderX.HasValue && !forceSprites
@@ -993,6 +1010,7 @@ internal sealed partial class EntitySprites : IDisposable
                     creatureRequest.Limbs[limbId(parameters)] = new CreatureLimbPose
                     {
                         Valid = true, Position = loc, Rotation = rotation, Dir = direction, Severed = severed,
+                        SimulationRotation = creatureRequest.SpringSample.HasValue ? simulationBodyRotation!(body) : 0f,
                     };
                     if (creatureRequest.MetresPerPixel <= 0f)
                     {
@@ -1138,6 +1156,12 @@ internal sealed partial class EntitySprites : IDisposable
                 // The local player is never culled: its foreground arms and held item belong to the camera.
                 request.Cullable = !isPlayer;
                 bool added = models!.Add(request, batch.Lighting, camera);
+                if (request.ReportPalms)
+                {
+                    static string Error(float? value) =>
+                        value is float error ? FormattableString.Invariant($"{error * 1000f:F1} mm") : "no solve";
+                    heldReport.Add($"local crate palm distance from target L {Error(request.PalmErrors[0])}, R {Error(request.PalmErrors[1])}");
+                }
                 if (reportCharacters) characterReport[^1] += FormattableString.Invariant(
                     $", model {(models.Characters > drawnBefore ? "drawn" : added ? "culled" : "failed")} ({limbCount - before} limbs)");
                 // Lights on the body (a diving suit's helmet lamp) shine from the posed model, not the 2D ragdoll.
@@ -1454,6 +1478,7 @@ internal sealed partial class EntitySprites : IDisposable
     {
         object? prefab = itemPrefab(item);
         if (Record(item) is not { } draws) { return false; }
+        Matrix? motion = !skipOwnTexture && !oreUp.HasValue ? SpriteItemMotion(item, pivot, right) : null;
 
         containedSprites.Clear();
         containedModels.Clear();
@@ -1491,6 +1516,7 @@ internal sealed partial class EntitySprites : IDisposable
             if (wallDecor) { position.Z = -ShipInterior.HalfDepth + WallDecorLift(draw.Depth); }
             var quad = new SpriteQuad(new RoomSprite(draw.Texture, draw.Source), draw.Origin, draw.Scale / displayUnits,
                 position, right, -draw.Rotation, draw.Effects, draw.Color, oreUp);
+            if (motion is { } transform) { quad = ApplyItemMotion(quad, transform); }
             if (oreUp.HasValue) { oreLayers.Add(quad); }
             else if (containedModels.TryGetValue((draw.Texture, draw.Source), out string? modelId) &&
                 AddAmmoBox(quad, toward, modelId)) { }
@@ -1580,6 +1606,12 @@ internal sealed partial class EntitySprites : IDisposable
             if (centredChairs.Contains(item)) { TextureAudit.Drawing3D?.Mark(item, "chair centred in front of table"); }
         }
         world.Translation += new Vector3(0f, 0f, zOffset);
+        ItemMotionPose? motion = PlacedItemMotion(item);
+        if (motion is { } moved)
+        {
+            world = moved.Apply(world.Numerics()).Xna();
+            TextureAudit.Drawing3D?.Mark(item, FormattableString.Invariant($"placed item motion size {moved.Size:F3}"));
+        }
         z += zOffset;
         if (showsContents)
         {
@@ -1594,7 +1626,33 @@ internal sealed partial class EntitySprites : IDisposable
         float wear = HullDamage.Enabled && max > 0f ? Math.Clamp(1f - itemCondition(item) / max, 0f, 1f) : 0f;
         // A door button turned into the jamb reads the lightmap (and its hover highlight) at its 2D spot.
         Matrix? lightWorld = doorMount.HasValue ? PropWorld(item, piece, loc, 0f, front: false) : null;
-        propModels.Add(piece, world, light, lit, Vector3.Zero, batch.Lighting, wear, lightWorld: lightWorld);
+        var behavior = BehaviorPoses(item);
+        Matrix display = BehaviorWorld(behavior, "item", world);
+        bool authoredAssembly = piece.Mesh.Flag("b3d_behavior_assembly");
+        var definition = behavior != null && itemPrefab(item) is { } behaviorPrefab
+            ? ModelSources.Behavior(prefabId(behaviorPrefab).ToString() ?? "") : null;
+        if (authoredAssembly || definition != null)
+        {
+            Matrix fromFile = Matrix.Invert(piece.Mesh.NodeRest) * display;
+            foreach (var part in piece.Assembly)
+            {
+                string stableName = part.Mesh.Text("b3d_behavior_part");
+                string target = "part:" + (stableName.Length == 0 ? part.Mesh.Name : stableName);
+                if (!authoredAssembly && part != piece && definition != null && !definition.Targets.Contains(target) &&
+                    !part.Mesh.Anchors.Any(anchor => definition.Targets.Contains(anchor.Target))) { continue; }
+                Matrix at = BehaviorWorld(behavior,target,part.Mesh.NodeRest);
+                foreach (var anchor in part.Mesh.Anchors)
+                {
+                    if (behavior != null && behavior.TryGetValue(anchor.Target,out var delta))
+                        at = at * Matrix.Invert(anchor.Frame) * delta.Apply(anchor.Frame.Numerics()).Xna();
+                }
+                propModels.Add(part, at * fromFile, light, lit, Vector3.Zero, batch.Lighting, wear, lightWorld: lightWorld);
+            }
+            if (behavior != null)
+                foreach (var (target, pose) in behavior)
+                    TextureAudit.Drawing3D?.Mark(item, FormattableString.Invariant($"behavior {target} rotation {pose.Rotation.Z:F4}"));
+        }
+        else { propModels.Add(piece, display, light, lit, Vector3.Zero, batch.Lighting, wear, lightWorld: lightWorld); }
         if (!frontWall && !doorMount.HasValue && !furniture && !hull && !docking && !centre && !ceiling) { NoteWallProp(piece, world); }
         TextureAudit.Drawing3D?.Mark(item, $"model {piece.Mesh.Name} at {world.Translation}");
         if (doorMount.HasValue)
@@ -1610,7 +1668,7 @@ internal sealed partial class EntitySprites : IDisposable
         {
             pickSurfaces.Add(piece.ButtonSurface(item, world));
         }
-        else if (UsesProjectedPlacement(piece) || !automatic || zOffset != 0f)
+        else if (motion.HasValue || UsesProjectedPlacement(piece) || !automatic || zOffset != 0f)
         {
             Matrix pickWorld = world * Matrix.CreateTranslation(0f, 0f, frontWall ? -0.002f : 0.002f);
             pickSurfaces.Add(new ItemSurface(item, piece.FrontSurface(pickWorld), Hitbox: PropHitbox(piece, world)));
@@ -1641,7 +1699,10 @@ internal sealed partial class EntitySprites : IDisposable
     }
 
     private ModelSources.PropEntry? PropConfig(object item) =>
-        itemPrefab(item) is { } prefab && prefabId(prefab).ToString() is { } id ? ModelSources.Prop(id) : null;
+        itemPrefab(item) is { } prefab && prefabId(prefab).ToString() is { } id
+            ? ModelSources.Prop(id) ?? (id.EndsWith(WreckedSuffix, StringComparison.OrdinalIgnoreCase)
+                ? ModelSources.Prop(id[..^WreckedSuffix.Length]) : null)
+            : null;
 
     /// <summary>The identifier has a stock prop piece mapping (used by the missing-model report).</summary>
     internal static bool HasStockPropMapping(string id) => PropPieceNames.ContainsKey(id) ||
@@ -1662,9 +1723,11 @@ internal sealed partial class EntitySprites : IDisposable
                 (id.Length > 0 && Props.Get("Logic" + char.ToUpperInvariant(id[0]) + id[1..]) is not null
                     ? "Logic" + char.ToUpperInvariant(id[0]) + id[1..] : null) ??
                 // Wreck variants (batterywrecked, supercapacitorwrecked, steelcabinetwrecked...) use the clean item's
-                // model; they spawn at condition 0, so the model draws scorched like their rusted sprites.
+                // model, a mod's replacement included; they spawn at condition 0, so the model draws scorched like
+                // their rusted sprites. Behaviors stay per item: a wreck doesn't run the clean item's machinery.
                 (id.EndsWith(WreckedSuffix, StringComparison.OrdinalIgnoreCase)
-                    ? PropPieceNames.GetValueOrDefault(id[..^WreckedSuffix.Length]) : null) ??
+                    ? ModelSources.PropPiece(id[..^WreckedSuffix.Length]) ??
+                      PropPieceNames.GetValueOrDefault(id[..^WreckedSuffix.Length]) : null) ??
                 (Props.FromExtension(id) ? id : null);
             if (name is not null && Props.Get(name) is null && ModelSources.PropPiece(id) is not null)
             {
@@ -2125,6 +2188,8 @@ internal sealed partial class EntitySprites : IDisposable
         Vector3 forward = (across * cos + Vector3.Up * sin) * (flipX ? -1f : 1f);
         Vector3 up = (-across * sin + Vector3.Up * cos) * (flipY ? -1f : 1f);
         Matrix world = Pose(forward, up, Vector3.Cross(forward, up), pivot);
+        if (PlacedItemMotion(item) is { } motion) { world = motion.Apply(world.Numerics()).Xna(); }
+        world = BehaviorWorld(BehaviorPoses(item), "item", world);
         Vector3 light = batch.Lighting?.Active == true ? batch.Lighting.Sample(new Vector2(pivot.X, pivot.Y)) : Vector3.One;
         models.AddSolid(mesh, world, quad.Tint, light, lighting: batch.Lighting);
         // Pick against the model's box, not the sprite's centre plane: a deep model like a crate is often seen
@@ -2138,10 +2203,39 @@ internal sealed partial class EntitySprites : IDisposable
     private bool AddItem(object item, Vector3 pivot, Vector3 right, float angle, bool fixedPlane, bool pickable = false)
     {
         if (ItemQuad(item, pivot, right, angle, fixedPlane) is not { } quad) { return false; }
+        if (SpriteItemMotion(item, pivot, right) is { } motion) { quad = ApplyItemMotion(quad, motion); }
         fallbackItems++;
         batch.Add(quad);
         if (pickable) { pickSurfaces.Add(new ItemSurface(item, quad.Surface())); }
         return true;
+    }
+
+    private ItemMotionPose? PlacedItemMotion(object item) => itemPrefab(item) is { } prefab
+        && prefabId(prefab).ToString() is { Length: > 0 } id
+        ? ModelSources.ItemMotion(id)?.Sample(ItemMotionView.Placed, simulationTime(null)) : null;
+
+    private IReadOnlyDictionary<string,ItemMotionPose>? BehaviorPoses(object item) =>
+        itemPrefab(item) is { } p && ModelSources.Behavior(prefabId(p).ToString() ?? "") is { } profile
+        ? profile.Evaluate(item, simulationTime(null), ModelSources.ReportProblem) : null;
+
+    private static Matrix BehaviorWorld(IReadOnlyDictionary<string,ItemMotionPose>? poses, string target, Matrix world) =>
+        poses != null && poses.TryGetValue(target,out var pose) ? pose.Apply(world.Numerics()).Xna() : world;
+
+    private Matrix? SpriteItemMotion(object item, Vector3 pivot, Vector3 right)
+    {
+        var motion = PlacedItemMotion(item);
+        var behavior = BehaviorPoses(item);
+        if (motion == null && behavior?.ContainsKey("item") != true) { return null; }
+        Matrix basis = Pose(right, Vector3.Up, Vector3.Cross(right, Vector3.Up), pivot);
+        return Matrix.Invert(basis) * BehaviorWorld(behavior, "item", motion?.Apply(basis.Numerics()).Xna() ?? basis);
+    }
+
+    private static SpriteQuad ApplyItemMotion(SpriteQuad quad, Matrix transform)
+    {
+        Vector3 right = Vector3.TransformNormal(quad.Right, transform);
+        Vector3 up = Vector3.TransformNormal(quad.BillboardUp ?? Vector3.Up, transform);
+        return quad with { Pivot = Vector3.Transform(quad.Pivot, transform), Scale = quad.Scale * right.Length(),
+            Right = Vector3.Normalize(right), BillboardUp = Vector3.Normalize(up) };
     }
 
     private SpriteQuad? ItemQuad(object item, Vector3 pivot, Vector3 right, float angle, bool fixedPlane)

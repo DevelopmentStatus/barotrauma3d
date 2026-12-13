@@ -19,6 +19,7 @@ internal sealed partial class PropModels : IShadowCaster
     internal bool RecordShadowCasters { get; set; }
 
     private List<ShadowCaster> recordingCasters = [], shadowCasters = [];
+    private Dictionary<(GlbModel.Primitive, BoundingBox), GpuPrimitive> recordingClipped = [], shadowClipped = [];
     private readonly List<ShadowCaster> lightCasters = [];
     private readonly List<ShadowGroup> shadowGroups = [];
     private Matrix[] shadowStaging = [];
@@ -45,11 +46,47 @@ internal sealed partial class PropModels : IShadowCaster
         }
     }
 
+    private void RecordClippedCaster(Piece piece, GlbModel.Primitive source, GlbModel.Primitive clipped,
+        Matrix world, BoundingBox clip)
+    {
+        if (!RecordShadowCasters || shadowFailure is not null || clipped.Mode == GlbModel.AlphaMode.Blend) { return; }
+        GpuPrimitive gpu;
+        if (ReferenceEquals(source, clipped))
+        {
+            if (!gpuPrimitives.TryGetValue(source, out GpuPrimitive? original))
+            {
+                original = Upload(source);
+                gpuPrimitives.Add(source, original);
+            }
+            gpu = original;
+        }
+        else
+        {
+            var key = (source, clip);
+            if (!recordingClipped.TryGetValue(key, out GpuPrimitive? staged))
+            {
+                staged = shadowClipped.GetValueOrDefault(key) ?? Upload(clipped);
+                recordingClipped.Add(key, staged);
+            }
+            gpu = staged;
+        }
+        Vector3 minimum = Vector3.Max(piece.Min, clip.Min);
+        var bounds = new BoundingBox(minimum, Vector3.Max(minimum, Vector3.Min(piece.Max, clip.Max)));
+        recordingCasters.Add(new ShadowCaster(gpu, world, ViewCull.Transform(bounds.Min, bounds.Max, world),
+            clipped.Mode == GlbModel.AlphaMode.Mask ? 0.5f : 0f));
+    }
+
     /// <summary>Called from <see cref="EndFrame"/>: this frame's pieces become the next shadow pass's casters.</summary>
     private void SwapShadowCasters()
     {
         (shadowCasters, recordingCasters) = (recordingCasters, shadowCasters);
         recordingCasters.Clear();
+        foreach (var (key, gpu) in shadowClipped)
+        {
+            if (!recordingClipped.ContainsKey(key)) { DisposeClipped(gpu); }
+        }
+        (shadowClipped, recordingClipped) = (recordingClipped, shadowClipped);
+        recordingClipped.Clear();
         if (!RecordShadowCasters) { shadowCasters.Clear(); }
         shadowDraws = frameShadowDraws;
         shadowCopies = frameShadowCopies;
@@ -124,7 +161,8 @@ internal sealed partial class PropModels : IShadowCaster
 
     public string ShadowSummary => shadowFailure is not null
         ? $"props failed ({shadowFailure})"
-        : $"{shadowCasters.Count} prop primitives ({shadowCopies} copies in {shadowDraws} draws last frame)";
+        : $"{shadowCasters.Count} prop primitives ({shadowCopies} copies in {shadowDraws} draws last frame), " +
+          $"{shadowClipped.Count} clipped prop meshes";
 
     private void DisposeShadows()
     {
@@ -132,5 +170,14 @@ internal sealed partial class PropModels : IShadowCaster
         shadowInstances = null;
         shadowCasters.Clear();
         recordingCasters.Clear();
+        foreach (GpuPrimitive gpu in shadowClipped.Values.Concat(recordingClipped.Values).Distinct()) { DisposeClipped(gpu); }
+        shadowClipped.Clear();
+        recordingClipped.Clear();
+    }
+
+    private static void DisposeClipped(GpuPrimitive gpu)
+    {
+        gpu.Vertices.Dispose();
+        gpu.Indices.Dispose();
     }
 }

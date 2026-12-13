@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/HatchPoseProfile.cs" Link="HatchPoseProfile.cs" />
+    <None Include="../../Examples/StockHatchPose/Source/Barotrauma3D/Constraints/hatch.xml"
+          Link="hatch.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../ModFiles/Models/Props/Hatch_Watertight/Hatch_Leaf_*.glb"
+          Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

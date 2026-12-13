@@ -1,4 +1,5 @@
 using System.Globalization;
+using Barotrauma3D.VisualConstraints;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -50,6 +51,7 @@ internal sealed class ShipInterior : IDisposable
     private const float ShellShade = 0.5f;
 
     private readonly ShipLayout layout;
+    private readonly Func<double> itemMotionTime;
     private readonly List<Batch> batches = [];
     private readonly List<Traversal> traversalBatches = [];
     private readonly List<(MeshBuffers Mesh, Texture2D Texture, Vector2 LightPoint)> grimeBatches = [];
@@ -77,9 +79,10 @@ internal sealed class ShipInterior : IDisposable
     private readonly List<Vector2[]> curvedPanes = [];
     private readonly float windowHalfDepth = HalfDepth * 0.68f;
 
-    internal ShipInterior(GraphicsDevice graphics, ShipLayout layout, int screenWidth, int screenHeight)
+    internal ShipInterior(GraphicsDevice graphics, ShipLayout layout, int screenWidth, int screenHeight, Func<double> itemMotionTime)
     {
         this.layout = layout;
+        this.itemMotionTime = itemMotionTime;
         long timer = System.Diagnostics.Stopwatch.GetTimestamp();
         Grid = new LightGrid(layout, screenWidth, screenHeight);
         double gridMs = System.Diagnostics.Stopwatch.GetElapsedTime(timer).TotalMilliseconds;
@@ -1163,7 +1166,26 @@ internal sealed class ShipInterior : IDisposable
         if (nearest is null) { return "No cut openings found."; }
         string kind = nearest.Portal.OpenFraction is null ? "Open gap" : nearest.Plane.Vertical ? "Door" : "Hatch";
         float fraction = nearest.Portal.OpenFraction?.Invoke() ?? 1f;
-        return FormattableString.Invariant($"{kind} {nearest.Portal.Id} at {nearest.Plane.Position:F2} m: {fraction:P0} open.");
+        string result = FormattableString.Invariant($"{kind} {nearest.Portal.Id} at {nearest.Plane.Position:F2} m: {fraction:P0} open.");
+        if (kind != "Hatch") { return result; }
+        float visual = VisualOpen(nearest.Portal);
+        if (props?.Get(HatchPoseProfile.LeafA) is not { } a || props.Get(HatchPoseProfile.LeafB) is not { } b ||
+            !HasModel(nearest))
+        {
+            return result + FormattableString.Invariant($" Visual fraction {visual:F3}; Classic fallback.");
+        }
+        bool authored = TryHatchPose(nearest, visual, out HatchPose pose);
+        Vector3 offsetA = HatchLeafOffset(a, HatchLeafAnchor(a), visual, authored ? pose.LeafA : null);
+        Vector3 offsetB = HatchLeafOffset(b, HatchLeafAnchor(b), visual, authored ? pose.LeafB : null);
+        string mode = authored ? "Slider profile" : "Classic";
+        string leaves = authored && pose.Clip is { } clip
+            ? $"with Clip Box ({PropModels.ClippedTriangleCount(a, LeafClipBounds(clip, pose.LeafA))} A, " +
+              $"{PropModels.ClippedTriangleCount(b, LeafClipBounds(clip, pose.LeafB))} B triangles)"
+            : visual < FullyRetracted ? "submitted" : "retracted";
+        string button = authored && pose.Button is { } buttonOffset
+            ? FormattableString.Invariant($" Follow offset {buttonOffset.X:F3},{buttonOffset.Y:F3},{buttonOffset.Z:F3} m.") : "";
+        return result + FormattableString.Invariant(
+            $" Visual fraction {visual:F3}; {mode}; local Z {offsetA.Z:F5}, {offsetB.Z:F5} m; leaves {leaves}.") + button;
     }
 
     /// <summary>How far (metres) the interaction ray reaches.</summary>
@@ -1667,7 +1689,36 @@ internal sealed class ShipInterior : IDisposable
     }
 
     private bool HasModel(Opening opening) =>
-        props?.Get(opening.Plane.Vertical ? "Door_Frame" : "Hatch_Frame") is not null;
+        props?.Get(opening.Plane.Vertical ? "Door_Frame" : HatchPoseProfile.Frame) is not null;
+
+    private const float FullyRetracted = 0.995f;
+
+    private bool TryHatchPose(Opening opening, float open, out HatchPose pose)
+    {
+        pose = default;
+        return props?.Get(HatchPoseProfile.LeafA) is not null && props.Get(HatchPoseProfile.LeafB) is not null &&
+            ModelSources.HatchPose(opening.Portal.Kind) is { } profile && profile.TryEvaluate(open, out pose) &&
+            (!pose.Button.HasValue || props.Get(HatchPoseProfile.Button) is not null);
+    }
+
+    private static float HatchLeafAnchor(PropModels.Piece leaf) =>
+        MathF.Abs(leaf.Min.Z) > MathF.Abs(leaf.Max.Z) ? leaf.Min.Z : leaf.Max.Z;
+
+    private static Vector3 HatchLeafOffset(PropModels.Piece leaf, float anchor, float open, System.Numerics.Vector3? authored)
+    {
+        if (authored is { } offset) { return RenderVector(offset); }
+        float travel = leaf.Mesh.Extras.TryGetValue("open_travel_m", out var t) && t.ValueKind == System.Text.Json.JsonValueKind.Number
+            ? t.GetSingle() : MathF.Abs(anchor) + 0.01f;
+        return new Vector3(0f, 0f, MathF.Sign(anchor) * open * travel);
+    }
+
+    private static Vector3 RenderVector(System.Numerics.Vector3 value) => new(value.X, value.Y, value.Z);
+
+    private static BoundingBox LeafClipBounds(ClipBox box, System.Numerics.Vector3 localOffset)
+    {
+        var (min, max) = box.AtLeaf(localOffset);
+        return new BoundingBox(RenderVector(min), RenderVector(max));
+    }
 
     /// <summary>Door and hatch models in every cut opening that has a door item, and the ladder models.</summary>
     private void DrawProps(AlphaTestEffect effect, DualTextureEffect mapped, ShipLighting? lighting, Vector3 camera)
@@ -1675,6 +1726,24 @@ internal sealed class ShipInterior : IDisposable
         PropModels models = props!;
         bool lit = lighting?.Active == true;
         Vector3 Light(Vector2 point) => lit ? lighting!.Sample(point) : Vector3.One;
+        double motionTime = itemMotionTime();
+        bool ApplyPlacement(object? item, string? id, ref Matrix world)
+        {
+            if (item == null || id == null) { return false; }
+            bool moved = false;
+            if (ModelSources.ItemMotion(id)?.Sample(ItemMotionView.Placed, motionTime) is { } motion)
+            {
+                world = motion.Apply(world.Numerics()).Xna();
+                moved = true;
+            }
+            if (ModelSources.Behavior(id)?.Evaluate(item, motionTime, ModelSources.ReportProblem) is { } poses &&
+                poses.TryGetValue("item", out var pose))
+            {
+                world = pose.Apply(world.Numerics()).Xna();
+                moved = true;
+            }
+            return moved;
+        }
         foreach (Opening opening in openings.Values)
         {
             if (opening.Portal.OpenFraction is null || !HasModel(opening)) { continue; }
@@ -1719,8 +1788,10 @@ internal sealed class ShipInterior : IDisposable
             float x = opening.Plane.Position;
             // Model: opening across X, height up Y, depth along Z. Turn it into the wall plane
             // (depth along X) and stretch it to the cut's height.
-            Matrix world = Matrix.CreateScale(1f, (opening.To - opening.From) / openHeight, 1f) *
+            float heightScale = (opening.To - opening.From) / openHeight;
+            Matrix world = Matrix.CreateScale(1f, heightScale, 1f) *
                 Matrix.CreateRotationY(MathHelper.PiOver2) * Matrix.CreateTranslation(x, opening.From, 0f);
+            bool moved = ApplyPlacement(opening.Portal.Item, opening.Portal.Kind, ref world);
             Vector3 light = Light(new Vector2(x, (opening.From + opening.To) / 2));
             // The sill sinks into the floor; cut it at the floor so it can't show through the ceiling below.
             const float Far = 1000f;
@@ -1728,7 +1799,10 @@ internal sealed class ShipInterior : IDisposable
             // The model fills the gap between two hulls, which the lightmap leaves unlit; each face reads the room
             // on its own side instead (see Outside).
             Func<Vector3, Vector2> lightAt = p => Outside(p.X, p.Y, x, opening.Portal.Bounds.Width / 2, opening.From, opening.To);
-            models.Add(frame, world, light, lit, camera, lighting, clip: aboveFloor, lightAt: lightAt);
+            BoundingBox? localFloor = moved ? new BoundingBox(
+                new Vector3(-Far, -0.01f / heightScale, -Far), new Vector3(Far, Far, Far)) : null;
+            models.Add(frame, world, light, lit, camera, lighting, clip: moved ? null : aboveFloor,
+                lightAt: lightAt, leafClip: localFloor);
             string kind = opening.Portal.Kind ?? "";
             bool windowed = kind.Contains("windowed", StringComparison.OrdinalIgnoreCase);
             if (open < 0.995f)
@@ -1737,22 +1811,27 @@ internal sealed class ShipInterior : IDisposable
                 // opening is cut off rather than the panel being squashed.
                 Matrix slide = Matrix.CreateTranslation(0f, open * openHeight, 0f) * world;
                 var doorway = new BoundingBox(new Vector3(-Far, opening.From - 0.01f, -Far), new Vector3(Far, opening.To, Far));
+                BoundingBox? leafCut = moved ? new BoundingBox(
+                    new Vector3(-Far, -0.01f / heightScale - open * openHeight, -Far),
+                    new Vector3(Far, (1f - open) * openHeight, Far)) : null;
                 float damage = DoorDamage(opening.Portal);
                 bool holes = opening.Portal.Holes?.Invoke() == true;
-                if (models.Get(windowed ? "Door_Leaf_Windowed" : "Door_Leaf") is { } leaf) { models.Add(leaf, slide, light, lit, camera, Mapped(damage), damage, holes, doorway, lightAt: lightAt); }
-                if (windowed && models.Get("Door_Leaf_Windowed_Glass") is { } pane) { models.Add(pane, slide, light, lit, camera, Mapped(damage), damage, holes, doorway, lightAt: lightAt); }
+                BoundingBox? clip = moved ? null : doorway;
+                if (models.Get(windowed ? "Door_Leaf_Windowed" : "Door_Leaf") is { } leaf) { models.Add(leaf, slide, light, lit, camera, Mapped(damage), damage, holes, clip, lightAt: lightAt, leafClip: leafCut); }
+                if (windowed && models.Get("Door_Leaf_Windowed_Glass") is { } pane) { models.Add(pane, slide, light, lit, camera, Mapped(damage), damage, holes, clip, lightAt: lightAt, leafClip: leafCut); }
             }
         }
 
         void AddHatch(Opening opening, float open)
         {
-            PropModels.Piece frame = models.Get("Hatch_Frame")!;
+            PropModels.Piece frame = models.Get(HatchPoseProfile.Frame)!;
             RoomRect gap = opening.Portal.Bounds;
             float width = MathF.Max(opening.To - opening.From, 0.3f);
             // Model origin is the walkable top surface; the frame keeps its modelled depth (Hatch_Watertight.blend)
             // and only stretches across to the gap's width.
             Matrix world = Matrix.CreateScale(width / (frame.Max.X - frame.Min.X), 1f, 1f) *
                 Matrix.CreateTranslation((opening.From + opening.To) / 2, gap.Top, 0f);
+            bool moved = ApplyPlacement(opening.Portal.Item, opening.Portal.Kind, ref world);
             Vector3 light = Light(new Vector2((opening.From + opening.To) / 2, opening.Plane.Position));
             float centre = gap.Top - gap.Height / 2;
             Func<Vector3, Vector2> lightAt = p =>
@@ -1761,18 +1840,41 @@ internal sealed class ShipInterior : IDisposable
                 return new Vector2(flipped.Y, flipped.X);
             };
             models.Add(frame, world, light, lit, camera, lighting, lightAt: lightAt);
-            if (open >= 0.995f) { return; }
+            bool authored = TryHatchPose(opening, open, out HatchPose pose);
+            if (authored && pose.Button is { } relativeButton && models.Get(HatchPoseProfile.Button) is { } button)
+            {
+                Matrix attached = Matrix.CreateTranslation(RenderVector(relativeButton)) * world;
+                models.Add(button, attached, light, lit, camera, lighting, lightAt: lightAt);
+            }
+            if (open >= FullyRetracted && (!authored || pose.Clip is null)) { return; }
             float damage = DoorDamage(opening.Portal);
             bool holes = opening.Portal.Holes?.Invoke() == true;
             // The double leaves slide apart, under the frame's bars; past the lid's edge they are cut off.
-            foreach (string name in new[] { "Hatch_Leaf_A", "Hatch_Leaf_B" })
+            AddLeaf(HatchPoseProfile.LeafA, authored ? pose.LeafA : null);
+            AddLeaf(HatchPoseProfile.LeafB, authored ? pose.LeafB : null);
+
+            void AddLeaf(string name, System.Numerics.Vector3? offset)
             {
-                if (models.Get(name) is not { } leaf) { continue; }
-                float anchor = MathF.Abs(leaf.Min.Z) > MathF.Abs(leaf.Max.Z) ? leaf.Min.Z : leaf.Max.Z;
+                if (models.Get(name) is not { } leaf) { return; }
+                float anchor = HatchLeafAnchor(leaf);
                 float lidHalf = MathF.Abs(anchor);
-                float travel = leaf.Mesh.Extras.TryGetValue("open_travel_m", out var t) && t.ValueKind == System.Text.Json.JsonValueKind.Number
-                    ? t.GetSingle() : lidHalf + 0.01f;
-                Matrix slide = Matrix.CreateTranslation(0f, 0f, MathF.Sign(anchor) * open * travel) * world;
+                Vector3 leafShift = HatchLeafOffset(leaf, anchor, open, offset);
+                Matrix slide = Matrix.CreateTranslation(leafShift) * world;
+                if (offset is { } localOffset && pose.Clip is { } box)
+                {
+                    // Both the leaf translation and the authored box use the fitted frame's local axes.
+                    // Taking the box into mesh-local space first keeps the clip exact if the frame moves or rotates.
+                    models.Add(leaf, slide, light, lit, camera, Mapped(damage), damage, holes,
+                        lightAt: lightAt, leafClip: LeafClipBounds(box, localOffset));
+                    return;
+                }
+                if (moved)
+                {
+                    var localLid = new BoundingBox(new Vector3(-1000f, -1000f, -lidHalf) - leafShift,
+                        new Vector3(1000f, 1000f, lidHalf) - leafShift);
+                    models.Add(leaf, slide, light, lit, camera, Mapped(damage), damage, holes, lightAt: lightAt, leafClip: localLid);
+                    return;
+                }
                 // The lid's footprint, in the hatch's own space, carried to world space.
                 Vector3 a = Vector3.Transform(new Vector3(-1000f, -1000f, -lidHalf), world);
                 Vector3 b = Vector3.Transform(new Vector3(1000f, 1000f, lidHalf), world);
@@ -1785,9 +1887,13 @@ internal sealed class ShipInterior : IDisposable
         {
             RoomRect r = ladder.Bounds;
             Vector3 light = Light(new Vector2(r.MidX, (r.Top + r.Bottom) / 2));
+            Matrix pivot = Matrix.CreateTranslation(r.MidX, r.Bottom, LadderDepth);
+            Matrix edited = pivot;
+            bool moved = ApplyPlacement(ladder.Item, ladder.ItemKind, ref edited);
+            Matrix delta = moved ? Matrix.Invert(pivot) * edited : Matrix.Identity;
             foreach (var (piece, world) in LadderPieces(models, ladder))
             {
-                models.Add(piece, world, light, lit, camera, lighting);
+                models.Add(piece, moved ? world * delta : world, light, lit, camera, lighting);
             }
         }
     }

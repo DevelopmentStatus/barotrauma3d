@@ -23,6 +23,7 @@ internal sealed partial class PropModels : IDisposable
     internal sealed class Piece
     {
         internal required GlbModel.Mesh Mesh { get; init; }
+        internal IReadOnlyList<Piece> Assembly { get; init; } = [];
         internal required Vector3 Min { get; init; }
         internal required Vector3 Max { get; init; }
 
@@ -54,10 +55,10 @@ internal sealed partial class PropModels : IDisposable
     private readonly Dictionary<Texture2D, List<VertexPositionColorTexture>> opaque = [];
     private readonly List<(Texture2D Texture, VertexPositionColorTexture[] Triangles, float Distance)> glass = [];
     /// <summary>Lightmapped triangles by texture; Soft = faces not looking into the room (they read the blurred map).</summary>
-    private readonly Dictionary<(Texture2D Texture, bool Soft), List<VertexPositionColorDualTexture>> mapped = [];
+    private readonly Dictionary<(Texture2D Texture, bool Soft, bool Cutout), List<VertexPositionColorDualTexture>> mapped = [];
 
     /// <summary>World bounds of each <see cref="mapped"/> group this frame, so light passes that can't reach it are skipped.</summary>
-    private readonly Dictionary<(Texture2D Texture, bool Soft), BoundingBox> mappedBounds = [];
+    private readonly Dictionary<(Texture2D Texture, bool Soft, bool Cutout), BoundingBox> mappedBounds = [];
     /// <summary>Damaged triangles drawn with the hull-damage shader, by texture, damage (in 64ths) and whether holes are cut.</summary>
     private readonly Dictionary<(Texture2D Texture, int Level, bool Holes), List<VertexPositionColorDualTexture>> damaged = [];
     private static readonly Noise3D SootNoise = new(7331);
@@ -111,7 +112,8 @@ internal sealed partial class PropModels : IDisposable
             if (!File.Exists(path)) { continue; }
             try
             {
-                GlbModel model = GlbModel.Load(graphics, path, textures);
+                GlbModel model = GlbModel.Load(graphics, path, textures, propNodes: true);
+                List<Piece> assembly = [];
                 foreach (GlbModel.Mesh mesh in model.Meshes)
                 {
                     Vector3 min = new(float.MaxValue), max = new(float.MinValue);
@@ -126,7 +128,9 @@ internal sealed partial class PropModels : IDisposable
                     if (min.X <= max.X)
                     {
                         if (extension && pieces.ContainsKey(mesh.Name)) { TestLog.Write($"Prop piece {mesh.Name} replaced by {file}."); }
-                        pieces[mesh.Name] = new Piece { Mesh = mesh, Min = min, Max = max };
+                        var piece = new Piece { Mesh = mesh, Min = min, Max = max, Assembly = assembly };
+                        pieces[mesh.Name] = piece;
+                        assembly.Add(piece);
                         if (extension) { extensionPieces.Add(mesh.Name); }
                         else { extensionPieces.Remove(mesh.Name); }
                     }
@@ -217,16 +221,19 @@ internal sealed partial class PropModels : IDisposable
     internal bool InPortal { get; set; }
 
     internal void Add(Piece piece, Matrix world, Vector3 light, bool lit, Vector3 camera, ShipLighting? map = null,
-        float damage = 0f, bool holes = false, BoundingBox? clip = null, Matrix? lightWorld = null, Func<Vector3, Vector2>? lightAt = null)
+        float damage = 0f, bool holes = false, BoundingBox? clip = null, Matrix? lightWorld = null, Func<Vector3, Vector2>? lightAt = null,
+        BoundingBox? leafClip = null)
     {
         // Before view culling: a prop out of view can still shadow what is in view.
-        RecordCaster(piece, world);
+        if (leafClip is null) { RecordCaster(piece, world); }
         // Culled before the per-vertex transform below, which is where a prop's CPU cost is.
-        if (Frustum is not null && !ViewCull.Visible(Frustum, ViewCull.Transform(piece.Min, piece.Max, world), ViewCull.Kind.Prop, portals: !InPortal)) { return; }
+        bool visible = Frustum is null ||
+            ViewCull.Visible(Frustum, ViewCull.Transform(piece.Min, piece.Max, world), ViewCull.Kind.Prop, portals: !InPortal);
+        if (!visible && (leafClip is null || !RecordShadowCasters)) { return; }
         bool perPixel = map is { Active: true, Texture: not null };
         bool shader = damage > 0.004f && DamageEffect is not null;
         if (damage > 0.004f) { frameDamaged++; }
-        BoundingBox? local = clip is { } box ? ToLocal(box, world) : null;
+        BoundingBox? local = leafClip ?? (clip is { } box ? ToLocal(box, world) : null);
         // Undamaged, unclipped and posed where it is lit: the GPU can place every copy (see PropModels.Instanced.cs).
         // A piece a 3D light reaches takes the mapped path, which draws the additive light passes.
         bool instanced = CanInstance && perPixel && damage <= 0.004f && local is null &&
@@ -236,6 +243,8 @@ internal sealed partial class PropModels : IDisposable
         {
             GlbModel.Primitive primitive = local is { } bounds ? Clip(source, bounds) : source;
             if (primitive.Indices.Length == 0) { continue; }
+            if (leafClip is { } clipped) { RecordClippedCaster(piece, source, primitive, world, clipped); }
+            if (!visible) { continue; }
             if (holes && damage >= 0.999f && primitive.Mode == GlbModel.AlphaMode.Blend) { continue; }
             if (primitive.Texture is { } material)
             {
@@ -327,6 +336,9 @@ internal sealed partial class PropModels : IDisposable
         internal static ClipVertex Lerp(ClipVertex a, ClipVertex b, float t) =>
             new(Vector3.Lerp(a.Position, b.Position, t), Vector3.Lerp(a.Normal, b.Normal, t), Vector2.Lerp(a.Uv, b.Uv, t));
     }
+
+    internal static int ClippedTriangleCount(Piece piece, BoundingBox bounds) =>
+        piece.Mesh.Primitives.Sum(primitive => Clip(primitive, bounds).Indices.Length / 3);
 
     /// <summary>
     /// The part of a primitive inside a box (its own space): each triangle is clipped against the six faces
@@ -452,6 +464,7 @@ internal sealed partial class PropModels : IDisposable
         }
         Vector4 baseColor = primitive.BaseColor.ToVector4();
         Texture2D texture = primitive.Texture ?? white;
+        bool cutout = primitive.Mode == GlbModel.AlphaMode.Mask;
         int[] index = primitive.Indices;
         // A flip (negative X scale) mirrors the winding; the face normal below doesn't depend on it.
         for (int t = 0; t + 2 < index.Length; t += 3)
@@ -462,16 +475,16 @@ internal sealed partial class PropModels : IDisposable
             Vector3 n = Vector3.TransformNormal(primitive.Normals[index[t]] + primitive.Normals[index[t + 1]] +
                 primitive.Normals[index[t + 2]], world);
             n = n.LengthSquared() > 1e-12f ? Vector3.Normalize(n) : Vector3.UnitZ;
-            bool soft = n.Z < 0.5f;
-            if (!mapped.TryGetValue((texture, soft), out List<VertexPositionColorDualTexture>? group))
+            var key = (texture, n.Z < 0.5f, cutout);
+            if (!mapped.TryGetValue(key, out List<VertexPositionColorDualTexture>? group))
             {
                 group = [];
-                mapped.Add((texture, soft), group);
+                mapped.Add(key, group);
             }
-            BoundingBox box = mappedBounds.TryGetValue((texture, soft), out BoundingBox current)
+            BoundingBox box = mappedBounds.TryGetValue(key, out BoundingBox current)
                 ? current
                 : new BoundingBox(new Vector3(float.MaxValue), new Vector3(float.MinValue));
-            mappedBounds[(texture, soft)] = new BoundingBox(Vector3.Min(box.Min, Vector3.Min(a, Vector3.Min(b, c))),
+            mappedBounds[key] = new BoundingBox(Vector3.Min(box.Min, Vector3.Min(a, Vector3.Min(b, c))),
                 Vector3.Max(box.Max, Vector3.Max(a, Vector3.Max(b, c))));
             float soot = damage > 0.004f
                 ? Soot((primitive.Positions[index[t]] + primitive.Positions[index[t + 1]] + primitive.Positions[index[t + 2]]) / 3f, damage)
@@ -498,15 +511,38 @@ internal sealed partial class PropModels : IDisposable
         graphics.SamplerStates[0] = SamplerState.LinearClamp;
         graphics.SamplerStates[1] = SamplerState.LinearClamp;
         ItemLightEffect? itemPass = lighting.PrepareItemPass(graphics, view.View, view.Projection, lit);
+        // Cut-out (glTF MASK) groups need a pixel discard, which DualTextureEffect can't do: they use the prop
+        // shader's MappedMask pass, the same shading with the clip. Without the shader they draw as DualTextureEffect.
+        PropInstancedEffect? masked = null;
+        if (mapped.Any(entry => entry.Key.Cutout && entry.Value.Count > 0) && instancingFailure is null)
+        {
+            try
+            {
+                masked = instancedEffect ??= new PropInstancedEffect(graphics);
+                masked.SetFrame(lit, view.View, view.Projection, lighting);
+            }
+            catch (Exception error)
+            {
+                instancingFailure = error.GetBaseException().Message;
+                TestLog.Write($"Prop shader unavailable; cut-out props draw without their holes. {error}");
+                masked = null;
+            }
+        }
         try
         {
-            foreach (((Texture2D texture, bool soft), List<VertexPositionColorDualTexture> group) in mapped)
+            foreach (((Texture2D texture, bool soft, bool cutout), List<VertexPositionColorDualTexture> group) in mapped)
             {
                 Texture2D? map = soft ? lighting.SoftTexture ?? lighting.Texture : lighting.Texture;
                 if (group.Count == 0 || texture.IsDisposed || map is null) { continue; }
-                BoundingBox bounds = mappedBounds.GetValueOrDefault((texture, soft));
+                BoundingBox bounds = mappedBounds.GetValueOrDefault((texture, soft, cutout));
                 lit.Texture = texture;
                 lit.Texture2 = map;
+                PropInstancedEffect? clip = cutout ? masked : null;
+                if (clip is not null)
+                {
+                    clip.SetDraw(texture, new Vector4(lit.DiffuseColor, lit.Alpha));
+                    clip.SetLightmap(map);
+                }
                 const int maxVertices = 3 * 20000;
                 for (int offset = 0; offset < group.Count;)
                 {
@@ -522,10 +558,18 @@ internal sealed partial class PropModels : IDisposable
                     group.CopyTo(offset, mappedStaging, 0, count);
                     mappedBuffer.SetData(mappedStaging, 0, count, SetDataOptions.Discard);
                     graphics.SetVertexBuffer(mappedBuffer);
-                    foreach (EffectPass pass in lit.CurrentTechnique.Passes)
+                    if (clip is not null)
                     {
-                        pass.Apply();
+                        clip.Apply(PropInstancedEffect.Pass.MappedMask);
                         graphics.DrawPrimitives(PrimitiveType.TriangleList, 0, count / 3);
+                    }
+                    else
+                    {
+                        foreach (EffectPass pass in lit.CurrentTechnique.Passes)
+                        {
+                            pass.Apply();
+                            graphics.DrawPrimitives(PrimitiveType.TriangleList, 0, count / 3);
+                        }
                     }
                     for (int lights = 0; itemPass is not null && lights < lighting.ItemPassCount; lights++)
                     {
@@ -538,7 +582,7 @@ internal sealed partial class PropModels : IDisposable
                                 pass.Apply();
                                 graphics.DrawPrimitives(PrimitiveType.TriangleList, 0, count / 3);
                             }
-                        });
+                        }, cutout: cutout);
                     }
                     offset += count;
                 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Model schemaVersion="1" anchor="Hatch_Frame">
+  <VirtualAttachment id="leaf_a_rest" parent="Hatch_Frame" position="0,0,0" />
+  <VirtualAttachment id="leaf_b_rest" parent="Hatch_Frame" position="0,0,0" />
+  <Constraints>
+    <SliderConstraint target="Hatch_Leaf_A" rest="leaf_a_rest" axis="0,0,-1" min="0" max="0.501">
+      <Binding property="Fraction" source="Door.OpenFraction" />
+    </SliderConstraint>
+    <SliderConstraint target="Hatch_Leaf_B" rest="leaf_b_rest" axis="0,0,1" min="0" max="0.501">
+      <Binding property="Fraction" source="Door.OpenFraction" />
+    </SliderConstraint>
+  </Constraints>
+</Model>

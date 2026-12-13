@@ -13,6 +13,7 @@ internal sealed class ItemMesh
 {
     internal enum MeshSource { Glb, Extruded, Sliced }
     internal readonly record struct Vertex(Vector3 Position, Vector2 Uv, Vector3 Normal);
+    internal readonly record struct FittedGrip(Vector3 Position, Quaternion? Rotation, string? Id = null);
 
     /// <summary>Same cut-out threshold as the character effect (AlphaTestEffect reference 96).</summary>
     private const byte SolidAlpha = 96;
@@ -23,6 +24,11 @@ internal sealed class ItemMesh
     internal Vector3 Min { get; init; }
     internal Vector3 Max { get; init; }
     internal MeshSource Source { get; init; }
+    internal FittedGrip? LeftGrip { get; init; }
+    internal FittedGrip? RightGrip { get; init; }
+    /// <summary>GLB only: model space to item space, p * FitScale + FitOffset, for authored item-pose points.</summary>
+    internal Vector3 FitScale { get; init; } = Vector3.One;
+    internal Vector3 FitOffset { get; init; }
     /// <summary>
     /// Vertex index where the see-through triangles start (they come last); drawn blended with the glass
     /// (see <see cref="CharacterModels.AddSolid"/>). Only GLBs with partly transparent texels have any.
