@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 EXAMPLE = Path(__file__).resolve().parent
-WORKSPACE = EXAMPLE.parents[1]
+WORKSPACE = EXAMPLE.parents[2]
 MODELS = WORKSPACE / "ModFiles" / "Models"
 PACKAGE = Path("Barotrauma 3D Model Starter")
 

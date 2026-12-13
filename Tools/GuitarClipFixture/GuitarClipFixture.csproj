@@ -9,7 +9,7 @@
     <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/HeldGripProfile.cs" Link="HeldGripProfile.cs" />
     <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/ItemPoseProfile.cs" Link="ItemPoseProfile.cs" />
     <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/ClassicPoseMath.cs" Link="ClassicPoseMath.cs" />
-    <None Include="../../Examples/StockGuitarStrum/Source/Barotrauma3D/Constraints/*.xml"
+    <None Include="../../Extras/Examples/StockGuitarStrum/Source/Barotrauma3D/Constraints/*.xml"
           Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

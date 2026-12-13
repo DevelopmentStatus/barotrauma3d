@@ -8,7 +8,7 @@ Barotrauma 3D is open source. Different parts of the repository use different li
 | Original 3D models and textures made for this mod (shipped in the Steam Workshop item, not in this repository) | CC BY-SA 4.0 | [LICENSE-ASSETS.md](LICENSE-ASSETS.md) |
 | Documentation (`docs/`, READMEs, guides) | CC BY 4.0 | [LICENSE-DOCS.md](LICENSE-DOCS.md) |
 | The Barotrauma 3D logo and "official" status | Not licensed (reserved) | [BRANDING.md](BRANDING.md) |
-| Third-party files under `site/vendor/` | Their own licenses | The license file next to each |
+| Third-party files under `Extras/site/vendor/` | Their own licenses | The license file next to each |
 
 Copyright (C) 2026 the Barotrauma 3D authors.
 

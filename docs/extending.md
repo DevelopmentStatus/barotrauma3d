@@ -21,7 +21,7 @@ There are four ways to hook in. Most mods only need the first two.
 | Manifest | Items you can't edit (vanilla or other mods), prop mappings, [texture overrides](#textures), setting defaults | `<YourMod>/Barotrauma3D/Barotrauma3D.xml` |
 | C# API | Code mods that register models at run time | `Barotrauma3D.Workshop.ExtensionApi` |
 
-A working example is in [`Examples/ExtensionTemplate`](../Examples/ExtensionTemplate). Run `Examples\ExtensionTemplate\Build-Example.ps1 -Install` to build it and copy it to LocalMods. [`Examples/BurgerPetFood`](../Examples/BurgerPetFood) is a ready-made mod that draws the vanilla pet food item as a burger with one manifest line; its `Build-Example.ps1` fits the model to the sprite in Blender, zips the mod and, with `-Install`, copies it to LocalMods.
+A working example is in [`Extras/Examples/ExtensionTemplate`](../Extras/Examples/ExtensionTemplate). Run `Extras\Examples\ExtensionTemplate\Build-Example.ps1 -Install` to build it and copy it to LocalMods. [`Extras/Examples/BurgerPetFood`](../Extras/Examples/BurgerPetFood) is a ready-made mod that draws the vanilla pet food item as a burger with one manifest line; its `Build-Example.ps1` fits the model to the sprite in Blender, zips the mod and, with `-Install`, copies it to LocalMods.
 
 ## Load order: who wins
 
@@ -160,7 +160,7 @@ Type? api = AppDomain.CurrentDomain.GetAssemblies().Reverse()
 api?.GetMethod("SetItemModel")?.Invoke(null, ["myitem", Path.Combine(modDir, "MyItem.glb"), 1f, 0f, 0f, 0f]);
 ```
 
-Barotrauma 3D sets up its renderer once the game screen exists, but registrations made before that are kept, so you can call the API from your plugin's `Init`. `AutoPlay/Source/ThreeDView.cs` is a complete example of binding to `ViewApi` this way.
+Barotrauma 3D sets up its renderer once the game screen exists, but registrations made before that are kept, so you can call the API from your plugin's `Init`. `Extras/AutoPlay/Source/ThreeDView.cs` is a complete example of binding to `ViewApi` this way.
 
 | Member | Does |
 | --- | --- |
@@ -183,7 +183,7 @@ Not in the API yet: custom draw code (your own shaders or meshes drawn each fram
 
 ## Making the models
 
-All models are binary glTF (`.glb`) with their textures embedded. In Blender: Z is up, the front faces −Y, and the glTF export converts to Y up. [`Tools/b3d_export.py`](../Examples/ExtensionTemplate/Tools/b3d_export.py) exports the selection in the right shape and checks for the mistakes the renderer would refuse. The Blender add-on in [`Tools/BlenderAddon`](../Tools/BlenderAddon/README.md) does the same from a sidebar, and also imports game sprites, stock models and creature rigs from a Barotrauma install.
+All models are binary glTF (`.glb`) with their textures embedded. In Blender: Z is up, the front faces −Y, and the glTF export converts to Y up. [`Tools/b3d_export.py`](../Extras/Examples/ExtensionTemplate/Tools/b3d_export.py) exports the selection in the right shape and checks for the mistakes the renderer would refuse. The Blender add-on in [`Tools/BlenderAddon`](../Tools/BlenderAddon/README.md) does the same from a sidebar, and also imports game sprites, stock models and creature rigs from a Barotrauma install.
 
 - **Items**: one mesh, one material with an image texture. The renderer scales the model to the item's sprite, so only proportions matter. Blender X is the sprite's width, Z its height, and −Y is toward the viewer. More detail: [item-model-creation.md](item-model-creation.md).
 - **Prop pieces**: build at the stock item scale of 0.5, using 0.005 metres per sprite pixel. Put the origin at the sprite pivot in X and Z. For a back-wall prop, set the rear face on Blender Y = 0 and extend along −Y. Blender custom properties become glTF extras. See [prop placement](#prop-placement) and [ship-props.md](ship-props.md).

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- A plugin for the game's own loader (Barotrauma 1.15+). Built by ../Build-AutoPlay.ps1, which passes
-       BarotraumaDirectory, PublicizedDirectory (from ../../Tools/Publicize-GameAssemblies.ps1), GameVersion and ModVersion. -->
+       BarotraumaDirectory, PublicizedDirectory (from ../../../Tools/Publicize-GameAssemblies.ps1), GameVersion and ModVersion. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -12,7 +12,7 @@
     <Authors>Barotrauma Auto-Play</Authors>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Shared/PluginSettings.cs" />
+    <Compile Include="../../../Shared/PluginSettings.cs" />
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
       <_Parameter1>GameVersion</_Parameter1>
       <_Parameter2>$(GameVersion)</_Parameter2>

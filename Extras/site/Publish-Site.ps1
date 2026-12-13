@@ -15,9 +15,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$workspace = Split-Path -Parent $PSScriptRoot
+$workspace = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $build = Join-Path $PSScriptRoot '_build'
-$example = Join-Path $workspace 'Examples\ExtensionTemplate'
+$example = Join-Path $workspace 'Extras\Examples\ExtensionTemplate'
 
 if (Test-Path -LiteralPath $build) {
     $existing = Get-Item -LiteralPath $build -Force
@@ -61,9 +61,9 @@ $paths = foreach ($file in (Get-ChildItem -LiteralPath $models -Recurse -File -F
     $paths | Sort-Object
 ) | Set-Content -LiteralPath (Join-Path $build 'files\ModelPaths.txt') -Encoding UTF8
 
-# The ready-made burger mod. Its zip is built by Examples\BurgerPetFood\Build-Example.ps1 (it needs Blender).
-$burger = Join-Path $workspace 'Examples\BurgerPetFood\Barotrauma 3D Burger Pet Food.zip'
-if (-not (Test-Path -LiteralPath $burger -PathType Leaf)) { throw "Missing $burger. Run Examples\BurgerPetFood\Build-Example.ps1 first." }
+# The ready-made burger mod. Its zip is built by Extras\Examples\BurgerPetFood\Build-Example.ps1 (it needs Blender).
+$burger = Join-Path $workspace 'Extras\Examples\BurgerPetFood\Barotrauma 3D Burger Pet Food.zip'
+if (-not (Test-Path -LiteralPath $burger -PathType Leaf)) { throw "Missing $burger. Run Extras\Examples\BurgerPetFood\Build-Example.ps1 first." }
 Copy-Item -LiteralPath $burger -Destination (Join-Path $build 'files\BurgerPetFood.zip')
 
 # The Blender add-on, zipped with its package folder at the root (installs on Blender 4.2 and later).
@@ -73,7 +73,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not build the Blender character preview 
 python (Join-Path $workspace 'Tools\BlenderAddon\Build-Addon.py') (Join-Path $build 'files\barotrauma3d_tools.zip') --preview-host $previewHost
 if ($LASTEXITCODE -ne 0) { throw 'Could not build the Blender add-on ZIP.' }
 
-python (Join-Path $workspace 'Examples\ModelStarter\Build-Example.py') (Join-Path $build 'files\ModelStarter.zip')
+python (Join-Path $workspace 'Extras\Examples\ModelStarter\Build-Example.py') (Join-Path $build 'files\ModelStarter.zip')
 if ($LASTEXITCODE -ne 0) { throw 'Could not build the model starter ZIP.' }
 
 # Serve the files as they are; no Jekyll processing.

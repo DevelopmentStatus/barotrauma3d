@@ -9,10 +9,10 @@ See the [implementation guide](Implementation.md) for the design and source refe
 Run from the repository root with an SDK that can target .NET 8. Pass `-BarotraumaDirectory` if Barotrauma is installed somewhere other than the default in the script. To include OpenXR support in this build, supply the path to your existing Windows x64 Khronos loader DLL. [Khronos OpenXR loader releases](https://github.com/KhronosGroup/OpenXR-SDK-Source/releases)
 
 ```powershell
-.\VR\Build.ps1 -OpenXrLoaderPath 'C:\path\to\openxr_loader.dll'
+.\Extras\VR\Build.ps1 -OpenXrLoaderPath 'C:\path\to\openxr_loader.dll'
 ```
 
-The add-on builds to `VR/build/Barotrauma 3D VR`. This script builds only the VR add-on; build Barotrauma 3D separately. The loader is required for headset output. A build without it can still report the game's Direct3D 11 feature level.
+The add-on builds to `Extras/VR/build/Barotrauma 3D VR`. This script builds only the VR add-on; build Barotrauma 3D separately. The loader is required for headset output. A build without it can still report the game's Direct3D 11 feature level.
 
 ## Start VR
 

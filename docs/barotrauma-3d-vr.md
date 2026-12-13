@@ -109,7 +109,7 @@ Use **Silk.NET.OpenXR** for headset and controller access and Barotrauma's exist
 
 ## Build and playtest checklist
 
-See the [implementation order](../VR/Implementation.md) for the development steps from the current probe through Workshop packaging.
+See the [implementation order](../Extras/VR/Implementation.md) for the development steps from the current probe through Workshop packaging.
 
 ### 1. Stereo in one room
 

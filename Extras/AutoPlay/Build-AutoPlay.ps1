@@ -18,7 +18,7 @@ foreach ($path in @(
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing build reference $path" }
 }
 # The game's own plugin loader runs the mod (Barotrauma 1.15+); it compiles against publicized copies of the game.
-$publicized = & (Join-Path (Split-Path -Parent $PSScriptRoot) 'Tools\Publicize-GameAssemblies.ps1') -BarotraumaDirectory $game | Select-Object -Last 1
+$publicized = & (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'Tools\Publicize-GameAssemblies.ps1') -BarotraumaDirectory $game | Select-Object -Last 1
 
 $project = Join-Path $PSScriptRoot 'Source\BarotraumaAutoPlay.csproj'
 $packageFiles = Join-Path $PSScriptRoot 'Package'

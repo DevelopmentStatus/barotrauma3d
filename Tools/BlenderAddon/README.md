@@ -151,7 +151,7 @@ dotnet run --project Tools/StudioCatalog -- resources/Barotrauma-Source-Code-1.1
   its own (`python -c "from barotrauma3d_tools import gamedata; gamedata.Catalog(r'<game folder>')"`).
 - `barotrauma3d_tools/blender_manifest.toml` — extension manifest for Blender 4.2+.
 
-`site/Publish-Site.ps1` zips the package as `files/barotrauma3d_tools.zip` on the modding site.
+`Extras/site/Publish-Site.ps1` zips the package as `files/barotrauma3d_tools.zip` on the modding site.
 
 ## Build from source
 

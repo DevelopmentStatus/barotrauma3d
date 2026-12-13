@@ -26,4 +26,4 @@ Under **Water**, adjust underwater brightness, fog density, and screen distortio
 
 **F7** switches first and third person and **F8** turns 3D on and off.
 
-Auto-Play is a separate mod, **Barotrauma Auto-Play** (see `AutoPlay\README.md`). It runs on its own in 2D; with both mods enabled, it follows crewmates with the 3D camera. Other mods can use the same camera link through the public `Barotrauma3D.Workshop.ViewApi` class.
+Auto-Play is a separate mod, **Barotrauma Auto-Play** (see `Extras\AutoPlay\README.md`). It runs on its own in 2D; with both mods enabled, it follows crewmates with the 3D camera. Other mods can use the same camera link through the public `Barotrauma3D.Workshop.ViewApi` class.

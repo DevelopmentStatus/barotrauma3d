@@ -1,9 +1,9 @@
 """Pre-build the .blend rig templates the character builder adds to its ZIPs.
 
 The builder runs in the browser and cannot write .blend files, so this script saves one per rig variant
-into site/builder/rigs. Save with the oldest supported Blender (3.3 LTS) so every newer version opens them:
+into Extras/site/builder/rigs. Save with the oldest supported Blender (3.3 LTS) so every newer version opens them:
 
-& 'C:\\Program Files\\Blender Foundation\\Blender 3.3\\blender.exe' --background --factory-startup --python-exit-code 1 --python site/build_rig_blends.py
+& 'C:\\Program Files\\Blender Foundation\\Blender 3.3\\blender.exe' --background --factory-startup --python-exit-code 1 --python Extras/site/build_rig_blends.py
 
 Variants (mirrors templates() in builder/characters.mjs):
   humans/<Sex>.blend          every guide (human body, outfit)

@@ -27,7 +27,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $packageName = 'Barotrauma 3D Burger Pet Food'
-$workspace = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$workspace = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 $output = Join-Path $PSScriptRoot $packageName
 $zip = Join-Path $PSScriptRoot "$packageName.zip"
 # The opaque area of the pet food sprite (pets.png 206,390,34,53): the model's bounds get this aspect.

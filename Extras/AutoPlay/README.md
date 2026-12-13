@@ -7,14 +7,14 @@ A single-player client mod that hands your crew to vanilla AI under an automatic
 From the workspace root:
 
 ```powershell
-.\AutoPlay\Build-AutoPlay.ps1
+.\Extras\AutoPlay\Build-AutoPlay.ps1
 ```
 
 ```powershell
-.\AutoPlay\Install-LocalMod.ps1
+.\Extras\AutoPlay\Install-LocalMod.ps1
 ```
 
-The build writes the content package to `AutoPlay\Barotrauma Auto-Play`. Both scripts take `-BarotraumaDirectory`, and the build also takes `-ModVersion`, the same as the 3D mod's scripts. It runs on the game's own plugin loader (Barotrauma 1.15 and later), so LuaCs is not needed. Enable **Barotrauma Auto-Play** in the Mods tab and approve its code when the game asks. Diagnostics go to `barotrauma-autoplay.log` in the game directory.
+The build writes the content package to `Extras\AutoPlay\Barotrauma Auto-Play`. Both scripts take `-BarotraumaDirectory`, and the build also takes `-ModVersion`, the same as the 3D mod's scripts. It runs on the game's own plugin loader (Barotrauma 1.15 and later), so LuaCs is not needed. Enable **Barotrauma Auto-Play** in the Mods tab and approve its code when the game asks. Diagnostics go to `barotrauma-autoplay.log` in the game directory.
 
 For Steam publication, no required items are needed. Barotrauma 3D is optional, so don't list it as required.
 

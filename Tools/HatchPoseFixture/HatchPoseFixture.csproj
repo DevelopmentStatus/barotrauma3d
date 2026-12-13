@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/HatchPoseProfile.cs" Link="HatchPoseProfile.cs" />
-    <None Include="../../Examples/StockHatchPose/Source/Barotrauma3D/Constraints/hatch.xml"
+    <None Include="../../Extras/Examples/StockHatchPose/Source/Barotrauma3D/Constraints/hatch.xml"
           Link="hatch.xml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../ModFiles/Models/Props/Hatch_Watertight/Hatch_Leaf_*.glb"
           Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

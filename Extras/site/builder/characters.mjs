@@ -7,7 +7,7 @@ const rigScript = () => fetch(new URL("./BuildRig.py", import.meta.url)).then((r
   if (!response.ok) throw new Error("The Blender script could not load.");
   return response.text();
 });
-// Matches SHEET_SENTINEL in site/build_rig_blends.py: the placeholder sheet_index saved in *_HeadSlot.blend.
+// Matches SHEET_SENTINEL in Extras/site/build_rig_blends.py: the placeholder sheet_index saved in *_HeadSlot.blend.
 const sheetSentinel = [0x7B3D5EC1, 0x6E7D1D2A];
 const cosmeticTypes = new Set(["Hair", "Beard", "FaceAttachment"]);
 const wearableTypes = new Set(["Outfit", "Headgear"]);

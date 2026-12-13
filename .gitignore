@@ -26,8 +26,8 @@ obj/
 # --- Packaged mod copies (produced by Build-Workshop.ps1 / Build-AutoPlay.ps1) -
 /Workshop/Barotrauma 3D/
 /Workshop/.build-*/
-/AutoPlay/Barotrauma Auto-Play/
-/AutoPlay/.build-*/
+/Extras/AutoPlay/Barotrauma Auto-Play/
+/Extras/AutoPlay/.build-*/
 
 # --- Art assets ship only through the Steam Workshop item, never in git -------
 *.glb
@@ -115,12 +115,12 @@ desktop.ini
 # --- Claude Code local settings ----------------------------------------------
 .claude/settings.local.json
 
-# --- Example extension build output (Examples/ExtensionTemplate/Build-Example.ps1) -
-/Examples/ExtensionTemplate/Barotrauma 3D Example Extension/
+# --- Example extension build output (Extras/Examples/ExtensionTemplate/Build-Example.ps1) -
+/Extras/Examples/ExtensionTemplate/Barotrauma 3D Example Extension/
 
 # --- Docs reference images (game-derived / AI sheets, kept local) ------------
 /docs/**/*.png
 
 # Modding site build output
-site/_build/
-site/_publish/
+/Extras/site/_build/
+/Extras/site/_publish/

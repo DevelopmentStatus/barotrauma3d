@@ -18,7 +18,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $packageName = 'Barotrauma 3D Example Extension'
-$workspace = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$workspace = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 $items = Join-Path $workspace 'ModFiles\Models\Items'
 $output = Join-Path $PSScriptRoot $packageName
 

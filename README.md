@@ -17,10 +17,12 @@ You may upload your own version to the Workshop, such as a Linux or Mac port. Ma
 | `Workshop/` | Workshop packaging: plugin entry point, settings, texts, changelog, `Build-Workshop.ps1` |
 | `Relay/` | Server-side relay plugin for multiplayer |
 | `Shared/` | Code shared between client and relay (settings, relay protocol) |
-| `AutoPlay/` | Companion auto-play mod used for automated testing |
+| `Extras/AutoPlay/` | Companion auto-play mod used for automated testing |
+| `Extras/VR/` | VR companion add-on |
+| `Extras/site/` | Modding website, ZIP builder and `Publish-Site.ps1` |
 | `Tools/` | Assembly publicizer and update/playtest helper scripts |
 | `docs/` | Design notes, modeling workflows, performance plans |
-| `Examples/ExtensionTemplate/` | Example mod that extends Barotrauma 3D with its own models ([docs/extending.md](docs/extending.md)) |
+| `Extras/Examples/ExtensionTemplate/` | Example mod that extends Barotrauma 3D with its own models ([docs/extending.md](docs/extending.md)) |
 | `Start-*.ps1` | Local test launchers (single instance, no-Steam mirror, second instance) |
 
 ## Not in the repo

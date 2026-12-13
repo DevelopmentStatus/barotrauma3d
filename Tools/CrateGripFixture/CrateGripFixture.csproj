@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../ModFiles/TestLauncher/VisualConstraints/HeldGripProfile.cs" Link="HeldGripProfile.cs" />
-    <None Include="../../Examples/StockCrateGrip/Source/Barotrauma3D/Constraints/metalcrate.xml"
+    <None Include="../../Extras/Examples/StockCrateGrip/Source/Barotrauma3D/Constraints/metalcrate.xml"
           Link="metalcrate.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
