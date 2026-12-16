@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 import bpy
 from bpy.app.handlers import persistent
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 from . import catalog, game_dir, gamedata, prefs
 from .studio_package import glb_coordinates, preview_command
@@ -18,8 +18,14 @@ BASIS = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 INVERSE_BASIS = BASIS.transposed()
 PREVIEW_COLLECTION_TAG = "b3d_guitar_preview"  # kept so undo cleanup still finds older previews
 HOLD_CONSTRAINT = "Studio Preview Hold Placement"
+# The item root's own transform before the preview made it the held motion. Undo can restore a
+# root that still carries its motion, so the rest pose travels with the object.
+MOTION_REST = "b3d_preview_motion_rest"
+IDENTITY_MOTION = ((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 1.0)
+MOTION_FIELDS = (("LOCATION", "position"), ("ROTATION", "rotation"), ("SCALE", "size"))
 session = None
 status = ""
+resume_area = None
 
 
 def point(values):
@@ -30,6 +36,93 @@ def placement(values):
     # The host's row-vector matrices arrive in the same order as glTF's column arrays.
     transform = Matrix(tuple(values[i:i + 4] for i in range(0, 16, 4))).transposed()
     return BASIS @ transform @ INVERSE_BASIS
+
+
+def view_name(state):
+    return "firstPerson" if state.preview_mode == "FIRST" else "fullBody"
+
+
+def motion_matrix(motion):
+    """The held item relative to its hold frame, as the host's ItemMotionPose applies it."""
+    position, rotation, size = motion
+    return Matrix.Translation(position) @ Euler(rotation, "XYZ").to_matrix().to_4x4() @ Matrix.Scale(size, 4)
+
+
+def same_motion(a, b):
+    if a is None or b is None:
+        return False
+    (pa, ra, sa), (pb, rb, sb) = a, b
+    return all(abs(x - y) < 1e-6 for x, y in zip((*pa, *ra, sa), (*pb, *rb, sb)))
+
+
+def track_motion(track):
+    return (tuple(track.position), tuple(track.rotation), track.size) if track.enabled else IDENTITY_MOTION
+
+
+def root_motion(root):
+    return tuple(root.location), tuple(root.rotation_euler), sum(root.scale) / 3
+
+
+def set_root_motion(root, motion):
+    position, rotation, size = motion
+    root.location, root.rotation_euler, root.scale = position, rotation, (size, size, size)
+
+
+def save_rest(root):
+    if MOTION_REST not in root:
+        root[MOTION_REST] = {
+            "mode": root.rotation_mode, "location": tuple(root.location), "euler": tuple(root.rotation_euler),
+            "quaternion": tuple(root.rotation_quaternion), "axis_angle": tuple(root.rotation_axis_angle),
+            "scale": tuple(root.scale),
+        }
+    root.rotation_mode = "XYZ"
+
+
+def restore_rest(root):
+    rest = root.get(MOTION_REST)
+    if rest is None:
+        return
+    root.rotation_mode = rest["mode"]
+    root.location = rest["location"]
+    root.rotation_euler = rest["euler"]
+    root.rotation_quaternion = rest["quaternion"]
+    root.rotation_axis_angle = rest["axis_angle"]
+    root.scale = rest["scale"]
+    del root[MOTION_REST]
+
+
+def motion_view(target):
+    """The held placement the target's own transform authors, while it is the previewed item."""
+    if session is None or not isinstance(target, bpy.types.Object):
+        return None
+    try:
+        return view_name(session.state) if session.state.root == target else None
+    except ReferenceError:
+        return None
+
+
+def key_motion(scene, view, channels, frame):
+    motion = scene.b3d_item_motion
+    if motion.view != view:
+        motion.view = view
+    getattr(motion, view).enabled = True
+    if session is not None:
+        session.sync_motion()
+    for channel, field in MOTION_FIELDS:
+        if channel in channels:
+            scene.keyframe_insert(data_path=f"b3d_item_motion.{view}.{field}", frame=frame,
+                                  group=f"Item Motion · {view}")
+
+
+def has_own_transform_keys(obj):
+    from .item_workspace import action_curves
+
+    animation = obj.animation_data
+    if not animation or not animation.action:
+        return False
+    fields = {"location", "rotation_euler", "rotation_quaternion", "rotation_axis_angle", "scale"}
+    return any(curve.data_path in fields
+               for curve in action_curves(animation.action, getattr(animation, "action_slot", None)))
 
 
 def stock_body_path(body):
@@ -107,6 +200,8 @@ class ItemCharacterPreview:
         self.supports_item_motion = False
         self.reach_errors = None
         self.placement_distance = None
+        self.synced = None
+        self.synced_view = None
         try:
             path = stock_body_path(self.body)
             sprite = getattr(state, "source_sprite", None) or state.root
@@ -158,12 +253,15 @@ class ItemCharacterPreview:
                 self.mount["b3d_preview_sprite"] = sprite
                 self.mount["b3d_preview_sprite_hide_render"] = sprite.hide_render
                 sprite.hide_render = False
-            # The authored hierarchy rides the preview frame. Its local transforms, actions and
-            # constraints still belong to the actual item and hand targets.
-            self.hold_constraint = state.root.constraints.new("COPY_TRANSFORMS")
+            # The authored hierarchy rides the preview frame. The item root's own transform becomes
+            # the held motion on top of that frame, so it can be moved, rotated and keyed in place.
+            save_rest(state.root)
+            set_root_motion(state.root, IDENTITY_MOTION)
+            self.hold_constraint = state.root.constraints.new("CHILD_OF")
             self.hold_constraint.name = HOLD_CONSTRAINT
             self.hold_constraint.target = self.mount
-            self.hold_constraint.owner_space = self.hold_constraint.target_space = "WORLD"
+            self.hold_constraint.inverse_matrix = Matrix.Identity(4)
+            self.hold_constraint.set_inverse_pending = False
             self.hold_constraint.mute = True
             guide_mesh = bpy.data.meshes.new("Hold Placement")
             guide_mesh.from_pydata([(0, 0, 0), (0, 0, 0)], [(0, 1)], [])
@@ -193,6 +291,27 @@ class ItemCharacterPreview:
         self.objects = list(set(bpy.data.objects) - before_objects)
         self.import_collections = set(bpy.data.collections) - before_collections - {self.collection}
         self.data = {kind: set(getattr(bpy.data, kind)) - before for kind, before in before_data.items()}
+
+    def sync_motion(self):
+        """Keep the item root's transform and the active Item Motion track in step.
+
+        Moving the item with Blender's tools writes the track. Keys, the sidebar fields and
+        Use Custom Motion write the item. Whichever side changed since the last sync wins."""
+        root = self.state.root
+        view = view_name(self.state)
+        track = getattr(self.scene.b3d_item_motion, view)
+        if root.rotation_mode != "XYZ":
+            root.rotation_mode = "XYZ"
+        authored, placed = track_motion(track), root_motion(root)
+        if self.synced_view == view and not same_motion(placed, self.synced):
+            if not same_motion(placed, track_motion(track)):
+                track.enabled = True
+                track.position, track.rotation, track.size = placed
+                authored = track_motion(track)  # the track clamps to the game's motion limits
+        if not same_motion(root_motion(root), authored):
+            set_root_motion(root, authored)
+        self.synced = root_motion(root)
+        self.synced_view = view
 
     def snapshot(self):
         state = self.state
@@ -239,6 +358,7 @@ class ItemCharacterPreview:
 
     def poll(self):
         global status
+        self.sync_motion()
         current = self.snapshot()
         reply = self.host.poll()
         if reply:
@@ -255,7 +375,7 @@ class ItemCharacterPreview:
             elif self.pending is not None:
                 if reply.get("type") != "item":
                     raise RuntimeError("The Studio preview host returned an unexpected item pose.")
-                self.apply(self.pending[0], reply)
+                self.apply(self.pending, reply)
                 self.last = self.pending
                 self.pending = None
         if self.ready and self.host.pending is None and self.last != current:
@@ -275,11 +395,14 @@ class ItemCharacterPreview:
                            anchors=[list(anchor) for anchor in anchors])
             self.pending = current
 
-    def apply(self, mode, reply):
+    def apply(self, request, reply):
         global status
+        mode, motion = request[0], request[6]
         first = mode == "FIRST"
         transform = self.base @ placement(reply["item"])
-        self.mount.matrix_world = transform
+        # The host returns the item with its motion applied. The item root adds that motion itself
+        # through its own transform, so the frame it rides is the hold without it.
+        self.mount.matrix_world = transform @ motion_matrix(motion).inverted() if motion else transform
         if self.hold_constraint.mute:
             self.hold_constraint.mute = False
         reference = self.base @ point(reply["eye"])
@@ -361,6 +484,10 @@ class ItemCharacterPreview:
                 self.targets[0].constraints.remove(self.hold_constraint)
             except (ReferenceError, RuntimeError):
                 pass
+        try:
+            restore_rest(self.targets[0])
+        except ReferenceError:
+            pass
         if self.view and self.old_view:
             try:
                 region = self.view.region_3d
@@ -416,7 +543,59 @@ def poll():
 
 @persistent
 def before_scene_change(*_):
+    global resume_area
+    resume_area = None
     stop()
+
+
+@persistent
+def pause_preview(*_):
+    """Undo, redo and save need the scene without the temporary character. Reopen it afterwards."""
+    global resume_area
+    if session is not None:
+        resume_area = session.area or True
+    stop()
+
+
+@persistent
+def resume_after_change(*_):
+    if resume_area is not None and not bpy.app.timers.is_registered(resume_preview):
+        # After every post handler, so the restored-preview cleanup has run.
+        bpy.app.timers.register(resume_preview, first_interval=0)
+
+
+def view_override(preferred):
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == "VIEW_3D" and (preferred is True or area == preferred):
+                region = next((region for region in area.regions if region.type == "WINDOW"), None)
+                if region is not None:
+                    return {"window": window, "area": area, "region": region}
+    return None
+
+
+def resume_preview():
+    global resume_area, status
+    preferred, resume_area = resume_area, None
+    if preferred is None or session is not None:
+        return None
+    from .item_workspace import CharacterState, open_workspace
+
+    try:
+        override = view_override(preferred)
+    except ReferenceError:
+        override = None
+    override = override or view_override(True)
+    state = open_workspace(bpy.context.scene)
+    if override is None or state is None:
+        return None
+    try:
+        with bpy.context.temp_override(**override):
+            start(bpy.context, CharacterState(state))
+    except Exception as error:  # a failed reopen leaves the scene as undo restored it
+        stop()
+        status = str(error)
+    return None
 
 
 @persistent
@@ -429,8 +608,9 @@ def cleanup_restored_preview(*_):
         for owner in bpy.data.objects:
             if owner not in objects:
                 for constraint in list(owner.constraints):
-                    if constraint.type == "COPY_TRANSFORMS" and constraint.target in objects:
+                    if constraint.type in {"COPY_TRANSFORMS", "CHILD_OF"} and constraint.target in objects:
                         owner.constraints.remove(constraint)
+                restore_rest(owner)
         for obj in objects:
             sprite = obj.get("b3d_preview_sprite")
             if isinstance(sprite, bpy.types.Object):

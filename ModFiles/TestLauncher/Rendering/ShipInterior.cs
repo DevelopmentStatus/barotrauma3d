@@ -1197,8 +1197,22 @@ internal sealed class ShipInterior : IDisposable
     /// <summary>A near miss may lie this far (metres) past the surface the ray stopped at, if nothing hides it.</summary>
     private const float CharacterFloorSlack = 0.6f;
 
+    /// <summary>What kind of surface the last item pick hit, for the "target" command.</summary>
+    internal static string? LastPickKind { get; private set; }
+
+    /// <summary>Every item surface the last pick ray crossed (before any wall), for the "target" command.</summary>
+    internal static List<(object Item, string Kind, float Distance)> LastPickHits { get; } = [];
+    internal static float LastPickWall { get; private set; }
+
+    /// <summary>
+    /// How far behind an item the player can't use another one they can use still wins the pick: items stacked on one
+    /// spot (an outpost's ship vent and the loose vent spawned on it) have boxes within a few centimetres of each other.
+    /// </summary>
+    private const float StackedPickTolerance = 0.05f;
+
+    /// <param name="usable">Whether the player can use an item (the game's own check); null to take the nearest hit.</param>
     internal (object? Item, CharacterSurface? Character, bool Wall, float Distance, bool DirectFocus) Pick(Vector3 origin, Vector3 direction,
-        IReadOnlyList<ItemSurface>? items, IReadOnlyList<CharacterSurface>? characters)
+        IReadOnlyList<ItemSurface>? items, IReadOnlyList<CharacterSurface>? characters, Func<object, bool>? usable = null)
     {
         float distance = MaxPickDistance;
         bool wall = false;
@@ -1210,6 +1224,14 @@ internal sealed class ShipInterior : IDisposable
             distance = hit;
             wall = true;
         }
+        // The nearest usable item in front of the walls, in case an unusable one stacked on it is hit first.
+        float solidDistance = distance, usableDistance = float.MaxValue;
+        object? usableTarget = null;
+        bool usableDirect = false;
+        string? usableKind = null;
+        LastPickKind = null;
+        LastPickHits.Clear();
+        LastPickWall = distance;
         foreach (Panel panel in panels)
         {
             Opening opening = panel.Opening;
@@ -1249,6 +1271,14 @@ internal sealed class ShipInterior : IDisposable
                 if (opening.Plane.Vertical || opening.Portal.Item is not { } hatch || RemainingPanel(opening) > 0.008f) { continue; }
                 TryItem(new ItemSurface(hatch, PanelSurface(opening, opening.To - opening.From)));
             }
+        }
+        if (usableTarget is not null && target is not null && !ReferenceEquals(usableTarget, target) &&
+            usableDistance <= distance + StackedPickTolerance && usable?.Invoke(target) == false)
+        {
+            LastPickKind = $"{usableKind}, {usableDistance - distance:F3} m behind unusable {target}";
+            target = usableTarget;
+            distance = usableDistance;
+            directFocus = usableDirect;
         }
         CharacterSurface? character = null;
         if (characters is not null)
@@ -1314,9 +1344,20 @@ internal sealed class ShipInterior : IDisposable
 
         void TryItem(ItemSurface candidate, float edgeTolerance = 0f, bool allowDirectFocus = false)
         {
-            if (!candidate.Intersect(origin, direction, out float hit) || hit >= distance + edgeTolerance) { return; }
+            if (!candidate.Intersect(origin, direction, out float hit)) { return; }
+            string kind = candidate.IsButton ? "button" : candidate.Hitbox is null ? "flat sprite plane" : "3D model box";
+            if (LastPickHits.Count < 12) { LastPickHits.Add((candidate.Item, kind, hit)); }
+            if (usable is not null && hit < solidDistance + edgeTolerance && hit < usableDistance && usable(candidate.Item))
+            {
+                usableDistance = hit;
+                usableTarget = candidate.Item;
+                usableDirect = candidate.IsButton || allowDirectFocus;
+                usableKind = kind;
+            }
+            if (hit >= distance + edgeTolerance) { return; }
             distance = hit;
             target = candidate.Item;
+            LastPickKind = kind;
             directFocus = candidate.IsButton || allowDirectFocus;
         }
     }

@@ -22,7 +22,9 @@ SWITCH = [
     ("DISCARD", "Discard and Switch", "Leave the current file and drop unsaved changes"),
     ("CANCEL", "Cancel", "Keep the current file open"),
 ]
-PREVIEW_HANDLERS = ("save_pre", "load_pre", "undo_pre", "redo_pre")
+PREVIEW_HANDLERS = ("load_pre",)
+PREVIEW_PAUSE_HANDLERS = ("save_pre", "undo_pre", "redo_pre")
+PREVIEW_RESUME_HANDLERS = ("save_post", "undo_post", "redo_post")
 PREVIEW_CLEANUP_HANDLERS = ("load_post", "undo_post", "redo_post")
 ATTACHMENT_NAMES = {name.casefold() for name in (
     "Attachment0", "Attachment1", "HoldOrigin", "LeftHandIK", "RightHandIK", "LeftElbowHint", "RightElbowHint",
@@ -863,6 +865,10 @@ def register():
             handler.append(preview.before_scene_change)
     for name in PREVIEW_CLEANUP_HANDLERS:
         getattr(bpy.app.handlers, name).append(preview.cleanup_restored_preview)
+    for name in PREVIEW_PAUSE_HANDLERS:
+        getattr(bpy.app.handlers, name).append(preview.pause_preview)
+    for name in PREVIEW_RESUME_HANDLERS:
+        getattr(bpy.app.handlers, name).append(preview.resume_after_change)
 
 
 def unregister():
@@ -873,6 +879,12 @@ def unregister():
             handler.remove(preview.before_scene_change)
     for name in PREVIEW_CLEANUP_HANDLERS:
         getattr(bpy.app.handlers, name).remove(preview.cleanup_restored_preview)
+    for name in PREVIEW_PAUSE_HANDLERS:
+        getattr(bpy.app.handlers, name).remove(preview.pause_preview)
+    for name in PREVIEW_RESUME_HANDLERS:
+        getattr(bpy.app.handlers, name).remove(preview.resume_after_change)
+    if bpy.app.timers.is_registered(preview.resume_preview):
+        bpy.app.timers.unregister(preview.resume_preview)
     preview.stop()
     del bpy.types.Scene.b3d_item
     for cls in reversed(CLASSES):

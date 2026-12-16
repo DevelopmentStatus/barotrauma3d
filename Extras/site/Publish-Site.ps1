@@ -66,6 +66,22 @@ $burger = Join-Path $workspace 'Extras\Examples\BurgerPetFood\Barotrauma 3D Burg
 if (-not (Test-Path -LiteralPath $burger -PathType Leaf)) { throw "Missing $burger. Run Extras\Examples\BurgerPetFood\Build-Example.ps1 first." }
 Copy-Item -LiteralPath $burger -Destination (Join-Path $build 'files\BurgerPetFood.zip')
 
+# The XML-only grip and pose examples, each zipped with its package folder at the root.
+# Entries are written with forward slashes (Compress-Archive on PowerShell 5.1 writes backslashes).
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+foreach ($name in 'StockCrateGrip', 'StockGuitarStrum', 'StockHatchPose') {
+    $source = (Resolve-Path -LiteralPath (Join-Path $workspace "Extras\Examples\$name\Source")).Path
+    $package = ([xml](Get-Content -LiteralPath (Join-Path $source 'filelist.xml') -Raw)).contentpackage.name
+    $zip = [IO.Compression.ZipFile]::Open((Join-Path $build "files\$name.zip"), [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($file in (Get-ChildItem -LiteralPath $source -Recurse -File)) {
+            $entry = "$package/" + $file.FullName.Substring($source.Length + 1).Replace('\', '/')
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $entry)
+        }
+    }
+    finally { $zip.Dispose() }
+}
+
 # The Blender add-on, zipped with its package folder at the root (installs on Blender 4.2 and later).
 $previewHost = Join-Path $workspace 'build\studio-release-preview'
 dotnet publish (Join-Path $workspace 'Tools\StudioPreviewHost') -c Release -o $previewHost

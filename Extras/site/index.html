@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barotrauma 3D Modding Guide</title>
-<meta name="description" content="How to add or replace Barotrauma 3D models from your own Barotrauma mod: folders, b3d_ attributes, a manifest, and a C# API.">
+<meta name="description" content="How to add or replace Barotrauma 3D models from your own Barotrauma mod: folders, b3d_ attributes, a manifest, hand grips, hatch poses, item motion and behaviours, and a C# API.">
 <link rel="stylesheet" href="vendor/carbon/carbon.css?v=11.121.0">
 <link rel="stylesheet" href="style.css?v=builder-v1">
 </head>
@@ -25,9 +25,10 @@
 <div class="hero">
   <div class="hero-inner">
     <h1>Barotrauma 3D Modding Guide</h1>
-    <p>Export your own GLBs, add them to a companion mod, and publish it to Steam Workshop. Players enable your mod alongside Barotrauma 3D.</p>
+    <p>Export your own GLBs, give held items hand grips, animate hatches and props, add them to a companion mod, and publish it to Steam Workshop. Players enable your mod alongside Barotrauma 3D.</p>
     <div class="actions">
       <a class="cds--btn cds--btn--primary" href="files/ModelStarter.zip" download>Download starter mod</a>
+      <a class="cds--btn cds--btn--secondary" href="files/#blender">Get the Blender add-on</a>
       <a href="builder/">Build a model mod ZIP</a>
     </div>
   </div>
@@ -45,6 +46,7 @@
     <li><a href="#attributes">2. b3d_ attributes</a></li>
     <li><a href="#manifest">3. Manifest</a></li>
     <li><a href="#api">4. C# API</a></li>
+    <li><a href="#poses">5. Grips, poses and behaviours</a></li>
     <li><a href="#dependency">Depending on Barotrauma 3D</a></li>
     <li><a href="#models">Making the models</a></li>
     <li><a href="#prop-placement">Prop placement</a></li>
@@ -60,6 +62,7 @@
   <h2>Make and publish a model mod</h2>
   <p>Use the <a href="builder/">ZIP builder</a> to search vanilla items by name, enter an identifier from another mod, or generate a starter folder for your GLB.</p>
   <div class="note tip"><p><a href="files/#model-starter"><strong>Start with the ready-to-install example mod</strong></a>. It includes GLBs for a hairstyle, an oxygen generator, a crowbar and a welding tool, with the package XML already set up.</p></div>
+  <div class="note tip"><p><strong>New in 0.1.6:</strong> <a href="files/#blender">Barotrauma 3D Studio</a> in the Blender add-on, <a href="#grips">hand grips</a> for held items, <a href="#hatch-poses">hatch poses</a>, <a href="#item-motion">item motion</a> and data-only <a href="#behaviours">item behaviours</a>, plus the in-game <a href="#checking">model viewer</a>.</p></div>
   <div class="note warn"><p>Companion mods require Barotrauma 3D <strong>0.1.3 or later</strong>. Version 0.1.2 does not load companion models. Check the version of the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847199015">Barotrauma 3D Workshop item</a> before publishing your mod.</p></div>
   <ol>
     <li>Create <code>LocalMods/My Model Mod/</code> in your Barotrauma installation. Save the <a href="files/WorkshopFilelist.xml" download="filelist.xml">Workshop filelist template</a> there as <code>filelist.xml</code> and set its package name.</li>
@@ -83,7 +86,7 @@
     <a class="card cds--tile" href="#manifest"><h3>Manifest</h3><p><code>Barotrauma3D.xml</code> for items you can't edit, prop mappings and setting defaults.</p></a>
     <a class="card cds--tile" href="#api"><h3>C# API</h3><p><code>ExtensionApi</code> for code mods that register models at run time.</p></a>
   </div>
-  <p>Most mods only need the first two.</p>
+  <p>Most mods only need the first two. On top of a model, the manifest can add <a href="#poses">hand grips, hatch poses, item motion and behaviours</a>. These are separate XML files that the <a href="files/#blender">Blender add-on</a> writes for you.</p>
 </section>
 
 <section id="basics">
@@ -171,6 +174,8 @@
   &lt;Prop item="mycabinet" piece="MediumSteelCabinet" /&gt;
   &lt;Creature species="Mycreature" model="Barotrauma3D/Models/Creatures/Mycreature.glb" /&gt;
   &lt;Setting name="VolumetricAirDensity" value="0.12" /&gt;
+  &lt;!-- Grips, poses, motion and behaviour (0.1.6 and later) --&gt;
+  &lt;VisualDefinition kind="itemPose" key="guitar" file="Barotrauma3D/Constraints/guitar.xml" /&gt;
 &lt;/Barotrauma3D&gt;</code></pre>
   <table>
     <thead><tr><th>Element</th><th>Does</th></tr></thead>
@@ -179,6 +184,7 @@
       <tr><td><code>&lt;Prop&gt;</code></td><td>Draws <code>item</code> with the prop piece <code>piece</code>.</td></tr>
       <tr><td><code>&lt;Creature&gt;</code></td><td>Model for a creature <code>species</code>.</td></tr>
       <tr><td><code>&lt;Setting&gt;</code></td><td>A new default for one of the Mod Settings values, such as <code>GlowLayerBrightness</code>, <code>UnderwaterBrightness</code> or <code>VolumetricAirDensity</code>. It applies while the player's own setting is still at Barotrauma 3D's default. Once the player changes the setting, their value wins.</td></tr>
+      <tr><td><code>&lt;VisualDefinition&gt;</code></td><td>Points <code>key</code> (an item or prefab identifier) at a pose, motion or behaviour file of <code>kind</code> <code>itemPose</code>, <code>propPose</code>, <code>itemMotion</code> or <code>itemBehavior</code>. See <a href="#poses">Grips, poses and behaviours</a>. Requires Barotrauma 3D 0.1.6 or later.</td></tr>
     </tbody>
   </table>
   <ul>
@@ -201,6 +207,131 @@ api?.GetMethod("SetItemModel")?.Invoke(null, ["myitem", Path.Combine(modDir, "My
   <p>Registrations made before the renderer starts are kept, so you can call the API from your plugin's <code>Init</code>. Every member is listed in the <a href="api.html">C# API reference</a>.</p>
 </section>
 
+<section id="poses">
+  <h2>5. Grips, poses and behaviours</h2>
+  <p>Barotrauma 3D 0.1.6 adds four kinds of data-only file that change how a model is posed or moves. Each is a separate XML file in your mod, usually under <code>Barotrauma3D/Constraints/</code>, mapped to an item by a <code>&lt;VisualDefinition&gt;</code> line in the <a href="#manifest">manifest</a>. List every file as <code>Other</code> in <code>filelist.xml</code>.</p>
+  <table>
+    <thead><tr><th><code>kind</code></th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><code>itemPose</code></td><td><a href="#grips">Hand grips</a> for a held item: where each palm goes, elbow poles, a hold offset and one looping clip.</td></tr>
+      <tr><td><code>propPose</code></td><td><a href="#hatch-poses">Hatch poses</a>: how a hatch's leaves move as it opens.</td></tr>
+      <tr><td><code>itemMotion</code></td><td><a href="#item-motion">Position, rotation and size</a> of an item, static or looping, per view.</td></tr>
+      <tr><td><code>itemBehavior</code></td><td><a href="#behaviours">Behaviours</a>: parts of the model driven by a component value or a use event.</td></tr>
+    </tbody>
+  </table>
+  <div class="note tip"><p>You rarely need to write these by hand. <a href="files/#blender">Barotrauma 3D Studio</a> in the Blender add-on authors each one in the viewport, previews it on the stock character, and exports the file and the manifest line together.</p></div>
+  <p>All four are visual only. They never move the item's physics body, mounting points or collision. A file that fails to load is reported by <code>b3d extensions problems</code> and the item falls back to its normal pose. Only one definition of each kind applies per item: the one from the mod highest in the Mods list.</p>
+
+  <h3 id="grips">Hand grips (<code>itemPose</code>)</h3>
+  <p>Place a <code>VirtualAttachment</code> for each palm, relative to the item's origin in metres, and bind an arm to it with a <code>TwoBoneIKConstraint</code>. Use one grip or two. A one-handed grip leaves the other arm on its normal animation. This is the <a href="files/#constraint-examples">Stock Crate Grip</a> example:</p>
+<pre data-lang="xml"><code class="language-xml">&lt;ItemPose schemaVersion="1"&gt;
+  &lt;VirtualAttachment id="LeftHandIK" parent="ItemRoot" position="-0.8892113,0.03,0" /&gt;
+  &lt;VirtualAttachment id="RightHandIK" parent="ItemRoot" position="0.8892113,0.03,0" /&gt;
+  &lt;TwoBoneIKConstraint chain="character:arm_l" goal="item:LeftHandIK" /&gt;
+  &lt;TwoBoneIKConstraint chain="character:arm_r" goal="item:RightHandIK" /&gt;
+&lt;/ItemPose&gt;</code></pre>
+  <ul>
+    <li><code>chain</code> is <code>character:arm_l</code> or <code>character:arm_r</code>. Palm targets must be within 4 m of the item origin.</li>
+    <li>Add <code>pole="item:&lt;attachment id&gt;"</code> to a <code>TwoBoneIKConstraint</code> to point that elbow at another attachment.</li>
+    <li><code>holdFirstOffset</code> and <code>holdThirdOffset</code> on <code>&lt;ItemPose&gt;</code> move the held item in first person and full body. <code>referenceScale</code> states the item scale the positions were authored at.</li>
+    <li>One <code>AnimationClipConstraint</code> can loop a grip while the item is played (<code>activation="Item.InstrumentPlaying"</code>), with <code>blendInSeconds</code> and <code>blendOutSeconds</code>. The clip is its own file. This is how the guitar strums:</li>
+  </ul>
+<pre data-lang="xml"><code class="language-xml">&lt;!-- guitar.xml --&gt;
+&lt;ItemPose schemaVersion="1" referenceScale="0.5"&gt;
+  &lt;VirtualAttachment id="fret_grip" parent="ItemRoot" position="-0.0025,0.175,0.025" /&gt;
+  &lt;VirtualAttachment id="strum_ik_end" parent="ItemRoot" position="-0.0025,-0.255,0.025" /&gt;
+  &lt;TwoBoneIKConstraint chain="character:arm_l" goal="item:fret_grip" /&gt;
+  &lt;TwoBoneIKConstraint chain="character:arm_r" goal="item:strum_ik_end" /&gt;
+  &lt;AnimationClipConstraint target="strum_ik_end" file="Barotrauma3D/Constraints/guitar_strum.xml"
+    activation="Item.InstrumentPlaying" blendInSeconds="0.10" blendOutSeconds="0.12" /&gt;
+&lt;/ItemPose&gt;
+
+&lt;!-- guitar_strum.xml --&gt;
+&lt;AnimationClip schemaVersion="1" target="strum_ik_end" channel="Translation.Y" loop="true"&gt;
+  &lt;Key time="0" offset="0" /&gt;
+  &lt;Key time="0.1" offset="0.035" /&gt;
+  &lt;Key time="0.2" offset="0" /&gt;
+  &lt;Key time="0.3" offset="-0.035" /&gt;
+  &lt;Key time="0.4" offset="0" /&gt;
+&lt;/AnimationClip&gt;</code></pre>
+  <p>The two stock crates, <code>metalcrate</code> and <code>securemetalcrate</code>, take static grips only: no poles, hold offsets or clips.</p>
+
+  <h3 id="hatch-poses">Hatch poses (<code>propPose</code>)</h3>
+  <p>A hatch pose moves the named mesh nodes of the hatch model as the door opens. <code>SliderConstraint</code> slides a node along an axis, <code>FollowConstraint</code> makes a node follow another with an offset, and an optional <code>&lt;RenderModifiers&gt;</code> <code>ClipBox</code> hides the leaves where they slide into the frame. Bind the open amount with <code>Door.OpenFraction</code>. This is the <a href="files/#constraint-examples">Stock Hatch Pose</a> example, mapped to both <code>hatch</code> and <code>hatchwbuttons</code>:</p>
+<pre data-lang="xml"><code class="language-xml">&lt;Model schemaVersion="1" anchor="Hatch_Frame"&gt;
+  &lt;VirtualAttachment id="leaf_a_rest" parent="Hatch_Frame" position="0,0,0" /&gt;
+  &lt;VirtualAttachment id="leaf_b_rest" parent="Hatch_Frame" position="0,0,0" /&gt;
+  &lt;Constraints&gt;
+    &lt;SliderConstraint target="Hatch_Leaf_A" rest="leaf_a_rest" axis="0,0,-1" min="0" max="0.501"&gt;
+      &lt;Binding property="Fraction" source="Door.OpenFraction" /&gt;
+    &lt;/SliderConstraint&gt;
+    &lt;SliderConstraint target="Hatch_Leaf_B" rest="leaf_b_rest" axis="0,0,1" min="0" max="0.501"&gt;
+      &lt;Binding property="Fraction" source="Door.OpenFraction" /&gt;
+    &lt;/SliderConstraint&gt;
+  &lt;/Constraints&gt;
+&lt;/Model&gt;</code></pre>
+
+  <h3 id="item-motion">Item motion (<code>itemMotion</code>)</h3>
+  <p>Item motion offsets an item's model in one or more views: <code>placed</code> (lying loose or placed in the sub), <code>firstPerson</code> and <code>fullBody</code> (held). Each <code>&lt;Placement&gt;</code> has one key for a static offset, or up to 601 keys that loop.</p>
+<pre data-lang="xml"><code class="language-xml">&lt;ItemMotion schemaVersion="1"&gt;
+  &lt;Placement view="placed"&gt;
+    &lt;Key time="0" position="0,0,0" rotation="0,0,0" size="1" /&gt;
+    &lt;Key time="1" position="0,0.05,0" rotation="0,0,0.3" size="1" /&gt;
+    &lt;Key time="2" position="0,0,0" rotation="0,0,0" size="1" /&gt;
+  &lt;/Placement&gt;
+  &lt;Placement view="firstPerson"&gt;
+    &lt;Key time="0" position="0.02,0,0" rotation="0,0,0" size="0.9" /&gt;
+  &lt;/Placement&gt;
+&lt;/ItemMotion&gt;</code></pre>
+  <ul>
+    <li><code>position</code> is in metres and <code>rotation</code> in radians about the item's X, Y and Z axes. <code>size</code> is a uniform scale from 0.1 to 4.</li>
+    <li>The first key is at time 0 and the last at 10 seconds or less. A loop must be at least 0.05 seconds long. Match the first and last keys for a smooth loop.</li>
+    <li>Held motion starts when the item is equipped. Placed motion follows the unpaused game clock. Views you leave out keep their normal pose.</li>
+  </ul>
+
+  <h3 id="behaviours">Item behaviours (<code>itemBehavior</code>)</h3>
+  <p>A behaviour moves part of a model from a live value or an event. <code>&lt;Bind&gt;</code> maps a component value to a channel as <code>value &times; factor + offset</code>. This one turns the stock vent's blades with its airflow:</p>
+<pre data-lang="xml"><code class="language-xml">&lt;ItemBehavior schemaVersion="1"&gt;
+  &lt;Bind source="Vent.SmoothedTotalOxygenFlow" target="part:Vent" channel="rotation.z" factor="0.01" /&gt;
+&lt;/ItemBehavior&gt;</code></pre>
+  <p>A <code>&lt;Clip&gt;</code> plays keys on a channel. With an <code>&lt;On&gt;</code> trigger it plays once each time the item is used successfully. Without one it loops.</p>
+<pre data-lang="xml"><code class="language-xml">&lt;ItemBehavior schemaVersion="1"&gt;
+  &lt;On source="Holdable.Used" clip="use" /&gt;
+  &lt;Clip id="use" target="item" channel="position.z"&gt;
+    &lt;Key time="0" value="0" /&gt;
+    &lt;Key time="0.12" value="0.03" /&gt;
+    &lt;Key time="0.25" value="0" /&gt;
+  &lt;/Clip&gt;
+&lt;/ItemBehavior&gt;</code></pre>
+  <table>
+    <thead><tr><th>Field</th><th>Values</th></tr></thead>
+    <tbody>
+      <tr><td><code>source</code></td><td><code>Component.Property</code>, such as <code>Vent.SmoothedTotalOxygenFlow</code>, a wiring pin as <code>Wiring.&lt;pin name&gt;</code> (the last signal on that pin; empty or non-numeric signals read as 0), or a <code>.Used</code> event for <code>&lt;On&gt;</code>.</td></tr>
+      <tr><td><code>target</code></td><td><code>item</code> (the whole model), <code>part:&lt;mesh name&gt;</code> (a named rigid mesh of the model), <code>attachment:&lt;id&gt;</code> (an authored anchor), or <code>constraint:arm_l</code> / <code>constraint:arm_r</code> (a hand IK goal).</td></tr>
+      <tr><td><code>channel</code></td><td><code>position.x|y|z</code> in metres or <code>rotation.x|y|z</code> in radians, in Blender's local axes. Bind <code>target="clip:&lt;id&gt;" channel="speed"</code> to change a clip's playback rate.</td></tr>
+      <tr><td><code>&lt;Key&gt;</code></td><td><code>time</code> in seconds (first at 0, last at 10 or less, 2 to 601 keys) and <code>value</code>. Keys interpolate linearly.</td></tr>
+    </tbody>
+  </table>
+  <p>Each target and channel can have only one writer. A triggered clip restarts on the next use and releases its channel when it ends.</p>
+
+  <h3 id="custom-components">Custom components</h3>
+  <p>A code mod with its own item component can expose values and events to behaviours. Ship a schema at <code>Barotrauma3D/component-schema.json</code>, listed as <code>Other</code>, so Studio can offer them:</p>
+<pre data-lang="json"><code class="language-json">{
+  "version": 1,
+  "components": {
+    "AirMeter": {
+      "parent": "ItemComponent",
+      "members": {
+        "Threshold": { "type": "float", "xml": true },
+        "Pressure": { "type": "float", "binding": "provider" },
+        "Tripped": { "type": "signal", "binding": "provider" }
+      }
+    }
+  }
+}</code></pre>
+  <p>Then supply the live values from your plugin with <a href="api.html#ext-behaviour"><code>SetBehaviorReader</code> and <code>FireBehaviorSignal</code></a>. Missing providers are listed by <code>b3d extensions problems</code>.</p>
+</section>
+
 <section id="dependency">
   <h2>Depending on Barotrauma 3D</h2>
   <p>For a companion model mod, declare a <a href="https://regalis11.github.io/BaroModDoc/Intro/ContentPackageDependencies.html">required dependency</a> in <code>filelist.xml</code>. Barotrauma requires the dependency to be enabled before it can enable your package.</p>
@@ -219,9 +350,12 @@ api?.GetMethod("SetItemModel")?.Invoke(null, ["myitem", Path.Combine(modDir, "My
     <tbody>
       <tr><td>Items</td><td>One mesh, one material with an image texture. The renderer scales the model to the item's sprite, so only proportions matter. Blender X is the sprite's width, Z its height, and −Y is toward the viewer.</td></tr>
       <tr><td>Prop pieces</td><td>Build at the stock item scale of 0.5, using 0.005 metres per sprite pixel. Use the sprite's pivot as the origin in X and Z. For a back-wall prop, put the rear face on Blender Y = 0 and extend along −Y. See <a href="builder/#placement">prop mounts, Z offsets, and sprite fallback</a>.</td></tr>
+      <tr><td>Moving parts</td><td>Give each part that a <a href="#behaviours">behaviour</a> or <a href="#hatch-poses">hatch pose</a> moves its own named mesh node, with its origin at the pivot.</td></tr>
       <tr><td>Characters, outfits, creatures</td><td>Must share the stock rigs (bone names). Creature bones are named <code>L&lt;id&gt;_&lt;Name&gt;</code> after the ragdoll limb ids, which you can see in the game's <a href="https://regalis11.github.io/BaroModDoc/Editors/CharacterEditor.html">character editor</a>.</td></tr>
     </tbody>
   </table>
+  <h3 id="materials">Transparency</h3>
+  <p>The renderer follows each material's glTF alpha mode. <strong>Opaque</strong> draws solid. <strong>Mask</strong> (cut-out) is for on/off alpha such as grates and fan blades. <strong>Blend</strong> is for real translucency like glass, and doesn't hide what's behind it. Blender's exporter marks any material with an alpha-connected image as Blend, so solid models can come out see-through. The add-on's <strong>Export</strong> page reads each texture's alpha and picks Opaque, Mask or Blend for you.</p>
 </section>
 
 <section id="prop-placement">
@@ -280,6 +414,7 @@ api?.GetMethod("SetItemModel")?.Invoke(null, ["myitem", Path.Combine(modDir, "My
       <tr><td><code>b3d textures [filter]</code></td><td>Model keys and material names of the loaded GLBs, with each texture override and the mod it came from. Without a filter it writes everything to the log.</td></tr>
       <tr><td><code>b3d missing</code></td><td>Items from your enabled mods that have no model (they draw as extruded sprites), per mod, with the full list in the log.</td></tr>
       <tr><td><code>b3d models</code>, <code>b3d props</code></td><td>What is loaded right now.</td></tr>
+      <tr><td><code>b3d viewer [model]</code></td><td>Single-player. Opens a full-screen model viewer over the paused round with every loadable model, including mod models, and every item. Right-drag orbits, middle-drag pans, scroll zooms, and <kbd>F</kbd> resets. Switch lighting, wireframe and bounds, step through multi-piece prop files one piece at a time, and pin a creature LOD. <code>b3d viewer crawler</code> opens a model directly.</td></tr>
     </tbody>
   </table>
   <p>The log also records each model as it loads, with the file it came from. For problems with the mod itself (it won't enable, or XML changes don't show up), see the game's <a href="https://regalis11.github.io/BaroModDoc/Misc/Troubleshooting.html">troubleshooting page</a>.</p>
@@ -311,7 +446,7 @@ api?.GetMethod("SetItemModel")?.Invoke(null, ["myitem", Path.Combine(modDir, "My
 spawnitem b3dexample_conventioncrate inventory
 spawnitem b3dexample_cabinet cursor
 b3d extensions</code></pre>
-  <p>For a ready-to-install mod, the <a href="files/#burger">burger pet food example</a> gives a vanilla item a new model with one manifest line.</p>
+  <p>For a ready-to-install mod, the <a href="files/#burger">burger pet food example</a> gives a vanilla item a new model with one manifest line. The <a href="files/#constraint-examples">grip and pose examples</a> add a crate grip, a strumming guitar and a sliding hatch to the stock models with XML alone.</p>
 </section>
 
 <section id="limits">
@@ -319,6 +454,8 @@ b3d extensions</code></pre>
   <ul>
     <li>A variant of an item inherits its parent's <code>b3d_model</code>, but resolves <code>%ModDir%</code> against the variant's own mod.</li>
     <li>Custom draw code (your own shaders or meshes drawn each frame) is not in the API yet. That needs a stable rendering contract first.</li>
+    <li>Grips, poses, motion and behaviours are visual. They don't change the item's physics, mounting points or collision, and other players see them only if they run Barotrauma 3D.</li>
+    <li><code>propPose</code> currently supports hatches. Item poses on <code>metalcrate</code> and <code>securemetalcrate</code> take static grips only.</li>
   </ul>
 </section>
 
@@ -328,6 +465,7 @@ b3d extensions</code></pre>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
 <script>if (window.hljs) { hljs.highlightAll(); }</script>
 </body>
 </html>

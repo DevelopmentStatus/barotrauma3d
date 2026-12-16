@@ -40,6 +40,7 @@
       <ul>
         <li><a href="#ext-constants">Constants</a></li>
         <li><a href="#ext-register">Registering models</a></li>
+        <li><a href="#ext-behaviour">Item behaviours</a></li>
         <li><a href="#ext-other">Reload and queries</a></li>
       </ul>
     </li>
@@ -95,7 +96,7 @@ static class Barotrauma3D
   </div>
   <div class="member cds--tile">
     <h3 class="sig">const int ManifestVersion</h3>
-    <p>The newest manifest version the installed build reads. Version 2 adds <a href="./#prop-placement">prop placement options</a> in Barotrauma 3D 0.1.4.</p>
+    <p>The newest manifest version the installed build reads. Version 2 adds <a href="./#prop-placement">prop placement options</a> in Barotrauma 3D 0.1.4. Version 3 adds <a href="./#textures">texture overrides</a> in 0.1.5. <a href="./#poses"><code>&lt;VisualDefinition&gt;</code></a> entries are read from version 3 manifests by 0.1.6 and later.</p>
   </div>
 
   <h3 id="ext-register">Registering models</h3>
@@ -134,6 +135,23 @@ static class Barotrauma3D
   <div class="member cds--tile">
     <h3 class="sig">void SetSettingDefault(string settingName, float value)</h3>
     <p>A new default for a Mod Settings value, like a manifest <code>&lt;Setting&gt;</code>. The player's own value wins once they change the setting. For on/off settings, pass 1 or 0.</p>
+  </div>
+
+  <h3 id="ext-behaviour">Item behaviours</h3>
+  <p>These let a code mod feed its own component values and events into <a href="./#behaviours">item behaviours</a>, and read what a behaviour is doing. Declare the names in a <a href="./#custom-components">component schema</a> first. Requires Barotrauma 3D 0.1.6 or later.</p>
+  <div class="member cds--tile">
+    <h3 class="sig">void SetBehaviorReader(string source, Func&lt;object, float&gt;? reader)</h3>
+    <p>Supplies the live value for a schema-declared source such as <code>AirMeter.Pressure</code>. The reader gets the component instance on the rendered item. Pass <code>null</code> when your plugin unloads.</p>
+<pre data-lang="c#"><code class="language-csharp">api.GetMethod("SetBehaviorReader")?.Invoke(null,
+    ["AirMeter.Pressure", (Func&lt;object, float&gt;)(component =&gt; ((AirMeter)component).Pressure)]);</code></pre>
+  </div>
+  <div class="member cds--tile">
+    <h3 class="sig">void FireBehaviorSignal(Item item, string source)</h3>
+    <p>Raises a schema-declared event, such as <code>AirMeter.Tripped</code>, on one item. Clips with a matching <code>&lt;On source="..."&gt;</code> restart. <code>item</code> is a <code>Barotrauma.Item</code>.</p>
+  </div>
+  <div class="member cds--tile">
+    <h3 class="sig">bool TryGetBehaviorOffset(Item item, string target, out Vector3 position, out Vector3 rotation)</h3>
+    <p>The current offset a behaviour applies to <code>target</code> (such as <code>part:Vent</code> or <code>item</code>) on this item, in Blender local axes: metres and radians. Returns <code>false</code> with zero vectors when the item has no behaviour for that target. <code>Vector3</code> is <code>System.Numerics.Vector3</code>.</p>
   </div>
 
   <h3 id="ext-other">Reload and queries</h3>

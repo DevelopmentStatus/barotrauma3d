@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barotrauma 3D Downloads</title>
-<meta name="description" content="Blender export script and example files for Barotrauma 3D extension mods.">
+<meta name="description" content="The Barotrauma 3D Studio Blender add-on, example mods and template files for Barotrauma 3D extension mods.">
 <link rel="stylesheet" href="../vendor/carbon/carbon.css?v=11.121.0">
 <link rel="stylesheet" href="../style.css?v=builder-v1">
 </head>
@@ -24,7 +24,7 @@
 <div class="hero">
   <div class="hero-inner">
     <h1>Downloads</h1>
-    <p>Get the Blender add-on, a complete LocalMods starter package, and the XML templates.</p>
+    <p>Get the Blender add-on with Barotrauma 3D Studio, ready-to-install example mods, and the XML templates.</p>
     <div class="actions"><a href="../builder/">Build a ZIP for a different item</a></div>
     <p><a href="../builder/characters.html">Build a character ZIP or download a Blender rig</a></p>
   </div>
@@ -35,34 +35,61 @@
   <ul>
     <li><a href="#blender">Blender add-on</a></li>
     <li><a href="#model-starter">Model starter</a></li>
+    <li><a href="#constraint-examples">Grip and pose examples</a></li>
     <li><a href="#template-files">Templates and tools</a></li>
     <li><a href="#burger">Burger pet food</a></li>
   </ul>
 </aside>
 <main id="main-content" tabindex="-1">
 <section>
-  <h2 id="blender">Blender add-on</h2>
+  <h2 id="blender">Blender add-on: Barotrauma 3D Studio</h2>
   <p><a class="cds--btn cds--btn--primary" href="barotrauma3d_tools.zip" download>Download barotrauma3d_tools.zip</a></p>
-  <p>Point the add-on at your Barotrauma folder and it reads the game for you: every item, structure and creature, their sprites, and the Barotrauma 3D models. It exports straight into a mod in <code>LocalMods</code> and keeps that mod's <code>filelist.xml</code> and <code>Barotrauma3D.xml</code> up to date. It needs Blender 4.2 or later and only reads the game folder.</p>
+  <p>Point the add-on at your Barotrauma folder and it reads the game for you: every item, structure and creature, their sprites, and the Barotrauma 3D models. <strong>Barotrauma 3D Studio</strong> opens each item as its own Blender project, where you can model it, set its hand grips and hold placement, animate it, wire parts to the item's components, edit its XML, and export everything into a mod in <code>LocalMods</code>. It keeps that mod's <code>filelist.xml</code> and <code>Barotrauma3D.xml</code> up to date. It needs Blender 4.2 or later and only reads the game folder. The character preview also needs the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 runtime</a>.</p>
   <ol>
-    <li>In Blender, open <strong>Edit &gt; Preferences &gt; Add-ons</strong>, choose <strong>Install from Disk</strong>, and pick the ZIP.</li>
-    <li>Open the sidebar in the 3D Viewport (<kbd>N</kbd>), go to <strong>Barotrauma → Setup</strong>, set <strong>Game Folder</strong> to the folder with <code>Barotrauma.exe</code>, and press <strong>Load game data</strong>.</li>
-    <li>Search for an item in <strong>Assets</strong> and choose <strong>Open Item</strong>. Studio opens its saved project or finds matching companion profiles.</li>
+    <li>In Blender, open <strong>Edit &gt; Preferences &gt; Get Extensions</strong>, choose <strong>Install from Disk</strong>, and pick the ZIP.</li>
+    <li>Open the sidebar in the 3D Viewport (<kbd>N</kbd>), go to <strong>Barotrauma → Setup</strong>, set <strong>Game Folder</strong> to the folder with <code>Barotrauma.exe</code>, and press <strong>Load game data</strong>. <strong>Asset Options</strong> include LocalMods content and set the Studio Projects folder (default <code>Documents/Barotrauma 3D Studio</code>).</li>
+    <li>Search for an item in <strong>Assets</strong> and choose <strong>Open Item</strong>. Studio reopens its saved project, or imports the item's model and sprite and finds companion profiles for it in LocalMods and Steam Workshop.</li>
   </ol>
+
+  <h3 id="workspaces">Workspaces</h3>
+  <p>Pick a workspace from the menu at the top of the Studio panel.</p>
   <table class="cds--data-table">
-    <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+    <thead><tr><th>Workspace</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Open Item</td><td>Opens the item model and sprite reference in a dedicated Blender project. View grips and hold placement in Properties. Open companion or GLB clips in Animation.</td></tr>
-      <tr><td>Save Item Project</td><td>Saves the editable Blender file to the Studio Projects folder. Opening a different item offers to save the current project.</td></tr>
-      <tr><td>Creature rig</td><td>Builds an armature with the <code>L&lt;id&gt;_&lt;Name&gt;</code> bones from the creature's default ragdoll, with each limb's sprite on its bone.</td></tr>
-      <tr><td>Barotrauma 3D models</td><td>Lists every stock and LocalMods model by key, such as <code>Props/Bunks</code> or <code>Characters/Human_Male</code>, and imports it. Imported objects remember their key for texture exports.</td></tr>
-      <tr><td>Export: Item model</td><td>Joins the selected meshes into one item model and saves <code>Barotrauma3D/Models/Items/&lt;item&gt;/&lt;item&gt;.glb</code>.</td></tr>
-      <tr><td>Export: Prop model</td><td>Saves the selected meshes as <code>Barotrauma3D/Models/Props/&lt;item&gt;.glb</code> and maps them with the mount and Z offset you choose. With several objects, give each a <code>b3d_item</code> custom property naming its item.</td></tr>
-      <tr><td>Export: Texture</td><td>Saves the active material's image as <code>Barotrauma3D/Textures/&lt;model key&gt;/&lt;material&gt;.png</code>. Needs Barotrauma 3D 0.1.5 or later.</td></tr>
-      <tr><td>Export: Creature model</td><td>Saves the selected armature and its skinned meshes as <code>Barotrauma3D/Models/Characters/Creatures/&lt;Species&gt;/&lt;Species&gt;.glb</code>.</td></tr>
+      <tr><td>Assets</td><td>Browse game items, structures, creatures and every stock or LocalMods model by key (<code>Props/Bunks</code>, <code>Characters/Human_Male</code>). <strong>Open Item</strong> starts or resumes an item project. The save icon beside the item name saves it. Switching items with unsaved edits asks whether to save or discard.</td></tr>
+      <tr><td>Properties</td><td>The item's attachments (from XML, named GLB nodes and vanilla handles, each labelled with its source), its prefab attributes, component settings, runtime inputs and events. <strong>Create Attachment</strong> adds a named Empty at the selection or 3D Cursor. <strong>Item Motion</strong> edits position, rotation and size per view.</td></tr>
+      <tr><td>Rigging</td><td>Builds a creature armature with the <code>L&lt;id&gt;_&lt;Name&gt;</code> bones from its default ragdoll, with each limb's sprite on its bone.</td></tr>
+      <tr><td>Constraints</td><td>Hand grips for any held item, elbow poles, one looping grip clip, hatch Slider, Follow and Clip Box profiles, and moving parts for behaviours. <strong>Preview Character</strong> shows the item on the stock character.</td></tr>
+      <tr><td>Animation</td><td>Companion clips, embedded GLB animations and item motion. Open a clip to edit it as Blender keys, or key the active object or bone.</td></tr>
+      <tr><td>XML</td><td>Edits the item definition and its visual behaviour in Blender's Text Editor, with a property and signal picker, live diagnostics and <strong>Preview Behavior</strong>.</td></tr>
+      <tr><td>Export</td><td>Writes the model, texture, item pose, hatch profile, item motion, behaviour or creature model to the output mod, and lists every file it writes.</td></tr>
+      <tr><td>Setup</td><td>Game folder, asset options, Studio Projects folder and facing guides.</td></tr>
     </tbody>
   </table>
-  <p>Exports go to <code>LocalMods/&lt;Mod name&gt;</code>. The add-on creates the folder and its <code>filelist.xml</code>, with Barotrauma 3D as a dependency, the first time. Enable the mod, then run <code>b3d reload</code> in a 3D round to see your changes. A prop piece named like a stock piece (such as <code>BunkMilitary</code>) replaces that piece for every item that uses it.</p>
+  <p>Imported sprites and models get a wireframe <strong>Facing Guide</strong> at their pivot. Sprite faces and prop fronts use local −Y. Held items and characters use local +X as forward. The arrows are never exported.</p>
+
+  <h3 id="studio-grips">Hand grips and hold placement</h3>
+  <p>Every held item opens with its vanilla Holdable handles as editable <strong>Hand Grips</strong>: handle 1 for the right hand, handle 2 for the left. In <strong>Constraints</strong>, move, remove or add a grip per hand, add an <strong>Elbow Pole</strong>, or add a <strong>Looping Clip</strong> that moves a grip while the item is played. <strong>Reset to Vanilla Handles</strong> restores the game's grips. Items with a ready-made pose, such as the guitar, offer <strong>Apply … Preset</strong>.</p>
+  <p><strong>Preview Character</strong> puts the item in the stock character's hands. <strong>Hands</strong> picks As in Game, Right Hand, Left Hand or Both Hands, and <strong>Hold Placement</strong> sets Right, Up and Forward offsets for First Person and Full Body. Export writes an <a href="../#grips"><code>itemPose</code></a> file.</p>
+
+  <h3 id="studio-motion">Item motion</h3>
+  <p>In <strong>Item Motion</strong>, choose <strong>Placed / Loose</strong>, <strong>Held · First Person</strong> or <strong>Held · Full Body</strong>, enable <strong>Use Custom Motion</strong>, and set position, rotation and size. Key them at two or more frames to make a loop. <strong>Set Motion Preview Range</strong> fits playback to the keys, and <strong>Object Preview</strong> shows the result without a character. <strong>Export Item Motion</strong> samples Blender's curves into an <a href="../#item-motion"><code>itemMotion</code></a> file.</p>
+
+  <h3 id="studio-behaviour">Moving parts and behaviours</h3>
+  <p>Select a mesh in <strong>Constraints</strong> and choose <strong>Make Selected Move</strong> to give it a pivot and a Spin or Slide axis. Place the pivot with <strong>To 3D Cursor</strong>, <strong>To Part Centre</strong> or <strong>Match Part Axes</strong>, pick a value under <strong>Speed From</strong> (such as <code>Vent.SmoothedTotalOxygenFlow</code>) and set the rate. Each change is written to the item's behaviour XML immediately. In the <strong>XML</strong> workspace, <strong>Insert Property / Signal</strong> searches the component catalog, and <strong>Insert Clip</strong> turns the active action into a <code>&lt;Clip&gt;</code>. <strong>Preview Behavior</strong> adds a slider for each input and a <strong>Fire</strong> button for each event, so you can play the timeline and watch it. See <a href="../#behaviours">Item behaviours</a> for the format.</p>
+  <p>The same workspace edits the item definition itself. Opening a vanilla or third-party definition creates an override in your package, and clicking a diagnostic jumps to its line. Drafts are saved with the item project. <strong>Export XML to Mod</strong> validates the document before writing it.</p>
+
+  <h3 id="studio-export">Export</h3>
+  <p>Choose <strong>Visible</strong> or <strong>Selected</strong> meshes and click <strong>Export</strong>. It writes the model plus whichever of the behaviour XML, item definition, motion and hold pose exist, and lists each file under the mod's full path.</p>
+  <ul>
+    <li><strong>Materials</strong> shows how the game will draw each material. Export reads each texture's alpha and writes Opaque for solid textures, cut-out for on/off alpha such as grates, and Blend only for real translucency. See <a href="../#materials">Transparency</a>.</li>
+    <li><strong>Also Replaces</strong> lists other items that could share the model. Items that draw the same stock model today, such as <code>loosevent</code> for the vent, are ticked. Plain <code>variantof</code> variants are offered unticked. Unticking an item and exporting again removes its lines.</li>
+    <li><strong>Texture Only</strong> keeps the stock model and writes just the active material's image as <code>Barotrauma3D/Textures/&lt;model key&gt;/&lt;material&gt;.png</code>.</li>
+    <li><strong>Prop model</strong> saves the selected meshes under <code>Barotrauma3D/Models/Props/</code> and maps them with the mount and Z offset you choose. With several objects, give each a <code>b3d_item</code> custom property naming its item.</li>
+    <li><strong>Creature model</strong> saves the armature and its skinned meshes as <code>Barotrauma3D/Models/Characters/Creatures/&lt;Species&gt;/&lt;Species&gt;.glb</code>.</li>
+    <li><strong>Hatch profile</strong> writes a <a href="../#hatch-poses"><code>propPose</code></a> companion that uses the installed hatch models.</li>
+  </ul>
+  <p>The first export creates <code>LocalMods/&lt;Mod name&gt;</code> and its <code>filelist.xml</code>, with Barotrauma 3D as a dependency. Enable the mod, then run <code>b3d reload</code> in a 3D round to see your changes. Grips, poses, motion and behaviours need Barotrauma 3D 0.1.6 or later.</p>
 </section>
 <section>
   <h2 id="model-starter">Ready-to-install model starter</h2>
@@ -75,6 +102,19 @@
     <li><strong>Welding tool.</strong> A GLB found by its folder and filename, with a scale adjustment.</li>
   </ul>
   <p>The ZIP includes all four models, the required dependency, and a README that shows which files to edit when you swap in your own GLBs.</p>
+</section>
+<section>
+  <h2 id="constraint-examples">Grip and pose examples</h2>
+  <p>Three small mods that pose stock models with XML alone, no GLBs. Unzip one into <code>LocalMods</code> and enable it alongside <strong>Barotrauma 3D 0.1.6 or later</strong>.</p>
+  <table>
+    <thead><tr><th>Download</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td><a href="StockCrateGrip.zip" download>StockCrateGrip.zip</a></td><td>Both hands on the sides of a carried metal crate. Try <code>spawnitem metalcrate inventory</code>.</td></tr>
+      <tr><td><a href="StockGuitarStrum.zip" download>StockGuitarStrum.zip</a></td><td>A fretting hand and a strumming hand on the guitar, with a looping strum clip while it is played.</td></tr>
+      <tr><td><a href="StockHatchPose.zip" download>StockHatchPose.zip</a></td><td>The hatch leaves slide apart as the hatch opens, for both <code>hatch</code> and <code>hatchwbuttons</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>The <a href="../#poses">guide</a> explains each file. Open the matching item in Studio to edit one in Blender.</p>
 </section>
 <section>
   <h2 id="template-files">Template files and tools</h2>

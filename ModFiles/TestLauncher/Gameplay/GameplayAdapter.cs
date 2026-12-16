@@ -54,6 +54,10 @@ internal sealed class GameplayAdapter
     private object? actor;
     private object? preview;
     private bool previewDirectFocus;
+    /// <summary>What the last stock focus choice saw (see ChooseItem), for the "target" command.</summary>
+    private string? lastChoice;
+    private readonly List<object> lastNearby = [];
+    private IReadOnlyList<ItemSurface>? lastItems;
     /// <summary>A ladder is close enough that holding Down would grab it (for <see cref="RenderSettings.StairsDownByLook"/> online).</summary>
     private bool ladderNearby;
     /// <summary>The crosshair is on a ladder in reach (for <see cref="RenderSettings.LadderAutoGrab"/>).</summary>
@@ -297,6 +301,7 @@ internal sealed class GameplayAdapter
     {
         wirePick?.Clear();
         lastWires = wires;
+        lastItems = items;
         lastViewProjection = viewProjection;
         if (!enabled || camera.Actor is not { } player || !ReferenceEquals(player, controlled.GetValue(null)))
         {
@@ -343,11 +348,13 @@ internal sealed class GameplayAdapter
         SampleWires(ship, wires, viewProjection, player);
         SampleLaying(ship, player);
         SampleAttach(ship, player);
-        var hit = ship.Pick(rayOrigin, rayDirection, items, characterHover is null ? null : characters);
+        // An item the player can't use (a ship vent) doesn't hide a usable one stacked on it (the loose vent spawned there).
+        Func<object, bool> usable = candidate => Validate(player, candidate);
+        var hit = ship.Pick(rayOrigin, rayDirection, items, characterHover is null ? null : characters, usable);
         ShipInterior hitShip = ship;
         foreach (var scene in nearby)
         {
-            var candidate = scene.Ship.Pick(rayOrigin - scene.Offset, rayDirection, scene.Items, null);
+            var candidate = scene.Ship.Pick(rayOrigin - scene.Offset, rayDirection, scene.Items, null, usable);
             if (candidate.Distance < hit.Distance)
             {
                 hit = candidate;
@@ -516,7 +523,19 @@ internal sealed class GameplayAdapter
             case "controls off": enabled = false; Suspend(); return "3D gameplay controls off.";
             case "target":
                 string? name = characterHover?.Name ?? (preview is null ? null : itemName.GetValue(preview)?.ToString());
-                return name is null ? $"3D target: {Target}." : $"3D target: {Target}. {name}.";
+                string distance = AimHitDistance is { } reach ? FormattableString.Invariant($" Hit at {reach:F2} m.") : "";
+                string what = preview is null ? "" : $" Item {preview} on its {ShipInterior.LastPickKind}.";
+                string hits = "";
+                if (controlled.GetValue(null) is { } viewer)
+                {
+                    hits = FormattableString.Invariant($" Ray: wall at {ShipInterior.LastPickWall:F3} m;") + string.Concat(
+                        ShipInterior.LastPickHits.OrderBy(h => h.Distance).Select(h => FormattableString.Invariant(
+                            $" {h.Item} {h.Kind} at {h.Distance:F3} m, usable {Validate(viewer, h.Item)};")));
+                    // Everything usable nearby, so an item the ray never crosses still shows up.
+                    hits += " Game's candidates:" + string.Concat(lastNearby.Select(n => $" {n}: {DescribeSurfaces(n)};"));
+                }
+                return (name is null ? $"3D target: {Target}." : $"3D target: {Target}. {name}.") + distance + what +
+                    (lastChoice is null ? "" : " " + lastChoice) + hits;
             default:
                 if (!sampled) { return "3D aim is inactive. Control a crew member in ship view."; }
                 if (camera.TurretView)
@@ -564,6 +583,16 @@ internal sealed class GameplayAdapter
     {
         interactArgs[0] = item;
         return (bool)canInteract.Invoke(player, interactArgs)!;
+    }
+
+    /// <summary>For "target": the pick surfaces the 3D view gave an item this frame, with their depth off the back wall.</summary>
+    private string DescribeSurfaces(object item)
+    {
+        if (lastItems is null) { return "no 3D item list"; }
+        var found = lastItems.Where(s => ReferenceEquals(s.Item, item)).Select(s => s.Hitbox is { } box
+            ? FormattableString.Invariant($"3D box z {Vector3.Transform(box.Bounds.Min, Matrix.Invert(box.ModelFromScene)).Z:F3}..{Vector3.Transform(box.Bounds.Max, Matrix.Invert(box.ModelFromScene)).Z:F3}")
+            : FormattableString.Invariant($"{(s.IsButton ? "button" : "flat plane")} z {s.Surface.Start.Z:F3}")).ToList();
+        return found.Count == 0 ? "NO 3D pick surface" : string.Join(", ", found);
     }
 
     private bool CanFocus(object player, object item)
@@ -946,6 +975,16 @@ internal sealed class GameplayAdapter
             if (adapter.previewDirectFocus && adapter.draggingItemToWorld.GetValue(null) is true) { return; }
             __result = adapter.preview is T item && (adapter.previewDirectFocus || __0.Contains(item)) &&
                 adapter.CanFocus(__instance, item) ? item : null;
+            adapter.lastNearby.Clear();
+            foreach (object? candidate in __0) { if (candidate is not null) { adapter.lastNearby.Add(candidate); } }
+            if (adapter.preview is T hit)
+            {
+                // For "target": whether the game's own focus candidates held the 3D hit, and whether it may be used.
+                adapter.lastChoice = $"In the game's focus candidates ({__0.Count}): {__0.Contains(hit)}. " +
+                    $"Direct focus: {adapter.previewDirectFocus}. Can interact: {adapter.Validate(__instance, hit)}. " +
+                    $"Focused: {__result is not null}.";
+            }
+            else { adapter.lastChoice = $"No 3D hit; the game's focus candidates hold {__0.Count} items."; }
         }
         catch (Exception error) { adapter.Fail(error); }
     }

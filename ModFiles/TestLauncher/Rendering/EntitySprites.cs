@@ -759,10 +759,15 @@ internal sealed partial class EntitySprites : IDisposable
             }
             int firstPick = pickSurfaces.Count;
             long spriteStart = System.Diagnostics.Stopwatch.GetTimestamp(), spriteAlloc = GC.GetAllocatedBytesForCurrentThread();
+            // A hidden item the player can still use (the outpost's loose vent: spawned transparent, in front of the ship
+            // vent it covers) is clicked through the prop under it, as in 2D. Its pick stands just in front of that prop.
+            bool hiddenPick = invisibleMount && !isWire && !itemNonInteractable(item);
+            if (hiddenPick) { WallLift(item, submarine, Local); } // builds the back-wall prop list LiftOver reads
             bool added = (!fixedPlane && AddLooseModel(item, body!, pivot, right, angle)) ||
-                AddRecorded(item, loc, pivot, right, toward, Local, fixedPlane, pickable: !backgroundFurniture && !invisibleMount && !isWire,
-                    wallDecor: backgroundFurniture) ||
-                AddItem(item, pivot, right, angle, fixedPlane, pickable: !backgroundFurniture);
+                AddRecorded(item, loc, pivot, right, toward, Local, fixedPlane,
+                    pickable: !backgroundFurniture && (!invisibleMount || hiddenPick) && !isWire,
+                    wallDecor: backgroundFurniture, hiddenPick: hiddenPick) ||
+                AddItem(item, pivot, right, angle, fixedPlane, pickable: !backgroundFurniture, hiddenPick: hiddenPick);
             spriteTicks += System.Diagnostics.Stopwatch.GetTimestamp() - spriteStart;
             spriteBytes += GC.GetAllocatedBytesForCurrentThread() - spriteAlloc;
             if (added)
@@ -1474,7 +1479,7 @@ internal sealed partial class EntitySprites : IDisposable
 
     private bool AddRecorded(object item, Vector2 anchor, Vector3 pivot, Vector3 right, Vector3 toward,
         Func<Vector2, Vector2> local, bool fixedPlane, bool pickable = false, bool skipOwnTexture = false,
-        bool wallDecor = false, Vector3? oreUp = null, bool solidAmmo = false)
+        bool wallDecor = false, Vector3? oreUp = null, bool solidAmmo = false, bool hiddenPick = false)
     {
         object? prefab = itemPrefab(item);
         if (Record(item) is not { } draws) { return false; }
@@ -1542,7 +1547,10 @@ internal sealed partial class EntitySprites : IDisposable
             pick = deposit with { Start = deposit.Start + offset };
             lastOreSurface = pick;
         }
-        if (pickable && pick is { } surface) { pickSurfaces.Add(new ItemSurface(item, surface)); }
+        if (pickable && pick is { } surface)
+        {
+            pickSurfaces.Add(new ItemSurface(item, hiddenPick ? HiddenPick(surface, baseDepth) : surface));
+        }
         if (dumpPending && Vector2.Distance(anchor, dumpCentre) < 3f)
         {
             TestLog.Write($"Sprite dump {(prefab is null ? "?" : prefabId(prefab))} at {anchor.X:F2},{anchor.Y:F2}: " + string.Join("; ",
@@ -2200,14 +2208,34 @@ internal sealed partial class EntitySprites : IDisposable
         return true;
     }
 
-    private bool AddItem(object item, Vector3 pivot, Vector3 right, float angle, bool fixedPlane, bool pickable = false)
+    private bool AddItem(object item, Vector3 pivot, Vector3 right, float angle, bool fixedPlane, bool pickable = false,
+        bool hiddenPick = false)
     {
         if (ItemQuad(item, pivot, right, angle, fixedPlane) is not { } quad) { return false; }
         if (SpriteItemMotion(item, pivot, right) is { } motion) { quad = ApplyItemMotion(quad, motion); }
         fallbackItems++;
         batch.Add(quad);
-        if (pickable) { pickSurfaces.Add(new ItemSurface(item, quad.Surface())); }
+        if (pickable)
+        {
+            RaySurface surface = quad.Surface();
+            pickSurfaces.Add(new ItemSurface(item, hiddenPick ? HiddenPick(surface, itemDepth(item)) : surface));
+        }
         return true;
+    }
+
+    /// <summary>
+    /// A hidden item's flat pick moved 1 cm in front of the back-wall props it covers that vanilla draws behind it
+    /// (vents included), so the model under it doesn't hide it. Unchanged when it covers none.
+    /// </summary>
+    private RaySurface HiddenPick(RaySurface surface, float depth)
+    {
+        Vector3 a = surface.Start, b = a + surface.Across, c = a + surface.Up, d = b + surface.Up;
+        var min = new Vector2(MathF.Min(MathF.Min(a.X, b.X), MathF.Min(c.X, d.X)), MathF.Min(MathF.Min(a.Y, b.Y), MathF.Min(c.Y, d.Y)));
+        var max = new Vector2(MathF.Max(MathF.Max(a.X, b.X), MathF.Max(c.X, d.X)), MathF.Max(MathF.Max(a.Y, b.Y), MathF.Max(c.Y, d.Y)));
+        float lift = LiftOver(min, max, depth, anyProp: true);
+        if (lift <= 0f) { return surface; }
+        float z = -ShipInterior.HalfDepth + lift;
+        return surface with { Start = new Vector3(a.X, a.Y, MathF.Max(a.Z, z)) };
     }
 
     private ItemMotionPose? PlacedItemMotion(object item) => itemPrefab(item) is { } prefab

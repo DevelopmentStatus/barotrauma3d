@@ -57,10 +57,10 @@ class StudioNavigation(PropertyGroup):
             ("SELECTED", "Selected Target", "Edit Blender constraints on any selected object or pose bone"),
             ("HATCH", "Hatch Example", "Author the Classic hatch constraint profile"),
         ])
-    key_channel: EnumProperty(name="Channel", items=[
-        ("LOCATION", "Location", "Keyframe local position"),
-        ("ROTATION", "Rotation", "Keyframe local orientation"),
-        ("SCALE", "Scale", "Keyframe local scale"),
+    key_channel: EnumProperty(name="Channels", options={"ENUM_FLAG"}, default={"LOCATION", "ROTATION", "SCALE"}, items=[
+        ("LOCATION", "Location", "Keyframe local position", 1),
+        ("ROTATION", "Rotation", "Keyframe local orientation", 2),
+        ("SCALE", "Scale", "Keyframe local scale", 4),
     ])
     export_kind: EnumProperty(name="Type", items=[
         ("ITEM", "Item Model", "Export a held or loose item mesh"),

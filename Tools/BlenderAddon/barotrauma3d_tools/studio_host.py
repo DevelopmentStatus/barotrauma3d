@@ -42,7 +42,15 @@ class PreviewHost:
         self.next_id += 1
         temporary = self.root / "request.tmp"
         temporary.write_text(json.dumps({"id": self.next_id, "type": kind, **fields}, allow_nan=False), encoding="utf-8")
-        temporary.replace(self.root / "request.json")
+        # Windows briefly locks a file the host or a scanner has open. Retry the rename.
+        for attempt in range(20):
+            try:
+                temporary.replace(self.root / "request.json")
+                break
+            except PermissionError:
+                if attempt == 19:
+                    raise
+                time.sleep(0.005)
         self.pending = self.next_id
         self.deadline = time.monotonic() + 5
 
@@ -54,10 +62,17 @@ class PreviewHost:
             if self.pending is not None and time.monotonic() >= self.deadline:
                 raise RuntimeError("Studio preview host timed out.")
             return None
-        if reply.stat().st_size > 64 * 1024:
-            raise RuntimeError("Studio preview host returned an oversized reply.")
-        data = json.loads(reply.read_text(encoding="utf-8"))
-        reply.unlink()
+        try:
+            if reply.stat().st_size > 64 * 1024:
+                raise RuntimeError("Studio preview host returned an oversized reply.")
+            text = reply.read_text(encoding="utf-8")
+            reply.unlink()
+        except (FileNotFoundError, PermissionError):
+            # The host's rename or a scanner still holds the file. Read it on a later poll.
+            if self.pending is not None and time.monotonic() >= self.deadline:
+                raise RuntimeError("Studio preview host timed out.")
+            return None
+        data = json.loads(text)
         if data.get("id") != self.pending:
             raise RuntimeError("Studio preview host returned an unexpected response.")
         self.pending = None

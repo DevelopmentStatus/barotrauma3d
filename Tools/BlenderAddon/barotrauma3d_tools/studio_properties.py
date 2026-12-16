@@ -156,10 +156,10 @@ class B3D_OT_insert_target_key(Operator):
     bl_description = "Key the active object's or bone's transform at the current frame"
     bl_options = {"REGISTER", "UNDO"}
 
-    channel: EnumProperty(items=[
-        ("LOCATION", "Location", "Keyframe local position"),
-        ("ROTATION", "Rotation", "Keyframe local orientation"),
-        ("SCALE", "Scale", "Keyframe local scale"),
+    channel: EnumProperty(options={"ENUM_FLAG"}, default={"LOCATION", "ROTATION", "SCALE"}, items=[
+        ("LOCATION", "Location", "Keyframe local position", 1),
+        ("ROTATION", "Rotation", "Keyframe local orientation", 2),
+        ("SCALE", "Scale", "Keyframe local scale", 4),
     ])
 
     @classmethod
@@ -167,19 +167,31 @@ class B3D_OT_insert_target_key(Operator):
         return owner(context) is not None
 
     def execute(self, context):
+        from . import studio_item_preview
         from .item_workspace import action_curves, companion_strum, open_workspace, track_native_action
 
+        if not self.channel:
+            self.report({"ERROR"}, "Choose at least one channel to key.")
+            return {"CANCELLED"}
         target = owner(context)
+        frame = context.scene.frame_current_final
+        # While the character preview runs, the item's own transform is its held motion.
+        view = studio_item_preview.motion_view(target)
+        if view is not None:
+            studio_item_preview.key_motion(context.scene, view, self.channel, frame)
+            return {"FINISHED"}
         item = open_workspace(context.scene)
         strum = companion_strum(item, target)
-        field = rotation_property(target) if self.channel == "ROTATION" else self.channel.lower()
-        if strum and field != "location":
+        if strum and self.channel != {"LOCATION"}:
             self.report({"ERROR"}, "The strum clip keys only the attachment’s local Z position.")
             return {"CANCELLED"}
-        frame = context.scene.frame_current_final
-        if not target.keyframe_insert(data_path=field, index=2 if strum else -1, frame=frame):
-            self.report({"ERROR"}, "Blender could not insert the keyframe.")
-            return {"CANCELLED"}
+        for channel in ("LOCATION", "ROTATION", "SCALE"):
+            if channel not in self.channel:
+                continue
+            field = rotation_property(target) if channel == "ROTATION" else channel.lower()
+            if not target.keyframe_insert(data_path=field, index=2 if strum else -1, frame=frame):
+                self.report({"ERROR"}, "Blender could not insert the keyframe.")
+                return {"CANCELLED"}
         if strum:
             animation = target.animation_data
             for curve in action_curves(animation.action, getattr(animation, "action_slot", None)):
@@ -275,12 +287,20 @@ def draw_animation(layout, context, nav):
     if target is None:
         layout.label(text="Select an object or pose bone.", icon="INFO")
         return
+    from . import studio_item_preview
+
     layout.label(text=target.name, icon="ACTION")
     if companion_strum(open_workspace(context.scene), target):
-        layout.operator(B3D_OT_insert_target_key.bl_idname, icon="KEY_HLT").channel = "LOCATION"
+        layout.operator(B3D_OT_insert_target_key.bl_idname, icon="KEY_HLT").channel = {"LOCATION"}
         return
-    layout.prop(nav, "key_channel")
+    layout.row(align=True).prop(nav, "key_channel", expand=True)
     layout.operator(B3D_OT_insert_target_key.bl_idname, icon="KEY_HLT").channel = nav.key_channel
+    view = studio_item_preview.motion_view(target)
+    if view is not None:
+        label = "First Person" if view == "firstPerson" else "Full Body"
+        layout.label(text=f"Keys Item Motion · Held {label}", icon="INFO")
+        if studio_item_preview.has_own_transform_keys(target):
+            layout.label(text="The item has its own transform keys. They fight the motion.", icon="ERROR")
     layout.label(text="Edit keys in Blender’s Timeline.")
 
 

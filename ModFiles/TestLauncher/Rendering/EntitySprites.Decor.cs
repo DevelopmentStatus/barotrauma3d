@@ -506,6 +506,14 @@ internal sealed partial class EntitySprites
         return wallLift.GetValueOrDefault(item);
     }
 
+    /// <summary>The stock vents and their wrecked variants, whatever prop piece a mod maps them to.</summary>
+    private bool IsVentItem(object item)
+    {
+        if (itemPrefab(item) is not { } prefab || prefabId(prefab).ToString() is not { } id) { return false; }
+        if (id.EndsWith(WreckedSuffix, StringComparison.OrdinalIgnoreCase)) { id = id[..^WreckedSuffix.Length]; }
+        return id.ToLowerInvariant() is "vent" or "loosevent" or "intakevent";
+    }
+
     private void BuildWallLift(object submarine, Func<Vector2, Vector2> local)
     {
         wallLift.Clear();
@@ -529,8 +537,10 @@ internal sealed partial class EntitySprites
                 min = Vector2.Min(min, new Vector2(at.X, at.Y));
                 max = Vector2.Max(max, new Vector2(at.X, at.Y));
             }
-            // Vents are thin wall grilles: props overlapping one stay on the wall and may clip it.
-            entries.Add((item, piece, world, min, max, itemDepth(item), name is not ("Vent" or "IntakeVent")));
+            // Vents are thin wall grilles: props overlapping one stay on the wall and may clip it. Matched by item as
+            // well as stock piece, since a mod's vent model has its own piece name; otherwise a ship vent placed over a
+            // loose vent is lifted in front of it and takes its pick (a vent can never be focused).
+            entries.Add((item, piece, world, min, max, itemDepth(item), name is not ("Vent" or "IntakeVent") && !IsVentItem(item)));
         }
         // Back to front, so a prop's own lift is known before anything in front of it reads its surface.
         entries.Sort((a, b) => b.Depth.CompareTo(a.Depth));
@@ -549,23 +559,24 @@ internal sealed partial class EntitySprites
     /// at sprite depth <paramref name="depth"/> must stand to be in front of the back-wall props vanilla draws behind
     /// it (a higher sprite depth): their front surface where they overlap, plus 1 cm. 0 when it overlaps none.
     /// </summary>
-    private float LiftOver(SpriteQuad quad, float depth)
+    private float LiftOver(SpriteQuad quad, float depth, bool anyProp = false)
     {
         RaySurface s = quad.Surface();
         Vector3 a = s.Start, b = s.Start + s.Across, c = s.Start + s.Up, d = s.Start + s.Across + s.Up;
         var min = new Vector2(MathF.Min(MathF.Min(a.X, b.X), MathF.Min(c.X, d.X)), MathF.Min(MathF.Min(a.Y, b.Y), MathF.Min(c.Y, d.Y)));
         var max = new Vector2(MathF.Max(MathF.Max(a.X, b.X), MathF.Max(c.X, d.X)), MathF.Max(MathF.Max(a.Y, b.Y), MathF.Max(c.Y, d.Y)));
-        return LiftOver(min, max, depth);
+        return LiftOver(min, max, depth, anyProp);
     }
 
-    private float LiftOver(Vector2 min, Vector2 max, float depth)
+    /// <param name="anyProp">Also in front of vents (which props normally stay flat over), for hidden items' picks.</param>
+    private float LiftOver(Vector2 min, Vector2 max, float depth, bool anyProp = false)
     {
         if (Props is not { } props) { return 0f; }
         float lift = 0f;
         Vector2 size = max - min;
         foreach (var behind in backWallProps)
         {
-            if (!behind.Support || behind.Depth <= depth + 0.0001f) { continue; }
+            if (!behind.Support && !anyProp || behind.Depth <= depth + 0.0001f) { continue; }
             Vector2 low = Vector2.Max(min, behind.Min), high = Vector2.Min(max, behind.Max);
             // Grazing contact (a label just touching a loader's top) leaves the prop on the wall.
             if (high.X - low.X < 0.2f * size.X || high.Y - low.Y < 0.2f * size.Y) { continue; }

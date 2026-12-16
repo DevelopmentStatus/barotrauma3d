@@ -97,15 +97,15 @@ internal static class WorkshopExtensions
     {
         if (command is not null) { return; }
         command = new DebugConsole.Command(CommandName,
-            "b3d [extensions|extensions list|extensions problems|reload|missing|models|props|textures [filter]|viewer [model]]: Barotrauma 3D model sources, mod models and the model viewer.",
+            "b3d [extensions|extensions list|extensions problems|reload|missing|models|props|textures [filter]|viewer [model]|target]: Barotrauma 3D model sources, mod models, the model viewer, and what the crosshair is on.",
             args => DebugConsole.NewMessage(Run(args), Color.LightSkyBlue),
-            () => [["extensions", "reload", "missing", "models", "props", "textures", "viewer"]]);
+            () => [["extensions", "reload", "missing", "models", "props", "textures", "viewer", "target"]]);
         DebugConsole.Commands.Add(command);
     }
 
     private static readonly HashSet<string> Forwarded = new(StringComparer.OrdinalIgnoreCase)
     {
-        "extensions", "reload", "models", "props", "lod", "creatures", "viewer",
+        "extensions", "reload", "models", "props", "lod", "creatures", "viewer", "target",
     };
 
     private static string Run(string[] args)
@@ -120,7 +120,7 @@ internal static class WorkshopExtensions
         }
         if (!Forwarded.Contains(args[0]))
         {
-            return $"Unknown b3d command \"{text}\". Try: extensions, extensions list, extensions problems, reload, missing, models, props, textures, viewer.";
+            return $"Unknown b3d command \"{text}\". Try: extensions, extensions list, extensions problems, reload, missing, models, props, textures, viewer, target.";
         }
         // Without the renderer (before a round) the source commands still work.
         if (WorkshopPlugin.Renderer is { } renderer) { return renderer.Command(text); }
