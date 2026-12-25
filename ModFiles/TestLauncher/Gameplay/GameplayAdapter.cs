@@ -480,8 +480,19 @@ internal sealed class GameplayAdapter
         Target = TargetState.None;
     }
 
+    private static readonly System.Diagnostics.Stopwatch testWalkClock = System.Diagnostics.Stopwatch.StartNew();
+    private double testWalkUntil;
+    private float testWalkSign;
+
     internal string Command(string command)
     {
+        if (command.Split(' ') is ["walk", var way and ("left" or "right"), var secondsText] &&
+            double.TryParse(secondsText, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double seconds))
+        {
+            testWalkSign = way == "left" ? -1f : 1f;
+            testWalkUntil = testWalkClock.Elapsed.TotalSeconds + Math.Clamp(seconds, 0, 60);
+            return $"Walking {way} for {Math.Clamp(seconds, 0, 60):0.#} s.";
+        }
         switch (command)
         {
             case "wiring" or "wiring loose" or "wiring aim" or "wiring select" or "wiring kit" when wirePick is null:
@@ -755,6 +766,8 @@ internal sealed class GameplayAdapter
             Vector2 movement = climbingNow ? Vector2.Zero
                 : vr ? new Vector2(vrDirection.X, vrDirection.Z)
                 : camera.ProjectMovement(forward, strafe);
+            // Test helper (:3d walk left|right <seconds>): holds a direction, for state clips and other walk checks.
+            if (testWalkClock.Elapsed.TotalSeconds < testWalkUntil && !climbingNow) { movement = new Vector2(testWalkSign, 0f); }
             // Space and Ctrl feed the stock ladder grab inputs. W/S only climb once attached, unless ladder auto-grab
             // is on: then W/S at a ladder under the crosshair (in reach) hold the stock grab key too, and on the
             // ladder W climbs the way the camera looks (down while looking down) and S always climbs down.

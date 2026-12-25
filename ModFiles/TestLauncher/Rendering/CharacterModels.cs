@@ -55,12 +55,29 @@ internal sealed class CharacterRequest
     internal Color Skin = Color.White;
     /// <summary>False for the local player, whose body and arms belong to the camera.</summary>
     internal bool Cullable = true;
+    /// <summary>Identifies the character across frames for its spring bones; null holds them in their pose.</summary>
+    internal object? Key;
+    /// <summary>Scene point the character looks at (eyes and other look bones), or null.</summary>
+    internal Vector3? LookTarget;
+    /// <summary>The character is talking (a speech bubble is showing): jaw and mouth bones move.</summary>
+    internal bool Talking;
+    /// <summary>Game states for the rig's state clips, and the stride (0–1) for walk, run and swim clips.</summary>
+    internal RigStates States;
+    internal float? Cycle;
+    /// <summary>Set while posing held items: the character aims, or uses its item.</summary>
+    internal bool Aiming, Using;
 
     internal void Reset()
     {
         ReportPalms = false;
         Array.Clear(PalmErrors);
         Cullable = true;
+        Key = null;
+        LookTarget = null;
+        Talking = false;
+        States = RigStates.None;
+        Cycle = null;
+        Aiming = Using = false;
         Array.Clear(Limbs);
         Array.Clear(HiddenLimbs);
         Array.Clear(ReplacedLimbs);
@@ -112,12 +129,46 @@ internal sealed partial class CharacterModels : IDisposable
         /// <summary>Extra lateral (model Z) shift per bone: the arm chains, moved off the torso.</summary>
         internal readonly Vector3[] Spread = new Vector3[BoneNames.Length];
         internal float PixelsToModel;
+        /// <summary>The body's extra bones; extra bone e uses slot <c>BoneNames.Length + e</c>.</summary>
+        internal ExtraBones Extras = ExtraBones.None;
+        /// <summary>Slot of every bone of this body by joint name: the limb bones, then the extras.</summary>
+        internal readonly Dictionary<string, int> SlotByName = new(StringComparer.Ordinal);
+        internal int Slots => BoneNames.Length + Extras.Count;
+        /// <summary>The limb bone a slot belongs to: itself for a limb bone, the driver for an extra bone.</summary>
+        internal int LimbOf(int slot) => slot < BoneNames.Length ? slot : Extras.Driver[slot - BoneNames.Length];
     }
 
     private sealed class Entry
     {
         internal required GlbModel Model;
-        internal required int[] JointToBone;
+        private Skeleton? slotsFor;
+        private int[] slots = [];
+
+        /// <summary>
+        /// This file's skin joints as slots of <paramref name="skeleton"/>'s body. A joint the body lacks takes the slot
+        /// of its nearest ancestor the body has; -1 means none, and its weight follows the mesh's limb.
+        /// </summary>
+        internal int[] SlotsOf(Skeleton skeleton)
+        {
+            if (ReferenceEquals(slotsFor, skeleton)) { return slots; }
+            string[] names = Model.JointNames;
+            var result = new int[names.Length];
+            for (int j = 0; j < names.Length; j++)
+            {
+                result[j] = -1;
+                int depth = 0;
+                for (int a = j; a >= 0 && depth++ <= names.Length; a = a < Model.JointParents.Length ? Model.JointParents[a] : -1)
+                {
+                    if (skeleton.SlotByName.TryGetValue(names[a], out int slot)) { result[j] = slot; break; }
+                }
+            }
+            slotsFor = skeleton;
+            return slots = result;
+        }
+
+        /// <summary>The limb bone a mesh is drawn with: its <c>rig_limb</c>, or for an extra bone that bone's driver.</summary>
+        internal static int MainOf(Skeleton skeleton, GlbModel.Mesh mesh) =>
+            skeleton.SlotByName.TryGetValue(mesh.Limb, out int slot) ? skeleton.LimbOf(slot) : -1;
     }
 
     private readonly string root;
@@ -133,8 +184,10 @@ internal sealed partial class CharacterModels : IDisposable
     private readonly Vector3[] previousVrElbow = new Vector3[2];
     private readonly bool[] foregroundBones = new bool[BoneNames.Length];
     private readonly List<(Texture2D Texture, VertexPositionColorTexture[] Triangles, float Distance)> glass = [];
-    private readonly Matrix[] bones = new Matrix[BoneNames.Length];
-    private readonly Vector3[] light = new Vector3[BoneNames.Length];
+    /// <summary>This character's bone matrices, lightmap shades and posed flags per slot: the limb bones, then any extras.</summary>
+    private Matrix[] bones = new Matrix[BoneNames.Length];
+    private Vector3[] light = new Vector3[BoneNames.Length];
+    private bool[] posed = new bool[BoneNames.Length];
     private VertexPositionColorTexture[] staging = [];
     private Vector3[] scratchPositions = [];
     private Color[] scratchColors = [];
@@ -230,7 +283,7 @@ internal sealed partial class CharacterModels : IDisposable
             try
             {
                 GlbModel model = GlbModel.Load(graphics, path, textures);
-                entry = new Entry { Model = model, JointToBone = model.JointNames.Select(Bone).ToArray() };
+                entry = new Entry { Model = model };
             }
             catch (Exception error)
             {
@@ -251,9 +304,16 @@ internal sealed partial class CharacterModels : IDisposable
             skeleton = new Skeleton();
             for (int j = 0; j < body.Model.JointNames.Length; j++)
             {
-                if (body.JointToBone[j] < 0) { continue; }
-                skeleton.Centre[body.JointToBone[j]] = body.Model.JointHeads[j];
-                skeleton.Head[body.JointToBone[j]] = body.Model.JointHeads[j];
+                int bone = Bone(body.Model.JointNames[j]);
+                if (bone < 0) { continue; }
+                skeleton.Centre[bone] = body.Model.JointHeads[j];
+                skeleton.Head[bone] = body.Model.JointHeads[j];
+            }
+            for (int b = 0; b < BoneNames.Length; b++) { skeleton.SlotByName[BoneNames[b]] = b; }
+            skeleton.Extras = FindExtraBones(body.Model, j => Bone(body.Model.JointNames[j]), $"Human_{Sex(female)}");
+            for (int e = 0; e < skeleton.Extras.Count; e++)
+            {
+                skeleton.SlotByName[body.Model.JointNames[skeleton.Extras.Joint[e]]] = BoneNames.Length + e;
             }
             foreach (GlbModel.Mesh mesh in body.Model.Meshes)
             {
@@ -296,6 +356,7 @@ internal sealed partial class CharacterModels : IDisposable
         glass.Clear();
         ClearGpu();
         ClearLods();
+        EndSpringFrame();
         AgeSolidCache();
         Characters = Triangles = CreatureCount = 0;
     }
@@ -317,9 +378,16 @@ internal sealed partial class CharacterModels : IDisposable
         float k = request.MetresPerPixel / skeleton.PixelsToModel;
         bool lit = lighting?.Active == true;
         Matrix turn = request.Turn;
+        if (bones.Length < skeleton.Slots)
+        {
+            bones = new Matrix[skeleton.Slots];
+            light = new Vector3[skeleton.Slots];
+            posed = new bool[skeleton.Slots];
+        }
         for (int b = 0; b < BoneNames.Length; b++)
         {
             LimbPose pose = request.Limbs[b];
+            posed[b] = pose.Valid;
             if (!pose.Valid) { continue; }
             Vector3 centre = skeleton.Centre[b];
             bones[b] = Matrix.CreateTranslation(-centre.X, -centre.Y, skeleton.Spread[b].Z) * Matrix.CreateScale(k) *
@@ -349,6 +417,9 @@ internal sealed partial class CharacterModels : IDisposable
                 foregroundBones[chain.Arm] = foregroundBones[chain.Forearm] = foregroundBones[chain.Hand] = true;
             }
         }
+        // Extra bones last, so they follow the IK arms and the head turn.
+        PoseExtraBones(skeleton.Extras, e => BoneNames.Length + e, bones, light, posed, severed: null, request.Key,
+            new RigInputs(request.LookTarget, request.Hands[0] is not null, request.Hands[1] is not null, request.Talking, request.States, request.Cycle));
 
         bool hideHair = false, hideFacial = false, hideAllCosmetics = false;
         var items = new List<(Entry Entry, Color Color)>(request.Items.Count);
@@ -362,21 +433,22 @@ internal sealed partial class CharacterModels : IDisposable
                 string types = mesh.Text("hide_wearable_types");
                 if (types.Contains("Hair", StringComparison.OrdinalIgnoreCase)) { hideHair = true; }
                 if (types.Contains("Beard", StringComparison.OrdinalIgnoreCase) || types.Contains("Moustache", StringComparison.OrdinalIgnoreCase)) { hideFacial = true; }
-                if (mesh.Flag("hides_head") && Bone(mesh.Limb) == HeadBone) { request.HiddenLimbs[HeadBone] = true; }
+                if (mesh.Flag("hides_head") && Entry.MainOf(skeleton, mesh) == HeadBone) { request.HiddenLimbs[HeadBone] = true; }
             }
         }
 
-        int palette = UseGpu ? HumanPalette(request) : -1;
+        bool gpu = UseGpu;
+        if (gpu) { BeginWideBones(skeleton.Slots, bones, light, posed, severed: null); }
         void Mesh(Entry entry, GlbModel.Mesh mesh, Color tint, Vector2 uvOffset)
         {
-            if (palette >= 0) { QueueHumanMesh(entry, mesh, request, tint, uvOffset, camera, palette); }
-            else { AddMesh(entry, mesh, request, tint, uvOffset, camera); }
+            if (gpu) { QueueHumanMesh(entry, mesh, skeleton, request, tint, uvOffset, camera); }
+            else { AddMesh(entry, mesh, skeleton, request, tint, uvOffset, camera); }
         }
 
         // Body: skin tinted, head moved to the character's face tile on the head sheet.
         foreach (GlbModel.Mesh mesh in body.Model.Meshes)
         {
-            int bone = Bone(mesh.Limb);
+            int bone = Entry.MainOf(skeleton, mesh);
             if (bone < 0 || request.HiddenLimbs[bone]) { continue; }
             Vector2 offset = Vector2.Zero;
             if (bone == HeadBone && mesh.Extras.TryGetValue("sprite_rect", out var rect) && rect.GetArrayLength() == 4 &&
@@ -682,9 +754,10 @@ internal sealed partial class CharacterModels : IDisposable
         return new BoundingBox(min, max);
     }
 
-    private void AddMesh(Entry entry, GlbModel.Mesh mesh, CharacterRequest request, Color tint, Vector2 uvOffset, Vector3 camera)
+    private void AddMesh(Entry entry, GlbModel.Mesh mesh, Skeleton skeleton, CharacterRequest request, Color tint, Vector2 uvOffset, Vector3 camera)
     {
-        int main = Bone(mesh.Limb);
+        int main = Entry.MainOf(skeleton, mesh);
+        int[] slots = entry.SlotsOf(skeleton);
         if (main < 0 || !request.Limbs[main].Valid || main == HeadBone && request.HideHead) { return; }
         // A prosthetic's pieces (extra prosthetic=1) show only on the limbs it replaces; everything else only on the others.
         if (request.ReplacedLimbs[main] != mesh.Flag("prosthetic")) { return; }
@@ -707,8 +780,8 @@ internal sealed partial class CharacterModels : IDisposable
                     float weight = primitive.Weights[i * 4 + w];
                     if (weight <= 0f) { continue; }
                     int joint = primitive.Joints[i * 4 + w];
-                    int bone = joint < entry.JointToBone.Length ? entry.JointToBone[joint] : -1;
-                    if (bone < 0 || !request.Limbs[bone].Valid) { bone = main; }
+                    int bone = joint < slots.Length ? slots[joint] : -1;
+                    if (bone < 0 || !posed[bone]) { bone = main; }
                     p += Vector3.Transform(primitive.Positions[i], bones[bone]) * weight;
                     n += Vector3.TransformNormal(primitive.Normals[i], bones[bone]) * weight;
                     shade += light[bone] * weight;
@@ -899,7 +972,7 @@ internal sealed partial class CharacterModels : IDisposable
 
     internal string Describe() =>
         $"3D characters: {Characters} drawn, {Triangles} triangles, {cache.Count(p => p.Value is not null)} models loaded from {root}" +
-        (LastError is null ? "." : $". Last load error: {LastError}") + DescribeCreatures() + DescribeLods() + DescribeSkinning();
+        (LastError is null ? "." : $". Last load error: {LastError}") + DescribeCreatures() + DescribeRigs() + DescribeLods() + DescribeSkinning();
 
     public void Dispose()
     {

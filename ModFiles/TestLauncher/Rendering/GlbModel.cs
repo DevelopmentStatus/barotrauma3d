@@ -59,6 +59,27 @@ internal sealed class GlbModel : IDisposable
     internal string[] JointNames { get; private init; } = [];
     /// <summary>Rest (bind) position of each joint's head in model space: the limb's pivot.</summary>
     internal Vector3[] JointHeads { get; private init; } = [];
+    /// <summary>Each joint's nearest ancestor that is also a skin joint, as an index into <see cref="JointNames"/>; -1 for none.</summary>
+    internal int[] JointParents { get; private init; } = [];
+    /// <summary>
+    /// Each joint's skinning matrix in the pose the file was exported in: inverse bind times the joint's node world
+    /// transform. Identity for a file exported in its rest pose. Extra bones keep this pose relative to their driven
+    /// ancestor (docs/custom-rigs.md).
+    /// </summary>
+    internal Matrix[] JointPoses { get; private init; } = [];
+    /// <summary>Each joint node's glTF extras (Blender bone custom properties), such as <c>b3d_driver</c>.</summary>
+    internal IReadOnlyDictionary<string, JsonElement>[] JointExtras { get; private init; } = [];
+    /// <summary>Each joint's inverse bind matrix (model space to the joint's bind space).</summary>
+    internal Matrix[] JointInverseBinds { get; private init; } = [];
+    /// <summary>Each joint node's own transform relative to its parent node, as exported.</summary>
+    internal Matrix[] JointLocals { get; private init; } = [];
+
+    /// <summary>One animated property of one skin joint: key times (seconds) and values (3 or 4 floats a key).</summary>
+    internal sealed record Track(int Joint, string Path, float[] Times, float[] Values, int Width, bool Step);
+
+    /// <summary>The file's animations that move skin joints, by name: Blender actions (custom-rig poses and clips).</summary>
+    internal IReadOnlyDictionary<string, IReadOnlyList<Track>> Animations { get; private init; } =
+        new Dictionary<string, IReadOnlyList<Track>>();
     internal List<Mesh> Meshes { get; } = [];
     private readonly List<Texture2D> textures = [];
 
@@ -115,7 +136,7 @@ internal sealed class GlbModel : IDisposable
         textures.Clear();
     }
 
-    private static Matrix[] RestTransforms(JsonElement nodes, int[] parents)
+    private static Matrix[] RestTransforms(JsonElement nodes, int[] parents, Matrix[]? locals = null)
     {
         int count = nodes.GetArrayLength();
         var local = new Matrix[count];
@@ -137,6 +158,7 @@ internal sealed class GlbModel : IDisposable
             local[i] = Matrix.CreateScale(Vector("scale",Vector3.One)) * Matrix.CreateFromQuaternion(rotation) *
                        Matrix.CreateTranslation(Vector("translation",Vector3.Zero));
         }
+        if (locals is not null) { Array.Copy(local, locals, count); }
         var result = (Matrix[])local.Clone();
         for (int i=0; i<count; i++)
         {
@@ -243,19 +265,41 @@ internal sealed class GlbModel : IDisposable
             return texture;
         }
 
-        // Skin: joint names and bind positions.
+        // Skin: joint names, bind positions, hierarchy and exported pose.
         string[] jointNames = [];
         Vector3[] heads = [];
+        int[] jointParents = [];
+        Matrix[] jointPoses = [];
+        IReadOnlyDictionary<string, JsonElement>[] jointExtras = [];
+        Matrix[] jointInverseBinds = [], jointLocals = [];
+        var animations = new Dictionary<string, IReadOnlyList<Track>>(StringComparer.Ordinal);
         if (root.TryGetProperty("skins", out JsonElement skins) && skins.GetArrayLength() > 0)
         {
             JsonElement skin = skins[0];
             JsonElement joints = skin.GetProperty("joints");
             jointNames = new string[joints.GetArrayLength()];
             heads = new Vector3[jointNames.Length];
+            jointParents = new int[jointNames.Length];
+            jointPoses = new Matrix[jointNames.Length];
+            jointExtras = new IReadOnlyDictionary<string, JsonElement>[jointNames.Length];
+            int[] nodeParents = Enumerable.Repeat(-1, nodes.GetArrayLength()).ToArray();
+            var nodeLocals = new Matrix[nodes.GetArrayLength()];
+            Matrix[] world = RestTransforms(nodes, nodeParents, nodeLocals);
+            jointInverseBinds = new Matrix[jointNames.Length];
+            jointLocals = new Matrix[jointNames.Length];
+            var jointOfNode = new Dictionary<int, int>();
+            for (int j = 0; j < jointNames.Length; j++) { jointOfNode[joints[j].GetInt32()] = j; }
             float[] inverse = Floats(skin.GetProperty("inverseBindMatrices").GetInt32(), out _);
             for (int j = 0; j < jointNames.Length; j++)
             {
-                jointNames[j] = nodes[joints[j].GetInt32()].GetProperty("name").GetString() ?? "";
+                int node = joints[j].GetInt32();
+                jointNames[j] = nodes[node].GetProperty("name").GetString() ?? "";
+                var boneExtras = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
+                if (nodes[node].TryGetProperty("extras", out JsonElement je) && je.ValueKind == JsonValueKind.Object)
+                {
+                    foreach (JsonProperty property in je.EnumerateObject()) { boneExtras[property.Name] = property.Value.Clone(); }
+                }
+                jointExtras[j] = boneExtras;
                 // glTF matrices are column-major, which is XNA's row-vector layout read row by row.
                 var m = new Matrix(
                     inverse[j * 16 + 0], inverse[j * 16 + 1], inverse[j * 16 + 2], inverse[j * 16 + 3],
@@ -263,10 +307,55 @@ internal sealed class GlbModel : IDisposable
                     inverse[j * 16 + 8], inverse[j * 16 + 9], inverse[j * 16 + 10], inverse[j * 16 + 11],
                     inverse[j * 16 + 12], inverse[j * 16 + 13], inverse[j * 16 + 14], inverse[j * 16 + 15]);
                 heads[j] = Matrix.Invert(m).Translation;
+                jointPoses[j] = m * world[node];
+                jointInverseBinds[j] = m;
+                jointLocals[j] = nodeLocals[node];
+                jointParents[j] = -1;
+                for (int p = nodeParents[node]; p >= 0; p = nodeParents[p])
+                {
+                    if (jointOfNode.TryGetValue(p, out int parent)) { jointParents[j] = parent; break; }
+                }
             }
         }
 
-        var model = new GlbModel { JointNames = jointNames, JointHeads = heads };
+        if (jointNames.Length > 0 && root.TryGetProperty("animations", out JsonElement anims) && skins.GetArrayLength() > 0)
+        {
+            var jointOfNode = new Dictionary<int, int>();
+            JsonElement skinJoints = skins[0].GetProperty("joints");
+            for (int j = 0; j < skinJoints.GetArrayLength(); j++) { jointOfNode[skinJoints[j].GetInt32()] = j; }
+            int unnamed = 0;
+            foreach (JsonElement animation in anims.EnumerateArray())
+            {
+                string name = animation.TryGetProperty("name", out JsonElement an) && an.GetString() is { Length: > 0 } n ? n : $"animation{unnamed}";
+                unnamed++;
+                JsonElement samplers = animation.GetProperty("samplers");
+                var tracks = new List<Track>();
+                foreach (JsonElement channel in animation.GetProperty("channels").EnumerateArray())
+                {
+                    JsonElement target = channel.GetProperty("target");
+                    if (!target.TryGetProperty("node", out JsonElement tn) || !jointOfNode.TryGetValue(tn.GetInt32(), out int joint)) { continue; }
+                    string property = target.GetProperty("path").GetString() ?? "";
+                    if (property is not ("translation" or "rotation" or "scale")) { continue; }
+                    JsonElement sampler = samplers[channel.GetProperty("sampler").GetInt32()];
+                    string interpolation = sampler.TryGetProperty("interpolation", out JsonElement ip) ? ip.GetString() ?? "LINEAR" : "LINEAR";
+                    float[] times = Floats(sampler.GetProperty("input").GetInt32(), out _);
+                    float[] values = Floats(sampler.GetProperty("output").GetInt32(), out int width);
+                    if (interpolation == "CUBICSPLINE")
+                    {
+                        // Keep the values and drop the tangents (in-tangent, value, out-tangent per key).
+                        var kept = new float[times.Length * width];
+                        for (int k = 0; k < times.Length; k++) { Array.Copy(values, (k * 3 + 1) * width, kept, k * width, width); }
+                        values = kept;
+                    }
+                    if (times.Length == 0 || values.Length < times.Length * width) { continue; }
+                    tracks.Add(new Track(joint, property, times, values, width, interpolation == "STEP"));
+                }
+                if (tracks.Count > 0) { animations[name] = tracks; }
+            }
+        }
+
+        var model = new GlbModel { JointNames = jointNames, JointHeads = heads, JointParents = jointParents, JointPoses = jointPoses,
+            JointExtras = jointExtras, JointInverseBinds = jointInverseBinds, JointLocals = jointLocals, Animations = animations };
         JsonElement meshes = root.GetProperty("meshes");
         JsonElement materials = root.TryGetProperty("materials", out JsonElement mats) ? mats : default;
 

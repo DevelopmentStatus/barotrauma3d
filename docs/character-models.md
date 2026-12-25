@@ -58,6 +58,14 @@ Skin joints are named after the ragdoll limbs: Torso, Head, Waist, Left/RightArm
 - Near the joints, vertices are blended linearly with the neighbouring bone, 50/50 at the joint itself. The blend applies at the elbow and knee on both sides, and at the hip and shoulder on the limb side only.
 - Head, hands and feet are rigid.
 - `check_human_rig.py` verifies the bones and weights, and renders the joints at their XML limits.
+- A modded body may add extra bones under any of the 15 limb bones (`Rendering/CharacterModels.Rig.cs`). They take slots after the limb bones and follow their nearest limb ancestor in their exported pose, after arm IK and the head turn. A mesh whose `rig_limb` is an extra bone is hidden, culled and drawn in the foreground with that ancestor's limb. Outfits, headgear and cosmetics map their joints to the body's by name; a joint the body lacks takes its nearest ancestor's slot. Drivers set per bone (`b3d_driver`) can move them:
+  - `spring` swings;
+  - `look` turns toward `CharacterRequest.LookTarget`;
+  - `grip`, `blink` and `talk` blend to named poses from the GLB's animations. They use the hand IK targets, a blink timer, and `CharacterRequest.Talking` (a speech bubble).
+  - State clips (`b3d_<state>` animations) set the base pose of the bones they key, chosen from `CharacterRequest.States` with the stride from `CharacterRequest.Cycle`.
+
+  See [custom-rigs.md](custom-rigs.md); [`Extras/Examples/FingeredHuman`](../Extras/Examples/FingeredHuman) is a working example.
+- A primitive that uses a slot past the palette's last one (59) is remapped when uploaded. Its triangles are split into chunks of at most 59 bones, each with its own palette cut from the character's full bone list. `:3d models` reports the extra bones, remapped primitives and extra palettes per frame.
 
 ## Pose formula
 
@@ -130,6 +138,7 @@ Non-human creatures with a model in `ModFiles/Models/Characters/Creatures/<Speci
 .\Send-Barotrauma3DDebugCommand.ps1 ':3d creatures models'
 ```
 
+- **Extra bones** (joints without an `L<id>_` name) follow their nearest limb ancestor in their exported pose, after the tail spring, and share its severed state. Rigs with more joints than one palette no longer fall back to the CPU path; they are remapped into chunks like the humans.
 - **Bones** are keyed by the ragdoll XML limb id, named `L<id>_<Name>`, because creature limb types repeat (the Crawler has two `RightThigh`, `RightLeg` and `RightFoot`). Mesh extras carry `limb_id`, `centre_m` (body centre in model space), `px_to_m`, `sprite_centre_px` and `pivot_px`.
 - **Pose formula** is the human one. `k` comes from the live limb scale, so scaled variants work.
 - **Severing**: a blended vertex ignores any bone whose `IsSevered` state differs from its own limb's, so a severed limb never drags its old neighbour along.

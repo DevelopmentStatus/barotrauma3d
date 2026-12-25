@@ -233,6 +233,15 @@ internal sealed partial class EntitySprites : IDisposable
     private readonly Func<object?, int> limbId;
     private readonly CreatureRequest creatureRequest = new();
     private readonly Func<object?, double> simulationTime;
+    /// <summary>Where a character's cursor (aim and look) is in the world; null on a game without it.</summary>
+    private readonly Func<object?, Vector2>? cursorWorld;
+    /// <summary>The live chat speech bubbles and their speaker field, for the talk driver (docs/custom-rigs.md).</summary>
+    private readonly FieldInfo? speechBubbleList, bubbleSpeaker;
+    private readonly HashSet<object> speakers = new(ReferenceEqualityComparer.Instance);
+    /// <summary>Game state for the rig's state clips (docs/custom-rigs.md); each null on a game without it.</summary>
+    private readonly Func<object?, bool>? inWater, isDead, isUnconscious, isRagdolled, movingFast;
+    private readonly Func<object?, float>? walkPos;
+    private readonly Func<object?, Vector2>? targetMovement;
     private readonly Func<object?, float>? simulationBodyRotation;
     private readonly Func<object?, float> itemCondition, itemMaxCondition;
     private readonly Dictionary<int, string> wearableTypeNames = [];
@@ -360,6 +369,30 @@ internal sealed partial class EntitySprites : IDisposable
         Type infoType = AccessTools.Property(character, "Info").PropertyType;
         Type head = AccessTools.Property(infoType, "Head").PropertyType;
         simulationTime = Bind<double>(Get("Timing"), "TotalTimeUnpaused");
+        try { cursorWorld = Bind<Vector2>(character, "CursorWorldPosition"); }
+        catch (MissingMemberException) { TestLog.Write("Custom rigs: Character.CursorWorldPosition not found; look bones follow only the local player's view."); }
+        // Barotrauma 1.15 keeps the bubbles in a static SpeechBubbleManager list; earlier versions on Character.
+        Type bubbleOwner = game.GetType("Barotrauma.SpeechBubbleManager") ?? character;
+        Type? bubble = game.GetType("Barotrauma.SpeechBubble") ?? AccessTools.Inner(character, "SpeechBubble");
+        Func<object?, T>? Optional<T>(Type type, string name)
+        {
+            try { return Bind<T>(type, name); }
+            catch (MissingMemberException) { TestLog.Write($"Custom rigs: {type.Name}.{name} not found; state clips can't use it."); return null; }
+        }
+        inWater = Optional<bool>(character, "InWater");
+        isDead = Optional<bool>(character, "IsDead");
+        isUnconscious = Optional<bool>(character, "IsUnconscious");
+        isRagdolled = Optional<bool>(character, "IsRagdolled");
+        movingFast = Optional<bool>(anim, "IsMovingFast");
+        walkPos = Optional<float>(anim, "WalkPos");
+        targetMovement = Optional<Vector2>(anim, "TargetMovement");
+        speechBubbleList = AccessTools.Field(bubbleOwner, "speechBubbles");
+        bubbleSpeaker = bubble is null ? null : AccessTools.Field(bubble, "Character") ?? AccessTools.Field(bubble, "Entity");
+        if (speechBubbleList is not { IsStatic: true } || bubbleSpeaker is null)
+        {
+            speechBubbleList = null;
+            TestLog.Write("Custom rigs: speech bubbles not found; talk bones stay still.");
+        }
         if (CharacterModels.BoneSpringFixtureEnabled)
         {
             simulationBodyRotation = Bind<float>(physics, "Rotation");
@@ -524,6 +557,7 @@ internal sealed partial class EntitySprites : IDisposable
         SpriteRecorder.Unsupported = 0;
         BeginRecordFrame();
         models?.Clear();
+        CollectSpeakers();
         // The cut-out effect already carries this ship's view (offset for nearby interiors).
         BoundingFrustum? frustum = ViewCull.For(effect.View, effect.Projection);
         if (models is not null)
@@ -927,6 +961,7 @@ internal sealed partial class EntitySprites : IDisposable
             if (modelled)
             {
                 request.Reset();
+                request.Key = character;
                 slung.Clear();
                 request.Female = female;
                 request.Skin = skin;
@@ -944,6 +979,9 @@ internal sealed partial class EntitySprites : IDisposable
                 creatureRequest.Species = species!;
                 creatureRequest.Depth = depth;
                 creatureRequest.Turn = ladderTurn;
+                creatureRequest.LookTarget = CursorLook(character, CharacterLocal, centre, depth, ladderTurn);
+                creatureRequest.Talking = speakers.Contains(character);
+                (creatureRequest.States, creatureRequest.Cycle) = RigStateOf(character, animation, false, false, false);
                 if (CharacterModels.BoneSpringFixtureEnabled && models!.CreatureHasSpring(species!))
                 {
                     Vector2 root = entityDraw(character);
@@ -1155,7 +1193,12 @@ internal sealed partial class EntitySprites : IDisposable
                         headTurns[headLimb] = headTurn;
                     }
                 }
+                // Custom-rig drivers (docs/custom-rigs.md): the local player's eyes follow the view, others their cursor.
+                request.LookTarget = playerView is { } lookView ? lookView.Eye + lookView.Forward * 8f
+                    : CursorLook(character, CharacterLocal, centre, request.Depth, request.Turn);
+                request.Talking = speakers.Contains(character) || isPlayer && CharacterModels.TestTalk;
                 PoseHeld(character, isPlayer, centre, CharacterLocal, step);
+                (request.States, request.Cycle) = RigStateOf(character, animation, request.HeldItems.Count > 0, request.Aiming, request.Using);
                 if (isPlayer && VrIntegration.Active) { PoseVrHands(request); }
                 PoseSlung();
                 // The local player is never culled: its foreground arms and held item belong to the camera.
@@ -2376,6 +2419,60 @@ internal sealed partial class EntitySprites : IDisposable
         if (toward.LengthSquared() < 0.0001f) { toward = Vector3.UnitZ; }
         toward.Normalize();
         return (new Vector3(toward.Z, 0f, -toward.X), toward);
+    }
+
+    /// <summary>
+    /// What a character is doing, for state clips: dead, ragdoll, climbing, swimming, moving (running), holding,
+    /// aiming and using; and its stride from the game's leg cycle (<c>WalkPos</c>, 2π a stride), turned so it runs
+    /// forward whichever way the character faces.
+    /// </summary>
+    private (RigStates States, float? Cycle) RigStateOf(object character, object animation, bool holding, bool aiming, bool using_)
+    {
+        RigStates states = RigStates.Idle;
+        if (isDead?.Invoke(character) == true) { states |= RigStates.Dead; }
+        if (isUnconscious?.Invoke(character) == true || isRagdolled?.Invoke(character) == true) { states |= RigStates.Ragdoll; }
+        if (isClimbing(animation)) { states |= RigStates.Climb; }
+        bool swimming = inWater?.Invoke(character) == true;
+        if (swimming) { states |= RigStates.Swim; }
+        if (targetMovement?.Invoke(animation) is { } movement && movement.LengthSquared() > 0.01f)
+        {
+            states |= RigStates.Walk;
+            if (movingFast?.Invoke(animation) == true) { states |= RigStates.Run; }
+        }
+        if (holding) { states |= RigStates.Hold; }
+        if (holding && aiming) { states |= RigStates.Aim; }
+        if (holding && using_) { states |= RigStates.Use; }
+        float? cycle = null;
+        if (walkPos?.Invoke(animation) is { } pos && float.IsFinite(pos))
+        {
+            float stride = -pos * (animationDir(animation) < 0f ? -1f : 1f) / MathHelper.TwoPi;
+            cycle = stride - MathF.Floor(stride);
+        }
+        return (states, cycle);
+    }
+
+    /// <summary>The characters with a chat speech bubble showing this frame.</summary>
+    private void CollectSpeakers()
+    {
+        speakers.Clear();
+        if (speechBubbleList?.GetValue(null) is not IEnumerable bubbles) { return; }
+        foreach (object bubble in bubbles)
+        {
+            if (bubbleSpeaker!.GetValue(bubble) is { } speaker) { speakers.Add(speaker); }
+        }
+    }
+
+    /// <summary>
+    /// A character's cursor as a scene point at its depth, turned with its body like the limbs: what NPCs aim at and
+    /// look towards. Null when it is not set or not near the character.
+    /// </summary>
+    private Vector3? CursorLook(object character, Func<Vector2, Vector2> toLocal, Vector2 centre, float depth, in Matrix turn)
+    {
+        if (cursorWorld is null) { return null; }
+        Vector2 local = toLocal(cursorWorld(character));
+        float distance = Vector2.Distance(local, centre);
+        if (!float.IsFinite(distance) || distance < 0.3f || distance > 20f) { return null; }
+        return Vector3.Transform(new Vector3(local, depth), turn);
     }
 
     private static Func<object?, T> Bind<T>(Type type, string name)

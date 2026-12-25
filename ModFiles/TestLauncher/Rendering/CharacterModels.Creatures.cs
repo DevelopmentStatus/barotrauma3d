@@ -30,11 +30,20 @@ internal sealed class CreatureRequest
     /// <summary>Identifies the creature across frames for level-of-detail hysteresis (the Character).</summary>
     internal object? Key;
     internal (long Tick, Vector2 Root, object? Frame)? SpringSample;
+    /// <summary>Scene point the creature looks at (its look bones), or null.</summary>
+    internal Vector3? LookTarget;
+    internal bool Talking;
+    internal RigStates States;
+    internal float? Cycle;
 
     internal void Reset()
     {
         Key = null;
         SpringSample = null;
+        LookTarget = null;
+        Talking = false;
+        States = RigStates.None;
+        Cycle = null;
         Species = "";
         Limbs.Clear();
         MetresPerPixel = 0f;
@@ -67,6 +76,8 @@ internal sealed partial class CharacterModels
         /// <summary>Model units from a limb body centre to the farthest vertex of its mesh.</summary>
         internal float Reach;
         internal (int Joint, int Tip)? SpringTail;
+        /// <summary>Joints with no <c>L&lt;id&gt;_</c> limb, posed from their nearest limb ancestor; each keeps its own joint slot.</summary>
+        internal ExtraBones Extras = ExtraBones.None;
         /// <summary>Level 0 is <see cref="Model"/>; then the <c>&lt;Species&gt;_LOD&lt;n&gt;.glb</c> files that share its rig.</summary>
         internal List<Level> Levels = [];
     }
@@ -239,6 +250,7 @@ internal sealed partial class CharacterModels
                     LimbIds = limb.Where(id => id >= 0).ToHashSet(), PixelsToModel = pxToM, Reach = reach,
                 };
                 creature.SpringTail = FindSpringTail(species, path, model);
+                creature.Extras = FindExtraBones(model, j => limb[j] >= 0 ? j : -1, species);
                 TestLog.Write($"Creature model {relative}: {joints} limbs, {model.Meshes.Count} meshes.");
                 LoadLevels(creature, species, path);
             }
@@ -323,11 +335,14 @@ internal sealed partial class CharacterModels
                 Matrix.CreateRotationZ(pose.Rotation) *
                 Matrix.CreateTranslation(pose.Position.X, pose.Position.Y, request.Depth) * request.Turn;
             creatureSevered[j] = pose.Severed;
-            creatureLight[j] = lit ? BoneLight(lighting!, pose.Position, palette: joints < SkinnedModelEffect.UnmappedBone && UseGpu) : Vector3.One;
+            creatureLight[j] = lit ? BoneLight(lighting!, pose.Position, palette: UseGpu) : Vector3.One;
             any = true;
         }
         if (!any) { return false; }
         float springReach = ApplyCreatureSpring(creature, request);
+        int[] extraJoints = creature.Extras.Joint;
+        PoseExtraBones(creature.Extras, e => extraJoints[e], creatureBones, creatureLight, creatureValid, creatureSevered, request.Key,
+            new RigInputs(request.LookTarget, false, false, request.Talking, request.States, request.Cycle));
         BoundingSphere sphere = LimbSphere(request.Limbs.Values.Select(l => (l.Position, l.Valid)), request.Depth, request.Turn,
             creature.Reach * k + springReach + 0.25f);
         // Culled creatures count as handled, so they do not fall back to sprites.
@@ -339,8 +354,8 @@ internal sealed partial class CharacterModels
         lodDrawn[level.Number]++;
 
         Vector4 tint = request.Tint.ToVector4();
-        // The last palette slot is reserved, so rigs with more limbs than that stay on the CPU.
-        if (joints < SkinnedModelEffect.UnmappedBone && UseGpu)
+        // Rigs past the palette size are split into smaller draws when uploaded (GpuChunks).
+        if (UseGpu)
         {
             QueueCreature(creature, level, tint);
             CreatureCount++;

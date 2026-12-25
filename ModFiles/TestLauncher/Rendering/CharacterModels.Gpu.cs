@@ -40,6 +40,11 @@ internal sealed partial class CharacterModels
         internal required int Triangles;
         /// <summary>Mean bind-pose position, for sorting glass.</summary>
         internal required Vector3 Centre;
+        /// <summary>
+        /// Null when the vertices hold the character's own slots (all below the palette's last slot). Otherwise this
+        /// chunk's palette slot → the character's slot, for rigs bigger than one palette; slot 0 is the mesh's main bone.
+        /// </summary>
+        internal int[]? Slots;
 
         public void Dispose()
         {
@@ -54,9 +59,17 @@ internal sealed partial class CharacterModels
     /// <summary>Skin on the GPU when the effect is available; false falls back to per-vertex CPU skinning.</summary>
     internal static bool GpuSkinning { get; set; } = true;
 
-    private readonly Dictionary<GlbModel.Primitive, GpuPrimitive> gpuPrimitives = new(ReferenceEqualityComparer.Instance);
+    private readonly Dictionary<GlbModel.Primitive, GpuPrimitive[]> gpuPrimitives = new(ReferenceEqualityComparer.Instance);
     private readonly List<Vector4[]> palettes = [];
     private int paletteCount;
+    /// <summary>
+    /// The character being queued: its bones in every slot, laid out like a palette (4 rows per slot). Palettes are
+    /// cut from it per chunk map, so a rig may have more bones than one palette holds.
+    /// </summary>
+    private Vector4[] wideBones = [];
+    private int wideSlots, widePalette = -1;
+    private readonly Dictionary<int[], int> mappedPalettes = new(ReferenceEqualityComparer.Instance);
+    private int mappedUploads, lastMappedUploads, splitPrimitives;
     private readonly List<SkinnedDraw> gpuOpaque = [], gpuForeground = [], gpuGlass = [];
     private SkinnedModelEffect? skinnedEffect;
     private string? gpuFailure;
@@ -91,6 +104,8 @@ internal sealed partial class CharacterModels
         lastSkinMs = skinTimer.Elapsed.TotalMilliseconds;
         lastSubmitMs = submitTimer.Elapsed.TotalMilliseconds;
         lastDrawCalls = drawCalls;
+        lastMappedUploads = mappedUploads;
+        mappedUploads = 0;
         skinTimer.Reset();
         submitTimer.Reset();
         drawCalls = 0;
@@ -111,31 +126,152 @@ internal sealed partial class CharacterModels
         return paletteCount++;
     }
 
-    private void SetBone(int palette, int slot, in Matrix m, Vector3 shade, bool severed)
+    private static void WriteBone(Vector4[] p, int slot, in Matrix m, Vector3 shade, bool severed)
     {
-        Vector4[] p = palettes[palette];
         p[slot * 4] = new Vector4(m.M11, m.M21, m.M31, m.M41);
         p[slot * 4 + 1] = new Vector4(m.M12, m.M22, m.M32, m.M42);
         p[slot * 4 + 2] = new Vector4(m.M13, m.M23, m.M33, m.M43);
         p[slot * 4 + 3] = new Vector4(shade, severed ? 1f : 0f);
     }
 
-    /// <summary>Uploads a primitive once; <paramref name="slotOf"/> maps a skin joint to its palette slot.</summary>
-    private GpuPrimitive GpuOf(GlbModel.Primitive primitive, Func<int, int> slotOf)
+    /// <summary>Starts queueing a character: its bones in all <paramref name="slots"/>, unposed slots marked -1.</summary>
+    private void BeginWideBones(int slots, Matrix[] bones, Vector3[] shade, bool[] posed, bool[]? severed)
     {
-        if (gpuPrimitives.TryGetValue(primitive, out GpuPrimitive? gpu)) { return gpu; }
+        if (wideBones.Length < slots * 4) { wideBones = new Vector4[slots * 4]; }
+        wideSlots = slots;
+        widePalette = -1;
+        mappedPalettes.Clear();
+        for (int s = 0; s < slots; s++)
+        {
+            if (posed[s]) { WriteBone(wideBones, s, bones[s], shade[s], severed?[s] == true); }
+            else { wideBones[s * 4 + 3] = new Vector4(0f, 0f, 0f, -1f); }
+        }
+    }
+
+    /// <summary>The palette a chunk of the current character draws with, filled on first use.</summary>
+    private int PaletteOf(GpuPrimitive chunk)
+    {
+        if (chunk.Slots is not { } map)
+        {
+            if (widePalette < 0)
+            {
+                widePalette = NewPalette();
+                Array.Copy(wideBones, 0, palettes[widePalette], 0, Math.Min(wideSlots, SkinnedModelEffect.UnmappedBone) * 4);
+            }
+            return widePalette;
+        }
+        if (mappedPalettes.TryGetValue(map, out int known)) { return known; }
+        int palette = NewPalette();
+        Vector4[] p = palettes[palette];
+        for (int local = 0; local < map.Length; local++)
+        {
+            if (map[local] < wideSlots) { Array.Copy(wideBones, map[local] * 4, p, local * 4, 4); }
+        }
+        mappedUploads++;
+        return mappedPalettes[map] = palette;
+    }
+
+    /// <summary>The draw for one chunk: its palette, and its main bone as a slot of that palette.</summary>
+    private SkinnedDraw DrawOf(GpuPrimitive chunk, Texture2D texture, int main, Vector4 material, Vector2 uvOffset, float distance) =>
+        new(chunk, texture, PaletteOf(chunk), chunk.Slots is null ? main : 0, material, uvOffset, distance);
+
+    /// <summary>
+    /// Uploads a primitive once. <paramref name="slotOf"/> maps a skin joint to the character's slot (-1: none, so it
+    /// follows <paramref name="main"/>). A primitive whose slots all fit in one palette is one chunk with the slots as
+    /// they are; otherwise its triangles are split into chunks of at most one palette's bones, each with its own map.
+    /// </summary>
+    private GpuPrimitive[] GpuChunks(GlbModel.Primitive primitive, Func<int, int> slotOf, int main)
+    {
+        if (gpuPrimitives.TryGetValue(primitive, out GpuPrimitive[]? known)) { return known; }
+        const int Limit = SkinnedModelEffect.UnmappedBone;
         int count = primitive.Positions.Length;
-        var vertices = new SkinnedVertex[count];
+        var global = new int[count * 4];
+        bool fits = main < Limit;
+        for (int i = 0; i < count * 4; i++)
+        {
+            global[i] = primitive.Weights[i] > 0f ? slotOf(primitive.Joints[i]) : -1;
+            if (global[i] >= Limit) { fits = false; }
+        }
+        int[] indices = primitive.Indices;
+        GpuPrimitive[] chunks;
+        if (fits) { chunks = [UploadChunk(primitive, global, indices, null, null)]; }
+        else
+        {
+            var list = new List<GpuPrimitive>();
+            var localOf = new Dictionary<int, int> { [main] = 0 };
+            var triangles = new List<int>();
+            var added = new List<int>(12);
+            for (int t = 0; t + 2 < indices.Length; t += 3)
+            {
+                added.Clear();
+                for (int c = 0; c < 3; c++)
+                {
+                    for (int w = 0; w < 4; w++)
+                    {
+                        int g = global[indices[t + c] * 4 + w];
+                        if (g >= 0 && !localOf.ContainsKey(g) && !added.Contains(g)) { added.Add(g); }
+                    }
+                }
+                if (localOf.Count + added.Count > Limit && triangles.Count > 0)
+                {
+                    list.Add(UploadChunk(primitive, global, [.. triangles], localOf, MapOf(localOf)));
+                    localOf = new Dictionary<int, int> { [main] = 0 };
+                    triangles.Clear();
+                    t -= 3;
+                    continue;
+                }
+                foreach (int g in added) { localOf[g] = localOf.Count; }
+                triangles.Add(indices[t]);
+                triangles.Add(indices[t + 1]);
+                triangles.Add(indices[t + 2]);
+            }
+            if (triangles.Count > 0) { list.Add(UploadChunk(primitive, global, [.. triangles], localOf, MapOf(localOf))); }
+            chunks = [.. list];
+            splitPrimitives++;
+        }
+        gpuPrimitives.Add(primitive, chunks);
+        return chunks;
+
+        static int[] MapOf(Dictionary<int, int> localOf)
+        {
+            var map = new int[localOf.Count];
+            foreach ((int g, int local) in localOf) { map[local] = g; }
+            return map;
+        }
+    }
+
+    /// <summary>
+    /// Uploads the vertices <paramref name="triangles"/> use. <paramref name="localOf"/> maps the character's slots to
+    /// this chunk's palette slots (null: unchanged); slot -1 becomes the unmapped slot.
+    /// </summary>
+    private GpuPrimitive UploadChunk(GlbModel.Primitive primitive, int[] global, int[] triangles, Dictionary<int, int>? localOf, int[]? map)
+    {
+        var vertexOf = new Dictionary<int, int>();
+        var order = new List<int>();
+        var local = new int[triangles.Length];
+        for (int t = 0; t < triangles.Length; t++)
+        {
+            if (!vertexOf.TryGetValue(triangles[t], out int v))
+            {
+                v = order.Count;
+                vertexOf.Add(triangles[t], v);
+                order.Add(triangles[t]);
+            }
+            local[t] = v;
+        }
+        var vertices = new SkinnedVertex[order.Count];
         Vector3 centre = Vector3.Zero;
         Span<float> slot = stackalloc float[4], weight = stackalloc float[4];
-        for (int i = 0; i < count; i++)
+        for (int n = 0; n < order.Count; n++)
         {
+            int i = order[n];
             for (int w = 0; w < 4; w++)
             {
                 weight[w] = MathF.Max(0f, primitive.Weights[i * 4 + w]);
-                slot[w] = weight[w] > 0f ? slotOf(primitive.Joints[i * 4 + w]) : 0f;
+                int g = global[i * 4 + w];
+                slot[w] = weight[w] <= 0f ? 0f : g < 0 ? SkinnedModelEffect.UnmappedBone : localOf is null ? g : localOf[g];
             }
-            vertices[i] = new SkinnedVertex
+            vertices[n] = new SkinnedVertex
             {
                 Position = primitive.Positions[i],
                 Normal = primitive.Normals[i],
@@ -145,63 +281,52 @@ internal sealed partial class CharacterModels
             };
             centre += primitive.Positions[i];
         }
-        var vertexBuffer = new VertexBuffer(graphics, SkinnedVertex.Declaration, count, BufferUsage.WriteOnly);
-        vertexBuffer.SetData(vertices);
+        var vertexBuffer = new VertexBuffer(graphics, SkinnedVertex.Declaration, Math.Max(vertices.Length, 1), BufferUsage.WriteOnly);
+        if (vertices.Length > 0) { vertexBuffer.SetData(vertices); }
         IndexBuffer indexBuffer;
-        if (count <= ushort.MaxValue)
+        if (vertices.Length <= ushort.MaxValue)
         {
-            indexBuffer = new IndexBuffer(graphics, IndexElementSize.SixteenBits, primitive.Indices.Length, BufferUsage.WriteOnly);
-            indexBuffer.SetData(primitive.Indices.Select(i => (ushort)i).ToArray());
+            indexBuffer = new IndexBuffer(graphics, IndexElementSize.SixteenBits, Math.Max(local.Length, 1), BufferUsage.WriteOnly);
+            if (local.Length > 0) { indexBuffer.SetData(local.Select(i => (ushort)i).ToArray()); }
         }
         else
         {
-            indexBuffer = new IndexBuffer(graphics, IndexElementSize.ThirtyTwoBits, primitive.Indices.Length, BufferUsage.WriteOnly);
-            indexBuffer.SetData(primitive.Indices);
+            indexBuffer = new IndexBuffer(graphics, IndexElementSize.ThirtyTwoBits, Math.Max(local.Length, 1), BufferUsage.WriteOnly);
+            if (local.Length > 0) { indexBuffer.SetData(local); }
         }
-        gpu = new GpuPrimitive
+        return new GpuPrimitive
         {
-            Vertices = vertexBuffer, Indices = indexBuffer, Triangles = primitive.Indices.Length / 3,
-            Centre = count > 0 ? centre / count : Vector3.Zero,
+            Vertices = vertexBuffer, Indices = indexBuffer, Triangles = local.Length / 3,
+            Centre = order.Count > 0 ? centre / order.Count : Vector3.Zero, Slots = map,
         };
-        gpuPrimitives.Add(primitive, gpu);
-        return gpu;
-    }
-
-    /// <summary>Human palette: the 15 ragdoll bones, posed or not.</summary>
-    private int HumanPalette(CharacterRequest request)
-    {
-        int palette = NewPalette();
-        for (int b = 0; b < BoneNames.Length; b++)
-        {
-            if (request.Limbs[b].Valid) { SetBone(palette, b, bones[b], light[b], severed: false); }
-        }
-        return palette;
     }
 
     /// <summary>Queues one human mesh for the GPU; same filtering and colours as <see cref="AddMesh"/>.</summary>
-    private void QueueHumanMesh(Entry entry, GlbModel.Mesh mesh, CharacterRequest request, Color tint, Vector2 uvOffset, Vector3 camera, int palette)
+    private void QueueHumanMesh(Entry entry, GlbModel.Mesh mesh, Skeleton skeleton, CharacterRequest request, Color tint, Vector2 uvOffset, Vector3 camera)
     {
-        int main = Bone(mesh.Limb);
+        int main = Entry.MainOf(skeleton, mesh);
         if (main < 0 || !request.Limbs[main].Valid || main == HeadBone && request.HideHead) { return; }
         // A prosthetic's pieces (extra prosthetic=1) show only on the limbs it replaces; everything else only on the others.
         if (request.ReplacedLimbs[main] != mesh.Flag("prosthetic")) { return; }
-        int[] jointToBone = entry.JointToBone;
-        Func<int, int> slotOf = joint => joint < jointToBone.Length && jointToBone[joint] >= 0 ? jointToBone[joint] : SkinnedModelEffect.UnmappedBone;
+        int[] slots = entry.SlotsOf(skeleton);
+        Func<int, int> slotOf = joint => joint < slots.Length ? slots[joint] : -1;
         foreach (GlbModel.Primitive primitive in mesh.Primitives)
         {
-            GpuPrimitive gpu = GpuOf(primitive, slotOf);
             Vector4 material = tint.ToVector4() * primitive.BaseColor.ToVector4();
             Texture2D texture = primitive.Texture ?? white;
-            if (primitive.Mode == GlbModel.AlphaMode.Blend)
+            foreach (GpuPrimitive chunk in GpuChunks(primitive, slotOf, main))
             {
-                float distance = Vector3.DistanceSquared(Vector3.Transform(gpu.Centre, bones[main]), camera);
-                gpuGlass.Add(new SkinnedDraw(gpu, texture, palette, main, material, uvOffset, distance));
+                if (primitive.Mode == GlbModel.AlphaMode.Blend)
+                {
+                    float distance = Vector3.DistanceSquared(Vector3.Transform(chunk.Centre, bones[main]), camera);
+                    gpuGlass.Add(DrawOf(chunk, texture, main, material, uvOffset, distance));
+                }
+                else
+                {
+                    (foregroundBones[main] ? gpuForeground : gpuOpaque).Add(DrawOf(chunk, texture, main, material, uvOffset, 0f));
+                }
+                Triangles += chunk.Triangles;
             }
-            else
-            {
-                (foregroundBones[main] ? gpuForeground : gpuOpaque).Add(new SkinnedDraw(gpu, texture, palette, main, material, uvOffset, 0f));
-            }
-            Triangles += gpu.Triangles;
         }
     }
 
@@ -209,23 +334,22 @@ internal sealed partial class CharacterModels
     private void QueueCreature(Creature creature, Level level, Vector4 tint)
     {
         int joints = creature.JointLimb.Length;
-        int palette = NewPalette();
-        for (int j = 0; j < joints; j++)
-        {
-            if (creatureValid[j]) { SetBone(palette, j, creatureBones[j], creatureLight[j], creatureSevered[j]); }
-        }
-        Func<int, int> slotOf = joint => joint < joints ? joint : SkinnedModelEffect.UnmappedBone;
+        BeginWideBones(joints, creatureBones, creatureLight, creatureValid, creatureSevered);
+        Func<int, int> slotOf = joint => joint < joints ? joint : -1;
         for (int m = 0; m < level.Model.Meshes.Count; m++)
         {
             int main = level.MeshJoint[m];
             if (main < 0 || !creatureValid[main]) { continue; }
             foreach (GlbModel.Primitive primitive in level.Model.Meshes[m].Primitives)
             {
-                GpuPrimitive gpu = GpuOf(primitive, slotOf);
                 Vector4 material = tint * primitive.BaseColor.ToVector4();
                 material.W = 1f;
-                gpuOpaque.Add(new SkinnedDraw(gpu, primitive.Texture ?? level.MeshTexture[m] ?? white, palette, main, material, Vector2.Zero, 0f));
-                Triangles += gpu.Triangles;
+                Texture2D texture = primitive.Texture ?? level.MeshTexture[m] ?? white;
+                foreach (GpuPrimitive chunk in GpuChunks(primitive, slotOf, main))
+                {
+                    gpuOpaque.Add(DrawOf(chunk, texture, main, material, Vector2.Zero, 0f));
+                    Triangles += chunk.Triangles;
+                }
             }
         }
     }
@@ -314,12 +438,13 @@ internal sealed partial class CharacterModels
     }
 
     private string DescribeSkinning() =>
-        (UseGpu ? $" Skinning: GPU, {lastDrawCalls} skinned draw calls" : $" Skinning: CPU{(gpuFailure is null ? "" : $" (GPU unavailable: {gpuFailure})")}") +
+        (UseGpu ? $" Skinning: GPU, {lastDrawCalls} skinned draw calls" +
+            (splitPrimitives > 0 ? $", {splitPrimitives} primitives remapped for rigs past one palette, {lastMappedUploads} extra palettes" : "") : $" Skinning: CPU{(gpuFailure is null ? "" : $" (GPU unavailable: {gpuFailure})")}") +
         FormattableString.Invariant($"; last frame {lastSkinMs:F2} ms skinning and queueing, {lastSubmitMs:F2} ms submitting.");
 
     private void DisposeGpu()
     {
-        foreach (GpuPrimitive gpu in gpuPrimitives.Values) { gpu.Dispose(); }
+        foreach (GpuPrimitive gpu in gpuPrimitives.Values.SelectMany(chunks => chunks)) { gpu.Dispose(); }
         gpuPrimitives.Clear();
         skinnedEffect?.Dispose();
         skinnedEffect = null;

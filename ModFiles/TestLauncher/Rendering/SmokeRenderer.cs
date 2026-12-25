@@ -429,6 +429,49 @@ internal sealed class SmokeRenderer
             case "skinning cpu":
                 CharacterModels.GpuSkinning = command == "skinning gpu";
                 return CharacterModels.GpuSkinning ? "GPU skinning on." : "CPU skinning on.";
+            case "springs": return entitySprites?.Models?.DescribeSprings() ?? (CharacterModels.SpringsEnabled ? "Spring bones swing." : "Spring bones hold their exported pose.");
+            case "springs on":
+            case "springs off":
+                CharacterModels.SpringsEnabled = command == "springs on";
+                return CharacterModels.SpringsEnabled ? "Spring bones on." : "Spring bones off: they hold their exported pose.";
+            case "console close":
+            {
+                // The console opens itself on startup errors, and an open console pauses a single-player round.
+                Type? console = assembly.GetType("Barotrauma.DebugConsole");
+                if (console is null || HarmonyLib.AccessTools.Property(console, "IsOpen")?.GetValue(null) is not bool open) { return "DebugConsole.IsOpen not found."; }
+                if (open) { HarmonyLib.AccessTools.Method(console, "Toggle")?.Invoke(null, null); }
+                return open ? "Debug console closed; the round runs (commands still arrive through the command file)." : "The debug console was already closed.";
+            }
+            case "clips": return entitySprites?.Models?.DescribeClips() ?? "Select :3d ship first.";
+            case "clips on":
+            case "clips off":
+                CharacterModels.ClipsEnabled = command == "clips on";
+                return CharacterModels.ClipsEnabled ? "State clips on." : "State clips off: extra bones hold their exported pose.";
+            case var forceClip when forceClip.StartsWith("clips force ", StringComparison.Ordinal):
+                string forcedName = forceClip["clips force ".Length..];
+                if (forcedName == "none") { CharacterModels.ForcedClip = null; return "Clips follow each character's state again."; }
+                if (!Enum.TryParse(forcedName, ignoreCase: true, out RigStates forcedState) || forcedState == RigStates.None ||
+                    System.Numerics.BitOperations.PopCount((uint)forcedState) != 1)
+                {
+                    return $"Unknown state {forcedName}; use one of {string.Join(", ", CharacterModels.ClipPriority.Select(s => s.ToString().ToLowerInvariant()))} or none.";
+                }
+                CharacterModels.ForcedClip = forcedState;
+                return $"Every rig plays its {forcedState.ToString().ToLowerInvariant()} clip (or the one it falls back to).";
+            case "drivers": return entitySprites?.Models?.DescribeDrivers() ?? "Select :3d ship first.";
+            case "drivers on":
+            case "drivers off":
+                CharacterModels.DriversEnabled = command == "drivers on";
+                return CharacterModels.DriversEnabled ? "Look, blink, grip and talk drivers on." : "Look, blink, grip and talk drivers off: those bones hold their exported pose.";
+            case "drivers talk on":
+            case "drivers talk off":
+                CharacterModels.TestTalk = command == "drivers talk on";
+                return CharacterModels.TestTalk ? "Test: the local player counts as talking." : "Test talking off.";
+            case "drivers hold grip":
+            case "drivers hold blink":
+            case "drivers hold talk":
+            case "drivers hold none":
+                CharacterModels.HeldDriver = Enum.TryParse(command["drivers hold ".Length..], ignoreCase: true, out BoneDriver held) ? held : null;
+                return CharacterModels.HeldDriver is { } kind ? $"Every {kind.ToString().ToLowerInvariant()} bone sits in its named pose." : "Drivers move freely again.";
             case "creatures":
                 if (entitySprites is null) { return "Select :3d ship first."; }
                 return (entitySprites.CreatureModelsEnabled ? "Creatures with a 3D model use it. " : "Creature models off. ") +
@@ -454,6 +497,7 @@ internal sealed class SmokeRenderer
                 // The wall and deck cuts depend on the frames, so the ship geometry is rebuilt.
                 ReleaseInteriorResources();
                 return PropModels.Enabled ? "3D props on; the ship rebuilds on the next frame." : "3D props off; the ship rebuilds with sprites on the next frame.";
+            case var walk when walk.StartsWith("walk ", StringComparison.Ordinal):
             case "target":
             case "aim":
             case "controls on":

@@ -357,6 +357,8 @@ internal sealed partial class EntitySprites
         bool aiming = animation is not null && (b.Aiming(animation) || b.AimingMelee(animation));
         bool aimKey = b.Key(character, b.AimKey) || isPlayer && testAim;
         bool using_ = b.Key(character, b.UseKey) || b.Key(character, b.ShootKey) || isPlayer && testUse;
+        request.Aiming = aiming || aimKey;
+        request.Using = using_;
         PlayerViewState? view = isPlayer ? PlayerView : null;
         bool usePhysicsPose = isPlayer && !RenderSettings.FirstPersonIk;
         bool procedural = view is { FixedBodyPose: false } && !climbing && !testGamePose && !usePhysicsPose;

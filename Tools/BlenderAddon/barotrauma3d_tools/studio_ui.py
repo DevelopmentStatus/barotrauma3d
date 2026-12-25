@@ -16,7 +16,7 @@ from . import (
     DEVELOPMENT_BUILD, base_material_name, prefs, selected_result,
 )
 from . import (item_workspace, studio, studio_attachments, studio_constraints, studio_motion, studio_package,
-               studio_properties, studio_xml)
+               studio_properties, studio_rig, studio_xml)
 
 if DEVELOPMENT_BUILD:
     from . import studio_crate
@@ -48,11 +48,12 @@ class StudioNavigation(PropertyGroup):
         ("a", "Leaf A", "Edit the first leaf"),
         ("b", "Leaf B", "Edit the second leaf"),
     ])
+    rig: EnumProperty(name="Tool", items=[
+        ("CREATURE", "Creature Rig", "Build the selected creature’s vanilla ragdoll armature"),
+        ("CUSTOM", "Custom Rig", "Add fingers, eyes, jaws, tails and other bones to a body, with drivers, poses and clips"),
+        *([("HANDS", "Two-Hand Grip", "Author palm targets from a supported held-item example")] if DEVELOPMENT_BUILD else []),
+    ])
     if DEVELOPMENT_BUILD:
-        rig: EnumProperty(name="Tool", items=[
-            ("CREATURE", "Creature Rig", "Build the selected creature’s vanilla ragdoll armature"),
-            ("HANDS", "Two-Hand Grip", "Author palm targets from a supported held-item example"),
-        ])
         constraint_source: EnumProperty(name="Editor", items=[
             ("SELECTED", "Selected Target", "Edit Blender constraints on any selected object or pose bone"),
             ("HATCH", "Hatch Example", "Author the Classic hatch constraint profile"),
@@ -481,11 +482,13 @@ def draw_rigs(layout, context, nav):
     if item_workspace.open_workspace(context.scene):
         layout.label(text="Creature rigs open in a separate Blender file.", icon="INFO")
         return
-    if DEVELOPMENT_BUILD:
-        layout.prop(nav, "rig")
-        if nav.rig == "HANDS":
-            studio_crate.draw_workflow(layout, context, section, package)
-            return
+    layout.prop(nav, "rig")
+    if nav.rig == "CUSTOM":
+        studio_rig.draw(layout, context, section, package)
+        return
+    if DEVELOPMENT_BUILD and nav.rig == "HANDS":
+        studio_crate.draw_workflow(layout, context, section, package)
+        return
     entry = selected_result(context.scene.b3d) if addon._catalog else None
     if entry is None or entry.kind != "creature":
         layout.operator(B3D_OT_studio_navigate.bl_idname, text="Choose Creature", icon="VIEWZOOM").destination = "CREATURES"
@@ -626,6 +629,7 @@ CLASSES = (StudioNavigation, B3D_OT_studio_navigate, B3D_OT_export_project, B3D_
 
 def register():
     studio_attachments.register()
+    studio_rig.register()
     for cls in CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.b3d_navigation = PointerProperty(type=StudioNavigation)
@@ -635,4 +639,5 @@ def unregister():
     del bpy.types.Scene.b3d_navigation
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)
+    studio_rig.unregister()
     studio_attachments.unregister()

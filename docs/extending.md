@@ -21,7 +21,7 @@ There are four ways to hook in. Most mods only need the first two.
 | Manifest | Items you can't edit (vanilla or other mods), prop mappings, [texture overrides](#textures), setting defaults | `<YourMod>/Barotrauma3D/Barotrauma3D.xml` |
 | C# API | Code mods that register models at run time | `Barotrauma3D.Workshop.ExtensionApi` |
 
-A working example is in [`Extras/Examples/ExtensionTemplate`](../Extras/Examples/ExtensionTemplate). Run `Extras\Examples\ExtensionTemplate\Build-Example.ps1 -Install` to build it and copy it to LocalMods. [`Extras/Examples/BurgerPetFood`](../Extras/Examples/BurgerPetFood) is a ready-made mod that draws the vanilla pet food item as a burger with one manifest line; its `Build-Example.ps1` fits the model to the sprite in Blender, zips the mod and, with `-Install`, copies it to LocalMods.
+A working example is in [`Extras/Examples/ExtensionTemplate`](../Extras/Examples/ExtensionTemplate). Run `Extras\Examples\ExtensionTemplate\Build-Example.ps1 -Install` to build it and copy it to LocalMods. [`Extras/Examples/BurgerPetFood`](../Extras/Examples/BurgerPetFood) is a ready-made mod that draws the vanilla pet food item as a burger with one manifest line; its `Build-Example.ps1` fits the model to the sprite in Blender, zips the mod and, with `-Install`, copies it to LocalMods. [`Extras/Examples/FingeredHuman`](../Extras/Examples/FingeredHuman) replaces both human bodies with ones that have finger bones that grip held items; it is built with the add-on's Custom Rig tool ([custom-rigs.md](custom-rigs.md)).
 
 ## Load order: who wins
 
@@ -187,7 +187,8 @@ All models are binary glTF (`.glb`) with their textures embedded. In Blender: Z 
 
 - **Items**: one mesh, one material with an image texture. The renderer scales the model to the item's sprite, so only proportions matter. Blender X is the sprite's width, Z its height, and −Y is toward the viewer. More detail: [item-model-creation.md](item-model-creation.md).
 - **Prop pieces**: build at the stock item scale of 0.5, using 0.005 metres per sprite pixel. Put the origin at the sprite pivot in X and Z. For a back-wall prop, set the rear face on Blender Y = 0 and extend along −Y. Blender custom properties become glTF extras. See [prop placement](#prop-placement) and [ship-props.md](ship-props.md).
-- **Characters, outfits and creatures** must share the stock rigs (bone names). See [character-models.md](character-models.md) and [monster-gen](monster-gen/README.md).
+- **Characters, outfits and creatures** must keep the stock rig bones (bone names). See [character-models.md](character-models.md) and [monster-gen](monster-gen/README.md).
+- **Extra bones** (fingers, eyes, jaws, antennae) may be added under any stock bone. Each one holds the pose it was exported in, relative to its nearest stock ancestor. Export with **Use Rest Position** off to keep a posed hand. Outfits and cosmetics may weight to the body's extra bones by name. A bone with the custom property `b3d_driver = "spring"` (Bone tab, not pose bone) swings and droops; see [custom-rigs.md](custom-rigs.md#spring-bones) for its settings. `look` turns a bone toward where the character looks. `grip`, `blink` and `talk` blend a bone to a named pose (a Blender action such as `b3d_grip`, exported with the GLB) while holding an item, on a blink timer, or while a speech bubble shows; see [Pose drivers](custom-rigs.md#pose-drivers). Actions named for a game state (`b3d_idle`, `b3d_walk`, `b3d_swim`, `b3d_dead` and others) play as state clips on extra bones, cross-faded; walk and swim clips follow the stride. Export with **Always Sample Animations** off; see [Clips](custom-rigs.md#clips).
 
 ## Checking your mod
 

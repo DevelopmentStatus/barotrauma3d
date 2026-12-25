@@ -18,7 +18,7 @@ development = args.development or args.studio_host is not None
 release_files = ("__init__.py", "blender_manifest.toml", "gamedata.py", "studio_ui.py", "studio_properties.py",
                  "item_profiles.py", "item_workspace.py", "studio_constraints.py", "studio_motion.py",
                  "behavior_xml.py", "studio_xml.py", "studio_attachments.py", "component_catalog.json",
-                 "studio.py", "studio_item_preview.py", "studio_host.py", "studio_package.py")
+                 "studio.py", "studio_item_preview.py", "studio_host.py", "studio_package.py", "studio_rig.py")
 development_files = ("studio_crate.py",)
 host_files = ("StudioPreviewHost.dll", "StudioPreviewHost.runtimeconfig.json", "StudioPreviewHost.deps.json")
 host = args.preview_host or args.studio_host

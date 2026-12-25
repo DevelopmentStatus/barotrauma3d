@@ -28,7 +28,7 @@ Open **Barotrauma → Barotrauma 3D Studio** in the 3D Viewport sidebar. Choose 
 | --- | --- |
 | **Assets** | Browse installed game content and 3D models. Use **Open Item** to start or resume one item project. |
 | **Properties** | Inspect the item’s attachments, adjust hold placement, or edit the active object or pose bone. |
-| **Rigging** | Build a creature armature from the game catalog. |
+| **Rigging** | Build a creature armature from the game catalog, or use **Custom Rig** to add fingers, eyes, jaws, tails and other bones to a body (see below). |
 | **Constraints** | Edit game constraints for the current item. Author hatch Slider, Follow and Clip Box profiles, or the hand grips of any held item: one grip per hand, optional elbow poles and one looping grip clip. |
 | **Animation** | Find companion clips and embedded GLB animations. Open a clip or keyframe the active object or bone. |
 | **Export** | Write a supported item pose, item or prop model, texture override, or creature model. |
@@ -48,6 +48,34 @@ Imported sprites and models get a wireframe **Facing Guide** at their pivot. Spr
 use Blender local −Y. Held-item and character models use local +X as forward. To add or redirect a guide
 on an existing object, select it and press **F3 → Set Facing Guide**. Toggle **Show Facing Guides** in Setup.
 The arrows are viewport aids and are excluded from model exports.
+
+### Custom Rig
+
+**Rigging → Tool: Custom Rig** adds bones to a human body or creature rig. You choose what moves each bone in game and export the body the game loads ([custom-rigs.md](../../docs/custom-rigs.md)).
+
+1. **Body.** Click **Male Body** or **Female Body** to import the stock human, or select a creature armature from **Creature Rig**.
+2. **Add Bones.** Pick a preset and click **Add Bones**:
+   - **Fingers:** 5 × 3 grip bones on each hand, inside the lower half of the hand mesh.
+   - **Eyes:** look bones.
+   - **Eyelids:** blink bones.
+   - **Jaw:** a talk bone.
+   - **Chain:** a tail, antenna, ear or hair strand, starting at the 3D cursor, set to spring, clip or static.
+
+   Then weight your meshes to the new bones with Weight Paint.
+3. **Bone Driver.** Select extra bones in Pose Mode, pick a driver (Static, Spring, Look, Blink, Grip, Talk, Clip), and adjust its settings. Settings are bone custom properties, which is where the game reads them.
+4. **Named Poses.** **Edit** a pose (grip, blink, talk), pose the highlighted bones, then **Save Pose**. Use **Blend** to preview a pose against the exported one.
+5. **State Clips.** Pick a state (idle, walk, swim, dead, …) and click **New** or **Edit**, key the extra bones on the timeline, then click **Done**.
+6. **Check and Export.** **Check Rig** lists problems:
+   - poses with missing keys;
+   - bones with no driven parent;
+   - unknown drivers;
+   - clips that key limb bones;
+   - unweighted bones and meshes not parented to the armature;
+   - bone count.
+
+   **Export Custom Body** writes `Human_<Sex>.glb` or `Creatures/<Species>/<Species>.glb` into the mod, with the right glTF settings.
+
+**How poses are kept.** The armature's current pose is the pose the extra bones are exported in. Editing a pose or clip sets that pose aside on the armature and puts it back when you save, cancel or press Done.
 
 ## Reopen an item or import a saved animation
 
@@ -147,6 +175,7 @@ dotnet run --project Tools/StudioCatalog -- resources/Barotrauma-Source-Code-1.1
 
 - `barotrauma3d_tools/__init__.py` — add-on registration, importers and exporters.
 - `barotrauma3d_tools/studio_ui.py` and `studio_properties.py` — sidebar, properties and selection tools.
+- `barotrauma3d_tools/studio_rig.py` — the Custom Rig tool: extra bones, drivers, named poses, state clips, checks and body export.
 - `barotrauma3d_tools/gamedata.py` — reads the game's content packages, sprites and ragdolls; no bpy, testable on
   its own (`python -c "from barotrauma3d_tools import gamedata; gamedata.Catalog(r'<game folder>')"`).
 - `barotrauma3d_tools/blender_manifest.toml` — extension manifest for Blender 4.2+.

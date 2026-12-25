@@ -23,6 +23,7 @@ You may upload your own version to the Workshop, such as a Linux or Mac port. Ma
 | `Tools/` | Assembly publicizer and update/playtest helper scripts |
 | `docs/` | Design notes, modeling workflows, performance plans |
 | `Extras/Examples/ExtensionTemplate/` | Example mod that extends Barotrauma 3D with its own models ([docs/extending.md](docs/extending.md)) |
+| `Extras/Examples/FingeredHuman/` | Example mod: human bodies with finger bones that grip held items ([docs/custom-rigs.md](docs/custom-rigs.md)) |
 | `Start-*.ps1` | Local test launchers (single instance, no-Steam mirror, second instance) |
 
 ## Not in the repo
