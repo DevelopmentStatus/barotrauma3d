@@ -19,7 +19,7 @@ The game itself is unchanged: the same simulation, items, crew, monsters, floodi
 [h2]Controls[/h2]
 [list]
 [*][b]F9[/b] or [b]`[/b] - free's the mouse from first/third person view lock
-[*][b]F8[/b] - turn 3D on and off
+[*][b]F8[/b] or [b]Shift + F8[/b]  - turn 3D on and off
 [*][b]F7[/b] - switch first and third person
 [*]WASD to move, mouse to look. Interacting, using items and the inventory work with your normal Barotrauma controls.
 [/list]
@@ -62,6 +62,16 @@ This is an early version. If something looks wrong or crashes, please post in th
 [*]A model mod builder in the browser: pick an item, attach a GLB and download a ready-to-publish mod. A character builder is included.
 [*]A Blender add-on that imports game sprites and current models and exports straight into LocalMods.
 [*]Example mods, a C# API for code mods, and the [b]b3d[/b] console command to check your mod and reload models without restarting.
+[/list]
+
+Join the Barotrauma 3D Discord for discussion, help, bug reports, and modding: https://discord.gg/SDC79eKfQ
+
+[h2]Open source[/h2]
+The source code is on GitHub: https://github.com/DevelopmentStatus/barotrauma3d
+[list]
+[*]Read the code, report issues or send fixes and ports as pull requests.
+[*]The code is licensed under GPL-3.0. You may upload your own version, such as a Linux or Mac port, if you mark it as unofficial and link to its source code.
+[*]Models and textures are not in the repository; they ship with this Workshop item. The original work in them is licensed under CC BY-SA 4.0.
 [/list]
 
 [h2]Credits[/h2]
