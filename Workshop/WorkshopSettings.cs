@@ -86,6 +86,7 @@ internal static class WorkshopSettings
         BooleanSetting ownBody3D = Bool(service, RenderSettings.FirstPerson3DBodyName, true, Any2D);
         Bool(service, RenderSettings.FirstPerson3DItemsName, true, () => Any2D() && ownBody3D.PendingValue);
         Bool(service, RenderSettings.FirstPersonHideBodyName, false, ownBody3D);
+        Bool(service, RenderSettings.FirstPersonHideArmsName, false, ownBody3D);
         Float(service, RenderSettings.HeldItemThicknessName, RenderSettings.DefaultHeldItemThickness,
             RenderSettings.MinHeldItemThickness, RenderSettings.MaxHeldItemThickness, 0.01f, "P0");
         Float(service, RenderSettings.Real3DLightBrightnessName, 1f, 0f, 3f, 0.05f, "F2");

@@ -1037,7 +1037,9 @@ internal sealed partial class EntitySprites : IDisposable
                 request.Skin = skin;
                 request.HeadTile = head is not null ? headSheetIndex(head).ToPoint() : Point.Zero;
                 request.HideHead = hidePlayerHead;
-                request.HideBody = isPlayer && PlayerView?.HideHead == true && RenderSettings.FirstPersonHideBody;
+                bool ownView = isPlayer && PlayerView?.HideHead == true;
+                request.HideBody = ownView && RenderSettings.FirstPersonHideBody;
+                request.HideArms = ownView && RenderSettings.FirstPersonHideArms;
                 request.Depth = depth;
                 request.MetresPerPixel = 0f;
                 request.Turn = ladderTurn;
@@ -1166,7 +1168,7 @@ internal sealed partial class EntitySprites : IDisposable
                             request.MetresPerPixel = scale * poseScale / Math.Max(limbParamsScale(parameters), 0.01f) / displayUnits;
                         }
                     }
-                    bool hiddenPart = request.HideBody && !CharacterModels.IsArm(bone);
+                    bool hiddenPart = CharacterModels.IsArm(bone) ? request.HideArms : request.HideBody;
                     // Wearables without a model keep their sprite so nothing disappears.
                     layer += 0.001f;
                     foreach (object wearable in cosmetic)

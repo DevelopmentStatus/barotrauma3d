@@ -51,10 +51,11 @@ internal sealed class CharacterRequest
     /// <summary>Extra scene transform of the head bone after <see cref="Turn"/>: the head following the look side to side.</summary>
     internal Matrix? HeadTurn;
     internal bool HideHead;
-    /// <summary>Draw only the arms and hands (see <see cref="RenderSettings.FirstPersonHideBody"/>).</summary>
-    internal bool HideBody;
-    /// <summary>Whether <see cref="HideHead"/> or <see cref="HideBody"/> hides what belongs to this limb.</summary>
-    internal bool HidesPart(int bone) => bone == CharacterModels.HeadBone && HideHead || HideBody && !CharacterModels.IsArm(bone);
+    /// <summary>Leave out the torso and legs, or the arms and hands (see <see cref="RenderSettings.FirstPersonHideBody"/>).</summary>
+    internal bool HideBody, HideArms;
+    /// <summary>Whether <see cref="HideHead"/>, <see cref="HideBody"/> or <see cref="HideArms"/> hides what belongs to this limb.</summary>
+    internal bool HidesPart(int bone) => bone == CharacterModels.HeadBone && HideHead ||
+        (CharacterModels.IsArm(bone) ? HideArms : HideBody);
     internal Point HeadTile;
     internal Color Skin = Color.White;
     /// <summary>False for the local player, whose body and arms belong to the camera.</summary>
@@ -88,7 +89,7 @@ internal sealed class CharacterRequest
         Cosmetics.Clear();
         Items.Clear();
         HideHead = false;
-        HideBody = false;
+        HideBody = HideArms = false;
         HeadTile = Point.Zero;
         Skin = Color.White;
         Depth = 0f;

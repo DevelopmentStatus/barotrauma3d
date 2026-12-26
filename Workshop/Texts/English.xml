@@ -97,7 +97,9 @@
   <barotrauma3d.FirstPerson3DItems.DisplayName>Keep my held items 3D in first person</barotrauma3d.FirstPerson3DItems.DisplayName>
   <barotrauma3d.FirstPerson3DItems.Tooltip>What you hold in first person is 3D too. Off: it is a flat sprite in your 3D hands. Needs Keep my body 3D in first person.</barotrauma3d.FirstPerson3DItems.Tooltip>
   <barotrauma3d.FirstPersonHideBody.DisplayName>Hide my body in first person</barotrauma3d.FirstPersonHideBody.DisplayName>
-  <barotrauma3d.FirstPersonHideBody.Tooltip>In first person, only your arms, hands and what you hold are drawn. Your torso and legs are hidden. Works with or without the 2D character options, but needs Keep my body 3D in first person ticked.</barotrauma3d.FirstPersonHideBody.Tooltip>
+  <barotrauma3d.FirstPersonHideBody.Tooltip>Your torso and legs are not drawn in first person. Your arms, hands and what you hold stay. Works with or without the 2D character options, but needs Keep my body 3D in first person ticked.</barotrauma3d.FirstPersonHideBody.Tooltip>
+  <barotrauma3d.FirstPersonHideArms.DisplayName>Hide my arms in first person</barotrauma3d.FirstPersonHideArms.DisplayName>
+  <barotrauma3d.FirstPersonHideArms.Tooltip>Your arms and hands are not drawn in first person. What you hold stays. Works with or without the 2D character options, but needs Keep my body 3D in first person ticked.</barotrauma3d.FirstPersonHideArms.Tooltip>
   <barotrauma3d.HeldItemThickness.DisplayName>Held item thickness</barotrauma3d.HeldItemThickness.DisplayName>
   <barotrauma3d.HeldItemThickness.Tooltip>How thick held items made from their 2D sprite are, in hands and slung on the back. 100% is the normal thickness for each item's size. Items with their own 3D model are not affected. 2D characters use 2D character depth instead.</barotrauma3d.HeldItemThickness.Tooltip>
   <barotrauma3d.Real3DLights.DisplayName>Real 3D screen and lamp lights</barotrauma3d.Real3DLights.DisplayName>
