@@ -20,7 +20,7 @@ internal static class RenderSettings
         Characters2DFaceTravelName = "Characters2DFaceTravel", Characters2DSolidName = "Characters2DSolid",
         Characters2DThicknessName = "Characters2DThickness",
         FirstPerson3DBodyName = "FirstPerson3DBody", FirstPerson3DItemsName = "FirstPerson3DItems",
-        HeldItemThicknessName = "HeldItemThickness",
+        HeldItemThicknessName = "HeldItemThickness", FirstPersonHideBodyName = "FirstPersonHideBody",
         LightShadowsName = "LightShadows", LightShadowSoftnessName = "LightShadowSoftness",
         ShadowLightCountName = "ShadowLightCount", ShadowDistanceName = "ShadowDistance",
         FirstPersonFovName = "FirstPersonFov", ThirdPersonFovName = "ThirdPersonFov", SwimmingFovName = "SwimmingFov",
@@ -204,6 +204,8 @@ internal static class RenderSettings
     internal static bool FirstPerson3DBody => Bool(FirstPerson3DBodyName, true);
     /// <summary>What those 3D hands hold is 3D too; off: a flat sprite in the hands.</summary>
     internal static bool FirstPerson3DItems => Bool(FirstPerson3DItemsName, true);
+    /// <summary>In first person the player's 3D body shows only its arms and hands.</summary>
+    internal static bool FirstPersonHideBody => FirstPerson3DBody && Bool(FirstPersonHideBodyName, false);
     /// <summary>Multiplier on the thickness of held and slung items extruded from their sprite; items with their own 3D model keep theirs.</summary>
     internal static float HeldItemThickness => Float(HeldItemThicknessName,
         DefaultHeldItemThickness, MinHeldItemThickness, MaxHeldItemThickness);

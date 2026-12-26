@@ -85,6 +85,7 @@ internal static class WorkshopSettings
             () => Any2D() && solid2D.PendingValue);
         BooleanSetting ownBody3D = Bool(service, RenderSettings.FirstPerson3DBodyName, true, Any2D);
         Bool(service, RenderSettings.FirstPerson3DItemsName, true, () => Any2D() && ownBody3D.PendingValue);
+        Bool(service, RenderSettings.FirstPersonHideBodyName, false, ownBody3D);
         Float(service, RenderSettings.HeldItemThicknessName, RenderSettings.DefaultHeldItemThickness,
             RenderSettings.MinHeldItemThickness, RenderSettings.MaxHeldItemThickness, 0.01f, "P0");
         Float(service, RenderSettings.Real3DLightBrightnessName, 1f, 0f, 3f, 0.05f, "F2");
@@ -170,9 +171,13 @@ internal static class WorkshopSettings
                 bool expanded = false;
                 LocalizedString collapsedLabel = (LocalizedString)"+  " + heading.Label;
                 LocalizedString expandedLabel = (LocalizedString)"-  " + heading.Label;
-                new GUIButton(new RectTransform((1f, 0.07f), content.RectTransform), collapsedLabel,
+                new GUIButton(new RectTransform((1f, 0.07f), content.RectTransform), "",
                     Alignment.CenterLeft, "GUIButtonSmall")
                 {
+                    // The style's capitals are applied unevenly; show every heading as written. The text comes after,
+                    // since the block skips the change when it thinks the text is the same.
+                    ForceUpperCase = ForceUpperCase.No,
+                    Text = collapsedLabel,
                     OnClicked = (button, _) =>
                     {
                         foreach (KeyBindSetting binding in bindings.Values) { binding.CancelCapture(); }

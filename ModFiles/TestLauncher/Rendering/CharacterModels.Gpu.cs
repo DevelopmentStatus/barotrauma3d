@@ -305,7 +305,7 @@ internal sealed partial class CharacterModels
     private void QueueHumanMesh(Entry entry, GlbModel.Mesh mesh, Skeleton skeleton, CharacterRequest request, Color tint, Vector2 uvOffset, Vector3 camera)
     {
         int main = Entry.MainOf(skeleton, mesh);
-        if (main < 0 || !request.Limbs[main].Valid || main == HeadBone && request.HideHead) { return; }
+        if (main < 0 || !request.Limbs[main].Valid || request.HidesPart(main)) { return; }
         // A prosthetic's pieces (extra prosthetic=1) show only on the limbs it replaces; everything else only on the others.
         if (request.ReplacedLimbs[main] != mesh.Flag("prosthetic")) { return; }
         int[] slots = entry.SlotsOf(skeleton);

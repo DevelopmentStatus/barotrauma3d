@@ -51,6 +51,10 @@ internal sealed class CharacterRequest
     /// <summary>Extra scene transform of the head bone after <see cref="Turn"/>: the head following the look side to side.</summary>
     internal Matrix? HeadTurn;
     internal bool HideHead;
+    /// <summary>Draw only the arms and hands (see <see cref="RenderSettings.FirstPersonHideBody"/>).</summary>
+    internal bool HideBody;
+    /// <summary>Whether <see cref="HideHead"/> or <see cref="HideBody"/> hides what belongs to this limb.</summary>
+    internal bool HidesPart(int bone) => bone == CharacterModels.HeadBone && HideHead || HideBody && !CharacterModels.IsArm(bone);
     internal Point HeadTile;
     internal Color Skin = Color.White;
     /// <summary>False for the local player, whose body and arms belong to the camera.</summary>
@@ -84,6 +88,7 @@ internal sealed class CharacterRequest
         Cosmetics.Clear();
         Items.Clear();
         HideHead = false;
+        HideBody = false;
         HeadTile = Point.Zero;
         Skin = Color.White;
         Depth = 0f;
@@ -115,7 +120,9 @@ internal sealed partial class CharacterModels : IDisposable
     private static readonly Dictionary<string, int> boneIndex =
         BoneNames.Select((name, index) => (name, index)).ToDictionary(p => p.name, p => p.index);
     internal static int Bone(string name) => boneIndex.TryGetValue(name, out int index) ? index : -1;
-    private const int HeadBone = 1;
+    internal const int HeadBone = 1;
+    /// <summary>Upper arms, forearms and hands, which sit together in <see cref="BoneNames"/>.</summary>
+    internal static bool IsArm(int bone) => bone is >= 3 and <= 8;
     private static readonly Vector3 LightDirection = Vector3.Normalize(new Vector3(0.35f, 0.85f, 0.4f));
 
     private sealed class Skeleton
@@ -758,7 +765,7 @@ internal sealed partial class CharacterModels : IDisposable
     {
         int main = Entry.MainOf(skeleton, mesh);
         int[] slots = entry.SlotsOf(skeleton);
-        if (main < 0 || !request.Limbs[main].Valid || main == HeadBone && request.HideHead) { return; }
+        if (main < 0 || !request.Limbs[main].Valid || request.HidesPart(main)) { return; }
         // A prosthetic's pieces (extra prosthetic=1) show only on the limbs it replaces; everything else only on the others.
         if (request.ReplacedLimbs[main] != mesh.Flag("prosthetic")) { return; }
         foreach (GlbModel.Primitive primitive in mesh.Primitives)

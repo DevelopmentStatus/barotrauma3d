@@ -13,6 +13,7 @@ New settings (off by default):
 - Graphics > Use 2D for unsupported gear: does the same for just the characters holding or wearing something that has no 3D version, so flat gear isn't mixed with a 3D body.
 - Graphics > 2D characters face where they move: 2D characters stay turned left or right, or towards the ladder they are climbing, instead of always turning to the camera.
 - Graphics > 2D characters have depth: gives 2D characters, their clothes and what they hold some thickness, like held tools. A slider sets how thick, from 1 to 20 cm.
+- Graphics > Hide my body in first person: hides your torso and legs in first person, leaving your arms, hands and what you hold. Needs Keep my body 3D in first person.
 
 New settings (on by default, only matter while you are drawn in 2D):
 - Graphics > Keep my body 3D in first person: your own body and hands stay 3D in first person even when the options above make you 2D.

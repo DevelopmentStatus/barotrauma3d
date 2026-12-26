@@ -1037,6 +1037,7 @@ internal sealed partial class EntitySprites : IDisposable
                 request.Skin = skin;
                 request.HeadTile = head is not null ? headSheetIndex(head).ToPoint() : Point.Zero;
                 request.HideHead = hidePlayerHead;
+                request.HideBody = isPlayer && PlayerView?.HideHead == true && RenderSettings.FirstPersonHideBody;
                 request.Depth = depth;
                 request.MetresPerPixel = 0f;
                 request.Turn = ladderTurn;
@@ -1165,6 +1166,7 @@ internal sealed partial class EntitySprites : IDisposable
                             request.MetresPerPixel = scale * poseScale / Math.Max(limbParamsScale(parameters), 0.01f) / displayUnits;
                         }
                     }
+                    bool hiddenPart = request.HideBody && !CharacterModels.IsArm(bone);
                     // Wearables without a model keep their sprite so nothing disappears.
                     layer += 0.001f;
                     foreach (object wearable in cosmetic)
@@ -1175,7 +1177,7 @@ internal sealed partial class EntitySprites : IDisposable
                         {
                             request.Cosmetics.Add((type, sheet, WearableColor(wearable)));
                         }
-                        else { AddWearable(wearable); }
+                        else if (!hiddenPart) { AddWearable(wearable); }
                     }
                     foreach (object wearable in equipped)
                     {
@@ -1184,6 +1186,7 @@ internal sealed partial class EntitySprites : IDisposable
                         {
                             if (!request.Items.Exists(entry => entry.Item == id)) { request.Items.Add((id, WearableColor(wearable))); }
                         }
+                        else if (hiddenPart) { }
                         // Guns and the riot shield in the Bag slot: their held mesh on the back.
                         else if (bone == 0 && TrySling(wearable, loc, rotation, direction, limb, poseScale, WearableColor(wearable))) { }
                         else { AddWearable(wearable); }
