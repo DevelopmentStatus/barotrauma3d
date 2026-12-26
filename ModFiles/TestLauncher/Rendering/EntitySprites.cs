@@ -224,11 +224,31 @@ internal sealed partial class EntitySprites : IDisposable
     private readonly Func<object?, object> connectionItem;
     private readonly Func<object?, string> connectionName;
     private int fixedCount, movingCount, characterCount, limbCount, wornCount, heldCount;
-    private int modelledLooseItems, solidCreatureLimbs;
+    private int modelledLooseItems, solidCreatureLimbs, solidSprites;
     private int localLimbCount;
     private readonly Func<object?, bool> isHuman, isFemale, isClimbing;
     private readonly Func<object?, float> animationDir;
     private readonly Func<object?, float> limbParamsScale;
+    private readonly Func<object?, bool> wearableIgnoreLimbScale, wearableIgnoreTextureScale, wearableIgnoreRagdollScale,
+        wearableActive, wearableHidesOthers, wearableHideable;
+    private readonly Func<object?, IEnumerable> wearableHiddenTypes;
+    private readonly Func<object?, object?> limbHairWithHat;
+    private readonly HashSet<int> hiddenWearableTypes = [];
+    /// <summary>Set while a 2D character with depth is queued: how its sprites are extruded (see <see cref="AddCharacterSprite"/>).</summary>
+    private (Vector3 Toward, float Thickness)? spriteSolid;
+    private readonly Func<object?, bool> wearableInheritDepth;
+    private readonly Func<object?, float> wearableRelativeDepth;
+    private readonly Func<object?, int> wearableDepthLimb;
+    private readonly Func<object?, ushort> entityId;
+    private readonly MethodInfo characterDepthOffset;
+    private readonly int noLimb;
+    /// <summary>The flat character being queued: its sprites wait here with the game's draw depth until all are known.</summary>
+    private readonly List<(SpriteQuad Quad, float Depth, int Order)> flatLayers = [];
+    private bool layering;
+    /// <summary>The first-person body being posed holds its items as flat sprites (<see cref="RenderSettings.FirstPerson3DItems"/> off).</summary>
+    private bool flatHeldItems;
+    /// <summary>What the game added to the held items' depth but not to the limbs' (climbing, operating a device).</summary>
+    private float heldDepthOffset;
     private readonly Func<object?, object?> speciesName;
     private readonly Func<object?, int> limbId;
     private readonly CreatureRequest creatureRequest = new();
@@ -474,6 +494,20 @@ internal sealed partial class EntitySprites : IDisposable
         wearableScale = Bind<float>(wearable, "Scale");
         wearableRotation = Bind<float>(wearable, "Rotation");
         wearableInheritScale = Bind<bool>(wearable, "InheritScale");
+        wearableIgnoreLimbScale = Bind<bool>(wearable, "IgnoreLimbScale");
+        wearableIgnoreTextureScale = Bind<bool>(wearable, "IgnoreTextureScale");
+        wearableIgnoreRagdollScale = Bind<bool>(wearable, "IgnoreRagdollScale");
+        wearableInheritDepth = Bind<bool>(wearable, "InheritLimbDepth");
+        wearableRelativeDepth = Bind<float>(wearable, "RelativeDepth");
+        wearableDepthLimb = Bind<int>(wearable, "DepthLimb");
+        noLimb = Convert.ToInt32(Enum.Parse(AccessTools.Field(limb, "type").FieldType, "None"));
+        entityId = Bind<ushort>(entity, "ID");
+        characterDepthOffset = AccessTools.Method(gameAssembly.GetType("Barotrauma.Ragdoll", throwOnError: true)!, "GetDepthOffset");
+        wearableActive = Bind<bool>(wearable, "IsActive");
+        wearableHidesOthers = Bind<bool>(wearable, "HideOtherWearables");
+        wearableHideable = Bind<bool>(wearable, "CanBeHiddenByOtherWearables");
+        wearableHiddenTypes = Bind<IEnumerable>(wearable, "HideWearablesOfType");
+        limbHairWithHat = Bind<object?>(limb, "HairWithHatSprite");
         wearableInheritOrigin = Bind<bool>(wearable, "InheritOrigin");
         wearableInheritSource = Bind<bool>(wearable, "InheritSourceRect");
         wearableSheetIndex = Bind<Point?>(wearable, "SheetIndex");
@@ -542,6 +576,8 @@ internal sealed partial class EntitySprites : IDisposable
     {
         long drawStartBytes = GC.GetAllocatedBytesForCurrentThread();
         batch.Clear();
+        layering = false;
+        spriteSolid = null;
         wallProps.Clear();
         oreBillboards.Clear();
         props.Clear();
@@ -549,7 +585,7 @@ internal sealed partial class EntitySprites : IDisposable
         wireSurfaces.Clear();
         characterSurfaces.Clear();
         fixedCount = movingCount = characterCount = limbCount = localLimbCount = wornCount = heldCount = 0;
-        modelledLooseItems = solidCreatureLimbs = 0;
+        modelledLooseItems = solidCreatureLimbs = solidSprites = 0;
         recordedItems = recordedLayers = fallbackItems = animatedHere = modelledProps = 0;
         centred.Clear();
         centred.AddRange(centredNext);
@@ -902,21 +938,31 @@ internal sealed partial class EntitySprites : IDisposable
             }
             if (reportCharacters) characterReport.Add(FormattableString.Invariant($"{reportName}{(isPlayer ? " (player)" : "")} at ({centre.X:F1}, {centre.Y:F1}), {metres:F1} m: queued"));
             bool female = isFemale(character);
-            bool modelled = useCharacterModels && human && models!.HasBody(female) && VanillaLimbs(animation);
+            // The first-person body can stay 3D while everyone, or this character, is drawn in 2D.
+            bool own3D = isPlayer && PlayerView?.HideHead == true && RenderSettings.FirstPerson3DBody && ModelsEnabled && models is not null;
+            bool modelled = (useCharacterModels || own3D) && human && models!.HasBody(female) && VanillaLimbs(animation);
             string? species = human ? null : speciesName(character)?.ToString();
             // Creatures with a 3D model: every limb the model has is skinned from its ragdoll body; the rest keep sprites.
             bool creatureModelled = useCharacterModels && CreatureModelsEnabled && species is not null &&
                 models!.HasCreature(species);
             bool solidCreature = useCharacterModels && SolidCreatures && !human && !creatureModelled;
             object? head = characterInfo(character) is { } info ? characterHead(info) : null;
-            bool forceSprites = forceAllSprites;
+            own3D &= modelled;
+            bool forceSprites = forceAllSprites && !own3D;
+            flatHeldItems = own3D && forceAllSprites && !RenderSettings.FirstPerson3DItems;
             if (gearFallback && (modelled || creatureModelled || solidCreature) &&
                 UnsupportedGear(character, animation, head, human, female, modelled, centre, CharacterLocal, poseScale) is { } unsupported)
             {
-                forceSprites = true;
-                modelled = creatureModelled = solidCreature = false;
-                if (reportCharacters) { characterReport[^1] += $", sprite fallback for {unsupported}"; }
+                if (own3D) { flatHeldItems = !RenderSettings.FirstPerson3DItems; }
+                else
+                {
+                    forceSprites = true;
+                    modelled = creatureModelled = solidCreature = false;
+                }
+                if (reportCharacters) { characterReport[^1] += $", sprite fallback for {unsupported}{(own3D ? " (3D in first person)" : "")}"; }
             }
+            // Every limb is a flat sprite: they are layered together once all are known (see FlushFlatLayers).
+            bool flat = !modelled && !creatureModelled && !solidCreature;
             float? ladderX = (modelled || forceSprites && human) && !isPlayer && isClimbing(animation) && selectedSecondaryItem(character) is { } ladder
                 ? Layout?.Traversal.FirstOrDefault(marker => marker.Ladder && ReferenceEquals(marker.Item, ladder))?.Bounds.MidX
                 : null;
@@ -935,6 +981,8 @@ internal sealed partial class EntitySprites : IDisposable
             float depth = seat?.Depth ?? (human ? OperatedStationDepth(character, submarine) : null) ?? remote?.Depth ??
                 ((isPlayer && (modelled || forceSprites && playerView.HasValue) || playerView?.FixedBodyPose == true)
                 ? playerView?.Head.Z ?? camera.Z : 0f);
+            // Flat characters passing each other would share one plane; each keeps a lane a few centimetres apart.
+            if (flat && !isPlayer && depth == 0f && !fixedFurniture) { depth = (entityId(character) % 11 - 5) * 0.0413f; }
             Vector3 anchor = new(centre.X, centre.Y, depth);
             Matrix ladderTurn = Matrix.Identity;
             if (ladderX is float rungX)
@@ -946,12 +994,34 @@ internal sealed partial class EntitySprites : IDisposable
             }
             (Vector3 right, Vector3 toward) = fixedFurniture
                 ? (Vector3.UnitX, Vector3.UnitZ) : FaceCamera(camera, anchor);
+            // A billboard seen from the back of the room is mirrored, so the character still faces the way it does in the world.
+            if (!fixedFurniture && !modelled && !hidePlayerHead && SeenFromBehind(character, right.X)) { right = -right; }
             if (solidCreature)
             {
                 // One shared angle for all limbs reveals the sides while keeping the sprite profile readable.
                 const float angle = MathF.PI / 12f;
                 float cos = MathF.Cos(angle), sin = MathF.Sin(angle);
                 (right, toward) = (right * cos + toward * sin, toward * cos - right * sin);
+            }
+            // A 2D character's own options. The first-person body keeps facing its camera, which is inside it.
+            spriteSolid = null;
+            if (forceSprites && !hidePlayerHead)
+            {
+                if (RenderSettings.Characters2DFaceTravel && !fixedFurniture)
+                {
+                    Matrix turn = isClimbing(animation)
+                        ? CharacterModels.TurnTo(centre.X, depth, animationDir(animation), ShipInterior.LadderYaw) : Matrix.Identity;
+                    right = Vector3.TransformNormal(Vector3.UnitX, turn);
+                    toward = Vector3.TransformNormal(Vector3.UnitZ, turn);
+                    // The layers stack towards whichever side the camera is on, so clothes and hair stay on top from behind.
+                    if (Vector3.Dot(camera - anchor, toward) < 0f) { toward = -toward; }
+                }
+                // Past this distance the thickness is a pixel or two, not worth its vertices.
+                if (RenderSettings.Characters2DSolid && models is not null && metres < 20f &&
+                    (frustum is null || frustum.Intersects(new BoundingSphere(anchor, human ? 2.5f : 12f))))
+                {
+                    spriteSolid = (toward, RenderSettings.Characters2DThickness / 100f);
+                }
             }
             Color skin = head is not null ? skinColor(head) : Color.White;
             int before = limbCount;
@@ -999,6 +1069,8 @@ internal sealed partial class EntitySprites : IDisposable
             // turns with the look (RenderSettings.HeadFollowsLook).
             object? headLimb = null;
             Vector2 headCentre = default;
+            layering = flat;
+            flatLayers.Clear();
             foreach (object limb in limbs(animation))
             {
                 bool isHead = Equals(limbType(limb), headType);
@@ -1031,7 +1103,9 @@ internal sealed partial class EntitySprites : IDisposable
                 float scale = limbScale(limb) * limbTextureScale(limb);
                 float rotation = bodyRotation(body);
                 Vector2 pivot = spriteOrigin(sprite);
-                float layer = (0.5f - spriteDepth(sprite)) * 0.09f;
+                float gameDepth = spriteDepth(sprite);
+                int wornStep = 0;
+                float layer = flat ? 0f : (0.5f - gameDepth) * 0.09f;
                 var equipped = worn(limb);
                 var cosmetic = attachments(limb);
                 // Account for source rectangles clipped at the edge of the atlas.
@@ -1111,7 +1185,7 @@ internal sealed partial class EntitySprites : IDisposable
                             if (!request.Items.Exists(entry => entry.Item == id)) { request.Items.Add((id, WearableColor(wearable))); }
                         }
                         // Guns and the riot shield in the Bag slot: their held mesh on the back.
-                        else if (bone == 0 && TrySling(wearable, loc, rotation, direction, scale, poseScale, WearableColor(wearable))) { }
+                        else if (bone == 0 && TrySling(wearable, loc, rotation, direction, limb, poseScale, WearableColor(wearable))) { }
                         else { AddWearable(wearable); }
                     }
                     limbCount++;
@@ -1120,33 +1194,63 @@ internal sealed partial class EntitySprites : IDisposable
                 }
                 if (!prosthesis && !HidesLimb(equipped) && !HidesLimb(cosmetic))
                 {
-                    if (!solidCreature || !AddCreatureLimb(quad, toward, scale)) { batch.Add(quad); }
+                    if (!solidCreature || !AddCreatureLimb(quad, toward, scale)) { AddCharacterSprite(quad, gameDepth); }
                 }
-                layer += 0.001f;
-                AddWearables(cosmetic);
-                AddWearables(equipped);
+                if (!flat) { layer += 0.001f; }
+                // As in Limb.Draw: gear that hides the others or the limb drops the hair and beard, and hats hide or shorten the hair.
+                object? only = null;
+                hiddenWearableTypes.Clear();
+                foreach (object wearable in equipped)
+                {
+                    if (!wearableActive(wearable)) { continue; }
+                    if (only is null && wearableHidesOthers(wearable)) { only = wearable; }
+                    foreach (object type in wearableHiddenTypes(wearable)) { hiddenWearableTypes.Add(Convert.ToInt32(type)); }
+                }
+                if (only is null && !HidesLimb(equipped))
+                {
+                    foreach (object wearable in cosmetic)
+                    {
+                        if (!hiddenWearableTypes.Contains(wearableType(wearable))) { AddWearable(wearable); }
+                        else if (wearableType(wearable) == hairType && limbHairWithHat(limb) is { } shortHair) { AddWearable(shortHair); }
+                    }
+                }
+                foreach (object wearable in equipped)
+                {
+                    if (!wearableActive(wearable) ||
+                        only is not null && !ReferenceEquals(only, wearable) && wearableHideable(wearable)) { continue; }
+                    AddWearable(wearable);
+                }
                 limbCount++;
                 if (isPlayer) { localLimbCount++; }
-
-                void AddWearables(IEnumerable list)
-                {
-                    foreach (object wearable in list) { AddWearable(wearable); }
-                }
 
                 void AddWearable(object wearable)
                 {
                     if (wearableSprite(wearable) is not { } extra) { return; }
                     if (WearableArt(wearable, extra, parentRect, headTile) is not RoomSprite wornArt) { return; }
-                    float size = wearableScale(wearable) * (wearableInheritScale(wearable) ? scale : 1f);
+                    float size = WearableSize(wearable, limb);
                     bool inherited = wearableInheritOrigin(wearable);
                     Vector2 origin = inherited ? pivot : spriteOrigin(extra);
                     if (!inherited && direction < 0f) { origin.X = wornArt.Source.Width - origin.X; }
                     Color color = WearableColor(wearable);
                     color.A = (byte)Math.Clamp(color.A * opacity, 0f, 255f);
-                    layer += 0.0015f;
-                    batch.Add(new SpriteQuad(wornArt, origin, new Vector2(size * poseScale / displayUnits),
-                        Project(loc, layer), right, rotation + wearableRotation(wearable) * direction, flip, color));
+                    if (!flat) { layer += 0.0015f; }
+                    // As in Limb.CalculateDrawParameters: worn sprites step forward from their limb (or another they name).
+                    float wornDepth = wearableInheritDepth(wearable)
+                        ? DepthOfLimb(wearableDepthLimb(wearable), gameDepth) + wearableRelativeDepth(wearable) : spriteDepth(extra);
+                    wornDepth -= ++wornStep * 0.000001f;
+                    AddCharacterSprite(new SpriteQuad(wornArt, origin, new Vector2(size * poseScale / displayUnits),
+                        Project(loc, layer), right, rotation + wearableRotation(wearable) * direction, flip, color), wornDepth);
                     wornCount++;
+                }
+
+                float DepthOfLimb(int type, float own)
+                {
+                    if (type == noLimb) { return own; }
+                    foreach (object other in limbs(animation))
+                    {
+                        if (limbTypeValue(other) == type && limbSprite(other) is { } otherSprite) { return spriteDepth(otherSprite); }
+                    }
+                    return own;
                 }
             }
             if (limbCount > before) { characterCount++; }
@@ -1253,18 +1357,26 @@ internal sealed partial class EntitySprites : IDisposable
                 return color;
             }
 
+            heldDepthOffset = 0f;
             foreach (object item in held(character))
             {
+                if (flat && heldDepthOffset == 0f) { heldDepthOffset = (float)characterDepthOffset.Invoke(animation, null)!; }
                 if (posedItems.Contains(item) || VisibleHeldBody(item) is not { } body) { continue; }
                 Vector2 loc = CharacterLocal(bodyDraw(body));
                 if (Vector2.DistanceSquared(loc, centre) > 5f) { continue; }
                 Animate(item);
-                if (AddRecorded(item, loc, Project(loc, 0.045f), right, toward, CharacterLocal, fixedPlane: false) ||
-                    AddItem(item, Project(loc, 0.045f), right, bodyRotation(body), fixedPlane: false))
+                if (AddRecorded(item, loc, Project(loc, flat ? 0f : 0.045f), right, toward, CharacterLocal, fixedPlane: false) ||
+                    AddItem(item, Project(loc, flat ? 0f : 0.045f), right, bodyRotation(body), fixedPlane: false))
                 {
                     heldCount++;
                 }
             }
+            if (layering)
+            {
+                layering = false;
+                FlushFlatLayers(toward, metres, hidePlayerHead ? 0.036f : 0f);
+            }
+            spriteSolid = null;
         }
         dumpPending = false;
         FrameProfile.Add("  sprites: characters (pose, skin, held items)", System.Diagnostics.Stopwatch.GetElapsedTime(characterStart).TotalMilliseconds,
@@ -1570,6 +1682,7 @@ internal sealed partial class EntitySprites : IDisposable
                 AddAmmoBox(quad, toward, modelId)) { }
             else if (solidAmmo && AddAmmoBox(quad, toward)) { }
             else if (fixedPlane) { props.Add(quad); }
+            else if (layering) { AddCharacterSprite(quad with { Pivot = quad.Pivot - toward * layer }, draw.Depth - heldDepthOffset); }
             else { batch.Add(quad); }
             float area = MathF.Abs(draw.Source.Width * draw.Scale.X * draw.Source.Height * draw.Scale.Y);
             if (area > pickArea)
@@ -2081,7 +2194,7 @@ internal sealed partial class EntitySprites : IDisposable
     internal void DrawGlass(AlphaTestEffect effect) => models?.DrawGlass(effect, batch.Lighting?.Active == true);
 
     internal string Describe() => $"Sprites in range: {fixedCount} fixed props ({modelledProps} as 3D models), {movingCount} loose items ({modelledLooseItems} as 3D models), " +
-        $"{characterCount} characters / {limbCount} limbs ({localLimbCount} local, {solidCreatureLimbs} solid creature limbs), {wornCount} wearable layers, {heldCount} held items. " +
+        $"{characterCount} characters / {limbCount} limbs ({localLimbCount} local, {solidCreatureLimbs} solid creature limbs, {solidSprites} solid 2D sprites), {wornCount} wearable layers, {heldCount} held items. " +
         $"Stock item draws: {recordedItems} items as {recordedLayers} layers ({props.Count} lit wall layers), " +
         $"{fallbackItems} base-sprite fallbacks, {SpriteRecorder.Unsupported} unsupported mesh draws, " +
         $"{animatedHere} animated here while outside the 2D view. Ballast flora: {flora?.Drawn ?? 0} tiles. " +
@@ -2176,6 +2289,64 @@ internal sealed partial class EntitySprites : IDisposable
     }
 
     /// <summary>
+    /// One sprite of a 2D character or what it holds: a flat quad, or extruded about its plane to
+    /// <see cref="spriteSolid"/>'s thickness. All of a character's sprites share the thickness, so their fronts keep
+    /// the flat sprites' order. A flat character's sprites are held back for <see cref="FlushFlatLayers"/>.
+    /// </summary>
+    /// <param name="depth">The depth the game draws it at; lower is in front.</param>
+    private void AddCharacterSprite(in SpriteQuad quad, float depth)
+    {
+        if (layering) { flatLayers.Add((quad, depth, flatLayers.Count)); }
+        else { SubmitCharacterSprite(quad); }
+    }
+
+    /// <summary>
+    /// Stacks one flat character's sprites in the game's own order, evenly spaced. The game keeps limbs 0.00001 apart
+    /// in sprite depth, far less than the depth buffer can tell apart as metres. The gap follows the buffer's
+    /// resolution, which falls with the square of the distance.
+    /// </summary>
+    private void FlushFlatLayers(Vector3 toward, float metres, float centre)
+    {
+        flatLayers.Sort(static (a, b) => a.Depth != b.Depth ? b.Depth.CompareTo(a.Depth) : a.Order.CompareTo(b.Order));
+        float gap = Math.Clamp(metres * metres * 0.0000025f, 0.002f, 0.006f);
+        float start = centre - (flatLayers.Count - 1) * gap / 2;
+        for (int i = 0; i < flatLayers.Count; i++)
+        {
+            SpriteQuad quad = flatLayers[i].Quad;
+            SubmitCharacterSprite(quad with { Pivot = quad.Pivot + toward * (start + i * gap) });
+        }
+        flatLayers.Clear();
+    }
+
+    private void SubmitCharacterSprite(in SpriteQuad quad)
+    {
+        if (spriteSolid is not { } solid || quad.Tint.A < 250 || !AddSpriteSolid(quad, solid.Toward, solid.Thickness)) { batch.Add(quad); }
+    }
+
+    private bool AddSpriteSolid(in SpriteQuad quad, Vector3 toward, float thickness)
+    {
+        Vector2 scale = quad.Scale * displayUnits;
+        if (!(scale.X > 0f && scale.Y > 0f && float.IsFinite(scale.X) && float.IsFinite(scale.Y))) { return false; }
+        bool flipX = (quad.Flip & SpriteEffects.FlipHorizontally) != 0;
+        bool flipY = (quad.Flip & SpriteEffects.FlipVertically) != 0;
+        // Unflipping the pivot can leave float noise; round it so both facings share one cached mesh.
+        Vector2 origin = new(MathF.Round(flipX ? quad.Sprite.Source.Width - quad.Origin.X : quad.Origin.X, 2),
+            MathF.Round(flipY ? quad.Sprite.Source.Height - quad.Origin.Y : quad.Origin.Y, 2));
+        if (ItemMesh.Get(quad.Sprite.Texture, quad.Sprite.Source, origin, 1f / displayUnits)
+            is not { Source: ItemMesh.MeshSource.Extruded } mesh) { return false; }
+        Vector3 up = quad.BillboardUp ?? Vector3.Up;
+        float cos = MathF.Cos(quad.Rotation), sin = MathF.Sin(quad.Rotation);
+        Vector3 x = (quad.Right * cos + up * sin) * (flipX ? -scale.X : scale.X);
+        Vector3 y = (-quad.Right * sin + up * cos) * (flipY ? -scale.Y : scale.Y);
+        Matrix world = Pose(x, y, toward * (thickness / (mesh.Max.Z - mesh.Min.Z)), quad.Pivot);
+        Vector3 light = batch.Lighting?.Active == true
+            ? batch.Lighting.Sample(new Vector2(quad.Pivot.X, quad.Pivot.Y)) : Vector3.One;
+        models!.AddSolid(mesh, world, quad.Tint, light);
+        solidSprites++;
+        return true;
+    }
+
+    /// <summary>
     /// One loaded ammunition layer as a solid box: the sprite's silhouette extruded back from its plane towards the
     /// wall, about as deep as the box is wide, so the front face stays where the flat sprite was.
     /// </summary>
@@ -2257,7 +2428,7 @@ internal sealed partial class EntitySprites : IDisposable
         if (ItemQuad(item, pivot, right, angle, fixedPlane) is not { } quad) { return false; }
         if (SpriteItemMotion(item, pivot, right) is { } motion) { quad = ApplyItemMotion(quad, motion); }
         fallbackItems++;
-        batch.Add(quad);
+        AddCharacterSprite(quad, float.NegativeInfinity);
         if (pickable)
         {
             RaySurface surface = quad.Surface();
@@ -2370,7 +2541,7 @@ internal sealed partial class EntitySprites : IDisposable
             {
                 if (WearableItemId(wearable) is not { } id || wearableSprite(wearable) is not { } extra) { continue; }
                 if (modelled && (HasWearableModel(wearable, id, female) || LimbTypeName(limb) == "Torso" &&
-                    SlungMesh(wearable, limbScale(limb) * limbTextureScale(limb), poseScale) is not null)) { continue; }
+                    SlungMesh(wearable, limb, poseScale) is not null)) { continue; }
 
                 Rectangle parentRect = sourceRect(sprite);
                 Point? headTile = head is not null && Equals(limbType(limb), headType) ? headSheetIndex(head).ToPoint() : null;
@@ -2404,6 +2575,19 @@ internal sealed partial class EntitySprites : IDisposable
         : !ModelsEnabled ? "3D character models off; humans use limb sprites."
         : models?.Describe() ?? modelsMissing ?? "3D character models load with the first ship frame.";
 
+    /// <summary>A worn sprite's scale as the game works it out: some gear, hats above all, skips the limb's own scale.</summary>
+    private float WearableSize(object wearable, object limb)
+    {
+        float size = wearableScale(wearable);
+        if (!wearableInheritScale(wearable)) { return size; }
+        if (!wearableIgnoreTextureScale(wearable)) { size *= limbTextureScale(limb); }
+        // Limb.Scale is the limb's own scale times the ragdoll's.
+        float own = limbParamsScale(limbParams(limb));
+        if (!wearableIgnoreLimbScale(wearable)) { size *= own; }
+        if (!wearableIgnoreRagdollScale(wearable)) { size *= limbScale(limb) / Math.Max(own, 0.0001f); }
+        return size;
+    }
+
     private bool HidesLimb(IEnumerable list)
     {
         foreach (object wearable in list)
@@ -2411,6 +2595,19 @@ internal sealed partial class EntitySprites : IDisposable
             if (wearableHideLimb(wearable)) { return true; }
         }
         return false;
+    }
+
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, System.Runtime.CompilerServices.StrongBox<bool>> seenFromBehind = new();
+
+    /// <summary>
+    /// Whether the camera's right is the world's left at this character. Looking along the submarine it is neither,
+    /// so the last side is kept there instead of flickering.
+    /// </summary>
+    private bool SeenFromBehind(object character, float cameraRightX)
+    {
+        var behind = seenFromBehind.GetValue(character, _ => new System.Runtime.CompilerServices.StrongBox<bool>(cameraRightX < 0f));
+        if (MathF.Abs(cameraRightX) > 0.1f) { behind.Value = cameraRightX < 0f; }
+        return behind.Value;
     }
 
     private static (Vector3 Right, Vector3 Toward) FaceCamera(Vector3 camera, Vector3 pivot)

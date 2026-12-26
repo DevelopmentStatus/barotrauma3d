@@ -486,10 +486,10 @@ internal sealed class GameplayAdapter
 
     internal string Command(string command)
     {
-        if (command.Split(' ') is ["walk", var way and ("left" or "right"), var secondsText] &&
+        if (command.Split(' ') is ["walk", var way and ("left" or "right" or "up"), var secondsText] &&
             double.TryParse(secondsText, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double seconds))
         {
-            testWalkSign = way == "left" ? -1f : 1f;
+            testWalkSign = way switch { "left" => -1f, "right" => 1f, _ => 0f };
             testWalkUntil = testWalkClock.Elapsed.TotalSeconds + Math.Clamp(seconds, 0, 60);
             return $"Walking {way} for {Math.Clamp(seconds, 0, 60):0.#} s.";
         }
@@ -653,6 +653,8 @@ internal sealed class GameplayAdapter
         Vector2 stick = vrInput ? vrState.Move : padFree ? GamepadInput.Move : Vector2.Zero;
         bool Pad(Buttons button) => padFree && GamepadInput.Down(button);
         float forward = Math.Clamp(Axis(Down(Control.Forward), Down(Control.Backward)) + stick.Y, -1f, 1f);
+        // Test helper (:3d walk up <seconds>): holds forward, to climb a ladder in view with LadderAutoGrab on.
+        if (testWalkSign == 0f && testWalkClock.Elapsed.TotalSeconds < testWalkUntil) { forward = 1f; }
         bool strafeLeft = Down(Control.StrafeLeft), strafeRight = Down(Control.StrafeRight);
         float strafe = Math.Clamp(Axis(strafeRight, strafeLeft) + stick.X, -1f, 1f);
         // Space climbs and swims up. Ctrl climbs and swims down, and drops through stairs and platforms.
@@ -767,7 +769,7 @@ internal sealed class GameplayAdapter
                 : vr ? new Vector2(vrDirection.X, vrDirection.Z)
                 : camera.ProjectMovement(forward, strafe);
             // Test helper (:3d walk left|right <seconds>): holds a direction, for state clips and other walk checks.
-            if (testWalkClock.Elapsed.TotalSeconds < testWalkUntil && !climbingNow) { movement = new Vector2(testWalkSign, 0f); }
+            if (testWalkSign != 0f && testWalkClock.Elapsed.TotalSeconds < testWalkUntil && !climbingNow) { movement = new Vector2(testWalkSign, 0f); }
             // Space and Ctrl feed the stock ladder grab inputs. W/S only climb once attached, unless ladder auto-grab
             // is on: then W/S at a ladder under the crosshair (in reach) hold the stock grab key too, and on the
             // ladder W climbs the way the camera looks (down while looking down) and S always climbs down.

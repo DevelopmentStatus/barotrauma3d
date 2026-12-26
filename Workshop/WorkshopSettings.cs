@@ -75,8 +75,18 @@ internal static class WorkshopSettings
         Bool(service, RenderSettings.AllowMultiplayerName, true);
 
         Heading(service, "Graphics");
+        BooleanSetting force2D = Bool(service, RenderSettings.Force2DCharactersName, false);
         BooleanSetting gearFallback = Bool(service, RenderSettings.Fallback2DForUnsupportedGearName, false);
-        Bool(service, RenderSettings.Force2DCharactersName, false, requires: gearFallback, requiredValue: false);
+        bool Any2D() => force2D.PendingValue || gearFallback.PendingValue;
+        Bool(service, RenderSettings.Characters2DFaceTravelName, false, Any2D);
+        BooleanSetting solid2D = Bool(service, RenderSettings.Characters2DSolidName, false, Any2D);
+        Float(service, RenderSettings.Characters2DThicknessName, RenderSettings.DefaultCharacters2DThickness,
+            RenderSettings.MinCharacters2DThickness, RenderSettings.MaxCharacters2DThickness, 1f, "0 cm",
+            () => Any2D() && solid2D.PendingValue);
+        BooleanSetting ownBody3D = Bool(service, RenderSettings.FirstPerson3DBodyName, true, Any2D);
+        Bool(service, RenderSettings.FirstPerson3DItemsName, true, () => Any2D() && ownBody3D.PendingValue);
+        Float(service, RenderSettings.HeldItemThicknessName, RenderSettings.DefaultHeldItemThickness,
+            RenderSettings.MinHeldItemThickness, RenderSettings.MaxHeldItemThickness, 0.05f, "P0");
         Float(service, RenderSettings.Real3DLightBrightnessName, 1f, 0f, 3f, 0.05f, "F2");
         Float(service, RenderSettings.Real3DLightRangeName, 1f, 0.25f, 2f, 0.05f, "F2");
         Float(service, RenderSettings.Real3DLightCountName, 64f, 4f, 128f, 4f, "F0");
@@ -205,9 +215,10 @@ internal static class WorkshopSettings
         bindings[name] = setting;
     }
 
-    private static void Float(ISettingsService service, string name, float value, float min, float max, float step, string format)
+    private static void Float(ISettingsService service, string name, float value, float min, float max, float step, string format,
+        Func<bool>? available = null)
     {
-        var setting = new FloatSetting(name.ToIdentifier(), value, Label(name))
+        var setting = new DependentFloatSetting(name.ToIdentifier(), value, Label(name), available)
         {
             ToolTip = Tip(name),
             Range = new Vector2(min, max),
@@ -221,11 +232,14 @@ internal static class WorkshopSettings
     }
 
     private static BooleanSetting Bool(ISettingsService service, string name, bool value,
-        BooleanSetting? requires = null, bool requiredValue = true)
+        BooleanSetting? requires = null) =>
+        Bool(service, name, value, requires is null ? null : () => requires.PendingValue);
+
+    private static BooleanSetting Bool(ISettingsService service, string name, bool value, Func<bool>? available)
     {
-        BooleanSetting setting = requires is null
+        BooleanSetting setting = available is null
             ? new BooleanSetting(name.ToIdentifier(), value, Label(name))
-            : new DependentBooleanSetting(name.ToIdentifier(), value, Label(name), requires, requiredValue);
+            : new DependentBooleanSetting(name.ToIdentifier(), value, Label(name), available);
         setting.ToolTip = Tip(name);
         setting.ShowInUI = true;
         service.RegisterSetting(setting);
@@ -233,9 +247,9 @@ internal static class WorkshopSettings
         return setting;
     }
 
-    /// <summary>A tick box that is greyed out when the setting it depends on has a different value.</summary>
+    /// <summary>A tick box that is greyed out while the settings it depends on don't allow it.</summary>
     private sealed class DependentBooleanSetting(Identifier identifier, bool defaultValue, LocalizedString label,
-        BooleanSetting requires, bool requiredValue)
+        Func<bool> available)
         : BooleanSetting(identifier, defaultValue, label)
     {
         public override void CreateUI()
@@ -246,7 +260,25 @@ internal static class WorkshopSettings
             tickBox.OnAddedToGUIUpdateList = component =>
             {
                 stock?.Invoke(component);
-                tickBox.Enabled = requires.PendingValue == requiredValue;
+                tickBox.Enabled = tickBox.Enabled && available();
+            };
+        }
+    }
+
+    /// <summary>A slider that is greyed out while the settings it depends on don't allow it.</summary>
+    private sealed class DependentFloatSetting(Identifier identifier, float defaultValue, LocalizedString label,
+        Func<bool>? available)
+        : FloatSetting(identifier, defaultValue, label)
+    {
+        public override void CreateUI()
+        {
+            base.CreateUI();
+            if (available is null || ScrollBar is not { } slider) { return; }
+            var stock = slider.OnAddedToGUIUpdateList;
+            slider.OnAddedToGUIUpdateList = component =>
+            {
+                stock?.Invoke(component);
+                slider.Enabled = slider.Enabled && available();
             };
         }
     }

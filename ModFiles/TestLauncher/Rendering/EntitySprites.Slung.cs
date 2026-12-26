@@ -32,16 +32,16 @@ internal sealed partial class EntitySprites
     private const float UprightSlungDrop = 0.08f;
 
     /// <summary>Records a torso wearable to draw as a solid on the back. False leaves it to the sprite path.</summary>
-    private bool TrySling(object wearable, Vector2 loc, float torsoRotation, float direction, float limbScale, float poseScale, Color color)
+    private bool TrySling(object wearable, Vector2 loc, float torsoRotation, float direction, object limb, float poseScale, Color color)
     {
-        if (SlungMesh(wearable, limbScale, poseScale) is not { } solid) { return false; }
+        if (SlungMesh(wearable, limb, poseScale) is not { } solid) { return false; }
         Vector3 span = solid.Mesh.Max - solid.Mesh.Min;
         slung.Add(new SlungItem(solid.Id, solid.Mesh, loc, torsoRotation + wearableRotation(wearable) * direction, torsoRotation,
             direction, span.X > span.Y, color));
         return true;
     }
 
-    private (string Id, ItemMesh Mesh)? SlungMesh(object wearable, float limbScale, float poseScale)
+    private (string Id, ItemMesh Mesh)? SlungMesh(object wearable, object limb, float poseScale)
     {
         if (!HeldEnabled || heldFailure is not null) { return null; }
         try
@@ -55,7 +55,7 @@ internal sealed partial class EntitySprites
             heldBindings ??= new HeldBindings(gameAssembly);
             HoldInfo info = InfoOf(item, prefab);
             if (info.Holdable is null) { return null; }
-            float size = wearableScale(wearable) * (wearableInheritScale(wearable) ? limbScale : 1f);
+            float size = WearableSize(wearable, limb);
             float metresPerPixel = size * poseScale / displayUnits;
             Vector2 pivot = spriteOrigin(extra);
             return GearMesh(info.Id, art, pivot, metresPerPixel) is { } mesh ? (info.Id, mesh) : null;
@@ -108,6 +108,8 @@ internal sealed partial class EntitySprites
                     world = Matrix.CreateScale(UprightSlungScale) * world;
                     world.Translation -= Vector3.Up * UprightSlungDrop * k;
                 }
+
+                world = Thicken(s.Mesh, world);
 
                 // Behind the back: the corner nearest the chest must stay behind the clothes.
                 float front = float.MinValue;

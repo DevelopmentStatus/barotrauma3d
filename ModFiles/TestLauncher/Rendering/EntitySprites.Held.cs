@@ -322,6 +322,10 @@ internal sealed partial class EntitySprites
         return GearMesh(id, art, spriteOrigin(sprite), itemScale(item) / displayUnits);
     }
 
+    /// <summary>Applies <see cref="RenderSettings.HeldItemThickness"/> to an item extruded about its sprite's plane.</summary>
+    private static Matrix Thicken(ItemMesh mesh, Matrix world) => mesh.Source == ItemMesh.MeshSource.Glb
+        ? world : Matrix.CreateScale(1f, 1f, RenderSettings.HeldItemThickness) * world;
+
     private ItemMesh? GearMesh(string id, RoomSprite art, Vector2 origin, float metresPerPixel) =>
         itemModels?.Get(id, art.Texture, art.Source, origin, metresPerPixel)
         ?? ItemMesh.Get(art.Texture, art.Source, origin, metresPerPixel);
@@ -666,6 +670,14 @@ internal sealed partial class EntitySprites
             }
 
             Vector3 light = batch.Lighting?.Active == true ? batch.Lighting.Sample(new Vector2(world.Translation.X, world.Translation.Y)) : Vector3.One;
+            if (flatHeldItems && itemSprite(item) is { } flatSprite && Sprite(flatSprite) is RoomSprite flatArt &&
+                ItemMesh.Get(flatArt.Texture, flatArt.Source, spriteOrigin(flatSprite), metresPerPixel) is { } card)
+            {
+                // The same pose and item space, with the sprite's own cut-out pressed flat.
+                mesh = card;
+                world = Matrix.CreateScale(1f, 1f, 0.02f) * world;
+            }
+            else { world = Thicken(mesh, world); }
             request.HeldItems.Add(new HeldItemDraw(mesh, world, itemColor(item), light, firstPerson && !VrIntegration.Active));
             Vector3 lens = info.Barrel is Vector2 barrel
                 ? new Vector3(barrel * metresPerPixel, 0f)

@@ -68,7 +68,7 @@ Test commands:
 - `:3d clips` reports each character's clip, its time, any fade and the largest turn it gives a bone.
 - `:3d clips on|off` toggles clips.
 - `:3d clips force <state>|none` makes every rig play that state's clip, or the clip it falls back to.
-- `:3d walk left|right <seconds>` holds a direction, for checking walk clips. Single-player rounds pause while the debug console is open, which it does on its own after some startup errors; `:3d console close` closes it.
+- `:3d walk left|right|up <seconds>` holds a direction, for checking walk clips (`up` climbs a ladder in view with `LadderAutoGrab` on). Single-player rounds pause while the debug console is open, which it does on its own after some startup errors; `:3d console close` closes it.
 
 ## Rendering past 59 bones
 

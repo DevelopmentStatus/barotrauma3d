@@ -85,7 +85,19 @@
   <barotrauma3d.Force2DCharacters.DisplayName>Force 2D characters</barotrauma3d.Force2DCharacters.DisplayName>
   <barotrauma3d.Force2DCharacters.Tooltip>Draws crew, creatures and the gear they hold or wear as 2D sprites in the 3D view. Dropped items use their usual world rendering.</barotrauma3d.Force2DCharacters.Tooltip>
   <barotrauma3d.Fallback2DForUnsupportedGear.DisplayName>Use 2D for unsupported gear</barotrauma3d.Fallback2DForUnsupportedGear.DisplayName>
-  <barotrauma3d.Fallback2DForUnsupportedGear.Tooltip>If held or worn gear would appear as a flat sprite, draws that character and all their visible gear as sprites. While this is on, Force 2D characters is unavailable.</barotrauma3d.Fallback2DForUnsupportedGear.Tooltip>
+  <barotrauma3d.Fallback2DForUnsupportedGear.Tooltip>If held or worn gear would appear as a flat sprite, draws that character and all their visible gear in 2D, as Force 2D characters does for everyone. It has no extra effect while Force 2D characters is on.</barotrauma3d.Fallback2DForUnsupportedGear.Tooltip>
+  <barotrauma3d.Characters2DFaceTravel.DisplayName>2D characters face where they move</barotrauma3d.Characters2DFaceTravel.DisplayName>
+  <barotrauma3d.Characters2DFaceTravel.Tooltip>2D characters stay turned left or right, or towards the ladder they are climbing, instead of always turning to the camera. Flat characters look thin from the front or back; 2D characters have depth helps with that. Needs one of the 2D character options above.</barotrauma3d.Characters2DFaceTravel.Tooltip>
+  <barotrauma3d.Characters2DSolid.DisplayName>2D characters have depth</barotrauma3d.Characters2DSolid.DisplayName>
+  <barotrauma3d.Characters2DSolid.Tooltip>Gives 2D characters, their clothes and what they hold some thickness, like held tools. Costs some performance in a crowd. Needs one of the 2D character options above.</barotrauma3d.Characters2DSolid.Tooltip>
+  <barotrauma3d.Characters2DThickness.DisplayName>2D character depth</barotrauma3d.Characters2DThickness.DisplayName>
+  <barotrauma3d.Characters2DThickness.Tooltip>How thick each part of a 2D character is, in centimetres. Needs 2D characters have depth.</barotrauma3d.Characters2DThickness.Tooltip>
+  <barotrauma3d.FirstPerson3DBody.DisplayName>Keep my body 3D in first person</barotrauma3d.FirstPerson3DBody.DisplayName>
+  <barotrauma3d.FirstPerson3DBody.Tooltip>In first person, your own body and hands are drawn in 3D even when the 2D character options above would make you 2D. Off: your hands and what you hold are mostly out of view in first person while you are 2D.</barotrauma3d.FirstPerson3DBody.Tooltip>
+  <barotrauma3d.FirstPerson3DItems.DisplayName>Keep my held items 3D in first person</barotrauma3d.FirstPerson3DItems.DisplayName>
+  <barotrauma3d.FirstPerson3DItems.Tooltip>What you hold in first person is 3D too. Off: it is a flat sprite in your 3D hands. Needs Keep my body 3D in first person.</barotrauma3d.FirstPerson3DItems.Tooltip>
+  <barotrauma3d.HeldItemThickness.DisplayName>Held item thickness</barotrauma3d.HeldItemThickness.DisplayName>
+  <barotrauma3d.HeldItemThickness.Tooltip>How thick held items made from their 2D sprite are, in hands and slung on the back. 100% is the normal thickness for each item's size. Items with their own 3D model are not affected. 2D characters use 2D character depth instead.</barotrauma3d.HeldItemThickness.Tooltip>
   <barotrauma3d.Real3DLights.DisplayName>Real 3D screen and lamp lights</barotrauma3d.Real3DLights.DisplayName>
   <barotrauma3d.Real3DLights.Tooltip>On: the nearest lamps and glowing screens are real 3D lights that fade with distance and stop at their room's walls, instead of the game's flat light stretching across each room. Off: the flat light with a soft glow layer, which is faster.</barotrauma3d.Real3DLights.Tooltip>
   <barotrauma3d.Real3DLightBrightness.DisplayName>3D light brightness</barotrauma3d.Real3DLightBrightness.DisplayName>

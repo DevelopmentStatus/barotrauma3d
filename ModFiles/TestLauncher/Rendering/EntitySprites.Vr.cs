@@ -44,7 +44,7 @@ internal sealed partial class EntitySprites
             if (mesh is null) { return; }
             Vector3 location = waist + right * (0.24f * side) + forward * (0.12f + offset.X) + Vector3.Up * offset.Y;
             Matrix world = Matrix.CreateScale(0.7f) * Pose(Vector3.Down, forward, right, location);
-            request.HeldItems.Add(new HeldItemDraw(mesh, world, itemColor(item), Vector3.One, false));
+            request.HeldItems.Add(new HeldItemDraw(mesh, Thicken(mesh, world), itemColor(item), Vector3.One, false));
         }
     }
 }

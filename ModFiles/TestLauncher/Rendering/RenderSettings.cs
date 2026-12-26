@@ -17,6 +17,10 @@ internal static class RenderSettings
         GlowLayerBrightnessName = "GlowLayerBrightness", GlowLayerSpreadName = "GlowLayerSpread",
         CarriedLights3DName = "CarriedLights3D", Force2DCharactersName = "Force2DCharacters",
         Fallback2DForUnsupportedGearName = "Fallback2DForUnsupportedGear",
+        Characters2DFaceTravelName = "Characters2DFaceTravel", Characters2DSolidName = "Characters2DSolid",
+        Characters2DThicknessName = "Characters2DThickness",
+        FirstPerson3DBodyName = "FirstPerson3DBody", FirstPerson3DItemsName = "FirstPerson3DItems",
+        HeldItemThicknessName = "HeldItemThickness",
         LightShadowsName = "LightShadows", LightShadowSoftnessName = "LightShadowSoftness",
         ShadowLightCountName = "ShadowLightCount", ShadowDistanceName = "ShadowDistance",
         FirstPersonFovName = "FirstPersonFov", ThirdPersonFovName = "ThirdPersonFov", SwimmingFovName = "SwimmingFov",
@@ -192,8 +196,26 @@ internal static class RenderSettings
     /// </summary>
     internal static bool AllowMultiplayer => Bool(AllowMultiplayerName, true);
 
+    /// <summary>A character holding or wearing gear without a 3D version is drawn in 2D, like <see cref="Force2DCharacters"/> for them alone.</summary>
     internal static bool Fallback2DForUnsupportedGear => Bool(Fallback2DForUnsupportedGearName, false);
-    internal static bool Force2DCharacters => !Fallback2DForUnsupportedGear && Bool(Force2DCharactersName, false);
+    /// <summary>Every character is drawn in 2D, whatever <see cref="Fallback2DForUnsupportedGear"/> says.</summary>
+    internal static bool Force2DCharacters => Bool(Force2DCharactersName, false);
+    /// <summary>In first person the player's own body and hands stay 3D when they would otherwise be drawn in 2D.</summary>
+    internal static bool FirstPerson3DBody => Bool(FirstPerson3DBodyName, true);
+    /// <summary>What those 3D hands hold is 3D too; off: a flat sprite in the hands.</summary>
+    internal static bool FirstPerson3DItems => Bool(FirstPerson3DItemsName, true);
+    /// <summary>Multiplier on the thickness of held and slung items extruded from their sprite; items with their own 3D model keep theirs.</summary>
+    internal static float HeldItemThickness => Float(HeldItemThicknessName,
+        DefaultHeldItemThickness, MinHeldItemThickness, MaxHeldItemThickness);
+    internal const float DefaultHeldItemThickness = 1f, MinHeldItemThickness = 0.25f, MaxHeldItemThickness = 4f;
+    /// <summary>2D characters stand in the plane they move in (left/right, or towards their ladder) instead of turning to the camera.</summary>
+    internal static bool Characters2DFaceTravel => Bool(Characters2DFaceTravelName, false);
+    /// <summary>2D characters' sprites are extruded into solids, like held tools.</summary>
+    internal static bool Characters2DSolid => Bool(Characters2DSolidName, false);
+    /// <summary>Thickness of each extruded sprite of a 2D character, in centimetres.</summary>
+    internal static float Characters2DThickness => Float(Characters2DThicknessName,
+        DefaultCharacters2DThickness, MinCharacters2DThickness, MaxCharacters2DThickness);
+    internal const float DefaultCharacters2DThickness = 5f, MinCharacters2DThickness = 1f, MaxCharacters2DThickness = 20f;
 
     internal const string CharacterRenderDistanceName = "CharacterRenderDistance", ItemRenderDistanceName = "ItemRenderDistance",
         ParticleRenderDistanceName = "ParticleRenderDistance";

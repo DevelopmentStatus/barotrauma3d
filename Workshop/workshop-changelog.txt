@@ -8,6 +8,19 @@ Open source:
 Settings:
 - The Barotrauma 3D page in Mod Settings is now an accordion. Each category (Camera, Movement, Graphics and so on) starts collapsed; click its heading to open or close it, so the long list is easier to find your way around.
 
+New settings (off by default):
+- Graphics > Force 2D characters: draws all crew, creatures and the gear they hold or wear as 2D sprites in the 3D view.
+- Graphics > Use 2D for unsupported gear: does the same for just the characters holding or wearing something that has no 3D version, so flat gear isn't mixed with a 3D body.
+- Graphics > 2D characters face where they move: 2D characters stay turned left or right, or towards the ladder they are climbing, instead of always turning to the camera.
+- Graphics > 2D characters have depth: gives 2D characters, their clothes and what they hold some thickness, like held tools. A slider sets how thick, from 1 to 20 cm.
+
+New settings (on by default, only matter while you are drawn in 2D):
+- Graphics > Keep my body 3D in first person: your own body and hands stay 3D in first person even when the options above make you 2D.
+- Graphics > Keep my held items 3D in first person: what you hold stays 3D too. Turn it off for a flat sprite in your 3D hands.
+
+New slider:
+- Graphics > Held item thickness: how thick held items made from their 2D sprite are, from 25% to 400%. Items with their own 3D model are not affected.
+
 Fixes:
 - When a usable item sits behind one you can't use, such as an outpost's loose vent behind a ship vent, you can now target the usable one in 3D.
 
