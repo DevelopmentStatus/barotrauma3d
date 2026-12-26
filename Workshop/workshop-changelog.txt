@@ -19,7 +19,7 @@ New settings (on by default, only matter while you are drawn in 2D):
 - Graphics > Keep my held items 3D in first person: what you hold stays 3D too. Turn it off for a flat sprite in your 3D hands.
 
 New slider:
-- Graphics > Held item thickness: how thick held items made from their 2D sprite are, from 25% to 400%. Items with their own 3D model are not affected.
+- Graphics > Held item thickness: how thick held items made from their 2D sprite are, from 1% to 200%. Items with their own 3D model are not affected.
 
 Fixes:
 - When a usable item sits behind one you can't use, such as an outpost's loose vent behind a ship vent, you can now target the usable one in 3D.

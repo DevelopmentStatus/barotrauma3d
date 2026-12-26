@@ -207,7 +207,7 @@ internal static class RenderSettings
     /// <summary>Multiplier on the thickness of held and slung items extruded from their sprite; items with their own 3D model keep theirs.</summary>
     internal static float HeldItemThickness => Float(HeldItemThicknessName,
         DefaultHeldItemThickness, MinHeldItemThickness, MaxHeldItemThickness);
-    internal const float DefaultHeldItemThickness = 1f, MinHeldItemThickness = 0.25f, MaxHeldItemThickness = 4f;
+    internal const float DefaultHeldItemThickness = 1f, MinHeldItemThickness = 0.01f, MaxHeldItemThickness = 2f;
     /// <summary>2D characters stand in the plane they move in (left/right, or towards their ladder) instead of turning to the camera.</summary>
     internal static bool Characters2DFaceTravel => Bool(Characters2DFaceTravelName, false);
     /// <summary>2D characters' sprites are extruded into solids, like held tools.</summary>
