@@ -38,6 +38,8 @@ These tools are included early for modders who want to try them. They aren't fin
 
 Join the Barotrauma 3D Discord for sneak peaks, discussion, help, bug reports, and modding: https://discord.gg/SDC79eKfQ
 
+Merry Christmas!
+
 v0.1.5 - VR support(Not available yet), model viewer, Start in 3D, 2D periscopes and faster windows
 
 New settings (off by default):

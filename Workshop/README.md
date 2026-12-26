@@ -18,7 +18,7 @@ Install or update the generated package in Barotrauma's `LocalMods`:
 
 Pass `-BarotraumaDirectory` for a different game installation or `-WhatIf` to preview the destination. Enable **Barotrauma 3D** in the Mods tab. The game asks you to approve the mod's code the first time, and again whenever the DLL changes. Start or load a single-player round and press **F8** after taking control of a character. Startup and rendering diagnostics go to `barotrauma3d-workshop.log` in the game directory.
 
-For Steam publication, use Barotrauma's in-game Workshop publisher. No required items are needed. Code mods only install through the Workshop, never from a server, so multiplayer players need the Workshop copy.
+For Steam publication, use Barotrauma's in-game Workshop publisher. To update an item you already own, put its ID in `Workshop\workshop-id.txt` (ignored by git) or pass `-SteamWorkshopId` before building; without one, the package has no ID and publishes as a new item. No required items are needed. Code mods only install through the Workshop, never from a server, so multiplayer players need the Workshop copy.
 
 Open **Settings → Mod Settings → Barotrauma 3D** to change the 3D controls, mouse sensitivity, field of view and lighting. Click a binding and press a key or mouse button, or scroll the wheel; **Esc** cancels. Use **Apply** to save your changes. The game keeps them in `ModData\Barotrauma 3D` under its save folder, so bindings made under LuaCs need to be set again once. Interaction, tools, inventory, and other standard Barotrauma actions use the game's **Controls** tab.
 

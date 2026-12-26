@@ -4,14 +4,18 @@ param(
     [string] $BarotraumaDirectory = 'A:\SteamLibrary\steamapps\common\Barotrauma',
     [ValidateNotNullOrEmpty()]
     [string] $ModVersion = '0.1.6',
-    # The published Workshop item. Without this ID in filelist.xml the game treats the local copy as a new,
-    # unpublished mod and offers to publish it as a separate item.
-    [ValidatePattern('^\d+$')]
-    [string] $SteamWorkshopId = '3847199015',
+    # Your own published Workshop item, if you have one. Defaults to the ID in Workshop/workshop-id.txt, which git
+    # ignores. Without an ID the game treats the package as a new, unpublished mod.
+    [ValidatePattern('^\d*$')]
+    [string] $SteamWorkshopId,
     [string] $OutputDirectory
 )
 
 $ErrorActionPreference = 'Stop'
+$idFile = Join-Path $PSScriptRoot 'workshop-id.txt'
+if (-not $PSBoundParameters.ContainsKey('SteamWorkshopId') -and (Test-Path -LiteralPath $idFile -PathType Leaf)) {
+    $SteamWorkshopId = ([string](Get-Content -LiteralPath $idFile -Raw)).Trim()
+}
 $game = (Resolve-Path -LiteralPath $BarotraumaDirectory).ProviderPath
 foreach ($path in @(
     (Join-Path $game 'Barotrauma.dll'),
@@ -143,7 +147,7 @@ try {
     $root.SetAttribute('corepackage', 'false')
     $root.SetAttribute('gameversion', $gameVersion)
     $root.SetAttribute('modversion', $ModVersion)
-    $root.SetAttribute('steamworkshopid', $SteamWorkshopId)
+    if ($SteamWorkshopId) { $root.SetAttribute('steamworkshopid', $SteamWorkshopId) }
     $manifest.AppendChild($root) | Out-Null
     foreach ($path in ($files | Sort-Object)) {
         $entryType = if ($path.StartsWith('Texts/')) { 'Text' } elseif ($path -eq 'PluginInfo.xml') { 'PluginInfo' } else { 'Other' }
@@ -171,6 +175,7 @@ try {
         throw
     }
     Write-Host "Built $packageName $ModVersion for Barotrauma $gameVersion at $output"
+    Write-Host $(if ($SteamWorkshopId) { "Workshop item: $SteamWorkshopId" } else { 'Workshop item: none (the game will publish this as a new item)' })
 } finally {
     if (-not $keepStage -and (Test-Path -LiteralPath $stage -PathType Container)) {
         $resolvedStage = (Resolve-Path -LiteralPath $stage).ProviderPath

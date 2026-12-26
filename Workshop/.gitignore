@@ -1,2 +1,4 @@
 /Barotrauma 3D/
 /.build-*/
+# Your own Workshop item ID, read by Build-Workshop.ps1
+/workshop-id.txt
